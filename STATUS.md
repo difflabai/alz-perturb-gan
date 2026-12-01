@@ -22,8 +22,7 @@ generator/critic/prior learning rates 0.012/0.018/0.03. The readout is
 - `generate` loads **one** retained fit: fold 0, seed 0 (25 training donors, 12
   held-out development donors). It is not a full-cohort refit.
 - The published report and its biological findings (CLEC5A and others) still
-  describe the frozen ParticleGAN 0.9.7 models. They were not recomputed with
-  EMPF.
+  describe the frozen ParticleGAN 0.9.7 models. A separate [EMPF gene-query study](analysis/query_tool_20261120/CONFIRMATION_FOLLOWUP.md) checked CLEC5A across 18 fits.
 
 ## Fold 0/seed 0 pilot
 
@@ -91,6 +90,14 @@ failures. The scorer reproduces the pilot exactly.
 No default was changed. Whether to adopt the quarter readout and/or the SD
 calibration, and whether to keep EMPF as the default, are owner decisions.
 
+## Choosing a readout on the development data
+
+For generated counts, `python scripts/microglia.py generate --profile quarter-contraction` selects the quarter-contraction readout on the retained fit. Across the 17 nonpilot fits it improved the raw SD interval score from 0.720 to 0.640. The default profile still uses half contraction. [Runtime and reproduction](analysis/default_empf_20261117/README.md)
+
+For donor-summary intervals, using quarter contraction on the first 30 SD coordinates and half contraction on the rest improved the raw SD score to 0.578 and the combined score to 0.865. The same rule lowered both scores on every confirmation fit relative to either uniform readout. A separate model that calibrated the lower and upper tails on held-out development donors gave the half-contraction readout a combined score of 0.825, versus 0.837 for equally calibrated stage-blind resampling. EMPF won that combined comparison in 11 of 17 fits. [Calibration methods and interval export](analysis/coverage_calibration_v2_20261120/README.md)
+
+The generated cells also differed in how PCs vary together. A correction estimated on training donors reduced classifier AUC from 0.849 to 0.705 on average. Applying it to the first 30 SD coordinates of the mixed readout reduced the uncalibrated combined interval score from 0.865 to 0.847 on average, with gains in 14 of 17 fits. These follow-ups score summaries from 37 recurring development donors. Independent donor validation is still open. [Covariance study and interval export](analysis/c2st_20261120/README.md)
+
 ## Related studies
 
 - A condition-aware EMPF residual detected swapped spreads in the synthetic probe. Its trained model had lower held-out SD coverage in both tested SEA-AD folds, each tested with one seed. [Residual study](https://github.com/difflabai/alz-perturb-gan/pull/28)
@@ -106,22 +113,28 @@ From the repository root, with the research interpreter:
 
 ```bash
 PY=/mnt/nvme/ai/conda/anaconda3/bin/python3
-# Current application and repository documentation (CPU, no data):
-$PY -B -m pytest -p no:cacheprovider -q tests/test_microglia_*.py tests/test_repo_docs.py
-# EMPF wide-width probe (frozen 0.10.0 release; 2 expected failures are by design):
-$PY -B -m pytest -p no:cacheprovider -q tests/test_empf_conditional_probe.py
-# Paper-watch harness (needs the isolated ParticleGAN 0.10.0 release; data tests skip):
-PYTHONPATH=artifacts/native-releases/particlegan-0.10.0/site-packages \
-  $PY -B -m pytest -p no:cacheprovider -q paper_watch/tests
+# Default application tests in tests/. Select paper_watch/tests explicitly to run research readouts.
+# Missing optional packages, data and workspace paths are skips with reasons
+# (tests/README.md). The isolated ParticleGAN 0.10.0 release is found automatically.
+$PY -B -m pytest -p no:cacheprovider
+# EMPF wide-width probe alone (frozen 0.10.0 release; 2 expected failures are by design):
+$PY -B -m pytest -p no:cacheprovider tests/test_empf_conditional_probe.py
+# Read-only GPU0 calibration binding tests (this workspace only):
+$PY -B -m pytest -p no:cacheprovider runtime
 # Published report consistency:
 $PY -B scripts/report/build_report.py --check
 # Analysis index freshness:
 $PY -B scripts/hygiene/index_analysis.py --check
+# Interpreter against the pinned research recipe:
+$PY -B scripts/check_env.py envs/microglia-research-py311.txt
 ```
 
-Plain `pytest tests` does not work in this environment: the legacy smoke tests
-in `tests/` need the root `src/` package and ParticleGAN 0.8.0. The repository
-has no CI.
+The legacy smoke tests run with `pytest -m legacy_pg080` and need ParticleGAN
+0.8.x ([envs/legacy-pg080.txt](envs/legacy-pg080.txt)). CPU-only GitHub
+Actions checks are defined in
+[.github/workflows/checks.yml](.github/workflows/checks.yml); they use no data,
+checkpoints or GPU. They run on pull requests, on pushes to `main` and
+`research/calibration-optimization`, and on manual dispatch.
 
 ## Reading order
 
