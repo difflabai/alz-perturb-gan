@@ -1,8 +1,7 @@
 import json, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import test_seaad_lysodam_coupling_readout as T
+from alztest import lysodam_seaad as T
 OUT = Path("data/lysodam_split_results.jsonl")
 done = set()
 if OUT.exists():

@@ -60,6 +60,7 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 | [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | Single-fit AUROC 0.580. A larger independent cohort is needed |
 | [PsychAD cross-disorder specificity](notes/psychad_cross_disorder.md) | Mean shift and empirical donor sampling beat the 300-step EMPF fit on held-out disease specificity and distribution fit |
 | [PsychAD lipid and lysosome programs](notes/psychad_program_readout.md) | With the configuration chosen on training donors, mean shift and empirical sampling matched the held-out program correlation better than EMPF in an exploratory three-split readout. Energy distance differences were within donor uncertainty |
+| [Lysosome–DAM coupling in microglia](notes/seaad_lysodam_coupling_readout.md) | The SEA-AD generator cleared the Gaussian baseline on one of three pooled seeds. Per-donor centering removed mean shifts. On held-out PsychAD Alzheimer donors, centroid distance tracked coupling more closely than covariance distance on three cell draws. |
 
 ## NeuroKO
 
