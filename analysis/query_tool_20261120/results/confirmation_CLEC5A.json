@@ -1,0 +1,680 @@
+{
+  "gene": "CLEC5A",
+  "stage_order": [
+    "Not AD",
+    "Low",
+    "Intermediate",
+    "High"
+  ],
+  "readout": "cellshape@0.5:biascal:stagehalf",
+  "summary": {
+    "fits": 18,
+    "fits_in_panel": 18,
+    "positive_generated": 14,
+    "observed_peak_counts": {
+      "Low": 18
+    },
+    "generated_peak_counts": {
+      "Intermediate": 6,
+      "High": 4,
+      "Low": 7,
+      "Not AD": 1
+    },
+    "peak_matches": 7
+  },
+  "fits": [
+    {
+      "fold": 0,
+      "seed": 0,
+      "device": "cpu",
+      "archive": "runs/microglia_empf/verification/final_generated.npz",
+      "archive_sha256": "04b8d82c25a5b018cc2b19a3b5065a2edd4bf4e908a568fd65c28736015cde0b",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.449986260588048,
+          0.729479557427112,
+          0.7501959482615348,
+          0.6666907229396442
+        ],
+        "high_minus_not_ad": 0.21670446235159613,
+        "peak_stage": "Intermediate"
+      },
+      "observed": {
+        "stage_means": [
+          0.2879669552203268,
+          1.0139684081077576,
+          0.6720062523252435,
+          0.6901267563041887
+        ],
+        "high_minus_not_ad": 0.40215980108386196,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 0,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold0/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "b62e8f4f04d096fe8f2ef77d1d59cc1b3f07b3528d7200dac568a34ee2b983da",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.48873269942123443,
+          0.5510153796989471,
+          0.6314601871935237,
+          0.6933071179542152
+        ],
+        "high_minus_not_ad": 0.20457441853298075,
+        "peak_stage": "High"
+      },
+      "observed": {
+        "stage_means": [
+          0.2879669552203268,
+          1.0139684081077576,
+          0.6720062523252435,
+          0.6901267563041887
+        ],
+        "high_minus_not_ad": 0.40215980108386196,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold1/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "8a99bd81cfbff775ff98cdac45dfd06dfed4a12d98b43eaf1ffadcc07257c8de",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.5210120503470534,
+          0.6095553850173019,
+          0.6996490280661318,
+          0.6114899980449607
+        ],
+        "high_minus_not_ad": 0.09047794769790729,
+        "peak_stage": "Intermediate"
+      },
+      "observed": {
+        "stage_means": [
+          0.29989896109327674,
+          1.0601072311401367,
+          0.7014276211460432,
+          0.7150004576695593
+        ],
+        "high_minus_not_ad": 0.4151014965762826,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold1/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "f2b07fd61d7e7cc47516ed8aaee942373fe62e0ef4d7170fb3d9480ee7e4e1d6",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.36851880553149385,
+          0.7501027373597026,
+          0.5637224410440669,
+          0.6654828183634794
+        ],
+        "high_minus_not_ad": 0.2969640128319856,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.29989896109327674,
+          1.0601072311401367,
+          0.7014276211460432,
+          0.7150004576695593
+        ],
+        "high_minus_not_ad": 0.4151014965762826,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold2/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "686e447c8209104689ff0b4bd0002b02a45a706a67c9005d08ef04a81e2c79eb",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.6530307385837659,
+          0.8050332737155259,
+          0.7629978973547824,
+          0.8746095475324086
+        ],
+        "high_minus_not_ad": 0.22157880894864268,
+        "peak_stage": "High"
+      },
+      "observed": {
+        "stage_means": [
+          0.29694473277777433,
+          1.0543484926223754,
+          0.6976764984428883,
+          0.713873133847588
+        ],
+        "high_minus_not_ad": 0.41692840106981366,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold2/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "5299cb5b63253be61722909985e941b3378a78c5cf6945952e7fcf7b27c70d66",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.7756821216316894,
+          1.0000525636598467,
+          0.8508132888107665,
+          0.7371471578769974
+        ],
+        "high_minus_not_ad": -0.03853496375469201,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.29694473277777433,
+          1.0543484926223754,
+          0.6976764984428883,
+          0.713873133847588
+        ],
+        "high_minus_not_ad": 0.41692840106981366,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold3/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "3a67ca25370c8156ff9f3e56b8171b004c41c04de6b3d7c4a5e5a6df40fa8e88",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.6152336629165802,
+          0.9264463963452727,
+          0.9710819559016576,
+          0.7092735886383851
+        ],
+        "high_minus_not_ad": 0.09403992572180486,
+        "peak_stage": "Intermediate"
+      },
+      "observed": {
+        "stage_means": [
+          0.2941175641026348,
+          1.0370834708213805,
+          0.6869841420816051,
+          0.700943040220361
+        ],
+        "high_minus_not_ad": 0.40682547611772624,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold3/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "cdf6065cfad235f4689092a89f3c06c48324f4987e8fe829c56b72410d6999a6",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.5805441489937948,
+          0.8643790670670569,
+          0.8977138675464731,
+          0.7376940436416158
+        ],
+        "high_minus_not_ad": 0.15714989464782103,
+        "peak_stage": "Intermediate"
+      },
+      "observed": {
+        "stage_means": [
+          0.2941175641026348,
+          1.0370834708213805,
+          0.6869841420816051,
+          0.700943040220361
+        ],
+        "high_minus_not_ad": 0.40682547611772624,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold4/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "2e83d5d4dceae9ce2c039a91e65ecaaf7a9a3f96523b1cd446e8739327a44629",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.5661298863342381,
+          0.7143412787874694,
+          0.7388846571977612,
+          0.8049672076886054
+        ],
+        "high_minus_not_ad": 0.2388373213543673,
+        "peak_stage": "High"
+      },
+      "observed": {
+        "stage_means": [
+          0.30090066883713007,
+          1.077414882183075,
+          0.7121831137273047,
+          0.7287245306529497
+        ],
+        "high_minus_not_ad": 0.42782386181581966,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold4/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "36e78a2f34997ace4b0dddc189d80d4d5faff62d8ff7b62bf556e99b0bb08be2",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.6672705769306049,
+          0.96126439133659,
+          0.8325421386915777,
+          0.6850429797655364
+        ],
+        "high_minus_not_ad": 0.017772402834931533,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.30090066883713007,
+          1.077414882183075,
+          0.7121831137273047,
+          0.7287245306529497
+        ],
+        "high_minus_not_ad": 0.42782386181581966,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold5/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "063bb45a1d28d943d542dba78c6a481c9c76a5888468d855496dfe853b6d50b0",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.5007404406860587,
+          0.5251054126158123,
+          0.4716542965810125,
+          0.6068610565133369
+        ],
+        "high_minus_not_ad": 0.10612061582727816,
+        "peak_stage": "High"
+      },
+      "observed": {
+        "stage_means": [
+          0.2894559719134122,
+          1.0161620020866393,
+          0.6731563661661413,
+          0.6917154404677843
+        ],
+        "high_minus_not_ad": 0.4022594685543721,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 5,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold5/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "846504f5b2706d5b0f6f1257ce0495d6be0d1ca8c2814361076e8a7d51ca51e0",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.4672520961830742,
+          0.6351767084677704,
+          0.6321235585071716,
+          0.5610431808163412
+        ],
+        "high_minus_not_ad": 0.09379108463326702,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.2894559719134122,
+          1.0161620020866393,
+          0.6731563661661413,
+          0.6917154404677843
+        ],
+        "high_minus_not_ad": 0.4022594685543721,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 6,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold6/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "a4bf830ee72a7d37752a133139a2ac9b742f4da36f5a889248eb4f9510dcbe0f",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.8070550899137743,
+          0.9501312557084021,
+          0.7320022986128202,
+          0.6840647783369365
+        ],
+        "high_minus_not_ad": -0.12299031157683782,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.29294183827005327,
+          1.032295048236847,
+          0.6806547807322608,
+          0.697927356550568
+        ],
+        "high_minus_not_ad": 0.40498551828051477,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 6,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold6/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "4a229c1bd00971ac653dc591206b82c1d0bae2ae6827a9eb46c96ef74627ffce",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.8544026549207047,
+          0.7195839113090188,
+          0.6405533636473896,
+          0.7456746300648727
+        ],
+        "high_minus_not_ad": -0.108728024855832,
+        "peak_stage": "Not AD"
+      },
+      "observed": {
+        "stage_means": [
+          0.29294183827005327,
+          1.032295048236847,
+          0.6806547807322608,
+          0.697927356550568
+        ],
+        "high_minus_not_ad": 0.40498551828051477,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 7,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold7/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "7c295fbbf96db8a5c1a638ee956bf898caaaa3ce73c52cb2f30c81b674d89fef",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.7118704011081718,
+          0.741222161706537,
+          0.6823905521175928,
+          0.6778607946532582
+        ],
+        "high_minus_not_ad": -0.03400960645491358,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.30179235246032476,
+          1.0675311446189881,
+          0.7031707415978113,
+          0.7186245032046971
+        ],
+        "high_minus_not_ad": 0.4168321507443723,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 7,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold7/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "474808062a1cbf6f331872e24e3dd2cde0e5524c05eb12c4b3825e5ee021ea46",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.5272225484441151,
+          0.5643208806286566,
+          0.8003835382373331,
+          0.7334203148677357
+        ],
+        "high_minus_not_ad": 0.20619776642362064,
+        "peak_stage": "Intermediate"
+      },
+      "observed": {
+        "stage_means": [
+          0.30179235246032476,
+          1.0675311446189881,
+          0.7031707415978113,
+          0.7186245032046971
+        ],
+        "high_minus_not_ad": 0.4168321507443723,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 8,
+      "seed": 0,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold8/seed0/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "ce64615a66553eb1d565467f1dde9c495feb4e31876e2e68a18e5b5015377083",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.6196402762871003,
+          0.7737984116014559,
+          0.6585113031356337,
+          0.6309908481657898
+        ],
+        "high_minus_not_ad": 0.011350571878689486,
+        "peak_stage": "Low"
+      },
+      "observed": {
+        "stage_means": [
+          0.29556067753583193,
+          1.0505466222763062,
+          0.6976409339242511,
+          0.7120511571043416
+        ],
+        "high_minus_not_ad": 0.4164904795685097,
+        "peak_stage": "Low"
+      }
+    },
+    {
+      "fold": 8,
+      "seed": 1,
+      "device": "cuda",
+      "archive": "runs/microglia_empf/generated/fold8/seed1/generated_cellshape@0.5:biascal:stagehalf.npz",
+      "archive_sha256": "967ea15ea18b37aa97992c6b10565bf0ef7b7a9194507d2787fc892b3ce657f0",
+      "in_panel": true,
+      "donors_by_stage": [
+        4,
+        5,
+        9,
+        19
+      ],
+      "generated": {
+        "stage_means": [
+          0.5658611690014368,
+          0.6792399854224641,
+          0.8963249299720499,
+          0.5887597017955206
+        ],
+        "high_minus_not_ad": 0.022898532794083826,
+        "peak_stage": "Intermediate"
+      },
+      "observed": {
+        "stage_means": [
+          0.29556067753583193,
+          1.0505466222763062,
+          0.6976409339242511,
+          0.7120511571043416
+        ],
+        "high_minus_not_ad": 0.4164904795685097,
+        "peak_stage": "Low"
+      }
+    }
+  ],
+  "within_subtype_fold0_seed1": {
+    "stage_means": [
+      0.5647893692062789,
+      0.6791925841409747,
+      0.7796039130858483,
+      0.8236051835128736
+    ],
+    "high_minus_not_ad": 0.2588158143065947,
+    "peak_stage": "High",
+    "subtype_cells_by_stage": [
+      [
+        27945,
+        4185
+      ],
+      [
+        36145,
+        4309
+      ],
+      [
+        64775,
+        7226
+      ],
+      [
+        131147,
+        20874
+      ]
+    ],
+    "archive_check": {
+      "mean_log": true,
+      "nonzero": true,
+      "lib": true,
+      "sq_log": true,
+      "pb_counts": true,
+      "pcs": true,
+      "archive_sha256": "b62e8f4f04d096fe8f2ef77d1d59cc1b3f07b3528d7200dac568a34ee2b983da"
+    },
+    "replay_sha256": "13964e6889bb5fa88c2da8620b4addc002cf18e411f899c61c8108e3321cb896",
+    "source_sha256": "4ee1c80b0e496930c0da13b073ddbc56808de5562c8f2e7cb5aadb7c4a031550",
+    "replicate": 0,
+    "device": "cuda"
+  }
+}
