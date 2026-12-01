@@ -41,8 +41,7 @@ what the comparison can establish about fit variance.
 
 ## LOOP CLOSED at iteration 3 — honest partial/negative
 Not proven (0.65/seed bar unmet in every iteration; assertions
-unloosened). Three exploratory observations, pending a rerun under
-the revised inference below:
+unloosened). Three exploratory observations from the original scoring:
 1. Exploratory only: control-fit deviation ranked demented above
    resilient donors at AUROC ~0.56-0.58 across seeds. "Stable" here
    means stable across fit seeds on fixed data, not across donor
@@ -62,11 +61,11 @@ the revised inference below:
    The contrast wants a bigger resilient-donor cohort (ROSMAP /
    PsychAD-class) — which loops back to the access blockers.
 
-## Inference revision (2026-11-20, code only, not yet rerun)
+## Inference revision (2026-11-20)
 The review of the closed loop found four problems with how iterations
-1-3 were scored. The test now addresses each one; the recorded numbers
-above were produced before these changes and have not been rerun,
-because the SEA-AD inputs are not on the current machine.
+1-3 were scored. The December rerun included 23 distinct donors. Every
+model AUROC fell below 0.65 and every donor-bootstrap 95% interval
+included 0.50. [Three-seed comparison](seaad_donor_inference.md)
 - Depth bias: the harness energy distance was a V-statistic, so a donor
   with fewer cells reads as farther from any reference (in 30-d
   N(0, I), about +0.33 at 25 cells vs +0.03 at 600 for identical
@@ -113,8 +112,7 @@ IT-only compartment structurally misses it.
 
 This is an opt-in cognition diagnostic for a neuronal cohort. The
 committed runner reproduces the iteration 3 ensemble configuration
-(recorded mean AUROC 0.557) with the revised inference, which has not
-been rerun. The single-fit 0.580 is the historical iteration 1 result.
+(recorded mean AUROC 0.557) with the revised inference described above. The single-fit 0.580 is the historical iteration 1 result.
 Both recorded values predate the depth-matched, donor-grouped scoring. A prospective comparison should fit and evaluate on
 separate donors and keep records from the same donor together across
 regions, including for the shuffled control.

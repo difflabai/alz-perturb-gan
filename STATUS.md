@@ -100,6 +100,8 @@ The generated cells also differed in how PCs vary together. A correction estimat
 
 ## Related studies
 
+The [donor-grouped SEA-AD reanalysis](paper_watch/notes/seaad_donor_inference.md) repeated all nine prespecified runs on the original cohort. None of the three readouts passed its all-seed criterion. The [Perez three-gene benchmark](paper_watch/notes/perez_alcantara_genotype.md#measured-three-gene-results) recovered the direction of the genotype-associated shift, while same-dosage empirical sampling gave lower energy distance in each of the six seed–dosage comparisons.
+
 - A condition-aware EMPF residual detected swapped spreads in the synthetic probe. Its trained model had lower held-out SD coverage in both tested SEA-AD folds, each tested with one seed. [Residual study](https://github.com/difflabai/alz-perturb-gan/pull/28)
 - Adding an off-PC critic block produced inconclusive changes in held-out PPARG and 16-gene-block RMSE. [PPARG critic study](https://github.com/difflabai/alz-perturb-gan/pull/29)
 - A donor random effect missed the declared improvement criterion on two folds and two seeds at 10,000 updates. The sign of the SD score difference reversed between seeds. [Donor random-effect study](https://github.com/difflabai/alz-perturb-gan/pull/34)

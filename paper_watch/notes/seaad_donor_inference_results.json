@@ -199,6 +199,198 @@
       ],
       "passes_declared_gate": false,
       "first_failed_assertion": "model rhos not all > 0.3: [-0.2437707   0.18361175  0.14559332]"
+    },
+    "resilience_contrast": {
+      "runs": [
+        {
+          "seed": 0,
+          "model_auroc": 0.5771428571428572,
+          "gaussian_auroc": 0.5571428571428572,
+          "linear_auroc": 0.5542857142857143,
+          "program_auroc": 0.48857142857142855,
+          "model_p": 0.24037981009495252,
+          "shuffled_auroc_mean": 0.500870992455148,
+          "shuffled_auroc_q95": 0.682136684303351,
+          "model_auroc_ci": {
+            "lo": 0.351541553442029,
+            "hi": 0.8246834415584415,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_gaussian_ci": {
+            "lo": 0.0,
+            "hi": 0.053862179487179376,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_linear_ci": {
+            "lo": -0.026741561727330224,
+            "hi": 0.07844028520499109,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_program_ci": {
+            "lo": -0.1444658119658119,
+            "hi": 0.3255896522832003,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "n_units": 39,
+          "n_donors": 23,
+          "n_demented": 25,
+          "n_resilient": 14,
+          "cells_per_donor_scored": 40,
+          "n_cells_auroc": 0.38857142857142857
+        },
+        {
+          "seed": 1,
+          "model_auroc": 0.5571428571428572,
+          "gaussian_auroc": 0.5314285714285715,
+          "linear_auroc": 0.5028571428571429,
+          "program_auroc": 0.48857142857142855,
+          "model_p": 0.2863568215892054,
+          "shuffled_auroc_mean": 0.4998274826886484,
+          "shuffled_auroc_q95": 0.6715976331360947,
+          "model_auroc_ci": {
+            "lo": 0.351174301242236,
+            "hi": 0.761943164362519,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_gaussian_ci": {
+            "lo": -0.007673126106629909,
+            "hi": 0.0714285714285714,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_linear_ci": {
+            "lo": -0.010104895104895062,
+            "hi": 0.14016246650175215,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_program_ci": {
+            "lo": -0.11497844827586215,
+            "hi": 0.2603565705128205,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "n_units": 39,
+          "n_donors": 23,
+          "n_demented": 25,
+          "n_resilient": 14,
+          "cells_per_donor_scored": 40,
+          "n_cells_auroc": 0.38857142857142857
+        },
+        {
+          "seed": 2,
+          "model_auroc": 0.5942857142857143,
+          "gaussian_auroc": 0.56,
+          "linear_auroc": 0.52,
+          "program_auroc": 0.48857142857142855,
+          "model_p": 0.20239880059970014,
+          "shuffled_auroc_mean": 0.5026592714956831,
+          "shuffled_auroc_q95": 0.6715714285714284,
+          "model_auroc_ci": {
+            "lo": 0.3918111262938849,
+            "hi": 0.8177451858486341,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_gaussian_ci": {
+            "lo": 0.005694444444444463,
+            "hi": 0.07407644217107132,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_linear_ci": {
+            "lo": 0.015384615384615384,
+            "hi": 0.14966836734693867,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "model_minus_program_ci": {
+            "lo": -0.09526397515527955,
+            "hi": 0.3253598010176958,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 23
+          },
+          "n_units": 39,
+          "n_donors": 23,
+          "n_demented": 25,
+          "n_resilient": 14,
+          "cells_per_donor_scored": 40,
+          "n_cells_auroc": 0.38857142857142857
+        }
+      ],
+      "passes_declared_gate": false,
+      "first_failed_assertion": "model AUROCs not all > 0.65: [0.57714286 0.55714286 0.59428571]"
+    },
+    "vulnerability_readout": {
+      "runs": [
+        {
+          "seed": 0,
+          "model_rho": 0.7575757575757575,
+          "n_shared_types": 10,
+          "model_margin_ang": -0.053556045241631545,
+          "gaussian_rho": 0.5272727272727272,
+          "gaussian_margin_ang": -0.08559950227288154,
+          "model_p": 0.010494752623688156,
+          "shuffled_rho": -0.0025636363636363643,
+          "shuffled_rho_q95": 0.5636363636363636,
+          "baseline_rho": -0.29696969696969694,
+          "model_margin": 0.7575757575757575,
+          "shuffled_margin": -0.0025636363636363643,
+          "gaussian_margin": 0.5272727272727272,
+          "baseline_margin": -0.29696969696969694
+        },
+        {
+          "seed": 1,
+          "model_rho": 0.29696969696969694,
+          "n_shared_types": 10,
+          "model_margin_ang": -0.13965128028062218,
+          "gaussian_rho": 0.6727272727272726,
+          "gaussian_margin_ang": -0.13346638444728884,
+          "model_p": 0.20789605197401298,
+          "shuffled_rho": 0.0007090909090909086,
+          "shuffled_rho_q95": 0.5278787878787873,
+          "baseline_rho": 0.05454545454545454,
+          "model_margin": 0.29696969696969694,
+          "shuffled_margin": 0.0007090909090909086,
+          "gaussian_margin": 0.6727272727272726,
+          "baseline_margin": 0.05454545454545454
+        },
+        {
+          "seed": 2,
+          "model_rho": 0.8181818181818182,
+          "n_shared_types": 10,
+          "model_margin_ang": -0.04235329684928091,
+          "gaussian_rho": 0.4545454545454545,
+          "gaussian_margin_ang": -0.08580015557323924,
+          "model_p": 0.0014992503748125937,
+          "shuffled_rho": 0.0018424242424242413,
+          "shuffled_rho_q95": 0.5642424242424237,
+          "baseline_rho": -0.0303030303030303,
+          "model_margin": 0.8181818181818182,
+          "shuffled_margin": 0.0018424242424242413,
+          "gaussian_margin": 0.4545454545454545,
+          "baseline_margin": -0.0303030303030303
+        }
+      ],
+      "passes_declared_gate": false,
+      "first_failed_assertion": "type-permutation p not all < 0.05: [0.01049475 0.20789605 0.00149925]"
     }
   }
 }

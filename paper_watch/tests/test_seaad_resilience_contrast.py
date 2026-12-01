@@ -27,7 +27,7 @@ Program genes: nuclear-encoded mitochondrial (NDUF*, SDH*, UQCR*,
 COX4-8*, ATP5*) + biogenesis regulators (PPARGC1A/B, NRF1, TFAM,
 ESRRA); MT-* excluded (the claim is about nuclear-encoded genes).
 
-Inference (revision after the iteration-3 close; not yet rerun):
+Inference (rerun results in notes/seaad_donor_inference.md):
 each scored donor is subsampled to MIN_CELLS_PER_DONOR IT cells before
 the energy-distance and centroid arms, the energy distance is the
 unbiased U-statistic averaged over the three fits, the shuffled arm is
