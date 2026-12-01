@@ -19,6 +19,45 @@ fit, the generated draws and the 25 cells selected per scored donor.
 These results provide little support for using model distance as a proxy
 for donor burden in this cohort. [Full results and input checksums](seaad_donor_inference_results.json)
 
+## Cognition among donors with high pathology
+
+The resilience readout scored 39 donor-by-region observations from 23
+distinct donors. Each scored donor supplied 40 IT-neuron cells per region
+for the distance comparisons. The table shows AUROC for dementia and the
+one-sided cognition-label permutation p-value for EMPF.
+
+| Seed | EMPF AUROC | Donor-grouped p | Gaussian AUROC | Centroid AUROC | Mitochondrial program AUROC |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0.577 | 0.240 | 0.557 | 0.554 | 0.489 |
+| 1 | 0.557 | 0.286 | 0.531 | 0.503 | 0.489 |
+| 2 | 0.594 | 0.202 | 0.560 | 0.520 | 0.489 |
+
+Every model AUROC fell below the specified 0.65. Each donor-bootstrap
+95% interval included chance discrimination (0.50). At this cohort size
+the data leave substantial uncertainty about the model’s discriminatory
+ability.
+
+## Vulnerability ordering across the two regions
+
+Each row compares the deficit rankings across ten shared cell types.
+The null permutes type labels in one region. The three seeds change the
+sampled cells, fits and generated draws.
+
+| Seed | EMPF Spearman ρ | Type-permutation p | Gaussian ρ | Raw composition ρ |
+|---:|---:|---:|---:|---:|
+| 0 | 0.758 | 0.0105 | 0.527 | -0.297 |
+| 1 | 0.297 | 0.2079 | 0.673 | 0.055 |
+| 2 | 0.818 | 0.0015 | 0.455 | -0.030 |
+
+Seeds 0 and 2 showed cross-region concordance. Mean model correlation
+was 0.624 versus 0.552 for the Gaussian comparator. Seed 1 fell below
+the Gaussian and missed the predeclared permutation threshold. The
+original iteration-9 model mean was 0.499. The simple comparators
+reproduce the original rankings, while the refitted neural arms vary. The two
+regional samples share donors and each representation was fitted on the
+analysis cohort. The type-permutation test assesses label alignment within
+these sampled regions. It provides no estimate of generalization to new donors.
+
 ## Cohort and reproduction
 
 The AnG matrix contains 255,953 cells from 43 donors. The LEC matrix contains

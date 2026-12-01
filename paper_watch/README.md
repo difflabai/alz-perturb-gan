@@ -42,7 +42,7 @@ The harness tests also check the statistics helpers: the unbiased energy
 distance, train-only PCA, donor-grouped permutation p-values and donor
 bootstrap intervals. The revised SEA-AD lipid–lysosome and resilience
 readouts score equal cell counts per donor and report these p-values and
-intervals. Their recorded biological estimates predate these corrections.
+intervals. The [three-seed regional rerun](notes/seaad_donor_inference.md) records the original-cohort results.
 Historical PsychAD and NeuroKO energy-distance scores use the V-statistic.
 
 The regular repository suite discovers `tests/`. The data-dependent
@@ -62,9 +62,9 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 
 | Experiment | Recorded finding |
 |---|---|
-| [SEA-AD cross-region ordering](notes/seaad_vulnerability_readout.md) | The Gaussian baseline leads at the tested CPU budget |
-| [Lipid–lysosome microglia readout](notes/seaad_ll_microglia_readout.md) | The centroid leads. The default gene panel lacks both complete modules |
-| [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | Exploratory. The committed 3-fit ensemble recorded mean AUROC 0.557 (the iteration 1 single fit recorded 0.580), within about one null SD of 0.5. Not rerun with donor-grouped inference. A larger independent cohort is needed |
+| [SEA-AD cross-region ordering](notes/seaad_vulnerability_readout.md) | EMPF ranked above the Gaussian on two of three reruns. The type-permutation p-values were 0.0105, 0.2079 and 0.0015 |
+| [Lipid–lysosome microglia readout](notes/seaad_ll_microglia_readout.md) | The centroid and Gaussian exceeded EMPF on all three donor-held-out splits. The default gene panel lacks both complete modules |
+| [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | The 3-fit ensemble had AUROC 0.557–0.594 in 23 distinct donors. All three donor-bootstrap intervals included 0.50 |
 | [PsychAD cross-disorder specificity](notes/psychad_cross_disorder.md) | Mean shift and empirical donor sampling beat the 300-step EMPF fit on held-out disease specificity and distribution fit |
 | [PsychAD lipid and lysosome programs](notes/psychad_program_readout.md) | With the configuration chosen on training donors, mean shift and empirical sampling matched the held-out program correlation better than EMPF in an exploratory three-split readout. Energy distance differences were within donor uncertainty |
 
