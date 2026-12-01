@@ -7,7 +7,9 @@ import numpy as np
 from scipy import sparse
 
 from .data import load_psychad
-from .harness import ConditionalPGAN, energy_distance, mean_shift_prediction, shift_cosine
+from .harness import (
+    ConditionalPGAN, energy_distance, energy_distance_unbiased, mean_shift_prediction, shift_cosine,
+)
 
 GROUPS = ("control", "Alzheimer", "Lewy")
 MIN_TRAIN_DONORS = 20
@@ -83,10 +85,15 @@ def score(predicted, real):
         + cosine("Lewy", "Lewy") - cosine("Lewy", "Alzheimer")
     )
     distances = {group: energy_distance(predicted[group], real[group]) for group in GROUPS}
+    unbiased = {
+        group: energy_distance_unbiased(predicted[group], real[group]) for group in GROUPS
+    }
     return {
         "specificity": specificity,
         "mean_energy_distance": float(np.mean(list(distances.values()))),
         "energy_distance_by_diagnosis": distances,
+        "mean_unbiased_energy_distance": float(np.mean(list(unbiased.values()))),
+        "unbiased_energy_distance_by_diagnosis": unbiased,
     }
 
 

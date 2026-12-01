@@ -84,3 +84,30 @@ direction and distribution fit. The score uses known diagnostic labels
 and applies to this donor cohort and training budget.
 
 [Per-seed metrics and data receipt](psychad_cross_disorder_results.json)
+
+## Sensitivity to the number of held-out donors
+
+The V-statistic includes self-pairs. Its upward offset is especially large
+when the reference group contains nine donors. A new run evaluated both
+estimators on exactly the same predictions and held-out donors within
+each split. Each number below averages the three diagnosis groups and
+then the three splits. The release, split seeds and training budget match
+the recorded comparison. The two simple baselines reproduce their earlier
+V-statistics to within 1e-7; the refitted neural arms give different
+point estimates. The historical figures above remain the original run.
+
+| Arm | V-statistic | U-statistic |
+|---|---:|---:|
+| EMPF | 2.832 | 1.607 |
+| Shuffled EMPF | 2.943 | 1.717 |
+| Mean shift | 1.763 | 0.496 |
+| Empirical sampling | 1.728 | 0.462 |
+
+For EMPF, removing the finite-sample offset lowers the mean distance by
+2.922 in the Lewy group, 0.429 in controls and 0.324 in Alzheimer donors.
+Both simple baselines still outperform EMPF on the U-statistic in each
+of the three splits. The raw Lewy distance alone therefore exaggerates
+the evidence for particularly poor fit in that group. These are
+sensitivity estimates on the same cohort.
+
+[Paired per-diagnosis and per-split scores](psychad_cross_disorder_energy_estimators.json)

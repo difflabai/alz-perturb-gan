@@ -1,0 +1,243 @@
+{
+  "input_shape": [
+    64816,
+    34176
+  ],
+  "regularizer_schedule": "released EMPF default (every step)",
+  "updates_per_fit": 300,
+  "runs": [
+    {
+      "seed": 0,
+      "train_donors": {
+        "control": 195,
+        "Alzheimer": 243,
+        "Lewy": 25
+      },
+      "test_donors": {
+        "control": 65,
+        "Alzheimer": 82,
+        "Lewy": 9
+      },
+      "scores": {
+        "mean_shift": {
+          "specificity": 0.21997053857271875,
+          "mean_energy_distance": 2.2602234223553075,
+          "energy_distance_by_diagnosis": {
+            "control": 0.7008182671948013,
+            "Alzheimer": 0.6456057121983854,
+            "Lewy": 5.434246287672735
+          },
+          "mean_unbiased_energy_distance": 1.0622585237251012,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 0.23346857107868146,
+            "Alzheimer": 0.2878117884614042,
+            "Lewy": 2.6654952116352177
+          }
+        },
+        "empirical": {
+          "specificity": 0.2277711147613377,
+          "mean_energy_distance": 2.2991793207976188,
+          "energy_distance_by_diagnosis": {
+            "control": 0.5825751299639563,
+            "Alzheimer": 0.4834019127296294,
+            "Lewy": 5.831560919699271
+          },
+          "mean_unbiased_energy_distance": 1.1017478647473702,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 0.11347580367415944,
+            "Alzheimer": 0.13044902468664077,
+            "Lewy": 3.0613187658813104
+          }
+        },
+        "empf": {
+          "specificity": -0.03665358392719292,
+          "mean_energy_distance": 3.134917986286999,
+          "energy_distance_by_diagnosis": {
+            "control": 3.3162979860540567,
+            "Alzheimer": 1.3531324535557125,
+            "Lewy": 4.735323519251228
+          },
+          "mean_unbiased_energy_distance": 1.977268646796233,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 2.8883605328907365,
+            "Alzheimer": 1.0329407919555322,
+            "Lewy": 2.0105046155424304
+          }
+        },
+        "shuffled": {
+          "specificity": -0.2124877211482098,
+          "mean_energy_distance": 3.208440855575771,
+          "energy_distance_by_diagnosis": {
+            "control": 3.2458184894143542,
+            "Alzheimer": 1.2046786968008796,
+            "Lewy": 5.174825380512079
+          },
+          "mean_unbiased_energy_distance": 2.04898837660908,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 2.8158209812279864,
+            "Alzheimer": 0.8827473744185745,
+            "Lewy": 2.4483967741806794
+          }
+        }
+      },
+      "passes_screen": false
+    },
+    {
+      "seed": 1,
+      "train_donors": {
+        "control": 195,
+        "Alzheimer": 243,
+        "Lewy": 25
+      },
+      "test_donors": {
+        "control": 65,
+        "Alzheimer": 82,
+        "Lewy": 9
+      },
+      "scores": {
+        "mean_shift": {
+          "specificity": 0.6143240099057224,
+          "mean_energy_distance": 1.52610314139649,
+          "energy_distance_by_diagnosis": {
+            "control": 1.0611827707006576,
+            "Alzheimer": 0.6882540590695356,
+            "Lewy": 2.828872594419277
+          },
+          "mean_unbiased_energy_distance": 0.26545716905686473,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 0.588184744681584,
+            "Alzheimer": 0.33022189821693715,
+            "Lewy": -0.12203513572792701
+          }
+        },
+        "empirical": {
+          "specificity": 0.4739677917833711,
+          "mean_energy_distance": 1.5014937691738055,
+          "energy_distance_by_diagnosis": {
+            "control": 1.2279436480268444,
+            "Alzheimer": 0.4385230740666479,
+            "Lewy": 2.838014585427924
+          },
+          "mean_unbiased_energy_distance": 0.24100495074083503,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 0.7572144051461969,
+            "Alzheimer": 0.09033357812220189,
+            "Lewy": -0.1245331310458937
+          }
+        },
+        "empf": {
+          "specificity": 0.07577130942836131,
+          "mean_energy_distance": 2.3375424821986557,
+          "energy_distance_by_diagnosis": {
+            "control": 2.3356377231988503,
+            "Alzheimer": 1.5957376612528194,
+            "Lewy": 3.081252062144298
+          },
+          "mean_unbiased_energy_distance": 1.118780285741412,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 1.9047467138500593,
+            "Alzheimer": 1.2790014419520404,
+            "Lewy": 0.17259270142213623
+          }
+        },
+        "shuffled": {
+          "specificity": 0.1457911741728746,
+          "mean_energy_distance": 2.1692963315545293,
+          "energy_distance_by_diagnosis": {
+            "control": 1.9501828977041207,
+            "Alzheimer": 1.4275025692660925,
+            "Lewy": 3.130203527693375
+          },
+          "mean_unbiased_energy_distance": 0.9499914591918367,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 1.5187396347145423,
+            "Alzheimer": 1.109756858560786,
+            "Lewy": 0.22147788430018167
+          }
+        }
+      },
+      "passes_screen": false
+    },
+    {
+      "seed": 2,
+      "train_donors": {
+        "control": 195,
+        "Alzheimer": 243,
+        "Lewy": 25
+      },
+      "test_donors": {
+        "control": 65,
+        "Alzheimer": 82,
+        "Lewy": 9
+      },
+      "scores": {
+        "mean_shift": {
+          "specificity": 0.22861841140772943,
+          "mean_energy_distance": 1.501810436046475,
+          "energy_distance_by_diagnosis": {
+            "control": 0.7494591904696293,
+            "Alzheimer": 0.5144623725409723,
+            "Lewy": 3.2415097451288233
+          },
+          "mean_unbiased_energy_distance": 0.1596719006560079,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 0.2770092237428834,
+            "Alzheimer": 0.1358640400255453,
+            "Lewy": 0.06614243819959498
+          }
+        },
+        "empirical": {
+          "specificity": 0.34662027026484066,
+          "mean_energy_distance": 1.3838403724995072,
+          "energy_distance_by_diagnosis": {
+            "control": 0.6613080706497207,
+            "Alzheimer": 0.40736222234212605,
+            "Lewy": 3.082850824506675
+          },
+          "mean_unbiased_energy_distance": 0.04437223898888121,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 0.19044305376116455,
+            "Alzheimer": 0.041529428760043174,
+            "Lewy": -0.0988557655545641
+          }
+        },
+        "empf": {
+          "specificity": -0.39102906734843607,
+          "mean_energy_distance": 3.0228698477772027,
+          "energy_distance_by_diagnosis": {
+            "control": 3.200636805202393,
+            "Alzheimer": 1.529078745379934,
+            "Lewy": 4.338893992749281
+          },
+          "mean_unbiased_energy_distance": 1.7241968444211924,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 2.7738651174390334,
+            "Alzheimer": 1.1929263304905895,
+            "Lewy": 1.205799085333954
+          }
+        },
+        "shuffled": {
+          "specificity": -0.138106176700062,
+          "mean_energy_distance": 3.450346829070154,
+          "energy_distance_by_diagnosis": {
+            "control": 3.6252022188862654,
+            "Alzheimer": 1.4969233008562597,
+            "Lewy": 5.2289149674679365
+          },
+          "mean_unbiased_energy_distance": 2.151512512311122,
+          "unbiased_energy_distance_by_diagnosis": {
+            "control": 3.1979765504775024,
+            "Alzheimer": 1.160660074038713,
+            "Lewy": 2.09590091241715
+          }
+        }
+      },
+      "passes_screen": false
+    }
+  ],
+  "passes_screen": false,
+  "dataset_sha256": "9f0089cca6d2d9a824004e78108c57ea1d9ab9d9e6c165c49cb636c595cf01d7",
+  "particlegan_version": "0.10.0",
+  "numerical_threads": 1,
+  "historical_reference": "psychad_cross_disorder_results.json"
+}
