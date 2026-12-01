@@ -68,6 +68,7 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 | [PsychAD cross-disorder specificity](notes/psychad_cross_disorder.md) | Mean shift and empirical donor sampling beat the 300-step EMPF fit on held-out disease specificity and distribution fit |
 | [PsychAD lipid and lysosome programs](notes/psychad_program_readout.md) | With the configuration chosen on training donors, mean shift and empirical sampling matched the held-out program correlation better than EMPF in an exploratory three-split readout. Energy distance differences were within donor uncertainty |
 | [Lysosome–DAM coupling in microglia](notes/seaad_lysodam_coupling_readout.md) | The SEA-AD generator cleared the Gaussian baseline on one of three pooled seeds. Per-donor centering removed mean shifts. On held-out PsychAD Alzheimer donors, centroid distance tracked coupling more closely than covariance distance on three cell draws. |
+| [Perez untreated BIN1 genotype](notes/perez_alcantara_genotype.md#measured-three-gene-results) | EMPF recovered the shift direction in three donor splits. Same-dosage empirical sampling had lower energy distance in all six seed–dosage comparisons. |
 
 ## NeuroKO
 

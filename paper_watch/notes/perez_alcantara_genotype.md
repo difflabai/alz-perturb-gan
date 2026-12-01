@@ -220,3 +220,28 @@ the model-minus-empirical difference equally over dosages and over donors
 within dosage. Its paired percentile interval resamples donors 5,000
 times within each dosage. It is conditional on one training split and fit;
 the five dosage-2 donors limit precision.
+
+### Measured three-gene results
+
+On all three donor splits the three-gene EMPF fit recovered the direction
+of the expression shift and had lower pooled ED than its donor-shuffled
+and dosage-0 controls. Mean shift and same-dosage empirical sampling
+had lower pooled ED on every split. The predeclared scientific gate
+therefore failed. [Per-dosage scores and environment versions](perez_bin1_three_gene_results.json)
+
+| Seed | EMPF ED | Shuffled ED | Dosage-0 ED | Mean-shift ED | Same-dosage empirical ED | EMPF shift cosine |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 0.0566 | 0.0749 | 0.1144 | 0.0459 | 0.0210 | 0.960 |
+| 1 | 0.1144 | 0.1206 | 0.1282 | 0.0680 | 0.0388 | 0.912 |
+| 2 | 0.0592 | 0.0709 | 0.0945 | 0.0539 | 0.0139 | 0.976 |
+
+The same-dosage empirical reference had lower ED than EMPF on **each of
+the six individual seed–dosage comparisons**. At the donor level,
+EMPF-minus-empirical ED was +0.054 (95% bootstrap interval +0.042 to
++0.066), +0.060 (+0.050 to +0.070) and +0.025 (+0.006 to +0.045).
+The pooled advantage over shuffled labels came primarily from dosage 2,
+where just five donors were held out in each split. On dosage 1, shuffled
+labels gave lower ED than the true labels in two splits. For this panel,
+matching the training donors' dosage is the strongest tested distribution
+baseline. The smaller panel, separate fits and corrected comparison arms
+limit attribution of differences from the historical six-gene analysis.

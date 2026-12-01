@@ -1,0 +1,248 @@
+{
+  "space": "cis",
+  "cis_genes": [
+    [
+      "ENSG00000136717",
+      "BIN1"
+    ],
+    [
+      "ENSG00000163161",
+      "ERCC3"
+    ],
+    [
+      "ENSG00000169967",
+      "MAP3K2"
+    ]
+  ],
+  "particlegan": "0.10.0",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "ed_estimator": "V",
+  "shuffle_unit": "training donor",
+  "results": [
+    {
+      "seed": 0,
+      "steps": 300,
+      "train_cells": 41573,
+      "test_cells": 10487,
+      "ed_model": 0.056581887413047705,
+      "cos_model": 0.9598495178837685,
+      "ed_shuffled": 0.07494442063340978,
+      "cos_shuffled": -0.5662612484157965,
+      "ed_meanshift": 0.04587446398281303,
+      "cos_meanshift": 0.9880979099459234,
+      "ed_controlonly": 0.11441146767160615,
+      "cos_controlonly": 0.0,
+      "ed_empirical": 0.021042109871622472,
+      "cos_empirical": 0.9880979099459315,
+      "by_dosage": {
+        "1": {
+          "model": {
+            "ed_v": 0.04907230559484077,
+            "shift_cosine": 0.9547803093962142
+          },
+          "shuffled": {
+            "ed_v": 0.051467827309443326,
+            "shift_cosine": -0.7286761013819554
+          },
+          "meanshift": {
+            "ed_v": 0.03871949135195818,
+            "shift_cosine": 0.9848623715624666
+          },
+          "controlonly": {
+            "ed_v": 0.07717780933069074,
+            "shift_cosine": 0.0
+          },
+          "empirical": {
+            "ed_v": 0.007797866720648194,
+            "shift_cosine": 0.9848623715624785
+          }
+        },
+        "2": {
+          "model": {
+            "ed_v": 0.06409146923125464,
+            "shift_cosine": 0.9649187263713227
+          },
+          "shuffled": {
+            "ed_v": 0.09842101395737624,
+            "shift_cosine": -0.40384639544963774
+          },
+          "meanshift": {
+            "ed_v": 0.05302943661366788,
+            "shift_cosine": 0.9913334483293802
+          },
+          "controlonly": {
+            "ed_v": 0.15164512601252156,
+            "shift_cosine": 0.0
+          },
+          "empirical": {
+            "ed_v": 0.03428635302259675,
+            "shift_cosine": 0.9913334483293845
+          }
+        }
+      },
+      "donor_matched_empirical_comparison": {
+        "model_minus_empirical_ed": 0.05387106428623176,
+        "held_out_donors_by_dosage_1_2": [
+          18,
+          5
+        ],
+        "paired_donor_bootstrap_ci95": [
+          0.0416333875364444,
+          0.0664016069262751
+        ]
+      },
+      "passed_seed_gate": false
+    },
+    {
+      "seed": 1,
+      "steps": 300,
+      "train_cells": 41509,
+      "test_cells": 10551,
+      "ed_model": 0.11438860559008202,
+      "cos_model": 0.9124040000571176,
+      "ed_shuffled": 0.12059451896325046,
+      "cos_shuffled": -0.22531803788320182,
+      "ed_meanshift": 0.06800527696770153,
+      "cos_meanshift": 0.9899706793780139,
+      "ed_controlonly": 0.12817427695947559,
+      "cos_controlonly": 0.0,
+      "ed_empirical": 0.03877638398568428,
+      "cos_empirical": 0.9899706793780108,
+      "by_dosage": {
+        "1": {
+          "model": {
+            "ed_v": 0.09451506103819884,
+            "shift_cosine": 0.9922800014335268
+          },
+          "shuffled": {
+            "ed_v": 0.08395378029536493,
+            "shift_cosine": 0.04508680357032182
+          },
+          "meanshift": {
+            "ed_v": 0.033923117846730744,
+            "shift_cosine": 0.9838248145597949
+          },
+          "controlonly": {
+            "ed_v": 0.047075239504899447,
+            "shift_cosine": 0.0
+          },
+          "empirical": {
+            "ed_v": 0.010283160690013116,
+            "shift_cosine": 0.9838248145597909
+          }
+        },
+        "2": {
+          "model": {
+            "ed_v": 0.1342621501419652,
+            "shift_cosine": 0.8325279986807086
+          },
+          "shuffled": {
+            "ed_v": 0.157235257631136,
+            "shift_cosine": -0.49572287933672543
+          },
+          "meanshift": {
+            "ed_v": 0.10208743608867232,
+            "shift_cosine": 0.9961165441962329
+          },
+          "controlonly": {
+            "ed_v": 0.20927331441405173,
+            "shift_cosine": 0.0
+          },
+          "empirical": {
+            "ed_v": 0.06726960728135545,
+            "shift_cosine": 0.9961165441962306
+          }
+        }
+      },
+      "donor_matched_empirical_comparison": {
+        "model_minus_empirical_ed": 0.06026594580888596,
+        "held_out_donors_by_dosage_1_2": [
+          18,
+          5
+        ],
+        "paired_donor_bootstrap_ci95": [
+          0.05020272655430687,
+          0.07048133175671947
+        ]
+      },
+      "passed_seed_gate": false
+    },
+    {
+      "seed": 2,
+      "steps": 300,
+      "train_cells": 41411,
+      "test_cells": 10649,
+      "ed_model": 0.05916567597558431,
+      "cos_model": 0.9760067523222418,
+      "ed_shuffled": 0.07086619374351599,
+      "cos_shuffled": 0.2602525598912111,
+      "ed_meanshift": 0.0539056102481561,
+      "cos_meanshift": 0.9354703433712388,
+      "ed_controlonly": 0.0945225863436947,
+      "cos_controlonly": 0.0,
+      "ed_empirical": 0.013924106782162271,
+      "cos_empirical": 0.935470343371229,
+      "by_dosage": {
+        "1": {
+          "model": {
+            "ed_v": 0.04729355744949748,
+            "shift_cosine": 0.9974300885168248
+          },
+          "shuffled": {
+            "ed_v": 0.040497308107293684,
+            "shift_cosine": 0.9786784154802022
+          },
+          "meanshift": {
+            "ed_v": 0.03950628261315181,
+            "shift_cosine": 0.9982553801167177
+          },
+          "controlonly": {
+            "ed_v": 0.05868748998214146,
+            "shift_cosine": 0.0
+          },
+          "empirical": {
+            "ed_v": 0.011165755890447215,
+            "shift_cosine": 0.998255380116716
+          }
+        },
+        "2": {
+          "model": {
+            "ed_v": 0.07103779450167114,
+            "shift_cosine": 0.9545834161276587
+          },
+          "shuffled": {
+            "ed_v": 0.1012350793797383,
+            "shift_cosine": -0.4581732956977799
+          },
+          "meanshift": {
+            "ed_v": 0.06830493788316039,
+            "shift_cosine": 0.87268530662576
+          },
+          "controlonly": {
+            "ed_v": 0.13035768270524795,
+            "shift_cosine": 0.0
+          },
+          "empirical": {
+            "ed_v": 0.016682457673877327,
+            "shift_cosine": 0.872685306625742
+          }
+        }
+      },
+      "donor_matched_empirical_comparison": {
+        "model_minus_empirical_ed": 0.025184252300407536,
+        "held_out_donors_by_dosage_1_2": [
+          18,
+          5
+        ],
+        "paired_donor_bootstrap_ci95": [
+          0.005577994561822812,
+          0.044864522990514424
+        ]
+      },
+      "passed_seed_gate": false
+    }
+  ],
+  "fixed_seeds_and_budget": true,
+  "passed_scientific_gate": false
+}
