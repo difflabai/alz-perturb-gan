@@ -22,6 +22,8 @@ Iteration log: notes/gse289721_perturbseq.md
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pytest
 
@@ -124,6 +126,8 @@ def run_once(seed: int = 0, steps: int = 300) -> dict:
     }
 
 
+@pytest.mark.skipif(os.environ.get("ALZ_RUN_GSE289721_HYPOTHESIS") != "1",
+                    reason="set ALZ_RUN_GSE289721_HYPOTHESIS=1 to evaluate the pooled research hypothesis")
 def test_gse289721_conditional_shifts():
     try:
         results = [run_once(seed=s) for s in (0, 1, 2)]

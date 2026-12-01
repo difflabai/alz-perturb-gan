@@ -1,5 +1,7 @@
 # GSE289721 Perturb-seq readout — iteration log
 
+The scores below describe the original pooled-cell analysis. All four libraries contributed cells to both partitions, and variable-gene selection preceded the split. The mean-shift arm translated held-out control cells to the pooled training-target centroid. A separate [held-out-library analysis](gse289721_library_transfer.md) fits the feature panel on training libraries and uses within-library control-referenced shifts. To rerun the pooled scientific gate with the raw data installed, set `ALZ_RUN_GSE289721_HYPOTHESIS=1` when running its pytest module.
+
 Find: Cardona et al., J Neuroinflammation 2025 (PMID 41340152);
 GEO GSE289721 (public 2025-12-31). Cycle-5 top find, converted in
 cycle 6 (the data landed 2026-11-18 23:35 UTC; the loop is run
