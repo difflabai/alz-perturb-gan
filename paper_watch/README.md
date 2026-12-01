@@ -265,5 +265,12 @@ Two earlier replication commands compare the formulations at fixed rates of 0.02
 
 The panAD and GNPC conversions are still waiting for data access. [Blocked finds](notes/blocked_finds.md)
 records each access blocker, the defects in the closed designs, and what
-a revival would need. HypoAD is tracked in an
-[open pull request waiting for data access](https://github.com/difflabai/alz-perturb-gan/pulls?q=is%3Apr+is%3Aopen+label%3A%22waiting+for+data+access%22).
+a revival would need.
+
+### HypoAD hypothalamic microglia
+
+Across three overlapping splits of 13 usable donors, the historical single-fit
+deviation averaged 0.625 AUROC, the three-fit ensemble 0.597 and the DAM program
+0.667. The historical gene screen used all donors. The corrected workflow fits the
+feature basis on training controls and reports donor-level uncertainty.
+[HypoAD results and reproduction](notes/hypoad_microglia_readout.md)
