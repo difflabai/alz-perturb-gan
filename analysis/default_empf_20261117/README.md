@@ -61,6 +61,16 @@ These are gitignored and are not fetched by any script:
 | `runs/improve_20261109/caches/hvg2000/fold{f}/` | `train` and `generate` | `analysis/empirical_challenge_20261114/cache_and_fit_anchors.json` |
 | `runs/empf_comparison_20261117/fits/native/pbulk/hvg2000/fold0/seed0/` | `generate` from the selected model | [`selected_model.json`](selected_model.json) and the fit receipts |
 
+The source manifest checks both releases before training or generation. After installing 0.10.0 above, install the historical 0.9.7 wheel into its own empty target and check both installations against the manifest. The wheel digest comes from the [0.9.7 release inventory](../faithful097/native_release.json).
+
+```bash
+$PY -m pip install --no-deps --no-compile --only-binary=:all: --require-hashes \
+  --target artifacts/native-releases/particlegan-0.9.7/site-packages -r /dev/stdin <<'REQUIREMENTS'
+particlegan==0.9.7 --hash=sha256:8e6e748c84984e9fe979261c262e0a1300fe1225d1f3bc63c6d6a2e2f94c8189
+REQUIREMENTS
+$PY -B scripts/refreeze_runtime_manifest.py --check
+```
+
 `artifacts/` must be a real directory that belongs to this checkout. Do not share it between checkouts or reach it through a symlink: the derived host files name this checkout's absolute paths, so a second checkout writing into a shared `artifacts/` is refused with "existing derived EMPF host differs", and `release_env` compares the resolved `particlegan` path with the unresolved `SITE` path, so a symlinked `artifacts/` fails its import-origin check.
 
 The derived host directory is created on first use. In a checkout without these artifacts the manifest check reports the native releases as missing, and `train`/`generate` stop before any work starts.
