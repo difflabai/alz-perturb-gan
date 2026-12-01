@@ -10,6 +10,8 @@ read-out, scorer and SD calibration; `score.py` reproduces the pilot exactly
 new fit to 1e-17. Full output: [completion/analysis.txt](completion/analysis.txt)
 and [completion/analysis.json](completion/analysis.json).
 
+The [gate record](gate_freeze.json) in commit `69e7aa6` of [PR #32](https://github.com/difflabai/alz-perturb-gan/pull/32) pins the scorer, analysis, tests and six guard thresholds. The revised pilot raw score was written at 06:41 UTC on November 20, the reviewed sources and manifest were committed at 06:43, and the gate record was committed at 06:50. The first official raw score for a new confirmation fit was written at 07:21 (fold 4, seed 0). The earlier pilot and the reviewer's preliminary fold-4 calculation are disclosed in the gate record and [declarations](DECLARATIONS.md). All 17 retained confirmation receipts identify the same scorer digest. The [regression check](../../tests/test_confirm_gate_freeze.py) verifies the frozen files using the published hashes.
+
 Held-out development donors; means over the 17 fits; "better" counts fits.
 Coverage targets 80%; interval scores are proper scores, lower is better.
 
