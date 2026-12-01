@@ -1,6 +1,8 @@
 # ALZ: a generative model of human microglia
 
-[**Read the evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
+[**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
+
+[**NeuroKO benchmark and model downloads →**](https://difflabai.github.io/alz-perturb-gan/neuroko-40k/) — ParticleGAN v12 compared with v11 and EMPF over 40,000 updates on human neuronal gene-knockout data.
 
 The published report examines five frozen ParticleGAN 0.9.7 models of human microglial gene-expression distributions at four Alzheimer’s neuropathology stages. The current experimental CLI default uses native EMPF on ParticleGAN 0.10.0. This repository contains the research code, experiment history, aggregate results, and a shareable report examining what the trained models actually support. [STATUS.md](STATUS.md) gives the current state, work in progress and a reading order.
 
@@ -35,7 +37,7 @@ The [runtime instructions](analysis/default_empf_20261117/README.md) describe se
 
 The lipid–lysosome feature audit found one of seven lipid markers and zero of nine lysosome markers in the default EMPF panel. The [paper-watch readout and panel check](paper_watch/notes/seaad_ll_microglia_readout.md#applicability-to-the-default-microglia-model) document the centroid baseline and the gene coverage needed for a cross-module analysis.
 
-The public PsychAD diagnostic uses a broader gene panel to show how training duration changes the generated relationship between lipid and lysosome expression. [Diagnostic and results](paper_watch/notes/psychad_program_readout.md)
+The public PsychAD diagnostic uses a broader gene panel to check the generated relationship between lipid and lysosome expression. With the rate and checkpoint chosen on training donors, EMPF had a larger correlation error than mean-shift and empirical sampling on held-out donors in this exploratory three-split readout; the intervals cover held-out donor resampling only. [Diagnostic and results](paper_watch/notes/psychad_program_readout.md)
 
 The [previous 0.9.7 default config](analysis/improve_20261109/default_config.json), its [selection evidence](analysis/improve_20261109/default_config_distribution_evidence_20261113.json), and all original benchmark receipts remain historical records. Their source hashes are preserved; the previous public entrypoint is [archived byte for byte](analysis/default_empf_20261117/previous/microglia.py). The published report and the biological findings below still describe the original frozen 0.9.7 models; they were not recomputed using EMPF.
 
