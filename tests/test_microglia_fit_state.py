@@ -80,7 +80,7 @@ EXPECTED_TABLE = {
     ('STRANDED', 'audit_under_epoch'): 'AUDITED',  # guarded: the live digest is the fit's own epoch
     **{(s, 'damaged'): 'DAMAGED' for s in ('ABSENT', 'CONFIGURED', 'TRAINED', 'RECEIPTED', 'AUDITED')},
     **{('DAMAGED', f'repair_to_{s.lower()}'): s
-       for s in ('ABSENT', 'CONFIGURED', 'FAILED_RESUMABLE', 'TRAINED', 'RECEIPTED')},
+       for s in ('ABSENT', 'CONFIGURED', 'FAILED_RESUMABLE', 'TRAINED', 'RECEIPTED', 'AUDITED')},
 }
 
 
