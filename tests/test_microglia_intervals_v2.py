@@ -231,3 +231,38 @@ def test_committed_rescore_reproduces_pilot_and_records_block_results():
     ci = value['donor_bootstrap']['quarter_vs_baseline_raw']['sd_all_interval_score_reduction']
     assert round(ci['estimate'], 3) == .172 and ci['ci'][0] > 0
     assert all(all(v.values()) for v in value['invariance_checks'].values())
+
+
+def test_confirmation_accounts_for_repeated_donors_and_matches_hybrid_blocks():
+    study = json.loads((STUDY / 'confirmation_blocks.json').read_text())
+    assert study['distinct_heldout_donors'] == 37
+    assert study['heldout_donor_fit_pairs'] == 210
+    assert study['max_abs_error_vs_published_aggregate'] < 1e-7
+    assert set(study['per_fit']) == {f'fold{f}/seed{s}' for f in range(9) for s in (0, 1)
+                                    if (f, s) != (0, 0)}
+    metrics = study['metric_order']
+    for fit in study['per_fit'].values():
+        for method in ('raw', 'split', 'loo', 'loo_asym'):
+            for block, source in [('pc01_10', 'B'), ('pc11_30', 'B'), ('pc31_50', 'A')]:
+                for metric in ('interval_score', 'coverage'):
+                    index = metrics.index(f'sd_{block}_{metric}')
+                    assert fit[f'hybrid_{method}'][index] == fit[f'{source}_{method}'][index]
+            # Mean intervals come entirely from the A arm.
+            for metric in ('interval_score', 'coverage'):
+                sd = metrics.index(f'sd_all_{metric}')
+                both = metrics.index(f'combined_all_{metric}')
+                a, hybrid = fit[f'A_{method}'], fit[f'hybrid_{method}']
+                assert 2 * (hybrid[both] - a[both]) == pytest.approx(hybrid[sd] - a[sd], abs=3e-8)
+
+
+def test_empirical_followup_uses_matching_fit_set_and_distinct_reference_streams():
+    model_file = STUDY / 'confirmation_blocks.json'
+    model = json.loads(model_file.read_text())
+    result = json.loads((STUDY / 'confirmation_empirical.json').read_text())
+    assert result['confirmation_blocks_sha256'] == hashlib.sha256(model_file.read_bytes()).hexdigest()
+    assert set(result['per_fit']) == set(model['per_fit'])
+    assert len({r['reference_sha256'] for r in result['per_fit'].values()}) == 11
+    for pair, row in result['per_fit'].items():
+        assert row['max_abs_error_vs_raw'] < 1e-7, pair
+    sd = result['summary']['all']['loo_asym']['sd_all_interval_score']
+    assert sd['fits'] == 17 and sd['A_lower'] == 17
