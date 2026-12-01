@@ -42,3 +42,21 @@ def test_missing_library_target_fails_explicitly():
     labels = np.tile((CONTROL, CONTROL, "x", "x"), 2)
     with pytest.raises(ValueError, match="a/y"):
         score_fold(coords, libs, labels, "a", ("x", "y"), 16, 1)
+
+
+def test_both_libraries_of_an_experiment_are_excluded_from_fitting():
+    from types import SimpleNamespace
+
+    import pandas as pd
+
+    from alztest.gse289721_transfer import evaluate
+
+    libs = np.repeat(["AS001", "AS002", "SS001", "SS002"], 12)
+    targets = np.tile(np.repeat([CONTROL, "x", "y"], 4), 4)
+    counts = csr_matrix(np.random.default_rng(1).poisson(5, (48, 8)))
+    matrix = SimpleNamespace(X=counts, obs=pd.DataFrame({"library": libs, "target": targets}))
+    result = evaluate(matrix, n_genes=6, n_pcs=2, targets=("x", "y"), holdout="experiment")
+    for fold in result["folds"]:
+        held = fold["held_out_library"]
+        assert len(fold["training_libraries"]) == 2
+        assert all(lib[:2] != held[:2] for lib in fold["training_libraries"])

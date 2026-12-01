@@ -86,7 +86,8 @@ def score_fold(coords, libs, labels, held, targets, max_cells, seed):
             "means_across_targets": means, "per_target": results}
 
 
-def evaluate(matrix, n_genes=2000, n_pcs=30, targets=TARGETS, max_cells=256, seed=20261201):
+def evaluate(matrix, n_genes=2000, n_pcs=30, targets=TARGETS, max_cells=256, seed=20261201,
+             holdout="library"):
     libs = matrix.obs["library"].astype(str).to_numpy()
     labels = matrix.obs["target"].astype(str).to_numpy()
     selected = np.isin(labels, (CONTROL, *targets))
@@ -95,9 +96,19 @@ def evaluate(matrix, n_genes=2000, n_pcs=30, targets=TARGETS, max_cells=256, see
     unique = sorted(set(libs))
     if len(unique) < 2 or len(targets) < 2 or max_cells < 2:
         raise ValueError("two or more libraries, targets and evaluation cells are required")
+    if holdout == "library":
+        held_sets = [[lib] for lib in unique]
+    elif holdout == "experiment" and set(unique) == {"SS001", "SS002", "AS001", "AS002"}:
+        held_sets = [["AS001", "AS002"], ["SS001", "SS002"]]
+    else:
+        raise ValueError("experiment holdout requires both libraries of each published experiment")
     folds = []
-    for held in unique:
-        coords, _ = project_fold(counts, libs != held, n_genes, n_pcs)
-        folds.append(score_fold(coords, libs, labels, held, targets, max_cells, seed))
-    return {"schema": "gse289721-library-transfer/1", "seed": seed, "n_selected": int(selected.sum()),
+    for held_libraries in held_sets:
+        train = ~np.isin(libs, held_libraries)
+        coords, _ = project_fold(counts, train, n_genes, n_pcs)
+        for held in held_libraries:
+            keep = train | (libs == held)
+            folds.append(score_fold(coords[keep], libs[keep], labels[keep], held, targets, max_cells, seed))
+    return {"schema": "gse289721-library-transfer/1", "holdout": holdout,
+            "seed": seed, "n_selected": int(selected.sum()),
             "n_genes_selected": n_genes, "n_pcs": n_pcs, "max_cells_energy": max_cells, "folds": folds}
