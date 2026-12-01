@@ -27,7 +27,7 @@ check_env = load("scripts/check_env.py", "check_env")
 
 # --- plugin -----------------------------------------------------------------
 
-def test_only_missing_optional_packages_become_skips():
+def test_only_missing_optional_packages_become_skips(monkeypatch):
     def wrapped(error):
         try:
             try:
@@ -37,7 +37,9 @@ def test_only_missing_optional_packages_become_skips():
         except RuntimeError as outer:
             return outer
 
-    assert plugin.missing_optional_package(wrapped(ModuleNotFoundError("x", name="torch.nn"))) == "torch"
+    monkeypatch.setattr(plugin.importlib.util, "find_spec", lambda name: None if name == "particlegan" else object())
+    assert plugin.missing_optional_package(wrapped(ModuleNotFoundError("x", name="torch.nn"))) is None
+    assert plugin.missing_optional_package(wrapped(ModuleNotFoundError("x", name="torch"))) is None
     assert plugin.missing_optional_package(wrapped(ModuleNotFoundError("x", name="particlegan"))) == "particlegan"
     # Repository modules and broken installs stay collection errors.
     assert plugin.missing_optional_package(wrapped(ModuleNotFoundError("x", name="alz_perturb_gan"))) is None
@@ -168,6 +170,9 @@ def test_check_env_reads_the_isolated_native_target(tmp_path):
     assert not ok
     ok, note = check_env.check_native("native particlegan==0.10.0 target=absent", tmp_path)
     assert not ok and "no distribution" in note
+    (info / "direct_url.json").unlink()
+    ok, note = check_env.check_native("native particlegan==0.10.0 target=site commit=952c3b62", tmp_path)
+    assert not ok and "install commit not recorded" in note
 
 
 def test_check_env_cli_exit_status(tmp_path):
@@ -195,8 +200,10 @@ def run_plugin_on(tmp_path, files, *extra):
 
 def test_optional_import_inside_a_test_body_is_a_skip_not_a_failure(tmp_path):
     out = run_plugin_on(tmp_path, {"paper_watch/tests/test_body.py": (
-        "def test_needs_pandas():\n"
-        "    raise ModuleNotFoundError(\"No module named 'pandas'\", name='pandas')\n\n"
+        "def test_needs_pandas(monkeypatch):\n"
+        "    import sys\n"
+        "    monkeypatch.setitem(sys.modules, 'pandas', None)\n"
+        "    import pandas\n\n"
         "def test_needs_repo_module():\n"
         "    raise ModuleNotFoundError(\"No module named 'nope'\", name='nope')\n")})
     assert "1 failed, 1 skipped" in out, out
@@ -206,7 +213,7 @@ def test_optional_import_inside_a_test_body_is_a_skip_not_a_failure(tmp_path):
 def test_optional_import_at_module_level_is_a_skip_not_an_error(tmp_path):
     out = run_plugin_on(tmp_path, {
         "paper_watch/tests/test_mod.py": "import particlegan_absent_probe\n",
-        "tests/test_gan.py": "raise ModuleNotFoundError(\"No module named 'torch'\", name='torch')\n"})
+        "tests/test_gan.py": "import sys\nsys.modules['torch'] = None\nimport torch\n"})
     assert "1 skipped, 1 error" in out, out
     assert "optional dependency torch is not installed" in out
 

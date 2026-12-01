@@ -119,7 +119,7 @@ From the repository root, with the research interpreter:
 
 ```bash
 PY=/mnt/nvme/ai/conda/anaconda3/bin/python3
-# Default data-free selection: tests/ and paper_watch/tests, legacy tests deselected.
+# Default application tests in tests/. Select paper_watch/tests explicitly to run research readouts.
 # Missing optional packages, data and workspace paths are skips with reasons
 # (tests/README.md). The isolated ParticleGAN 0.10.0 release is found automatically.
 $PY -B -m pytest -p no:cacheprovider

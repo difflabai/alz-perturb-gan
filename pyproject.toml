@@ -51,7 +51,8 @@ where = ["src"]
 minversion = "8.4"
 # `pytest` from the repository root runs the data-free default selection.
 # See tests/README.md for the commands, markers and skip rules.
-testpaths = ["tests", "paper_watch/tests"]
+# Real-data paper-watch hypotheses are selected explicitly, including in CI.
+testpaths = ["tests"]
 # src: legacy alz_perturb_gan package. ".": `paper_watch.alztest` imports when
 # pytest is launched as a console script rather than `python -m pytest`.
 # tests/support: the repository plugin (path setup and explicit skip rules).

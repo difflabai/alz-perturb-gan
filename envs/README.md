@@ -10,6 +10,8 @@ Three separate environments are used in this repository. They are not interchang
 
 The microglia recipe pins the exact versions observed in the research interpreter on 2026-11-20 ([record](../analysis/default_empf_20261117/runtime_environment_0.10.0.json)). The other two give ranges, because exact versions were not recorded for them. Paper-watch needs pandas >= 2.2 and anndata, and the research interpreter has pandas 1.5.3 and no anndata. Keep it as a separate environment.
 
+For the packaged NeuroKO endpoint, install `particlegan==0.12.0` in the paper-watch environment after testing the reference EMPF release. CI runs `test_harness.py` and `test_neuroko.py` with both releases. The [model card](../paper_watch/notes/neuroko_v12_40k_model_card.md) gives the versions used for the published 40k comparison.
+
 ## Microglia research environment
 
 ```bash

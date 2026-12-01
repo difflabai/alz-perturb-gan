@@ -10,12 +10,11 @@ pytest 8.4 or newer is required (`minversion` in `pyproject.toml`). Older
 versions load the `-p alz_pytest_plugin` plugin before applying `pythonpath`
 and stop at startup with an ImportError.
 
-The default selection needs only `numpy` and `pytest` (CI installs `numpy==1.26.4 pytest==9.1.1`; the report hash check, `scripts/report/build_report.py --check`, additionally needs `scripts/report/requirements.txt`). It collects `tests/` and `paper_watch/tests/`, as configured in `pyproject.toml`. What it does:
+Root pytest collects `tests/`. The lightweight CI job installs NumPy 1.26.4 and pytest 9.1.1. The report hash check also uses `scripts/report/requirements.txt`. Legacy smoke tests are deselected by default. Their modules may report missing dependencies during collection.
 
-- runs the microglia default/runtime/interval tests in `tests/test_microglia_*.py`;
-- deselects the legacy synthetic smoke tests (`-m "not legacy_pg080"`). Their modules are still imported during collection, so when torch or ParticleGAN 0.8.x is missing they also appear in the `-rs` summary as skipped with that reason;
-- in the files that are known to need optional packages, reports a test module, or test body, that needs a missing optional package as **skipped, with the package named**. Those files are `paper_watch/tests/`, the seven `legacy_pg080` modules and `test_empf_conditional_probe.py` (`OPTIONAL_DEPENDENCY_SCOPE` in the plugin). The packages are torch, ParticleGAN, scipy, pandas, anndata, h5py and scikit-learn. Every other test file, including the core `test_microglia_*.py` and `test_repo_*.py` tests and any new file, stays strict: a missing package there is an error, not a skip. Any other import failure is always an error;
-- skips paper-watch data tests with their own `DataUnavailable` reason when the public file is not downloaded.
+The paper-watch suite runs separately with its research dependencies. When the public data is present, the real-data tests evaluate their scientific thresholds. A clean checkout exercises the synthetic-data tests and lists each missing dataset in the skip summary. CI also tests the packaged NeuroKO model against ParticleGAN 0.12.0.
+
+Missing optional packages can skip tests under `paper_watch/tests/`, the seven legacy modules and `test_empf_conditional_probe.py`. A missing repository module or a broken installed package fails collection or the test. The core microglia and repository tests treat every import failure as an error.
 
 When ParticleGAN is not installed, the repository plugin ([`support/alz_pytest_plugin.py`](support/alz_pytest_plugin.py)) appends the native release target `artifacts/native-releases/particlegan-0.10.0/site-packages` to `sys.path` if it exists. Set `ALZ_PARTICLEGAN_0_10_SITE_PACKAGES` to use another target. The session header prints which ParticleGAN was used.
 
@@ -24,7 +23,7 @@ When ParticleGAN is not installed, the repository plugin ([`support/alz_pytest_p
 | Command | What it runs |
 | --- | --- |
 | `pytest -m legacy_pg080` | Legacy `src/alz_perturb_gan` tests. They need torch and ParticleGAN 0.8.x ([`envs/legacy-pg080.txt`](../envs/legacy-pg080.txt)). Under the native 0.10.0 release, `test_gan.py` and `test_smoke.py` are skipped with the version found. |
-| `pytest paper_watch/tests` | Paper-watch tests. They need [`envs/paper-watch.txt`](../envs/paper-watch.txt) or the native ParticleGAN target, plus their public data files. |
+| `pytest paper_watch/tests` | Paper-watch tests. Install [the paper-watch recipe](../envs/paper-watch.txt). Supply the public data files to run their corresponding scientific checks. |
 | `pytest runtime` | Read-only GPU0 calibration binding tests. They need the local workspace. |
 
 The `runtime/` tests are not in the default selection. Outside the original workspace they are skipped with the missing path named:

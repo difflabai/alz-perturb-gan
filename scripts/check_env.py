@@ -114,7 +114,7 @@ def check_requirement(name: str, spec: str, allow_local: bool) -> tuple[bool | N
         wanted_commit = spec.rsplit("@", 1)[1] if spec.count("@") > 1 else ""
         commit = direct_url_commit(metadata.distribution(name))
         if re.fullmatch(r"[0-9a-f]{7,40}", wanted_commit):
-            ok = commit is not None and (commit.startswith(wanted_commit) or wanted_commit.startswith(commit))
+            ok = bool(commit) and commit.startswith(wanted_commit)
             return ok, f"{name}: {installed} from commit {commit or 'unrecorded'} (wanted {wanted_commit[:12]})"
         return None, f"{name}: {installed} (wanted {spec}; not compared)"
     ok, wanted = version_matches(installed, spec, allow_local)
@@ -146,11 +146,11 @@ def check_native(text: str, root: Path) -> tuple[bool, str]:
     note = f"{name} (native): {version} from {target} (wanted {wanted})"
     wanted_commit = options.get("commit")
     if wanted_commit:
-        if commit is None:
+        if not commit:
+            ok = False
             note += "; install commit not recorded in the target"
         else:
-            same = commit.startswith(wanted_commit) or wanted_commit.startswith(commit)
-            ok = ok and same
+            ok = ok and commit.startswith(wanted_commit)
             note += f"; commit {commit[:12]} via {origin} (wanted {wanted_commit[:12]})"
     return ok, note
 

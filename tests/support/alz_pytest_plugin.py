@@ -110,8 +110,12 @@ def missing_optional_package(error: BaseException | None) -> str | None:
     while error is not None and id(error) not in seen:
         seen.add(id(error))
         if isinstance(error, ModuleNotFoundError) and error.name:
-            top = error.name.split(".")[0]
-            return top if top in OPTIONAL_PACKAGES else None
+            # Python reports the top-level name when the entire package is
+            # absent. A missing submodule of an installed release is a failure.
+            name = error.name
+            if name in OPTIONAL_PACKAGES and importlib.util.find_spec(name) is None:
+                return name
+            return None
         error = error.__cause__ or error.__context__
     return None
 
