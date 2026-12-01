@@ -28,6 +28,7 @@ Exit status: 0 when every compared requirement matches, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import platform
 import re
@@ -123,6 +124,30 @@ def check_requirement(name: str, spec: str, allow_local: bool) -> tuple[bool | N
     return ok, f"{name}: {installed} (wanted {wanted})"
 
 
+def check_native_wheel(root: Path, target: Path, name: str, version: str, commit: str) -> tuple[bool, str]:
+    """Compare a wheel installation with the package source for the recorded Git release."""
+    selection = root / "analysis/default_empf_20261117"
+    try:
+        record = json.loads((selection / "runtime_environment_0.10.0.json").read_text())[name]
+        if (record["version"] != version or (root / record["target"]).resolve() != target
+                or not record["source_commit"].startswith(commit)):
+            return False, "wheel does not match the requested release record"
+        manifest = json.loads((selection / "runtime_source_manifest.json").read_text())["sources"]
+        prefix = record["target"] + "/" + name + "/"
+        pins = {path.removeprefix(prefix): digest for path, digest in manifest.items()
+                if path.startswith(prefix) and path.endswith(".py")}
+        package = target / name
+        installed = {path.relative_to(package).as_posix() for path in package.rglob("*.py")}
+        if not pins or pins.keys() != installed:
+            return False, "installed Python source file set differs from the release manifest"
+        for path, digest in pins.items():
+            if hashlib.sha256((package / path).read_bytes()).hexdigest() != digest:
+                return False, f"package source differs from the release manifest: {path}"
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        return False, f"release source record unavailable: {error}"
+    return True, f"{len(pins)} package sources match the recorded {commit[:12]} release"
+
+
 def check_native(text: str, root: Path) -> tuple[bool, str]:
     fields = text.split()
     name, _, wanted = fields[1].partition("==")
@@ -147,8 +172,9 @@ def check_native(text: str, root: Path) -> tuple[bool, str]:
     wanted_commit = options.get("commit")
     if wanted_commit:
         if not commit:
-            ok = False
-            note += "; install commit not recorded in the target"
+            matches, verification = check_native_wheel(root, target, name, wanted, wanted_commit)
+            ok = ok and matches
+            note += f"; install commit not recorded in the target; {verification}"
         else:
             ok = ok and commit.startswith(wanted_commit)
             note += f"; commit {commit[:12]} via {origin} (wanted {wanted_commit[:12]})"

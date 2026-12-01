@@ -175,6 +175,34 @@ def test_check_env_reads_the_isolated_native_target(tmp_path):
     assert not ok and "install commit not recorded" in note
 
 
+def test_native_wheel_verification_requires_the_recorded_source_set_and_bytes(tmp_path):
+    from hashlib import sha256
+
+    selection = tmp_path / "analysis/default_empf_20261117"
+    selection.mkdir(parents=True)
+    package = tmp_path / "site/particlegan"
+    package.mkdir(parents=True)
+    info = package.parent / "particlegan-0.10.0.dist-info"
+    info.mkdir()
+    (info / "METADATA").write_text("Metadata-Version: 2.1\nName: particlegan\nVersion: 0.10.0\n")
+    (selection / "runtime_environment_0.10.0.json").write_text(json.dumps({
+        "particlegan": {"version": "0.10.0", "target": "site", "source_commit": "952c3b62" + "0" * 32}}))
+    source = package / "__init__.py"
+    source.write_bytes(b"# released\n")
+    (selection / "runtime_source_manifest.json").write_text(json.dumps({
+        "sources": {"site/particlegan/__init__.py": sha256(source.read_bytes()).hexdigest()}}))
+    request = "native particlegan==0.10.0 target=site commit=952c3b62"
+    assert check_env.check_native(request, tmp_path)[0]
+    assert not check_env.check_native(request.replace("952c3b62", "deadbeef"), tmp_path)[0]
+    (package / "extra.py").touch()
+    assert not check_env.check_native(request, tmp_path)[0]
+    (package / "extra.py").unlink()
+    source.write_bytes(b"# changed\n")
+    assert not check_env.check_native(request, tmp_path)[0]
+    source.unlink()
+    assert not check_env.check_native(request, tmp_path)[0]
+
+
 def test_check_env_cli_exit_status(tmp_path):
     recipe = tmp_path / "r.txt"
     recipe.write_text(f"pytest=={pytest.__version__}\n")

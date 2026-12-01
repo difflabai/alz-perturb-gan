@@ -29,7 +29,7 @@ jobs:
   python:
     name: pytest, report hashes, CLI dry-runs, links
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -85,6 +85,14 @@ jobs:
           python -m pip install -r envs/paper-watch.txt
       - name: Environment matches envs/paper-watch.txt
         run: python -B scripts/check_env.py envs/paper-watch.txt
+      - name: Verify both runtime releases and run the pinned EMPF CPU probe
+        run: |
+          for release in 0.9.7 0.10.0; do
+            python -m pip install --no-deps --no-compile --only-binary=:all: \
+              --target "artifacts/native-releases/particlegan-$release/site-packages" "particlegan==$release"
+          done
+          python -B scripts/refreeze_runtime_manifest.py --check
+          python -B -m pytest tests/test_empf_conditional_probe.py tests/test_microglia_manifest.py
       - name: Paper-watch and NeuroKO regression tests on the reference EMPF release
         run: python -B -m pytest paper_watch/tests
       - name: NeuroKO packaged endpoint and release-specific tests

@@ -23,7 +23,10 @@ python3.11 -m venv .venv-microglia
 .venv-microglia/bin/python -B scripts/check_env.py envs/microglia-research-py311.txt
 ```
 
-The torch pin is the CUDA 13.0 build. Use `--allow-local-variant` with `check_env.py` when a CPU build of the same version was installed on purpose. `scripts/microglia.py config` and `--dry-run` need none of these packages. Training and generation also need the machine-local caches, checkpoints and the external model helpers named in [`runtime_source_manifest.json`](../analysis/default_empf_20261117/runtime_source_manifest.json). A recipe cannot supply those.
+The torch pin is the CUDA 13.0 build. Use `--allow-local-variant` with `check_env.py` when a CPU build of the same version was installed on purpose. `scripts/microglia.py config` and `--dry-run` need none of these packages.
+
+The checkout includes the six model helpers, which the runtime verifies by hash. Training requires a development cache, and generation also requires a trained fit. The runtime verifies both isolated releases, 0.10.0 and 0.9.7. After installing 0.10.0 from Git above, follow the 0.9.7 wheel command and manifest check in the [runtime setup](../analysis/default_empf_20261117/README.md#local-artifacts-the-runtime-still-needs). That section also documents a wheel-only installation. For a wheel that lacks Git metadata, `check_env.py` checks the entire installed Python source set against the recorded release hashes.
+
 
 ## check_env.py
 
