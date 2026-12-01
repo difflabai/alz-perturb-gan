@@ -79,7 +79,7 @@ EXPECTED_TABLE = {
     ('STRANDED', 'adopt_epoch_trained'): 'TRAINED',
     **{(s, 'damaged'): 'DAMAGED' for s in ('ABSENT', 'CONFIGURED', 'TRAINED', 'RECEIPTED', 'AUDITED')},
     **{('DAMAGED', f'repair_to_{s.lower()}'): s
-       for s in ('ABSENT', 'CONFIGURED', 'FAILED_RESUMABLE', 'TRAINED', 'RECEIPTED')},
+       for s in ('ABSENT', 'CONFIGURED', 'FAILED_RESUMABLE', 'TRAINED', 'RECEIPTED', 'AUDITED')},
 }
 
 
