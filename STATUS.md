@@ -1,0 +1,129 @@
+# Project status
+
+Updated 2026-12-01. This is the single current index of where the project
+stands. Older handoff files (`CONTINUATION.txt`, `analysis/*CONTINUATION*.txt`,
+`analysis/empf_comparison_20261117/TAKEOVER.txt`,
+`analysis/particlegan_upgrade_20261117/README.txt` and `TAKEOVER.txt`) are
+historical. Each now starts with a SUPERSEDED line pointing here; their content
+is unchanged. If this page disagrees with a committed result record (a JSON
+receipt or completion file), the record is right and this page needs fixing.
+
+## Current default
+
+The CLI default ([config](configs/microglia_default.json),
+[CLI](scripts/microglia.py)) is `microglia-empf-countshape-v1`: ParticleGAN
+0.10.0, native EMPF preset, `pbulk`, `hvg2000`, 20,000 updates, `lazy_k=1`,
+generator/critic/prior learning rates 0.012/0.018/0.03. The readout is
+`cellshape@0.5:biascal:stagehalf`.
+
+- Status `owner-selected-experimental`. The default did not pass the
+  prospective promotion rule and is not population-qualified
+  ([selection record](analysis/default_empf_20261117/selection.json)).
+- `generate` loads **one** retained fit: fold 0, seed 0 (25 training donors, 12
+  held-out development donors). It is not a full-cohort refit.
+- The published report and its biological findings (CLEC5A and others) still
+  describe the frozen ParticleGAN 0.9.7 models. They were not recomputed with
+  EMPF.
+
+## Fold 0/seed 0 pilot
+
+The items below come from the single pilot fold and seed (fold 0, seed 0) and
+its 12 held-out development donors; see the fold/seed confirmation section for
+the 17-fit results.
+
+- **EMPF against the previous 0.9.7 default**
+  ([comparison](analysis/empf_comparison_20261117/completion/comparison.json)):
+  profile RMSE, SD interval score and combined interval score improve by 1.57%,
+  2.36% and 0.67%. Gene mean, detection and log-variance errors and coverage
+  get worse.
+- **Empirical resampling still wins** both interval scores (SD .6186 against
+  .8063 for EMPF; combined .8448 against .9452). The broad goal of beating
+  empirical resampling is not met.
+- **Coverage pilot** ([README](analysis/coverage_empf_20261117/README.md)): a
+  quarter-contraction readout raises SD coverage 58.3% to 62.2% and combined
+  coverage 69.2% to 71.5% on the same weights. SD-only calibration on disjoint
+  six-donor halves widens the SD bounds: SD and combined coverage reach 86.7%
+  and 83.7% on top of the quarter readout, and 85.6% and 82.8% on the default
+  readout. With six calibration donors and a nominal 80% level, the conformal
+  rank is 6 (the largest score), so the nominal split-conformal level is 6/7
+  (85.7%), not 80%. That level is marginal and per coordinate, and assumes
+  exchangeable donors; these donors were also reused during development. The
+  default readout is unchanged.
+- **Conditional-residual probe**
+  ([README](analysis/particlegan_review_20261117/README.md)): in a controlled
+  two-group CPU example, EMPF's transport residual reports a perfect match after
+  two conditions swap their spreads when inputs are wider than 64 features
+  (tested at 65 and 2,150). The default trains with 2,150. A [matched training study](https://github.com/difflabai/alz-perturb-gan/pull/28)
+  evaluates a condition-aware alternative. `tests/test_empf_conditional_probe.py` pins the probe values
+  against the frozen 0.10.0 release, with two strict expected failures for the
+  wide widths.
+
+## Fold/seed confirmation (completed 2026-11-20)
+
+[analysis/coverage_empf_confirm_20261120](analysis/coverage_empf_confirm_20261120/README.md),
+declared in commit `d578e83` before any of its fits existed: 17 new native EMPF
+fits (folds 0-8, seeds 0-1, without the pilot), all trained and scored, no
+failures. The scorer reproduces the pilot exactly.
+
+- **Quarter-contraction readout: PASS.** All ten pre-declared gates pass on the
+  mean and both interval scores improve in every repeat. SD interval score
+  .720 to .640 (15/17 fits), combined .937 to .898 (16/17), SD coverage 60.2%
+  to 63.5%, combined 70.5% to 72.5%, profile RMSE unchanged. Costs inside the
+  limits: slightly more PC-space over-dispersion and cell energy +.009.
+- **SD calibration: CONFIRMED** on both readouts. On the default readout SD
+  score .720 to .605 and combined .937 to .879 (17/17 each), coverage 87.5% SD
+  and 84.1% combined (nominal level about 86-88% with six or seven
+  calibration donors).
+- **EMPF against the previous 0.9.7 default does not hold up across folds**
+  (descriptive): profile RMSE .4895 against .4853 (EMPF better in 6/17), SD
+  score .720 against .710 (6/17), combined .937 against .923 (7/17), all within
+  the previous default's own stream-to-stream spread. The pilot's advantage
+  was specific to fold 0/seed 0.
+- The raw quarter readout had a higher combined interval score than raw
+  stage-blind empirical resampling (.898 against .876). Comparing calibrated
+  default EMPF with raw resampling gave SD scores of .605 and .665 and
+  combined scores of .879 and .876.
+
+No default was changed. Whether to adopt the quarter readout and/or the SD
+calibration, and whether to keep EMPF as the default, are owner decisions.
+
+## Related studies
+
+- A condition-aware EMPF residual detected swapped spreads in the synthetic probe. Its trained model had lower held-out SD coverage in both tested SEA-AD folds, each tested with one seed. [Residual study](https://github.com/difflabai/alz-perturb-gan/pull/28)
+- Adding an off-PC critic block produced inconclusive changes in held-out PPARG and 16-gene-block RMSE. [PPARG critic study](https://github.com/difflabai/alz-perturb-gan/pull/29)
+- A donor random effect missed the declared improvement criterion on two folds and two seeds at 10,000 updates. The sign of the SD score difference reversed between seeds. [Donor random-effect study](https://github.com/difflabai/alz-perturb-gan/pull/34)
+- The [EMPF query study](https://github.com/difflabai/alz-perturb-gan/pull/25) revisits stage contrasts on the selected fold 0/seed 0 fit. The published biology report uses five frozen 0.9.7 fits.
+- The HypoAD comparison scored ten donors. A three-fit ensemble gave AUROCs of .667, .583 and .542 across the three splits. The DAM-program score remained the strongest arm on average. [HypoAD analysis](https://github.com/difflabai/alz-perturb-gan/pull/17)
+- The [NeuroKO benchmark](docs/neuroko-40k/index.html) compares ParticleGAN releases on a separate neuronal dataset. The [paper-watch index](paper_watch/README.md) links to its readouts and the cohort-specific microglia studies.
+
+## Run the checks
+
+From the repository root, with the research interpreter:
+
+```bash
+PY=/mnt/nvme/ai/conda/anaconda3/bin/python3
+# Current application and repository documentation (CPU, no data):
+$PY -B -m pytest -p no:cacheprovider -q tests/test_microglia_*.py tests/test_repo_docs.py
+# EMPF wide-width probe (frozen 0.10.0 release; 2 expected failures are by design):
+$PY -B -m pytest -p no:cacheprovider -q tests/test_empf_conditional_probe.py
+# Paper-watch harness (needs the isolated ParticleGAN 0.10.0 release; data tests skip):
+PYTHONPATH=artifacts/native-releases/particlegan-0.10.0/site-packages \
+  $PY -B -m pytest -p no:cacheprovider -q paper_watch/tests
+# Published report consistency:
+$PY -B scripts/report/build_report.py --check
+# Analysis index freshness:
+$PY -B scripts/hygiene/index_analysis.py --check
+```
+
+Plain `pytest tests` does not work in this environment: the legacy smoke tests
+in `tests/` need the root `src/` package and ParticleGAN 0.8.0. The repository
+has no CI.
+
+## Reading order
+
+1. This page.
+2. [README.md](README.md): the project, the default and the frozen report findings.
+3. [analysis/default_empf_20261117/README.md](analysis/default_empf_20261117/README.md): runtime setup and checkpoint paths.
+4. [analysis/coverage_empf_20261117/README.md](analysis/coverage_empf_20261117/README.md) and [analysis/coverage_empf_confirm_20261120/README.md](analysis/coverage_empf_confirm_20261120/README.md).
+5. [analysis/particlegan_review_20261117/README.md](analysis/particlegan_review_20261117/README.md).
+6. [analysis/INDEX.md](analysis/INDEX.md) and [docs/LEGACY_LAYOUT.md](docs/LEGACY_LAYOUT.md) to find older records.
