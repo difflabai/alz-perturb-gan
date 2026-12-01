@@ -143,3 +143,69 @@ mean/linear baseline; donor is the unit in every split.
   30-PC space; arms unchanged. If the model cannot beat
   control-only even where the eQTL acts, the genotype
   conversion closes as an honest negative at iteration 3-4.
+
+## Closure and reproducible follow-up
+
+The reported six-gene readout recovered a shift direction at all three seeds.
+Energy distance to held-out cells was higher than dosage-0 resampling each
+time. Mean shift recovered the direction more closely each time. These
+are rounded numbers from the author's iteration-3 comment. The PR did
+not include the six gene IDs, trained fits or per-donor scores needed to
+reproduce that readout exactly. [Iteration-3 record](https://github.com/difflabai/alz-perturb-gan/pull/42#issuecomment-7293060934)
+
+| Seed | EMPF shift cosine | Mean-shift cosine | EMPF ED | Dosage-0 ED |
+|---|---:|---:|---:|---:|
+| 0 | 0.478 | 0.963 | 0.085 | 0.060 |
+| 1 | 0.642 | 0.926 | 0.118 | 0.074 |
+| 2 | 0.423 | 0.875 | 0.140 | 0.038 |
+
+The released untreated nominal eQTL table lists three phenotypes for the
+exact biallelic variant `2_127135234_C_T`. BIN1 (ENSG00000136717) has
+slope 0.778 and nominal p = 7.05 × 10⁻²². ERCC3 (ENSG00000163161,
+p = 0.138) and MAP3K2 (ENSG00000169967, p = 0.552) complete the three.
+The file is the untreated, non-proliferating 500 kb window table within
+`nominal_eQTL.zip`, member CRC32 `8a14f04d`. These listed phenotypes
+define a separate, fixed panel before scoring. The source includes
+the donors evaluated here, so locus selection is cohort-informed.
+[Public release, version 3](https://zenodo.org/records/21471267)
+
+The independently checked release VCF has 90/134/37 complete 0/1/2
+dosages across 261 donors. Untreated metadata contains 862,274 cells
+from 242 donors. The eligible 176 have 63/90/23 donors by dosage.
+All three splits reproduce the recorded capped train/test cell counts
+exactly and hold out 36 donors (13/18/5 by dosage). Respectively 16, 15
+and 16 of the 16 culture pools span training and test donors. These
+splits assess new donors in largely shared pools. They do not establish
+transfer to new culture batches, stimulation states or patient tissue.
+
+### Three-gene development comparison
+
+Fit the three-dimensional log1p(CP10K) distribution directly, retaining
+the 200-cell eligibility threshold, 300-cell donor cap, 80/20 stratified
+donor split, 300 updates, seeds 0–2 and the original strict gate. Each
+split standardizes features on its training cells. The genotype-shuffled
+model now assigns one permuted label per training donor and uses the same
+initialization seed as the conditional model. The historical 30-PC code
+shuffled cell labels and changed the model seed, so its model–shuffled
+difference alone does not establish a genotype effect.
+
+Run from the repository root with the paper-watch dependencies. Extract
+the untreated zip under `$PEREZ_DATA_DIR/perez_untreated/` and provide
+the release VCF. Keep individual-level files in local storage.
+
+```bash
+export PEREZ_DATA_DIR=/path/to/perez-data
+python paper_watch/scripts/perez_extract_bin1.py \
+  "$PEREZ_DATA_DIR/microglia_samples.GRCh38.filtered.with_X.vcf.gz" \
+  "$PEREZ_DATA_DIR/perez_bin1_genotypes.csv"
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python paper_watch/scripts/perez_fit_driver.py \
+  --space cis --steps 300 --out /tmp/perez-cis.json 0 1 2
+```
+
+The output records the V-statistic energy distance averaged equally over
+dosages 1 and 2, the corresponding shift cosines and a scientific gate
+requiring all three seeds to beat every comparator on ED and exceed 0.3
+cosine. Add `--require-proven` to exit nonzero when the gate fails.
+`--space genome` runs the 30-PC comparison with the same corrected donor
+shuffle. These are pooled, capped-cell scores from overlapping donor
+splits and have no independent-cohort uncertainty interval.

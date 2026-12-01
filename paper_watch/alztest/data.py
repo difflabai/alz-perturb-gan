@@ -108,8 +108,12 @@ def load_psychad(path: Path | None = None):
 PEREZ_UNTREATED_H5AD_SIZE = 31365866293
 
 
+def perez_data_dir() -> Path:
+    return Path(os.environ.get("PEREZ_DATA_DIR", DATA_DIR))
+
+
 def perez_untreated_dir() -> Path:
-    return DATA_DIR / "perez_untreated" / "untreated_h5ad_and_metadata"
+    return perez_data_dir() / "perez_untreated" / "untreated_h5ad_and_metadata"
 
 
 def load_perez_untreated_metadata():
@@ -150,7 +154,7 @@ def perez_untreated_h5ad() -> Path:
 def perez_bin1_genotypes() -> dict:
     """Donor -> BIN1 eQTL (2_127135234_C_T) dosage 0/1/2, extracted
     from the record VCF by scripts/perez_extract_bin1.py."""
-    p = DATA_DIR / "perez_bin1_genotypes.csv"
+    p = perez_data_dir() / "perez_bin1_genotypes.csv"
     if not p.exists():
         raise DataUnavailable(
             f"Perez BIN1 genotypes not extracted (expected {p}; "
@@ -161,12 +165,13 @@ def perez_bin1_genotypes() -> dict:
         for row in rdr:
             name = str(row["donor_id"])
             dosage = int(row["bin1_dosage"])
-            out[name] = dosage
-            # The VCF sample names carry the full HipSci id
-            # (HPSI0114i-bezi_3) while the h5ad/metadata donor_id is
-            # the short suffix (bezi_3). Suffixes are unique across
-            # all 261 VCF samples (verified 2026-11-25, no dosage
-            # conflicts), so register the suffix as an alias key.
+            if not name or dosage not in (0, 1, 2):
+                raise ValueError("Expected a donor and diploid biallelic dosage")
+            keys = [name]
             if name.startswith("HPSI") and "-" in name:
-                out[name.split("-", 1)[1]] = dosage
+                keys.append(name.split("-", 1)[1])
+            for key in keys:
+                if key in out:
+                    raise ValueError(f"Duplicate or ambiguous donor ID: {key}")
+                out[key] = dosage
     return out

@@ -60,20 +60,12 @@ def test_perez_h5ad_counts_check():
         p = perez_untreated_h5ad()
     except DataUnavailable as e:
         pytest.skip(str(e))
-    import anndata as ad
-    adata = ad.read_h5ad(p, backed="r")
-    meta = load_perez_untreated_metadata()
-    assert adata.shape[0] == len(meta), (adata.shape, len(meta))
-    assert adata.shape[1] > 10_000  # transcriptome-wide, not a panel
-    # Counts check on a row subset: raw counts are non-negative and
-    # (near-)integer; normalized/log values are neither. This decides
-    # which preprocessing the iteration-2 fit starts from.
-    from scipy import sparse
-    X = adata[:2000].X
-    X = X.toarray() if sparse.issparse(X) else np.asarray(X)
-    assert float(X.min()) >= 0.0
-    frac_integer = float(np.mean(np.abs(X - np.round(X)) < 1e-4))
-    # Recorded, not asserted to a fixed side: the loader docstring in
-    # the notes states which regime the object is in once this runs;
-    # the assertion is that the matrix is decisively one or the other.
-    assert frac_integer > 0.9 or frac_integer < 0.1, frac_integer
+    import h5py
+    with h5py.File(p) as adata:
+        x = adata["X"]
+        assert x.attrs["encoding-type"] in ("csr_matrix", b"csr_matrix")
+        assert tuple(x.attrs["shape"]) == (len(load_perez_untreated_metadata()), 36_497)
+        end = int(x["indptr"][2000])
+        values = x["data"][:end]
+    assert len(values) and np.all(np.isfinite(values))
+    assert np.min(values) >= 0 and np.all(values == np.floor(values))
