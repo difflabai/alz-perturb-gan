@@ -13,8 +13,7 @@ for reference. It is not a template to merge as written.
 | panAD MONET subtypes | [#12](https://github.com/difflabai/alz-perturb-gan/pull/12) | `paper-watch/panad` | No open release of the matrix or donor subtype labels | 2026-12-20 |
 | GNPC plasma proteomics | [#14](https://github.com/difflabai/alz-perturb-gan/pull/14) | `paper-watch/gnpc` | Consortium access only, and outside the microglia scope | 2026-12-20 |
 
-HypoAD ([#17](https://github.com/difflabai/alz-perturb-gan/pull/17))
-is still open and is not covered here.
+HypoAD completed two iterations on the released cohort. [HypoAD results](hypoad_microglia_readout.md)
 
 The dataset loaders for these three finds were removed from
 `alztest/data.py` on main. Their access facts are recorded below. A
