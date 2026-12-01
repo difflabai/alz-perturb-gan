@@ -81,3 +81,62 @@ All 37 donors were used in earlier development; this is development evidence,
 not an independent test (that needs the sealed donors). Seeds of a fold share
 generation streams and folds 3-8 share one empirical stream per fold, so paired
 SEs are descriptive. No default was changed by this pass.
+
+## Matched empirical calibration follow-up
+
+The original empirical comparison used raw resampling intervals. This post-hoc
+comparison applies the same symmetric SD correction to empirical resampling,
+EMPF at 0.5 contraction (A), and EMPF at 0.25 contraction (B). Each method
+uses the same disjoint calibration and evaluation halves within each fold.
+The correction widens SD intervals while preserving the existing mean bounds
+and all generated cells. [Paired results and donor sensitivity](completion/matched_empirical.json)
+
+| After SD calibration | Stage-blind resampling | EMPF A | EMPF B |
+| --- | ---: | ---: | ---: |
+| SD interval score ↓ | 0.669 | 0.605 | 0.625 |
+| SD coverage | 87.2% | 87.5% | 87.7% |
+| SD width | 0.598 | 0.501 | 0.528 |
+| Combined interval score ↓ | 0.877 | 0.879 | 0.891 |
+| Combined coverage | 86.5% | 84.1% | 84.6% |
+
+Each row weights the 17 non-pilot fold/seed pairs equally. They span nine
+folds and 37 reused development donors. Folds 3–8 share each fold's empirical
+stream between both training seeds, giving 11 distinct empirical streams.
+All 15 original raw empirical interval metrics reproduced exactly on every
+stream before calibration.
+
+For variability alone, calibrated A had lower interval scores than calibrated
+resampling in **17/17 fits** with similar coverage and narrower intervals.
+After averaging repeated evaluations within each donor, A scored lower in
+**29/37 donors**. Removing any one donor from the summary gave a mean SD score
+advantage between 0.057 and 0.070. For the combined score, A scored lower in
+10/17 fits and 19/37 donors, and the mean difference changed sign across
+single-donor deletions. These deletions keep the fitted models and calibration
+rules fixed. Sealed and external donors remain available for an independent
+test.
+
+The quarter-contraction benefit in Question 1 applies to raw intervals. After
+both readouts receive SD correction, the 0.5 readout gives lower SD and
+combined scores in 28/37 and 30/37 donor averages, respectively.
+
+## Reproducing the confirmation
+
+The training and scoring records bind to the CLI, configuration and runtime
+manifest at commit `274c88b`. Use that revision with its retained development
+caches, scores and calibration receipts to replay the original analysis.
+With those inputs under `runs/`, the following commands verify the committed
+summary from the retained score files.
+
+```bash
+python -B analysis/coverage_empf_confirm_20261120/analyze.py --quiet --out /tmp/empf-confirmation.json
+cmp /tmp/empf-confirmation.json analysis/coverage_empf_confirm_20261120/completion/analysis.json
+```
+
+The [matched comparison script](matched_empirical.py) regenerates the historical
+stage-blind streams from the development caches. Run it from a revision that
+contains this follow-up.
+
+```bash
+python -B analysis/coverage_empf_confirm_20261120/matched_empirical.py --runs /ml2/alz/runs --out /tmp/matched-empirical.json
+cmp /tmp/matched-empirical.json analysis/coverage_empf_confirm_20261120/completion/matched_empirical.json
+```
