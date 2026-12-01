@@ -129,7 +129,7 @@ def read_cis(path):
 def prepare(seed, *, cis=None):
     path = perez_untreated_h5ad()
     donors = _donor_ids(path)
-    meta = load_perez_untreated_metadata()
+    meta = load_perez_untreated_metadata(columns=["donor_id"])
     counts = meta["donor_id"].astype(str).value_counts()
     geno = perez_bin1_genotypes()
     train, test, rng = split_donors(counts, geno, seed)

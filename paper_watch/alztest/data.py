@@ -116,7 +116,7 @@ def perez_untreated_dir() -> Path:
     return perez_data_dir() / "perez_untreated" / "untreated_h5ad_and_metadata"
 
 
-def load_perez_untreated_metadata():
+def load_perez_untreated_metadata(*, columns=None):
     """Perez-Alcantara pooled iPSC-microglia, Untreated arm — cell metadata.
 
     Washer & Perez-Alcantara et al., Nature Genetics 2026. Zenodo
@@ -136,6 +136,8 @@ def load_perez_untreated_metadata():
             "record 10.5281/zenodo.21471267 into data/ and extract "
             "into data/perez_untreated/.")
     import pandas as pd
+    if columns is not None:
+        return pd.read_csv(p, usecols=columns, low_memory=False)
     return pd.read_csv(p, index_col=0, low_memory=False)
 
 

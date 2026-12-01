@@ -33,7 +33,9 @@ from alztest.data import (DataUnavailable, load_perez_untreated_metadata,
 @pytest.fixture(scope="module")
 def meta():
     try:
-        return load_perez_untreated_metadata()
+        return load_perez_untreated_metadata(columns=["donor_id", "prob_max", "best_singlet",
+                                                     "treatment", "pool", "sequencing_batch",
+                                                     "merged_clusters"])
     except DataUnavailable as e:
         pytest.skip(str(e))
 
@@ -64,7 +66,7 @@ def test_perez_h5ad_counts_check():
     with h5py.File(p) as adata:
         x = adata["X"]
         assert x.attrs["encoding-type"] in ("csr_matrix", b"csr_matrix")
-        assert tuple(x.attrs["shape"]) == (len(load_perez_untreated_metadata()), 36_497)
+        assert tuple(x.attrs["shape"]) == (len(load_perez_untreated_metadata(columns=["donor_id"])), 36_497)
         end = int(x["indptr"][2000])
         values = x["data"][:end]
     assert len(values) and np.all(np.isfinite(values))
