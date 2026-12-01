@@ -158,15 +158,13 @@ def prepare(seed, *, cis=None):
 
 
 def run_once(seed=0, steps=300, *, cis=None):
-    from .harness import ConditionalPGAN, energy_distance as energy_distance_v, mean_shift_prediction, shift_cosine
+    from .harness import (ConditionalPGAN, energy_distance as energy_distance_v,
+                          mean_shift_prediction, seeded_cpu_rng, shift_cosine)
 
     xtr, ctr, xte, cte, shuffled, test_donors = prepare(seed, cis=cis)
-    import torch
-
     def fit(labels):
         # The recipe constructs its prior using the default CPU RNG before the trainer is seeded.
-        with torch.random.fork_rng(devices=[]):
-            torch.random.default_generator.manual_seed(seed)
+        with seeded_cpu_rng(seed):
             gan = ConditionalPGAN(xtr.shape[1], 3, seed=seed)
             gan.fit(xtr, labels, steps=steps)
         return gan
