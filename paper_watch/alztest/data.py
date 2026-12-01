@@ -177,3 +177,28 @@ def perez_bin1_genotypes() -> dict:
                     raise ValueError(f"Duplicate or ambiguous donor ID: {key}")
                 out[key] = dosage
     return out
+
+
+def read_bin1_variant(lines):
+    """Read complete diploid 2_127135234_C_T calls from VCF text rows."""
+    samples = []
+    for line in lines:
+        if line.startswith("#CHROM"):
+            samples = line.rstrip().split("\t")[9:]
+        elif samples and line.startswith("2\t127135234\t"):
+            fields = line.rstrip().split("\t")
+            if fields[3:5] != ["C", "T"]:
+                continue
+            if len(fields) != len(samples) + 9 or len(samples) != len(set(samples)):
+                raise ValueError("Inconsistent sample columns")
+            gt_index = fields[8].split(":").index("GT")
+            rows = []
+            for name, field in zip(samples, fields[9:]):
+                alleles = field.split(":")[gt_index].replace("|", "/").split("/")
+                if "." in alleles:
+                    continue
+                if len(alleles) != 2 or not set(alleles) <= {"0", "1"}:
+                    raise ValueError(f"Invalid diploid biallelic genotype for {name}")
+                rows.append((name, alleles.count("1")))
+            return rows
+    raise ValueError("Missing biallelic 2_127135234_C_T record")

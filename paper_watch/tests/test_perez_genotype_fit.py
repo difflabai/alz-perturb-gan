@@ -33,15 +33,15 @@ def test_scientific_gate_requires_every_control_and_direction(field, boundary):
 
 
 def test_variant_extraction_checks_alleles_and_omits_missing_calls():
-    from scripts.perez_extract_bin1 import read_variant
+    from alztest.data import read_bin1_variant
 
     cols = "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\ta\tb\tc\td"
     fields = "2\t127135234\t.\tC\t{}\t.\t.\t.\tDP:GT"
     lines = [cols, fields.format("G") + "\t10:1/1" * 4,
              fields.format("T") + "\t10:0|1\t10:./1\t10:1/1\t10:0/0"]
-    assert read_variant(lines) == [("a", 1), ("c", 2), ("d", 0)]
+    assert read_bin1_variant(lines) == [("a", 1), ("c", 2), ("d", 0)]
     with pytest.raises(ValueError):
-        read_variant(lines[:2])
+        read_bin1_variant(lines[:2])
 
 
 def test_cis_uses_full_library_depth(tmp_path):
