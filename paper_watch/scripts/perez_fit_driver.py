@@ -22,10 +22,13 @@ def main():
         p.error("seeds must be unique and steps positive")
     cis = read_cis(perez_untreated_h5ad()) if args.space == "cis" else None
     results = [run_once(seed, args.steps, cis=cis) for seed in args.seeds]
-    proven = len(results) >= 3 and all(passes_gate(row) for row in results)
+    for row in results:
+        row["passed_seed_gate"] = passes_gate(row)
+    protocol_run = set(args.seeds) == {0, 1, 2} and args.steps == 300
+    proven = protocol_run and all(row["passed_seed_gate"] for row in results)
     record = {"space": args.space, "cis_genes": list(CIS) if cis is not None else [],
               "ed_estimator": "V", "shuffle_unit": "training donor", "results": results,
-              "passed_scientific_gate": proven}
+              "fixed_seeds_and_budget": protocol_run, "passed_scientific_gate": proven}
     report = json.dumps(record, allow_nan=False, indent=2) + "\n"
     if args.out:
         args.out.write_text(report)

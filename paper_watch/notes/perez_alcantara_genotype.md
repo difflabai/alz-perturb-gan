@@ -45,7 +45,7 @@ mean/linear baseline; donor is the unit in every split.
   state is already DAM-dominated in this model system, so
   genotype-conditioned contrasts here are contrasts WITHIN a
   DAM-like state, not homeostatic microglia. 16 pools, 14
-  sequencing batches (batch is a design factor in every split).
+  sequencing batches. The splits stratify dosage; pool overlap is audited below.
   Counts-vs-normalized check: PENDING — the h5ad inside the zip is
   31,365,866,293 B uncompressed; extraction was at ~26 GB when
   this was written and the test skips cleanly with the byte count
@@ -109,7 +109,7 @@ mean/linear baseline; donor is the unit in every split.
   ~2.5x worse than sampling real dosage-0 cells — the
   marginal-fit failure shape of GSE289721/NeuroKO — and the
   BIN1 cis effect itself is small in 30-PC space (mean-shift
-  barely beats dosage-0-only: 0.128 vs 0.122), expected for a
+  is slightly worse than dosage-0-only: 0.128 vs 0.122), expected for a
   single-gene cis-eQTL diluted across a 2,000-gene PCA.
   Seeds 1-2 running to complete the gauntlet; verdict and
   the iteration-3 candidate (a cis-target-subspace readout —
@@ -124,7 +124,7 @@ mean/linear baseline; donor is the unit in every split.
 - ITERATION 2 VERDICT (3-seed gauntlet): NOT PROVEN. The
   conditional model beats its shuffled-genotype twin on ED
   on every seed (0.308<0.318, 0.374<0.394, 0.397<0.428) —
-  conditioning carries a small real signal — but loses
+  the two fitted models differ; the later audit below identifies a cell-shuffle/seed confound — but loses
   decisively to the no-fit arms (dosage-0-only 0.122/0.127/
   0.226; mean-shift 0.128/0.176/0.233) and no arm recovers
   the shift direction (cosines ~0 for model AND mean-shift).
@@ -137,7 +137,7 @@ mean/linear baseline; donor is the unit in every split.
   small in whole-transcriptome 30-PC space (mean-shift ~
   control-only on seeds 0-1): a single-gene cis effect is
   diluted by construction in this readout.
-- Iteration 3 (named, one change — readout only): score the
+- Iteration 3 (historical plan, readout only): score the
   same fits on a cis-target subspace (BIN1 + its untreated
   nominal-eQTL target neighborhood) instead of the full
   30-PC space; arms unchanged. If the model cannot beat

@@ -125,8 +125,8 @@ def load_perez_untreated_metadata(*, columns=None):
     untreated.h5ad (31,365,866,293 B uncompressed) and
     untreated_metadata.csv (862,274 cells x 242 donors, demultiplexed:
     donor_id / prob_max / best_singlet). Iteration-1 sanity lives in
-    tests/test_perez_genotype.py; the counts-vs-normalized check on
-    the h5ad itself waits on the local extraction completing.
+    tests/test_perez_genotype.py; the expression check verifies
+    sparse raw counts in the original h5ad.
     """
     p = perez_untreated_dir() / "untreated_metadata.csv"
     if not p.exists():
@@ -194,7 +194,10 @@ def read_bin1_variant(lines):
             gt_index = fields[8].split(":").index("GT")
             rows = []
             for name, field in zip(samples, fields[9:]):
-                alleles = field.split(":")[gt_index].replace("|", "/").split("/")
+                values = field.split(":")
+                if len(values) <= gt_index:
+                    continue
+                alleles = values[gt_index].replace("|", "/").split("/")
                 if "." in alleles:
                     continue
                 if len(alleles) != 2 or not set(alleles) <= {"0", "1"}:
