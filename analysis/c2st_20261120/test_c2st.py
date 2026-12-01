@@ -193,3 +193,20 @@ def test_correlation_repair_uses_training_donors_and_refits_detector():
     real.pcs[heldout] = np.nan
     gen[heldout] = np.nan
     np.testing.assert_array_equal(before, followup.training_map(real, gen))
+
+
+def test_summary_intervals_keep_means_and_predeclared_sd_blocks():
+    pytest.importorskip('sklearn.covariance')
+    from covariance_intervals import combine
+
+    original = np.arange(100)[None, :]
+    corrected = original + 100
+    quarter = original + 200
+    lo, hi = combine((original, original + 1), (corrected, corrected + 1), (quarter, quarter + 1))
+    np.testing.assert_array_equal(lo[:, :50], original[:, :50])
+    np.testing.assert_array_equal(lo[:, 50:80], quarter[:, 50:80])
+    np.testing.assert_array_equal(lo[:, 80:], corrected[:, 80:])
+    np.testing.assert_array_equal(hi, lo + 1)
+    single_lo, _ = combine((original, original + 1), (corrected, corrected + 1))
+    np.testing.assert_array_equal(single_lo[:, 50:], corrected[:, 50:])
+    np.testing.assert_array_equal(original, np.arange(100)[None, :])

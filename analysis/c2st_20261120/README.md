@@ -177,7 +177,10 @@ Full-classifier AUC fell in all 17 fits for each readout. For A, SD and combined
 interval scores both improved in all 17. For B, they improved in 13 and 10 fits
 respectively. Keeping A's original mean intervals and taking its mapped SD
 intervals gives an exploratory combined score of .880. That construction was
-identified after seeing the trade-off.
+identified after seeing the trade-off. The `covariance_intervals.py export` command
+writes those separate marginal intervals for each held-out donor in a supplied
+archive and matching fold cache. Each output row contains 50 original mean
+intervals followed by 50 covariance-corrected SD intervals.
 
 The analysis used the retained CLI A generation (CUDA for the 17 fits), CPU
 B generation, and the original raw 80% PC-summary interval scorer. Each
@@ -186,6 +189,25 @@ fits reuse development donors and overlap in their training sets. These
 results describe a correction in 50-dimensional PC space. Gene-expression
 counts and biological stage contrasts were not evaluated under the map.
 [Per-fit results](results/covariance_followup.json) · [Scoring code](covariance_followup.py)
+
+#### Interaction with the A/B interval split
+
+The pilot-derived A/B rule uses A for all mean coordinates and PC31–50 SDs,
+and B for PC1–30 SDs. We applied the same fixed covariance map to the SD
+coordinates and scored the same 24 real-cell subsamples per donor. The matched
+CPU A cell arrays had been pruned after the original confirmation, while
+their original percentile bounds and the B cell arrays were retained.
+
+| A source and correction | Original → corrected SD score | Original → corrected combined score | Fits with lower combined score |
+| --- | ---: | ---: | ---: |
+| CPU A bounds held fixed, map B's first 30 SDs | .5778 → .5415 | .8655 → .8473 | 14/17 |
+| Retained CLI A cells, map both arms' SDs | .5771 → .5450 | .8658 → .8497 | 13/17 |
+
+Both comparisons keep the original A mean intervals. All 17 common-stream CPU
+baseline SD and combined scores reproduce the block study within 5e-9.
+These are exploratory, uncalibrated percentile intervals on reused development
+donors. The exporter can reconstruct the first row's intervals for each of the
+17 scored fits. [Interaction results](results/covariance_interval_interaction.json) · [Interval exporter](covariance_intervals.py)
 
 ### PPARG and the blind-spot link
 
@@ -370,6 +392,16 @@ $PY -B repairs.py merge --work $W --out results/repairs.json
 # Confirmation archives and fold caches are read from the checkout containing runs/.
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   $PY -B covariance_followup.py --data-root "$PROJECT" --out results/covariance_followup.json
+# Separate summary artifact for the supplied archive (donors, 80% low and high)
+$PY -B covariance_intervals.py export --cache "$CA" \
+  --generated "$PROJECT/runs/microglia_empf/verification/final_generated.npz" \
+  --out /tmp/empf-pc-intervals.npz
+# Common-stream hybrid for one scored fit
+$PY -B covariance_intervals.py export-hybrid --data-root "$PROJECT" --fold 1 --seed 0 \
+  --out /tmp/empf-pc-hybrid-intervals.npz
+# Interaction with the pilot-derived A/B split in the same 17 fits
+$PY -B covariance_intervals.py interaction --data-root "$PROJECT" \
+  --out results/covariance_interval_interaction.json
 ```
 
 - `c2st.py` holds the reusable core, NumPy plus optional torch with no
