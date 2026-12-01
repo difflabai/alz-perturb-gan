@@ -9,7 +9,7 @@ dated subdirectory, as the 2026-11 studies do. The current project state is in
 [STATUS.md](../STATUS.md); root-level legacy files are described in
 [docs/LEGACY_LAYOUT.md](../docs/LEGACY_LAYOUT.md).
 
-Tracked files: 2691 (1477 at the top level of `analysis/`, 1214 in 59 subdirectories).
+Tracked files: 2703 (1477 at the top level of `analysis/`, 1226 in 60 subdirectories).
 
 ## Studies behind the current default
 
@@ -42,6 +42,7 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `confirmfaith097/` | 21 |  |  |
 | `count_dependence_20261114/` | 14 | 20261114 | [PROTOCOL.txt](count_dependence_20261114/PROTOCOL.txt) |
 | `covariance_challenge_20261114/` | 45 | 20261114 | [PROTOCOL.txt](covariance_challenge_20261114/PROTOCOL.txt) |
+| `coverage_calibration_v2_20261120/` | 12 | 20261120 | [README.md](coverage_calibration_v2_20261120/README.md) |
 | `coverage_empf_20261117/` (current) | 18 | 20261117 | [README.md](coverage_empf_20261117/README.md) |
 | `coverage_empf_confirm_20261120/` (current) | 15 | 20261120 | [README.md](coverage_empf_confirm_20261120/README.md) |
 | `default_empf_20261117/` (current) | 10 | 20261117 | [README.md](default_empf_20261117/README.md) |
