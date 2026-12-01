@@ -55,6 +55,7 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 
 | Experiment | Recorded finding |
 |---|---|
+| [GSE289721 microglia shift transfer](notes/gse289721_library_transfer.md) | A target-matched mean shift beats zero in two of four individual library holdouts. Zero shift wins all four when the entire experimental run is held out |
 | [SEA-AD cross-region ordering](notes/seaad_vulnerability_readout.md) | The Gaussian baseline leads at the tested CPU budget |
 | [Lipid–lysosome microglia readout](notes/seaad_ll_microglia_readout.md) | The centroid leads. The default gene panel lacks both complete modules |
 | [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | Single-fit AUROC 0.580. A larger independent cohort is needed |
