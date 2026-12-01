@@ -171,6 +171,8 @@ def check_fit(fit, cfg, fold, seed):
         raise ValueError('fit has not completed the full20000-update endpoint')
     if any(audit.get(k) != 20000 for k in ('penalty_calls', 'observed_steps', 'completed_updates')) or audit.get('lazy_k') != 1:
         raise ValueError('fit does not verify regularization at every update')
+    if audit.get('status') != 'passed_actual_full_EMPF_no_skips':
+        raise ValueError('fit has no passing no-skip audit')
     if audit.get('final_checkpoint_sha256') != receipt.get('final_SHA256'):
         raise ValueError('regularizer audit is for a different final checkpoint')
 

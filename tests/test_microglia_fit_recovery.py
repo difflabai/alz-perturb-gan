@@ -225,6 +225,26 @@ def test_damaged_audited_fit_is_reported_and_repaired_explicitly(damage, work, m
     assert runtime(work) == R.ALREADY_DONE
 
 
+@pytest.mark.parametrize('changed', ['no_skip_audit.json','fit_receipt.json','config.json'])
+def test_audited_legacy_fit_recovers_original_provenance(work, changed):
+    fit = H.fit_path(work)
+    H.build_legacy(fit, work/'cache', 'audited')
+    assert runtime(work) == R.ALREADY_DONE
+    original = (fit/changed).read_bytes()
+    record = json.loads(original)
+    record['description'] = 'changed after adoption'
+    (fit/changed).write_text(json.dumps(record))
+    with pytest.raises(ValueError, match='differs from the recorded audit'):
+        generate(work, fit)
+    assert runtime(work) == R.EX_DAMAGED
+    (fit/changed).write_bytes(original)
+    assert runtime(work, '--repair') == R.ALREADY_DONE
+    snap = R.fit_state_file(fit).read()
+    assert snap.state is Fit.AUDITED and snap.data['repairs'][-1]['to'] == 'AUDITED'
+    assert R.audited_digest(fit) == 'a'*64  # original fit epoch, distinct from current sources
+    assert (fit/changed).read_bytes() == original
+
+
 def test_damaged_snapshot_is_not_reaudited_into_audited(work):
     assert H.run_child(work)[0] == 0
     fit = H.fit_path(work)
