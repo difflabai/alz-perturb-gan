@@ -1,6 +1,7 @@
 """Score a donor-stratified BIN1 benchmark on either the 30 PCs or three cis genes."""
 import argparse
 import json
+from importlib.metadata import version
 from pathlib import Path
 import sys
 
@@ -27,7 +28,8 @@ def main():
     protocol_run = set(args.seeds) == {0, 1, 2} and args.steps == 300
     proven = protocol_run and all(row["passed_seed_gate"] for row in results)
     record = {"space": args.space, "cis_genes": list(CIS) if cis is not None else [],
-              "ed_estimator": "V", "shuffle_unit": "training donor", "results": results,
+              "particlegan": version("particlegan"), "torch": version("torch"),
+              "numpy": version("numpy"), "ed_estimator": "V", "shuffle_unit": "training donor", "results": results,
               "fixed_seeds_and_budget": protocol_run, "passed_scientific_gate": proven}
     report = json.dumps(record, allow_nan=False, indent=2) + "\n"
     if args.out:
