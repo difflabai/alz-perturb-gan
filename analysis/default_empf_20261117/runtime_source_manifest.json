@@ -330,28 +330,29 @@
     "analysis/particlegan_upgrade_20261117/completion/lazy_regularizer_audit.json": "9e6db52b9414bb0a87ddf4a751fd38e1f3f84f9a0063bd973d78335ff4ac0379",
     "analysis/particlegan_upgrade_20261117/prelaunch.json": "5697092af84c7a6c82003ac04e38de143755b83af236eec07c0e759fd4016ab1",
     "analysis/particlegan_upgrade_20261117/verification/verification_0.10.0.json": "38b85e4b3ce1129077cf6443634d966fefd65974d394db103ad0a3dba52fef5f",
-    "scripts/microglia.py": "5d0da6cd427c194e3d8b801a9d1c1ea12b6b29ead06bc507e3e83a86fbe403d8",
-    "scripts/microglia_runtime.py": "b8f2b5f7d76ae6858b143554acaba16f12592a498fa2fb81596dac8119e5b4ab",
-    "configs/microglia_default.json": "ab6434b002bdefc2022573eea3c4118a46e41fd90fb52ad4d1f8c0ea4ec4108a",
+    "scripts/microglia.py": "412838f9d505967c34b8bbea18288c254f3adafe6113df04d869b54a73b62f92",
+    "scripts/microglia_runtime.py": "2306485b1d8dedeff6ebfc59eb43d7ff7c4369e6d56b81a3ed777565e9bed9e8",
+    "configs/microglia_default.json": "48543c6a2e899fbf3e40028ec3dc7727a49930a6207b397da10722ec0296f8e9",
     "analysis/default_empf_20261117/selected_model.json": "79f43ae7186a5c244234e0340c8caa413a14ae6a047e8825dd3caa96928457ca",
     "analysis/default_empf_20261117/selection.json": "c4e6a2cbe31f14ef7614c7fa4ef23d6b5f531e06ad0307e976bee7e067dcdf5b",
     "analysis/empf_comparison_20261117/source_manifest.json": "6e09a80b60b49d53be13f9e50b0bcd34c90cfcdce0313d93c25e92e9981c2958",
-    "analysis/default_empf_20261117/vendored_host.py": "88b0e9bb63c2258b4bb90ce9b8eb896b6d5d726a2ccbdeb9a88c4e602c997eea",
+    "analysis/default_empf_20261117/vendored_host.py": "ef4815fd47959749fe94a5f9b6772b01846ad6ffe2652f7ac95386ae13eaa015",
     "analysis/default_empf_20261117/vendored/contracts.py": "1ef929b020b87c5a1e7e4a1194a42ded2c0f61c7589f3e8bb49a6f437ae57131",
     "analysis/default_empf_20261117/vendored/stage_law.py": "403b04bbaa285f5cc2ffbace9b67c133448c83c7304083da2aba9cc4daa6c5ae",
     "analysis/default_empf_20261117/vendored/bench_core.py": "fd56394690123ec404fc5aad89d7b381c16aadc837bc9c534465efb53d053a46",
     "src/alz_perturb_gan/durable_state.py": "0da00d3cc5d1ce205b5b0a7172b76bf8aa7edfd53ad89502bacbeeb2f04e4740",
-    "src/alz_perturb_gan/__init__.py": "3090403f2b4bb2be6ab90bedd717685db6b79e9002f475613fef646d6b3cac3a"
+    "src/alz_perturb_gan/__init__.py": "3090403f2b4bb2be6ab90bedd717685db6b79e9002f475613fef646d6b3cac3a",
+    "scripts/check_review_records.py": "d890d6f2dbf13dba398dcabbbef25af33fcdf825c8f6402703382ffc2b4c9a5f"
   },
   "archived_previous_entrypoint": {
     "archive": "analysis/default_empf_20261117/previous/microglia.py",
     "sha256": "40d6102e77fa6a4ece2c64cd431db3d907449d7bd69335cb597370d5f860b80e"
   },
   "previous_runtime_manifest": {
-    "archive": "analysis/default_empf_20261117/previous/runtime_source_manifest.20261201T153839Z.json",
-    "sha256": "a83d3f5a9035d950bae47b0bbcb44d62a7221ad1aebc47374a7bd797628da300",
-    "reason": "Bind generation and fit recovery to the audited metadata; preserve restored historical audits",
-    "refrozen_utc": "20261201T153839Z",
+    "archive": "analysis/default_empf_20261117/previous/runtime_source_manifest.20261201T154038Z-27f6ecfb94df.json",
+    "sha256": "27f6ecfb94df84fe7e7886a3f28eced7f533203cb339f609770a05b13350b892",
+    "reason": "Preserve fit audit provenance in both recovery paths and identify epochs supporting historical re-audit",
+    "refrozen_utc": "20261201T154038Z",
     "changed": [
       "scripts/microglia.py",
       "scripts/microglia_runtime.py"

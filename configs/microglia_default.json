@@ -57,7 +57,14 @@
     "selected_seed": 0
   },
   "evidence": "analysis/default_empf_20261117/selection.json",
-  "experimental_profiles": {},
+  "experimental_profiles": {
+    "quarter-contraction": {
+      "mode": "cellshape@0.25:biascal:stagehalf",
+      "calibration": "training-only joint bias/dispersion calibration after quarter within-donor mean contraction",
+      "status": "experimental readout confirmed on 17 development fits",
+      "evidence": "analysis/coverage_empf_confirm_20261120/README.md"
+    }
+  },
   "reference_profiles": {
     "profile-rmse": {
       "mode": "biascal@stagehalf",
