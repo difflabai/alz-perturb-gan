@@ -61,7 +61,7 @@ module genes). The non-circular version — burden from the lipid half
 of the module, deviation read on the lysosome half, and vice versa
 (cross-module split) — changes the claim under test and is queued as
 a possible future conversion, not an iteration of this one.
-Exploratory observation, pending a rerun: donor LL burden tracked
+In the original exploratory analysis, donor LL burden tracked
 centroid distance at rho ~ +0.25 over n=77 donor x region units
 (43 + 34, so many donors are counted twice). That value was computed
 with in-sample CTRL donors and without depth matching, so it does not
@@ -69,9 +69,10 @@ validate the axis as a target. As a ParticleGAN readout at toy scale,
 the model added nothing over a centroid. Production-scale fits (20k steps, stage conditioning) are
 a different regime the toy cannot speak to.
 
-## Inference revision (2026-11-20, code only, not yet rerun)
-The SEA-AD inputs are not on the current machine, so the recorded
-numbers above have not been rerun under these changes.
+## Inference revision (2026-11-20)
+A December rerun applied these changes on both original regions. Model
+correlations were −0.244, 0.184 and 0.146. Every donor-bootstrap confidence
+interval included zero. [Results and reproduction](seaad_donor_inference.md)
 - Held-out CTRL donors: iterations 1-3 fit the PCA, burden thresholds,
   ParticleGAN, Gaussian and centroid on all CTRL cells and then scored
   those same CTRL donors. Their deviation is low by construction (the
