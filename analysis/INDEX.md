@@ -9,13 +9,13 @@ dated subdirectory, as the 2026-11 studies do. The current project state is in
 [STATUS.md](../STATUS.md); root-level legacy files are described in
 [docs/LEGACY_LAYOUT.md](../docs/LEGACY_LAYOUT.md).
 
-Tracked files: 2738 (1477 at the top level of `analysis/`, 1261 in 61 subdirectories).
+Tracked files: 2739 (1477 at the top level of `analysis/`, 1262 in 61 subdirectories).
 
 ## Studies behind the current default
 
 | Directory | Files | Start here | What it is |
 | --- | ---: | --- | --- |
-| `default_empf_20261117/` | 25 | [README.md](default_empf_20261117/README.md) | Owner selection of native EMPF as the CLI default; runtime setup |
+| `default_empf_20261117/` | 26 | [README.md](default_empf_20261117/README.md) | Owner selection of native EMPF as the CLI default; runtime setup |
 | `empf_comparison_20261117/` | 36 | [README.txt](empf_comparison_20261117/README.txt) | Fixed fold 0/seed 0 comparison of EMPF against the 0.9.7 default |
 | `coverage_empf_20261117/` | 18 | [README.md](coverage_empf_20261117/README.md) | Coverage pilot: quarter-contraction readout and SD-only calibration |
 | `coverage_empf_confirm_20261120/` | 15 | [README.md](coverage_empf_confirm_20261120/README.md) | Completed 17-fit fold/seed confirmation of the default and readout |
@@ -46,7 +46,7 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `coverage_calibration_v2_20261120/` | 12 | 20261120 | [README.md](coverage_calibration_v2_20261120/README.md) |
 | `coverage_empf_20261117/` (current) | 18 | 20261117 | [README.md](coverage_empf_20261117/README.md) |
 | `coverage_empf_confirm_20261120/` (current) | 15 | 20261120 | [README.md](coverage_empf_confirm_20261120/README.md) |
-| `default_empf_20261117/` (current) | 25 | 20261117 | [README.md](default_empf_20261117/README.md) |
+| `default_empf_20261117/` (current) | 26 | 20261117 | [README.md](default_empf_20261117/README.md) |
 | `dispersion097/` | 22 | 20261108 |  |
 | `dispersion_challenge_20261114/` | 19 | 20261114 | [PROTOCOL.txt](dispersion_challenge_20261114/PROTOCOL.txt) |
 | `distribution097/` | 14 |  |  |

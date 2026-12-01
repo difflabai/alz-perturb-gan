@@ -171,6 +171,8 @@ $PY -m pip install --no-deps --no-compile \
 
 This command is for an empty target on a fresh setup; this workspace already contains the verified release. The loader checks the imported version/origin and pinned native source hashes. Research caches and checkpoints remain local artifacts, as in the repository's existing contract. Git contains the config, source, metadata hashes and evidence, rather than patient cells or binary weights. `config` and `--dry-run` remain available without Torch, data or checkpoints.
 
+The [recorded environment](runtime_environment_0.10.0.json) identifies the interpreter and package versions. To check an installation against the [pinned recipe](../../envs/microglia-research-py311.txt), run `$PY -B scripts/check_env.py envs/microglia-research-py311.txt`.
+
 ### Model sources in the repository
 
 The generator, critic and data helpers that the runtime imports used to be read from two absolute directories under `/ml2/codex-storage`. Six of them are now [vendored](vendored/) byte for byte: `pg_model.py`, `critic.py`, `usage.py`, `contracts.py`, `stage_law.py` and `bench_core.py`. [`vendored/SOURCES.json`](vendored/SOURCES.json) records each original path, size, modification time and sha256. The first three keep the digests they were pinned with. The last three were imported at runtime but had never been pinned, and they are now added to the manifest. An import trace of a CPU generation showed only these six files being loaded from `/ml2/codex-storage`. On 2026-12-01 Mikkel, the repository owner, confirmed that all six files are covered by the [repository's MIT license](../../LICENSE).
