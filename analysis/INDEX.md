@@ -9,13 +9,13 @@ dated subdirectory, as the 2026-11 studies do. The current project state is in
 [STATUS.md](../STATUS.md); root-level legacy files are described in
 [docs/LEGACY_LAYOUT.md](../docs/LEGACY_LAYOUT.md).
 
-Tracked files: 2703 (1477 at the top level of `analysis/`, 1226 in 60 subdirectories).
+Tracked files: 2734 (1477 at the top level of `analysis/`, 1257 in 61 subdirectories).
 
 ## Studies behind the current default
 
 | Directory | Files | Start here | What it is |
 | --- | ---: | --- | --- |
-| `default_empf_20261117/` | 10 | [README.md](default_empf_20261117/README.md) | Owner selection of native EMPF as the CLI default; runtime setup |
+| `default_empf_20261117/` | 21 | [README.md](default_empf_20261117/README.md) | Owner selection of native EMPF as the CLI default; runtime setup |
 | `empf_comparison_20261117/` | 36 | [README.txt](empf_comparison_20261117/README.txt) | Fixed fold 0/seed 0 comparison of EMPF against the 0.9.7 default |
 | `coverage_empf_20261117/` | 18 | [README.md](coverage_empf_20261117/README.md) | Coverage pilot: quarter-contraction readout and SD-only calibration |
 | `coverage_empf_confirm_20261120/` | 15 | [README.md](coverage_empf_confirm_20261120/README.md) | Completed 17-fit fold/seed confirmation of the default and readout |
@@ -35,6 +35,7 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `benchmark097_cfgen/` | 10 |  |  |
 | `benchmark097_infra1/` | 13 |  |  |
 | `branch_geometry_20261114/` | 9 | 20261114 | [PROTOCOL.txt](branch_geometry_20261114/PROTOCOL.txt) |
+| `c2st_20261120/` | 20 | 20261120 | [README.md](c2st_20261120/README.md) |
 | `cell_energy_candidate/` | 11 |  |  |
 | `cell_energy_finite_probe/` | 3 |  |  |
 | `cfgen_gpu_reload_qualification/` | 7 |  |  |
@@ -45,7 +46,7 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `coverage_calibration_v2_20261120/` | 12 | 20261120 | [README.md](coverage_calibration_v2_20261120/README.md) |
 | `coverage_empf_20261117/` (current) | 18 | 20261117 | [README.md](coverage_empf_20261117/README.md) |
 | `coverage_empf_confirm_20261120/` (current) | 15 | 20261120 | [README.md](coverage_empf_confirm_20261120/README.md) |
-| `default_empf_20261117/` (current) | 10 | 20261117 | [README.md](default_empf_20261117/README.md) |
+| `default_empf_20261117/` (current) | 21 | 20261117 | [README.md](default_empf_20261117/README.md) |
 | `dispersion097/` | 22 | 20261108 |  |
 | `dispersion_challenge_20261114/` | 19 | 20261114 | [PROTOCOL.txt](dispersion_challenge_20261114/PROTOCOL.txt) |
 | `distribution097/` | 14 |  |  |
