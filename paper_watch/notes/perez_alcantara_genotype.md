@@ -37,8 +37,7 @@ mean/linear baseline; donor is the unit in every split.
   Metadata sanity PASSED (pytest, 2026-11-22): 862,274 cells;
   242 donors (of 261 lines; 19 absent or below reporting in the
   Untreated arm); per-donor cells min 1 / median 743 / max 67,622;
-  195 donors >= 100 cells, 176 >= 200 — donor-unit conditioning is
-  well powered. Demultiplexing: mean prob_max 0.9993,
+  195 donors >= 100 cells, 176 >= 200, enough to split every dosage group. Demultiplexing: mean prob_max 0.9993,
   best_singlet agrees with donor_id on every row. Composition
   caveat: merged_clusters are 87% DAM-labelled (751,399), 10.9%
   Proliferating, 2.0% CAM, 39 IRM cells — the "untreated" cultured
@@ -133,8 +132,8 @@ mean/linear baseline; donor is the unit in every split.
   standard 300-step budget the generator's samples sit
   farther from held-out real cells than real control cells
   do — handed to the working-GANs effort with numbers,
-  not fixed here. (2) The BIN1 cis-eQTL effect is genuinely
-  small in whole-transcriptome 30-PC space (mean-shift ~
+  not fixed here. (2) The data showed little recoverable directional signal
+  in this whole-transcriptome 30-PC readout (mean-shift ~
   control-only on seeds 0-1): a single-gene cis effect is
   diluted by construction in this readout.
 - Iteration 3 (historical plan, readout only): score the
