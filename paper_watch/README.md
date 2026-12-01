@@ -38,6 +38,13 @@ python -m pip install -r paper_watch/requirements.txt
 python -m pytest paper_watch/tests/test_harness.py
 ```
 
+The harness tests also check the statistics helpers: the unbiased energy
+distance, train-only PCA, donor-grouped permutation p-values and donor
+bootstrap intervals. The revised SEA-AD lipid–lysosome and resilience
+readouts score equal cell counts per donor and report these p-values and
+intervals. The [three-seed regional rerun](notes/seaad_donor_inference.md) records the original-cohort results.
+Historical PsychAD and NeuroKO energy-distance scores use the V-statistic.
+
 The regular repository suite discovers `tests/`. The data-dependent
 experiments under `paper_watch/tests/` are opt-in. Their scientific
 thresholds can fail when the model falls short of the research target.
@@ -62,12 +69,12 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 | Experiment | Recorded finding |
 |---|---|
 | [GSE289721 microglia shift transfer](notes/gse289721_library_transfer.md) | A target-matched mean shift beats zero in two of four individual library holdouts. Zero shift wins all four when the entire experimental run is held out |
-| [SEA-AD cross-region ordering](notes/seaad_vulnerability_readout.md) | The Gaussian baseline leads at the tested CPU budget |
-| [Lipid–lysosome microglia readout](notes/seaad_ll_microglia_readout.md) | The centroid leads. The default gene panel lacks both complete modules |
-| [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | Single-fit AUROC 0.580. A larger independent cohort is needed |
+| [SEA-AD cross-region ordering](notes/seaad_vulnerability_readout.md) | EMPF ranked above the Gaussian on two of three reruns. The type-permutation p-values were 0.0105, 0.2079 and 0.0015 |
+| [Lipid–lysosome microglia readout](notes/seaad_ll_microglia_readout.md) | The centroid and Gaussian exceeded EMPF on all three donor-held-out splits. The default gene panel lacks both complete modules |
+| [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | The 3-fit ensemble had AUROC 0.557–0.594 in 23 distinct donors. All three donor-bootstrap intervals included 0.50 |
 | [PsychAD cross-disorder specificity](notes/psychad_cross_disorder.md) | Mean shift and empirical donor sampling beat the 300-step EMPF fit on held-out disease specificity and distribution fit |
 | [PsychAD lipid and lysosome programs](notes/psychad_program_readout.md) | With the configuration chosen on training donors, mean shift and empirical sampling matched the held-out program correlation better than EMPF in an exploratory three-split readout. Energy distance differences were within donor uncertainty |
-| [Lysosome–DAM coupling in microglia](notes/seaad_lysodam_coupling_readout.md) | The SEA-AD generator cleared the Gaussian baseline on one of three pooled seeds. Per-donor centering removed mean shifts. On held-out PsychAD Alzheimer donors, centroid distance tracked coupling more closely than covariance distance on three cell draws. |
+| [Lysosome–DAM donor comparison](notes/lysodam_seaad_donor_design.md) | The corrected SEA-AD study could not resolve a centroid or covariance advantage across 29 evaluation donors. In [PsychAD](notes/lysodam_psychad_design.md), centroid distance tracked coupling better on all three draws. |
 | [Perez untreated BIN1 genotype](notes/perez_alcantara_genotype.md#measured-three-gene-results) | EMPF recovered the shift direction in three donor splits. Same-dosage empirical sampling had lower energy distance in all six seed–dosage comparisons. |
 
 ## NeuroKO
