@@ -184,6 +184,8 @@ def epoch_repo(tmp_path):
     git(repo, 'init', '-q', '-b', 'main')
     git(repo, 'config', 'user.email', 'test@example.invalid')
     git(repo, 'config', 'user.name', 'test')
+    (repo/'scripts').mkdir()
+    (repo/'scripts/microglia_runtime.py').write_text("p.add_argument('--audit-under-epoch')\n")
     manifest = repo/'runtime_source_manifest.json'
     manifest.write_text('{"sources": {"epoch": "A"}}\n')
     git(repo, 'add', '-A')
@@ -308,3 +310,15 @@ def test_dry_run_preflight_reports_review_records(capsys):
     assert review['ok'] is False and 'scripts/microglia.py' in review['stale']
     assert plan['preflight']['output_state'] in ('NONE', 'COMMITTED', 'INCONSISTENT', 'ORPHAN_RECEIPT',
                                                  'UNRECEIPTED_NPZ', 'STAGING', 'STAGED', 'PROMOTING')
+
+def test_recovery_hint_for_runtime_predating_historical_audit(epoch_repo, tmp_path, monkeypatch):
+    repo, manifest, _ = epoch_repo
+    (repo/'scripts/microglia_runtime.py').write_text('# earlier runtime')
+    manifest.write_text('{"sources": {"epoch": "previous"}}')
+    git(repo, 'commit', '-qam', 'historical manifest with earlier runtime')
+    monkeypatch.setattr(R, 'SOURCE_MANIFEST', manifest)
+    from types import SimpleNamespace
+    args = SimpleNamespace(cache=tmp_path/'cache', out_root=tmp_path/'output', seed=0, device='cpu')
+    hint = R.epoch_recovery_hint(tmp_path/'fit', R.sha(manifest), args)
+    assert 'predates --audit-under-epoch' in hint
+    assert '--adopt-epoch' in hint and 'worktree add' not in hint

@@ -18,6 +18,7 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import shlex
 import socket
 import subprocess
 import sys
@@ -308,7 +309,7 @@ class Fit(enum.Enum):
 
 _EPOCH_CHECKED=(Fit.ABSENT,Fit.CONFIGURED,Fit.TRAINING,Fit.FAILED_RESUMABLE,Fit.TRAINED,Fit.RECEIPTED)
 # DAMAGED -repair_to_<state>-> the state the files support (infer_fit without check_fit: at most RECEIPTED).
-_REPAIR_TARGETS=(Fit.ABSENT,Fit.CONFIGURED,Fit.FAILED_RESUMABLE,Fit.TRAINED,Fit.RECEIPTED)
+_REPAIR_TARGETS=(Fit.ABSENT,Fit.CONFIGURED,Fit.FAILED_RESUMABLE,Fit.TRAINED,Fit.RECEIPTED,Fit.AUDITED)
 FIT_TRANSITIONS={
     (Fit.ABSENT,'configure'):Fit.CONFIGURED,
     (Fit.CONFIGURED,'start'):Fit.TRAINING,
@@ -356,6 +357,32 @@ def audited_digest(fit):
     return None if audit is None else audit.get('application_source_manifest_sha256')
 
 
+def audited_metadata(fit):
+    """The receipt pins every snapshot; the audit binds the final checkpoint to its training record."""
+    return {name:sha(Path(fit)/name) for name in ('config.json','fit_receipt.json','no_skip_audit.json')}
+
+
+def recorded_metadata(snap):
+    evidence=snap.data.get('adopted',{}).get('evidence',{})
+    return snap.data.get('audited_metadata') or evidence.get('audited_metadata')
+
+
+def check_recorded_metadata(fit,snap):
+    pins=recorded_metadata(snap)
+    if pins:
+        for name,current in audited_metadata(fit).items():
+            if current!=pins[name]:
+                raise ValueError(f'{name} differs from the recorded audit')
+    elif snap.data.get('audit_sha256'):
+        # Fit states written before the three metadata hashes were recorded.
+        if sha(Path(fit)/'no_skip_audit.json')!=snap.data['audit_sha256']:
+            raise ValueError('no_skip_audit.json differs from the recorded audit')
+    else:
+        evidence=snap.data.get('adopted',{}).get('evidence',{})
+        if 'audit_source_manifest_sha256' in evidence and audited_digest(fit)!=evidence['audit_source_manifest_sha256']:
+            raise ValueError('no_skip_audit.json differs from the adopted source manifest')
+
+
 def infer_fit(fit,check_fit=None):
     """Read-only legacy reader: (Fit, evidence) from the files of a fit directory. Never writes.
 
@@ -385,6 +412,7 @@ def infer_fit(fit,check_fit=None):
         except (ValueError,KeyError,OSError) as exc:
             evidence['reason']=f'no_skip_audit.json present but check_fit failed: {type(exc).__name__}: {exc}'
             return Fit.RECEIPTED,evidence
+        evidence['audited_metadata']=audited_metadata(fit)
         return Fit.AUDITED,evidence
     if (fit/'recovery.pt').exists():
         record=_read_json(fit/'checkpoint_receipt.json') or {}
@@ -461,7 +489,7 @@ def reconcile_fit(sf,fit,check_fit=None,digest=None):
             if (start==digest or snap.data.get('adopted_epoch')==digest) and audit_on_disk(fit,check_fit,digest) is None:
                 event='audit_passed'
                 update=lambda d:{**_noted('audit_passed',reconciled=True)(d),'audited_epoch':digest,
-                                 'audit_sha256':sha(Path(fit)/'no_skip_audit.json')}
+                                 'audit_sha256':sha(Path(fit)/'no_skip_audit.json'),'audited_metadata':audited_metadata(fit)}
         if event is None:
             return snap
         sf.transition(event,update=update or _noted(event,reconciled=True,**info),expect_version=snap.version)
@@ -474,6 +502,7 @@ def damage_of(sf,fit,check_fit):
     fit=Path(fit)
     if snap.state is Fit.AUDITED:
         try:
+            check_recorded_metadata(fit,snap)
             check_fit()
             check_weights(fit,json.loads((fit/'fit_receipt.json').read_text()))
         except (ValueError,KeyError,OSError) as exc:
@@ -489,10 +518,20 @@ def damage_of(sf,fit,check_fit):
     return None
 
 
-def repair_fit(sf,fit):
+def repair_fit(sf,fit,check_fit):
     """DAMAGED -repair_to_<state>-> the state the files support (journaled with the evidence)."""
     snap=sf.read()
     inferred,evidence=infer_fit(fit)
+    if inferred is Fit.RECEIPTED and snap.data.get('damaged_from')=='AUDITED' and recorded_metadata(snap):
+        # A restored backup from an earlier epoch can keep its original audit only if all bytes verify.
+        try:
+            check_recorded_metadata(fit,snap)
+            check_fit()
+            check_weights(fit,json.loads((fit/'fit_receipt.json').read_text()))
+        except (ValueError,KeyError,OSError):
+            pass  # The ordinary recovery path below will require a fresh audit.
+        else:
+            inferred=Fit.AUDITED
     sf.transition('repair_to_'+inferred.value,expect_version=snap.version,
                   update=lambda d:{**_noted('repair',to=inferred.name,evidence=evidence)(d),
                                    'repairs':[*d.get('repairs',[]),{'from_reason':d.get('damaged_reason'),
@@ -694,7 +733,7 @@ def audit_fit(sf,fit,T,M,cfg,fold,seed,cache,manifest,manifest_digest,cache_anch
         sf.transition('audit_failed',update=_noted('audit_failed',reason=f'{type(exc).__name__}: {exc}'))
         raise
     sf.transition('audit_passed',update=lambda d:{**_noted('audit_passed')(d),'audited_epoch':manifest_digest,
-                                                   'audit_sha256':sha(path)})
+                                                   'audit_sha256':sha(path),'audited_metadata':audited_metadata(fit)})
     return audit
 
 
@@ -720,7 +759,7 @@ def audit_under_epoch(sf,fit,T,M,cfg,fold,seed,cache,manifest,manifest_digest,ca
     sf.transition('audit_under_epoch',expect_version=snap.version,
                   guard=lambda s:stranded_epoch(s,fit)==manifest_digest==sha(SOURCE_MANIFEST),
                   update=lambda d:{**_noted('audit_under_epoch',epoch=manifest_digest)(d),
-                                   'audited_epoch':manifest_digest,'audit_sha256':sha(path)})
+                                   'audited_epoch':manifest_digest,'audit_sha256':sha(path),'audited_metadata':audited_metadata(fit)})
     print(f'microglia runtime: audited stranded fit {fit} under its own epoch {manifest_digest} (AUDITED)',flush=True)
     return audit
 
@@ -775,7 +814,7 @@ def train(args,fit,M,cfg,fold,cache,cache_anchor,manifest,manifest_digest):
                       f'rerun with --repair to continue from what its files support (exit {EX_DAMAGED})',
                       file=sys.stderr,flush=True)
                 return EX_DAMAGED
-            repair_fit(sf,fit)
+            repair_fit(sf,fit,checked)
             snap=reconcile_fit(sf,fit,checked,manifest_digest)
         print(f'microglia runtime: fit {fit} is {snap.state.name} (state v{snap.version})',flush=True)
         if snap.state is Fit.AUDITED:
@@ -1417,10 +1456,18 @@ def epoch_recovery_hint(fit,epoch,args):
     cmd=[sys.executable,'-B','scripts/microglia_runtime.py','train','--cache',str(Path(args.cache).resolve()),
          '--out-root',str(Path(args.out_root).resolve()),'--seed',str(args.seed),'--device',args.device]
     if args.device=='cuda':cmd+=['--gpu-mem-fraction',str(args.gpu_mem_fraction)]
+    historical_runtime=subprocess.run(['git','-C',str(repo),'show',f'{commit}:scripts/microglia_runtime.py'],
+                                      capture_output=True)
+    if not historical_runtime.returncode and b'--audit-under-epoch' in historical_runtime.stdout:
+        worktree_cmd=shlex.join(['git','-C',str(repo),'worktree','add',tmp,commit])
+    else:
+        lines.append(f'commit {commit} has this manifest, but its runtime predates --audit-under-epoch; '
+                     'inspect the fit, then use --adopt-epoch to audit it under the live sources (journaled)')
+        return '\n'.join(lines)
     lines+=[f'audit it under that epoch from a checkout of commit {commit}:',
-            f'  git -C {repo} worktree add {tmp} {commit}',
+            f'  {worktree_cmd}',
             f'  (give {tmp} its own artifacts/: see analysis/default_empf_20261117/README.md)',
-            f'  cd {tmp} && '+' '.join(cmd+['--audit-under-epoch'])]
+            f'  cd {shlex.quote(tmp)} && '+shlex.join(cmd+['--audit-under-epoch'])]
     return '\n'.join(lines)
 
 
@@ -1517,6 +1564,8 @@ def _main(p,args,lease):
     if fit_state is not None and fit_state.state is not Fit.AUDITED:
         raise ValueError(f'{fit/FIT_STATE} records {fit_state.state.name}; only an AUDITED fit generates '
                          f'(microglia_runtime train reconciles, audits or reports it)')
+    if fit_state is not None:
+        check_recorded_metadata(fit,fit_state)
     M.check_fit(fit,cfg,fold,args.seed)
     saved=json.loads((fit/'config.json').read_text())
     if sha(cache/'manifest.json')!=saved['cache_manifest_SHA256']:
@@ -1524,6 +1573,8 @@ def _main(p,args,lease):
     weights=check_weights(fit,json.loads((fit/'fit_receipt.json').read_text()))
     if fit==(ROOT/cfg['runtime']['selected_fit']).resolve():
         selected=json.loads((SELECTION/'selected_model.json').read_text())
+        if _read_json(fit/'no_skip_audit.json')!=selected['no_skip_audit']:
+            raise ValueError('selected model audit differs from the completed native EMPF pilot')
         if weights!=selected['weights_sha256']:
             raise ValueError('selected model weights differ from the completed native EMPF pilot')
         for name,digest in selected['metadata_sha256'].items():

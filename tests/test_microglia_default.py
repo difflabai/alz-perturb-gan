@@ -121,7 +121,7 @@ def test_default_generation_selects_the_completed_native_model(capsys):
     assert M.load_config()['selection']['population_qualified'] is False
 
 
-@pytest.mark.parametrize('damage', ['old_release', 'matched_variant', 'skipped_regularizer'])
+@pytest.mark.parametrize('damage', ['old_release', 'matched_variant', 'skipped_regularizer', 'failed_audit'])
 def test_generation_rejects_wrong_recipe_or_skipped_regularization(tmp_path, damage):
     completed = M.ROOT / 'analysis/empf_comparison_20261117/completion/fits/native/pbulk/hvg2000/fold0/seed0'
     values = {name:json.loads((completed/name).read_text()) for name in
@@ -129,6 +129,7 @@ def test_generation_rejects_wrong_recipe_or_skipped_regularization(tmp_path, dam
     if damage == 'old_release':values['config.json']['particlegan_version'] = '0.9.7'
     elif damage == 'matched_variant':
         values['config.json']['recipe'] = json.loads(M.RECIPE.read_text())['matched']['recipe']
+    elif damage == 'failed_audit':values['no_skip_audit.json']['status'] = 'failed'
     else:values['no_skip_audit.json']['penalty_calls'] = 10000
     for name,value in values.items():(tmp_path/name).write_text(json.dumps(value))
     with pytest.raises(ValueError):M.check_fit(tmp_path,M.load_config(),0,0)
