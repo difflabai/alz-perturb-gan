@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-11-20. This is the single current index of where the project
+Updated 2026-12-01. This is the single current index of where the project
 stands. Older handoff files (`CONTINUATION.txt`, `analysis/*CONTINUATION*.txt`,
 `analysis/empf_comparison_20261117/TAKEOVER.txt`,
 `analysis/particlegan_upgrade_20261117/README.txt` and `TAKEOVER.txt`) are
@@ -22,10 +22,9 @@ generator/critic/prior learning rates 0.012/0.018/0.03. The readout is
 - `generate` loads **one** retained fit: fold 0, seed 0 (25 training donors, 12
   held-out development donors). It is not a full-cohort refit.
 - The published report and its biological findings (CLEC5A and others) still
-  describe the frozen ParticleGAN 0.9.7 models. They were not recomputed with
-  EMPF.
+  describe the frozen ParticleGAN 0.9.7 models. A separate [EMPF gene-query study](analysis/query_tool_20261120/CONFIRMATION_FOLLOWUP.md) checked CLEC5A across 18 fits.
 
-## Latest results
+## Fold 0/seed 0 pilot
 
 The items below come from the single pilot fold and seed (fold 0, seed 0) and
 its 12 held-out development donors; see the fold/seed confirmation section for
@@ -53,9 +52,8 @@ the 17-fit results.
   ([README](analysis/particlegan_review_20261117/README.md)): in a controlled
   two-group CPU example, EMPF's transport residual reports a perfect match after
   two conditions swap their spreads when inputs are wider than 64 features
-  (tested at 65 and 2,150). The default trains with 2,150. Its
-  effect on trained samples, including on the undercoverage above, has not
-  been tested. `tests/test_empf_conditional_probe.py` pins the probe values
+  (tested at 65 and 2,150). The default trains with 2,150. A [matched training study](https://github.com/difflabai/alz-perturb-gan/pull/28)
+  evaluates a condition-aware alternative. `tests/test_empf_conditional_probe.py` pins the probe values
   against the frozen 0.10.0 release, with two strict expected failures for the
   wide widths.
 
@@ -80,38 +78,34 @@ failures. The scorer reproduces the pilot exactly.
   score .720 against .710 (6/17), combined .937 against .923 (7/17), all within
   the previous default's own stream-to-stream spread. The pilot's advantage
   was specific to fold 0/seed 0.
-- Against stage-blind empirical resampling: raw readouts still lose the
-  combined score (.898 for the quarter readout against .876); the calibrated
-  default readout beats it on SD (.605 against .665) and ties on combined
-  (.879 against .876).
+- The raw quarter readout had a higher combined interval score than raw
+  stage-blind empirical resampling (.898 against .876). Comparing calibrated
+  default EMPF with raw resampling gave SD scores of .605 and .665 and
+  combined scores of .879 and .876.
+- In a [post-hoc matched comparison](analysis/coverage_empf_confirm_20261120/README.md#matched-empirical-calibration-follow-up), applying the same SD calibration to both methods
+  gave lower SD scores for default EMPF in all 17 fits (.605 against .669)
+  at similar coverage (87.5% against 87.2%). Combined scores were .879 and
+  .877. All 37 donors had participated in development.
 
 No default was changed. Whether to adopt the quarter readout and/or the SD
 calibration, and whether to keep EMPF as the default, are owner decisions.
 
-## Open experiments (not started)
+## Choosing a readout on the development data
 
-- A training comparison for the wide-width conditional residual: native EMPF
-  against one change to how it measures conditional discrepancy, first on a
-  synthetic grouped distribution, then on ALZ fold 0/seed 0.
-- The PPARG test: matched fresh training that changes what the critic observes
-  while keeping the ParticleGAN update rule, with the count-gradient ablation
-  kept separate (see the PPARG section of the [README](README.md)).
-- Recomputing the published report with EMPF.
+For generated counts, `python scripts/microglia.py generate --profile quarter-contraction` selects the quarter-contraction readout on the retained fit. Across the 17 nonpilot fits it improved the raw SD interval score from 0.720 to 0.640. The default profile still uses half contraction. [Runtime and reproduction](analysis/default_empf_20261117/README.md)
 
-## Pull requests and paper watch
+For donor-summary intervals, using quarter contraction on the first 30 SD coordinates and half contraction on the rest improved the raw SD score to 0.578 and the combined score to 0.865. The same rule lowered both scores on every confirmation fit relative to either uniform readout. A separate model that calibrated the lower and upper tails on held-out development donors gave the half-contraction readout a combined score of 0.825, versus 0.837 for equally calibrated stage-blind resampling. EMPF won that combined comparison in 11 of 17 fits. [Calibration methods and interval export](analysis/coverage_calibration_v2_20261120/README.md)
 
-As of 2026-11-20:
+The generated cells also differed in how PCs vary together. A correction estimated on training donors reduced classifier AUC from 0.849 to 0.705 on average. Applying it to the first 30 SD coordinates of the mixed readout reduced the uncalibrated combined interval score from 0.865 to 0.847 on average, with gains in 14 of 17 fits. These follow-ups score summaries from 37 recurring development donors. Independent donor validation is still open. [Covariance study and interval export](analysis/c2st_20261120/README.md)
 
-- #18, the coverage pilot, wide-width probe and confirmation protocol, is open
-  as a draft against `main`.
-- Paper-watch conversions merged: #9 (scaffolding), #11 (SEA-AD vulnerability
-  ordering), #13 (PsychAD specificity), #15 (lipid-lysosome microglia), #16
-  (SEA-AD resilience). Their findings are listed in
-  [paper_watch/README.md](paper_watch/README.md).
-- Paper-watch conversions closed unmerged on 2026-11-20 as data- or
-  access-blocked, following owner comments from 2026-11-18: #10 NeuroKO, #12
-  panAD and #14 GNPC.
-- Still open and blocked: #17 HypoAD (access/format), against `main`.
+## Related studies
+
+- A condition-aware EMPF residual detected swapped spreads in the synthetic probe. Its trained model had lower held-out SD coverage in both tested SEA-AD folds, each tested with one seed. [Residual study](https://github.com/difflabai/alz-perturb-gan/pull/28)
+- Adding an off-PC critic block produced inconclusive changes in held-out PPARG and 16-gene-block RMSE. [PPARG critic study](https://github.com/difflabai/alz-perturb-gan/pull/29)
+- A donor random effect missed the declared improvement criterion on two folds and two seeds at 10,000 updates. The sign of the SD score difference reversed between seeds. [Donor random-effect study](https://github.com/difflabai/alz-perturb-gan/pull/34)
+- The [EMPF query study](https://github.com/difflabai/alz-perturb-gan/pull/25) revisits stage contrasts on the selected fold 0/seed 0 fit. The published biology report uses five frozen 0.9.7 fits.
+- The HypoAD comparison scored ten donors. A three-fit ensemble gave AUROCs of .667, .583 and .542 across the three splits. The DAM-program score remained the strongest arm on average. [HypoAD analysis](https://github.com/difflabai/alz-perturb-gan/pull/17)
+- The [NeuroKO benchmark](docs/neuroko-40k/index.html) compares ParticleGAN releases on a separate neuronal dataset. The [paper-watch index](paper_watch/README.md) links to its readouts and the cohort-specific microglia studies.
 
 ## Run the checks
 

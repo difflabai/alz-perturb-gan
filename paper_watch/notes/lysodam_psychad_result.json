@@ -1,0 +1,192 @@
+{
+  "design": "lysodam-psychad/1",
+  "source_sha256": "9f0089cca6d2d9a824004e78108c57ea1d9ab9d9e6c165c49cb636c595cf01d7",
+  "lyso_genes": [
+    "LAMP1",
+    "LAMP2",
+    "CTSB",
+    "CTSS",
+    "NPC1",
+    "NPC2",
+    "LIPA",
+    "GBA",
+    "PSAP",
+    "ATP6V1H"
+  ],
+  "dam_genes": [
+    "APOE",
+    "TREM2",
+    "TYROBP",
+    "LPL",
+    "CST7",
+    "SPP1",
+    "ITGAX",
+    "CLEC7A",
+    "AXL",
+    "CD9",
+    "GPNMB"
+  ],
+  "fit_controls": 112,
+  "cells_per_donor": 50,
+  "resamples": 2000,
+  "within_donor_covariance_sensitivity": [
+    {
+      "seed": 0,
+      "control": {
+        "donors": 112,
+        "centroid_rho": -0.049219257183858944,
+        "covariance_rho": 0.004954385485358967,
+        "rho_difference": 0.05417364266921791,
+        "rho_difference_ci95": [
+          -0.1739039317557071,
+          0.2948478401074848
+        ]
+      },
+      "Alzheimer": {
+        "donors": 284,
+        "centroid_rho": 0.15734256758703602,
+        "covariance_rho": 0.004061639691225277,
+        "rho_difference": -0.15328092789581074,
+        "rho_difference_ci95": [
+          -0.29515002718972394,
+          -0.014135728756868119
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "control": {
+        "donors": 112,
+        "centroid_rho": 0.1449243174906892,
+        "covariance_rho": -0.05461782895411216,
+        "rho_difference": -0.19954214644480137,
+        "rho_difference_ci95": [
+          -0.4556109934069079,
+          0.0769631679153581
+        ]
+      },
+      "Alzheimer": {
+        "donors": 284,
+        "centroid_rho": 0.1784811154447608,
+        "covariance_rho": -0.01416832780203631,
+        "rho_difference": -0.19264944324679711,
+        "rho_difference_ci95": [
+          -0.32593607764876237,
+          -0.044435786331539294
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "control": {
+        "donors": 112,
+        "centroid_rho": -0.08968291932893704,
+        "covariance_rho": -0.019407523832302587,
+        "rho_difference": 0.07027539549663446,
+        "rho_difference_ci95": [
+          -0.19049638267044428,
+          0.34850541439690874
+        ]
+      },
+      "Alzheimer": {
+        "donors": 284,
+        "centroid_rho": 0.07754258487506777,
+        "covariance_rho": -0.002872432661806798,
+        "rho_difference": -0.08041501753687456,
+        "rho_difference_ci95": [
+          -0.21745530202725363,
+          0.05817691961446587
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "control": {
+        "donors": 112,
+        "centroid_rho": -0.049219257183858944,
+        "covariance_rho": -0.06975433081627772,
+        "rho_difference": -0.02053507363241877,
+        "rho_difference_ci95": [
+          -0.25315605170409483,
+          0.2299741756982467
+        ]
+      },
+      "Alzheimer": {
+        "donors": 284,
+        "centroid_rho": 0.15734256758703602,
+        "covariance_rho": -0.07513640518955278,
+        "rho_difference": -0.2324789727765888,
+        "rho_difference_ci95": [
+          -0.3877659239972742,
+          -0.08380068313835361
+        ]
+      },
+      "seed": 0,
+      "coupling_difference": 0.018852795331358724,
+      "coupling_difference_ci95": [
+        -0.02797913889632807,
+        0.06389962560086693
+      ],
+      "permutation_p_two_sided": 0.4497751124437781
+    },
+    {
+      "control": {
+        "donors": 112,
+        "centroid_rho": 0.1449243174906892,
+        "covariance_rho": -0.09901937335565655,
+        "rho_difference": -0.24394369084634576,
+        "rho_difference_ci95": [
+          -0.49687510182949735,
+          0.024856835791770095
+        ]
+      },
+      "Alzheimer": {
+        "donors": 284,
+        "centroid_rho": 0.1784811154447608,
+        "covariance_rho": -0.029297451063082968,
+        "rho_difference": -0.20777856650784376,
+        "rho_difference_ci95": [
+          -0.35639071955055734,
+          -0.05371511665859043
+        ]
+      },
+      "seed": 1,
+      "coupling_difference": 0.05641495933139559,
+      "coupling_difference_ci95": [
+        0.006630445854725892,
+        0.10446224377662136
+      ],
+      "permutation_p_two_sided": 0.0239880059970015
+    },
+    {
+      "control": {
+        "donors": 112,
+        "centroid_rho": -0.08968291932893704,
+        "covariance_rho": -0.05002220931424471,
+        "rho_difference": 0.03966071001469233,
+        "rho_difference_ci95": [
+          -0.22386122375432632,
+          0.3136751493753574
+        ]
+      },
+      "Alzheimer": {
+        "donors": 284,
+        "centroid_rho": 0.07754258487506777,
+        "covariance_rho": -0.006852347112243855,
+        "rho_difference": -0.08439493198731163,
+        "rho_difference_ci95": [
+          -0.23290669220349974,
+          0.06353019557650542
+        ]
+      },
+      "seed": 2,
+      "coupling_difference": 0.06759921591788569,
+      "coupling_difference_ci95": [
+        0.020732181707167067,
+        0.11344050389530377
+      ],
+      "permutation_p_two_sided": 0.005997001499250375
+    }
+  ]
+}

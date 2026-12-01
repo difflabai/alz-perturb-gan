@@ -60,6 +60,7 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 | [Cognition at matched pathology](notes/seaad_resilience_contrast.md) | Single-fit AUROC 0.580. A larger independent cohort is needed |
 | [PsychAD cross-disorder specificity](notes/psychad_cross_disorder.md) | Mean shift and empirical donor sampling beat the 300-step EMPF fit on held-out disease specificity and distribution fit |
 | [PsychAD lipid and lysosome programs](notes/psychad_program_readout.md) | With the configuration chosen on training donors, mean shift and empirical sampling matched the held-out program correlation better than EMPF in an exploratory three-split readout. Energy distance differences were within donor uncertainty |
+| [Lysosome–DAM coupling in microglia](notes/seaad_lysodam_coupling_readout.md) | The SEA-AD generator cleared the Gaussian baseline on one of three pooled seeds. Per-donor centering removed mean shifts. On held-out PsychAD Alzheimer donors, centroid distance tracked coupling more closely than covariance distance on three cell draws. |
 
 ## NeuroKO
 
@@ -69,6 +70,8 @@ documents the release audit and the grouped perturbation tests that follow
 closed PR #10.
 
 Download either 40,000-update v12 checkpoint and generate a sample on CPU in the model card’s quickstart. It also covers GPU rescoring and replaying both seeds. [Model card](notes/neuroko_v12_40k_model_card.md) · [Public weights and checksums](https://github.com/difflabai/alz-perturb-gan/releases/tag/neuroko-v12-40k)
+
+Across three neuronal development folds, the 10,000-cell windows yielded zero targets with shifts meeting the reproducibility rule. The panel selection stopped before training. [Stage A results](notes/neuroko_stage_a.md)
 
 ### NeuroKO GPU comparison
 
@@ -263,5 +266,12 @@ Two earlier replication commands compare the formulations at fixed rates of 0.02
 
 The panAD and GNPC conversions are still waiting for data access. [Blocked finds](notes/blocked_finds.md)
 records each access blocker, the defects in the closed designs, and what
-a revival would need. HypoAD is tracked in an
-[open pull request waiting for data access](https://github.com/difflabai/alz-perturb-gan/pulls?q=is%3Apr+is%3Aopen+label%3A%22waiting+for+data+access%22).
+a revival would need.
+
+### HypoAD hypothalamic microglia
+
+Across three overlapping splits of 13 usable donors, the historical single-fit
+deviation averaged 0.625 AUROC, the three-fit ensemble 0.597 and the DAM program
+0.667. The historical gene screen used all donors. The corrected workflow fits the
+feature basis on training controls and reports donor-level uncertainty.
+[HypoAD results and reproduction](notes/hypoad_microglia_readout.md)

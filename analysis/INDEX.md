@@ -9,16 +9,16 @@ dated subdirectory, as the 2026-11 studies do. The current project state is in
 [STATUS.md](../STATUS.md); root-level legacy files are described in
 [docs/LEGACY_LAYOUT.md](../docs/LEGACY_LAYOUT.md).
 
-Tracked files: 2655 (1477 at the top level of `analysis/`, 1178 in 57 subdirectories).
+Tracked files: 2739 (1477 at the top level of `analysis/`, 1262 in 61 subdirectories).
 
 ## Studies behind the current default
 
 | Directory | Files | Start here | What it is |
 | --- | ---: | --- | --- |
-| `default_empf_20261117/` | 10 | [README.md](default_empf_20261117/README.md) | Owner selection of native EMPF as the CLI default; runtime setup |
+| `default_empf_20261117/` | 26 | [README.md](default_empf_20261117/README.md) | Owner selection of native EMPF as the CLI default; runtime setup |
 | `empf_comparison_20261117/` | 36 | [README.txt](empf_comparison_20261117/README.txt) | Fixed fold 0/seed 0 comparison of EMPF against the 0.9.7 default |
 | `coverage_empf_20261117/` | 18 | [README.md](coverage_empf_20261117/README.md) | Coverage pilot: quarter-contraction readout and SD-only calibration |
-| `coverage_empf_confirm_20261120/` | 12 | [README.md](coverage_empf_confirm_20261120/README.md) | In progress: 17-fit fold/seed confirmation of the default and readout |
+| `coverage_empf_confirm_20261120/` | 15 | [README.md](coverage_empf_confirm_20261120/README.md) | Completed 17-fit fold/seed confirmation of the default and readout |
 | `particlegan_review_20261117/` | 2 | [README.md](particlegan_review_20261117/README.md) | CPU probe of EMPF conditional residual at wide input widths |
 | `particlegan_upgrade_20261117/` | 46 | [README.txt](particlegan_upgrade_20261117/README.txt) | Isolated ParticleGAN 0.10.0 release test |
 
@@ -35,6 +35,7 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `benchmark097_cfgen/` | 10 |  |  |
 | `benchmark097_infra1/` | 13 |  |  |
 | `branch_geometry_20261114/` | 9 | 20261114 | [PROTOCOL.txt](branch_geometry_20261114/PROTOCOL.txt) |
+| `c2st_20261120/` | 20 | 20261120 | [README.md](c2st_20261120/README.md) |
 | `cell_energy_candidate/` | 11 |  |  |
 | `cell_energy_finite_probe/` | 3 |  |  |
 | `cfgen_gpu_reload_qualification/` | 7 |  |  |
@@ -42,9 +43,10 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `confirmfaith097/` | 21 |  |  |
 | `count_dependence_20261114/` | 14 | 20261114 | [PROTOCOL.txt](count_dependence_20261114/PROTOCOL.txt) |
 | `covariance_challenge_20261114/` | 45 | 20261114 | [PROTOCOL.txt](covariance_challenge_20261114/PROTOCOL.txt) |
+| `coverage_calibration_v2_20261120/` | 12 | 20261120 | [README.md](coverage_calibration_v2_20261120/README.md) |
 | `coverage_empf_20261117/` (current) | 18 | 20261117 | [README.md](coverage_empf_20261117/README.md) |
-| `coverage_empf_confirm_20261120/` (current) | 12 | 20261120 | [README.md](coverage_empf_confirm_20261120/README.md) |
-| `default_empf_20261117/` (current) | 10 | 20261117 | [README.md](default_empf_20261117/README.md) |
+| `coverage_empf_confirm_20261120/` (current) | 15 | 20261120 | [README.md](coverage_empf_confirm_20261120/README.md) |
+| `default_empf_20261117/` (current) | 26 | 20261117 | [README.md](default_empf_20261117/README.md) |
 | `dispersion097/` | 22 | 20261108 |  |
 | `dispersion_challenge_20261114/` | 19 | 20261114 | [PROTOCOL.txt](dispersion_challenge_20261114/PROTOCOL.txt) |
 | `distribution097/` | 14 |  |  |
@@ -74,6 +76,8 @@ Dates come from the directory name or, failing that, from file names inside it.
 | `paired_challenge_20261114/` | 19 | 20261114 | [PROTOCOL.txt](paired_challenge_20261114/PROTOCOL.txt) |
 | `particlegan_review_20261117/` (current) | 2 | 20261117 | [README.md](particlegan_review_20261117/README.md) |
 | `particlegan_upgrade_20261117/` (current) | 46 | 20261117 | [README.txt](particlegan_upgrade_20261117/README.txt) |
+| `pca_shrinkage_20261120/` | 12 | 20261120 | [README.md](pca_shrinkage_20261120/README.md) |
+| `query_tool_20261120/` | 21 | 20261120 | [README.md](query_tool_20261120/README.md) |
 | `refinement097/` | 22 |  |  |
 | `released_continuation_support/` | 3 |  |  |
 | `released_extension40k/` | 6 |  |  |
@@ -176,8 +180,8 @@ Prefixes with fewer than 3 files are pooled in the last row.
 
 ## Byte-identical copies
 
-193 tracked files under `analysis/` share their exact content with at least one
-other file here (57 distinct contents). These are deliberate provenance
+195 tracked files under `analysis/` share their exact content with at least one
+other file here (58 distinct contents). These are deliberate provenance
 snapshots: each study copied the model and runtime code it executed, and its
 manifests pin those copies by hash. Do not merge or deduplicate them. New work
 should import shared code from one place instead of copying it.
