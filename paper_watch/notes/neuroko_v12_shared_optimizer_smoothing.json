@@ -1,0 +1,946 @@
+{
+  "method": "All complete cohorts in the predeclared reciprocal smoothing comparison. Separately construct each released optimizer on CPU with its exact trial arguments, 30 projected features and five conditions and read the smoothing value from both optimizer objects. GPU training scores verify paired cell, initialization and batch fingerprints and fixed learning rates. The matched configurations share all three rates, the latent noise and prior coefficient. The tuned references retain their independently selected settings.",
+  "settings": {
+    "0.0061": {
+      "protocol": {
+        "arms": {
+          "v12": [
+            "0.12.0",
+            "unified_v12",
+            {
+              "name": "original-v11-critic-49",
+              "lr": 0.014,
+              "rhbi_self_coupling": "hollow",
+              "rhbi_relativistic_weight": 2.0,
+              "prior_sigma": 0.15,
+              "d_lr_mult": 0.35,
+              "prior_lr_mult": 2.9,
+              "prior_reg": 0.1
+            }
+          ],
+          "matched_v11": [
+            "0.11.1",
+            "unified_v11",
+            {
+              "name": "original-v11-critic-49",
+              "lr": 0.014,
+              "rhbi_self_coupling": "hollow",
+              "rhbi_relativistic_weight": 2.0,
+              "prior_sigma": 0.15,
+              "d_lr_mult": 0.35,
+              "prior_lr_mult": 2.9,
+              "prior_reg": 0.1
+            }
+          ],
+          "matched_empf": [
+            "0.10.0",
+            "empf",
+            {
+              "name": "original-v11-critic-49-smoothing0.0061",
+              "lr": 0.014,
+              "d_lr_mult": 0.35,
+              "prior_lr_mult": 2.9,
+              "prior_sigma": 0.15,
+              "prior_reg": 0.1,
+              "optimizer_smoothing": 0.0061
+            }
+          ],
+          "tuned_v11": [
+            "0.11.1",
+            "unified_v11",
+            {
+              "name": "motion-critic-46-prior41",
+              "lr": 0.014,
+              "d_lr_mult": 0.32857142857142857,
+              "prior_lr_mult": 2.9,
+              "prior_sigma": 0.15,
+              "prior_reg": 0.041,
+              "rhbi_relativistic_weight": 2.0,
+              "rhbi_self_coupling": "hollow"
+            }
+          ],
+          "tuned_empf": [
+            "0.10.0",
+            "empf",
+            {
+              "name": "noise250-prior100",
+              "lr": 0.014,
+              "d_lr_mult": 1.5,
+              "prior_lr_mult": 2.9,
+              "prior_sigma": 0.25,
+              "prior_reg": 0.1
+            }
+          ]
+        },
+        "cohorts": {
+          "first": [
+            22,
+            23,
+            24
+          ],
+          "second": [
+            251,
+            252,
+            253
+          ]
+        },
+        "groups": [
+          "Screen1_1",
+          "Screen1_3",
+          "Screen1_4"
+        ],
+        "updates": 1200,
+        "evaluation_draws": 256,
+        "metric": "four-target mean energy distance",
+        "original_control_selection": "paper_watch/notes/neuroko_original_control_selection.json",
+        "matched_optimizer_smoothing": 0.0061,
+        "original_optimizer_smoothing": {
+          "v12": 0.0061,
+          "matched_v11": 0.0061,
+          "matched_empf": 0.001
+        }
+      },
+      "matched_optimizer_smoothing_from_native_factories": {
+        "v12": {
+          "generator_and_particles": 0.0061,
+          "critic": 0.0061
+        },
+        "matched_v11": {
+          "generator_and_particles": 0.0061,
+          "critic": 0.0061
+        },
+        "matched_empf": {
+          "generator_and_particles": 0.0061,
+          "critic": 0.0061
+        }
+      },
+      "cohorts": {
+        "first": {
+          "seeds": [
+            22,
+            23,
+            24
+          ],
+          "means": {
+            "v12": 0.9284979310859204,
+            "matched_v11": 0.9487836565947668,
+            "matched_empf": 0.9604394150591324,
+            "tuned_v11": 0.9254714736446986,
+            "tuned_empf": 0.9224025817539492
+          },
+          "v12_wins": {
+            "matched_v11": 6,
+            "matched_empf": 6,
+            "tuned_v11": 5,
+            "tuned_empf": 4
+          },
+          "empf_mean_at_native_smoothing": 0.9965210770068422,
+          "matched_empf_change": -0.03608166194770979,
+          "rows": [
+            {
+              "seed": 22,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "378353219bf0ee543dc45c4e1335ff349606d23608a7cbc80c2265445a2b2bed",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "7ce9f84593a3581c914b0514798857144c9c01557af8651cf1a5d1b1742edc96"
+              },
+              "energy": {
+                "v12": 1.1263494186235306,
+                "matched_v11": 1.2084226033954382,
+                "matched_empf": 1.3064390998044728,
+                "tuned_v11": 1.1660039904749095,
+                "tuned_empf": 1.1223464943750359
+              }
+            },
+            {
+              "seed": 22,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "378353219bf0ee543dc45c4e1335ff349606d23608a7cbc80c2265445a2b2bed",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "2acab3d078881e56d5f632ac346cb54524ec6864b62a1aca43596e314fdd68a4"
+              },
+              "energy": {
+                "v12": 0.6114014145359561,
+                "matched_v11": 0.6169509422632742,
+                "matched_empf": 0.6187799326443251,
+                "tuned_v11": 0.5815572646608409,
+                "tuned_empf": 0.5731292339540484
+              }
+            },
+            {
+              "seed": 22,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "378353219bf0ee543dc45c4e1335ff349606d23608a7cbc80c2265445a2b2bed",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "85f4aff48cde6ba1da727b69d794e423e9f4cb879abe43d9899c96b3e19486a8"
+              },
+              "energy": {
+                "v12": 0.9871477581704231,
+                "matched_v11": 1.0424415711362207,
+                "matched_empf": 1.061698211625148,
+                "tuned_v11": 1.0262047123882294,
+                "tuned_empf": 1.0525022939435076
+              }
+            },
+            {
+              "seed": 23,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "9d01ebc08116b4840ecba214b12e445d922b8a15d9fd1dcad71e973ddccfba23",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "c1b421e29d4d935428afccf2b52bb0b12c41f54b927d95ee3c8b4b7fcff3a3eb"
+              },
+              "energy": {
+                "v12": 1.126615089377189,
+                "matched_v11": 1.172398187896117,
+                "matched_empf": 1.1685650406969241,
+                "tuned_v11": 1.1302163250471386,
+                "tuned_empf": 1.0745143236963988
+              }
+            },
+            {
+              "seed": 23,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "9d01ebc08116b4840ecba214b12e445d922b8a15d9fd1dcad71e973ddccfba23",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "a2c81ac6a8e84563621f19a16aff3340cbf95b95bacc135c80df9b3fd42f7443"
+              },
+              "energy": {
+                "v12": 0.6207189273353579,
+                "matched_v11": 0.5976069012868783,
+                "matched_empf": 0.699572865115833,
+                "tuned_v11": 0.6063413993942424,
+                "tuned_empf": 0.6302151424050741
+              }
+            },
+            {
+              "seed": 23,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "9d01ebc08116b4840ecba214b12e445d922b8a15d9fd1dcad71e973ddccfba23",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "f0fc24166dc52bf914506e6eccc97cdb2937937bcb548c4ee7f877c9038456c6"
+              },
+              "energy": {
+                "v12": 1.0181744368803536,
+                "matched_v11": 0.985017412043034,
+                "matched_empf": 0.9758460975580645,
+                "tuned_v11": 0.9753285648951739,
+                "tuned_empf": 1.0015550178129418
+              }
+            },
+            {
+              "seed": 24,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "74bee39bbd4edbc021b0a51cac0153384de5497e0c397383847c234637192378",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "4c0657cf4e49b6ed9e7ed8cf1529557ec56d518e7f697b464f33e263585ee5e4"
+              },
+              "energy": {
+                "v12": 1.2100226375749439,
+                "matched_v11": 1.2590956909378466,
+                "matched_empf": 1.2268252808604778,
+                "tuned_v11": 1.2290656243941946,
+                "tuned_empf": 1.1274244217063474
+              }
+            },
+            {
+              "seed": 24,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "74bee39bbd4edbc021b0a51cac0153384de5497e0c397383847c234637192378",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "507c8545718ac1248d187d920f15b7d033dfc06a2e29f3ea052422cf584d5a90"
+              },
+              "energy": {
+                "v12": 0.6698091226184917,
+                "matched_v11": 0.630987608525684,
+                "matched_empf": 0.6035257560729221,
+                "tuned_v11": 0.578552254257154,
+                "tuned_empf": 0.696174307530145
+              }
+            },
+            {
+              "seed": 24,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "74bee39bbd4edbc021b0a51cac0153384de5497e0c397383847c234637192378",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "b3ec8669fad397caaf4deb8d3ac9c4b946534ff97ad62350d35bc754d111f1ab"
+              },
+              "energy": {
+                "v12": 0.9862425746570376,
+                "matched_v11": 1.0261319918684086,
+                "matched_empf": 0.9827024511540248,
+                "tuned_v11": 1.0359731272904045,
+                "tuned_empf": 1.0237620003620436
+              }
+            }
+          ]
+        },
+        "second": {
+          "seeds": [
+            251,
+            252,
+            253
+          ],
+          "means": {
+            "v12": 0.9393949919063337,
+            "matched_v11": 0.9256860114263392,
+            "matched_empf": 0.9793694527239274,
+            "tuned_v11": 0.9303328327928326,
+            "tuned_empf": 0.9041325594600522
+          },
+          "v12_wins": {
+            "matched_v11": 5,
+            "matched_empf": 6,
+            "tuned_v11": 5,
+            "tuned_empf": 3
+          },
+          "empf_mean_at_native_smoothing": 1.0087023387000658,
+          "matched_empf_change": -0.029332885976138368,
+          "rows": [
+            {
+              "seed": 251,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "37c1b6f1e5b44bb6727ee2b3eceba6da89f185c637b4bb5a1a241d99e09468a4",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "dde3a72737ee81577630c4da56ae2dda3deaf70c92b040bce2b82b2bad93b798"
+              },
+              "energy": {
+                "v12": 1.1412954010469378,
+                "matched_v11": 1.2157097729130006,
+                "matched_empf": 1.2429002958451372,
+                "tuned_v11": 1.2471203081930413,
+                "tuned_empf": 1.1566485332439562
+              }
+            },
+            {
+              "seed": 251,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "37c1b6f1e5b44bb6727ee2b3eceba6da89f185c637b4bb5a1a241d99e09468a4",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "fce0d152e0171eb434dec3ab059d4c0f6522a7353d2ea60d3dd23dbafd3de8dd"
+              },
+              "energy": {
+                "v12": 0.633696660494178,
+                "matched_v11": 0.5851068954193852,
+                "matched_empf": 0.6898177584621543,
+                "tuned_v11": 0.5731604694655941,
+                "tuned_empf": 0.6206967452030661
+              }
+            },
+            {
+              "seed": 251,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "37c1b6f1e5b44bb6727ee2b3eceba6da89f185c637b4bb5a1a241d99e09468a4",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "b09e7ed029a1a57ca608f5e7221125703ccd251c0a71c30d120250ff5b906017"
+              },
+              "energy": {
+                "v12": 1.0131135530000601,
+                "matched_v11": 1.045318250471831,
+                "matched_empf": 1.1085830382693689,
+                "tuned_v11": 0.9655771799355235,
+                "tuned_empf": 0.9820954604564001
+              }
+            },
+            {
+              "seed": 252,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "3ad24a61fcf8c521119ac4120a98493804afe62c7b396431157945ba95fcb6e8",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "8d0bf3fddf0be37947a89ba4d6724dcbaa80727608258900a8b757619ab62205"
+              },
+              "energy": {
+                "v12": 1.2306572823088493,
+                "matched_v11": 1.0746161102943679,
+                "matched_empf": 1.1668459664234954,
+                "tuned_v11": 1.097044337627287,
+                "tuned_empf": 1.0777784378935291
+              }
+            },
+            {
+              "seed": 252,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "3ad24a61fcf8c521119ac4120a98493804afe62c7b396431157945ba95fcb6e8",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "d7708476357b653925372cc5946922581eb1505c06ee1ec6ce5498521d04d8c5"
+              },
+              "energy": {
+                "v12": 0.6138221992773936,
+                "matched_v11": 0.6165317400579864,
+                "matched_empf": 0.6806093600228464,
+                "tuned_v11": 0.6450300617387121,
+                "tuned_empf": 0.6172634586043444
+              }
+            },
+            {
+              "seed": 252,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "3ad24a61fcf8c521119ac4120a98493804afe62c7b396431157945ba95fcb6e8",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "2998e270704a0803f7506f62e14da9481f228c8f07f8192eccc6b10b754b57bc"
+              },
+              "energy": {
+                "v12": 1.0325482063250722,
+                "matched_v11": 1.0683459921260137,
+                "matched_empf": 1.061627118089841,
+                "tuned_v11": 1.0388312073600556,
+                "tuned_empf": 0.9421862293921406
+              }
+            },
+            {
+              "seed": 253,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "dff75aafac51b66bf4af10a5ebd544631bc91405c3b3b33bb98f7c0ce42d25b7",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "0d7e0388610a199b73f5b4e9c3ae924f2e35e133052b59e26fc463073be48639"
+              },
+              "energy": {
+                "v12": 1.0808511714939395,
+                "matched_v11": 1.1278220528164498,
+                "matched_empf": 1.2097717983603735,
+                "tuned_v11": 1.1320638241626846,
+                "tuned_empf": 1.1361177669356388
+              }
+            },
+            {
+              "seed": 253,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "dff75aafac51b66bf4af10a5ebd544631bc91405c3b3b33bb98f7c0ce42d25b7",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "d430b3b285f0a4df8745a19dbc03e129a3c6ca7141e31d64b97ead13a3be9ab4"
+              },
+              "energy": {
+                "v12": 0.6675814603899681,
+                "matched_v11": 0.6053642852177834,
+                "matched_empf": 0.6306517106383833,
+                "tuned_v11": 0.6221521148586688,
+                "tuned_empf": 0.575229532762398
+              }
+            },
+            {
+              "seed": 253,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "dff75aafac51b66bf4af10a5ebd544631bc91405c3b3b33bb98f7c0ce42d25b7",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "bf6e4b56e1034060daf6794263f512e0ee510bfef1a5f9c5262a5918bc237abc"
+              },
+              "energy": {
+                "v12": 1.0409889928206046,
+                "matched_v11": 0.9923590035202352,
+                "matched_empf": 1.0235180284037466,
+                "tuned_v11": 1.0520159917939265,
+                "tuned_empf": 1.0291768706489963
+              }
+            }
+          ]
+        }
+      }
+    },
+    "0.001": {
+      "protocol": {
+        "arms": {
+          "v12": [
+            "0.12.0",
+            "unified_v12",
+            {
+              "name": "original-v11-critic-49-smoothing0.001",
+              "lr": 0.014,
+              "rhbi_self_coupling": "hollow",
+              "rhbi_relativistic_weight": 2.0,
+              "prior_sigma": 0.15,
+              "d_lr_mult": 0.35,
+              "prior_lr_mult": 2.9,
+              "prior_reg": 0.1,
+              "optimizer_smoothing": 0.001
+            }
+          ],
+          "matched_v11": [
+            "0.11.1",
+            "unified_v11",
+            {
+              "name": "original-v11-critic-49-smoothing0.001",
+              "lr": 0.014,
+              "rhbi_self_coupling": "hollow",
+              "rhbi_relativistic_weight": 2.0,
+              "prior_sigma": 0.15,
+              "d_lr_mult": 0.35,
+              "prior_lr_mult": 2.9,
+              "prior_reg": 0.1,
+              "optimizer_smoothing": 0.001
+            }
+          ],
+          "matched_empf": [
+            "0.10.0",
+            "empf",
+            {
+              "name": "original-v11-critic-49",
+              "lr": 0.014,
+              "d_lr_mult": 0.35,
+              "prior_lr_mult": 2.9,
+              "prior_sigma": 0.15,
+              "prior_reg": 0.1
+            }
+          ],
+          "tuned_v11": [
+            "0.11.1",
+            "unified_v11",
+            {
+              "name": "motion-critic-46-prior41",
+              "lr": 0.014,
+              "d_lr_mult": 0.32857142857142857,
+              "prior_lr_mult": 2.9,
+              "prior_sigma": 0.15,
+              "prior_reg": 0.041,
+              "rhbi_relativistic_weight": 2.0,
+              "rhbi_self_coupling": "hollow"
+            }
+          ],
+          "tuned_empf": [
+            "0.10.0",
+            "empf",
+            {
+              "name": "noise250-prior100",
+              "lr": 0.014,
+              "d_lr_mult": 1.5,
+              "prior_lr_mult": 2.9,
+              "prior_sigma": 0.25,
+              "prior_reg": 0.1
+            }
+          ]
+        },
+        "cohorts": {
+          "first": [
+            22,
+            23,
+            24
+          ],
+          "second": [
+            251,
+            252,
+            253
+          ]
+        },
+        "groups": [
+          "Screen1_1",
+          "Screen1_3",
+          "Screen1_4"
+        ],
+        "updates": 1200,
+        "evaluation_draws": 256,
+        "metric": "four-target mean energy distance",
+        "original_control_selection": "paper_watch/notes/neuroko_original_control_selection.json",
+        "matched_optimizer_smoothing": 0.001,
+        "original_optimizer_smoothing": {
+          "v12": 0.0061,
+          "matched_v11": 0.0061,
+          "matched_empf": 0.001
+        }
+      },
+      "matched_optimizer_smoothing_from_native_factories": {
+        "v12": {
+          "generator_and_particles": 0.001,
+          "critic": 0.001
+        },
+        "matched_v11": {
+          "generator_and_particles": 0.001,
+          "critic": 0.001
+        },
+        "matched_empf": {
+          "generator_and_particles": 0.001,
+          "critic": 0.001
+        }
+      },
+      "cohorts": {
+        "first": {
+          "seeds": [
+            22,
+            23,
+            24
+          ],
+          "means": {
+            "v12": 0.9560914407275569,
+            "matched_v11": 0.9323759659268416,
+            "matched_empf": 0.9965210770068422,
+            "tuned_v11": 0.9254714736446986,
+            "tuned_empf": 0.9224025817539492
+          },
+          "v12_wins": {
+            "matched_v11": 2,
+            "matched_empf": 6,
+            "tuned_v11": 3,
+            "tuned_empf": 4
+          },
+          "empf_mean_at_native_smoothing": 0.9965210770068422,
+          "matched_empf_change": 0.0,
+          "rows": [
+            {
+              "seed": 22,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "378353219bf0ee543dc45c4e1335ff349606d23608a7cbc80c2265445a2b2bed",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "7ce9f84593a3581c914b0514798857144c9c01557af8651cf1a5d1b1742edc96"
+              },
+              "energy": {
+                "v12": 1.2423146986143745,
+                "matched_v11": 1.1684376718627962,
+                "matched_empf": 1.115794115205545,
+                "tuned_v11": 1.1660039904749095,
+                "tuned_empf": 1.1223464943750359
+              }
+            },
+            {
+              "seed": 22,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "378353219bf0ee543dc45c4e1335ff349606d23608a7cbc80c2265445a2b2bed",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "2acab3d078881e56d5f632ac346cb54524ec6864b62a1aca43596e314fdd68a4"
+              },
+              "energy": {
+                "v12": 0.655711308607468,
+                "matched_v11": 0.6066342599826045,
+                "matched_empf": 0.6069872397044966,
+                "tuned_v11": 0.5815572646608409,
+                "tuned_empf": 0.5731292339540484
+              }
+            },
+            {
+              "seed": 22,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "378353219bf0ee543dc45c4e1335ff349606d23608a7cbc80c2265445a2b2bed",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "85f4aff48cde6ba1da727b69d794e423e9f4cb879abe43d9899c96b3e19486a8"
+              },
+              "energy": {
+                "v12": 1.0254047178471164,
+                "matched_v11": 0.991380006444661,
+                "matched_empf": 1.0819989154854617,
+                "tuned_v11": 1.0262047123882294,
+                "tuned_empf": 1.0525022939435076
+              }
+            },
+            {
+              "seed": 23,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "9d01ebc08116b4840ecba214b12e445d922b8a15d9fd1dcad71e973ddccfba23",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "c1b421e29d4d935428afccf2b52bb0b12c41f54b927d95ee3c8b4b7fcff3a3eb"
+              },
+              "energy": {
+                "v12": 1.2216295988590125,
+                "matched_v11": 1.1631255451553943,
+                "matched_empf": 1.1774788731335057,
+                "tuned_v11": 1.1302163250471386,
+                "tuned_empf": 1.0745143236963988
+              }
+            },
+            {
+              "seed": 23,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "9d01ebc08116b4840ecba214b12e445d922b8a15d9fd1dcad71e973ddccfba23",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "a2c81ac6a8e84563621f19a16aff3340cbf95b95bacc135c80df9b3fd42f7443"
+              },
+              "energy": {
+                "v12": 0.6048335376072083,
+                "matched_v11": 0.5908101612833818,
+                "matched_empf": 0.6815404198820101,
+                "tuned_v11": 0.6063413993942424,
+                "tuned_empf": 0.6302151424050741
+              }
+            },
+            {
+              "seed": 23,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "9d01ebc08116b4840ecba214b12e445d922b8a15d9fd1dcad71e973ddccfba23",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "f0fc24166dc52bf914506e6eccc97cdb2937937bcb548c4ee7f877c9038456c6"
+              },
+              "energy": {
+                "v12": 0.9872543394811832,
+                "matched_v11": 0.9977504275519486,
+                "matched_empf": 1.1294651630174053,
+                "tuned_v11": 0.9753285648951739,
+                "tuned_empf": 1.0015550178129418
+              }
+            },
+            {
+              "seed": 24,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "74bee39bbd4edbc021b0a51cac0153384de5497e0c397383847c234637192378",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "4c0657cf4e49b6ed9e7ed8cf1529557ec56d518e7f697b464f33e263585ee5e4"
+              },
+              "energy": {
+                "v12": 1.250505547712729,
+                "matched_v11": 1.2450431435879246,
+                "matched_empf": 1.2860412168547701,
+                "tuned_v11": 1.2290656243941946,
+                "tuned_empf": 1.1274244217063474
+              }
+            },
+            {
+              "seed": 24,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "74bee39bbd4edbc021b0a51cac0153384de5497e0c397383847c234637192378",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "507c8545718ac1248d187d920f15b7d033dfc06a2e29f3ea052422cf584d5a90"
+              },
+              "energy": {
+                "v12": 0.5821252383504376,
+                "matched_v11": 0.6119279403477196,
+                "matched_empf": 0.6610876937779475,
+                "tuned_v11": 0.578552254257154,
+                "tuned_empf": 0.696174307530145
+              }
+            },
+            {
+              "seed": 24,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "74bee39bbd4edbc021b0a51cac0153384de5497e0c397383847c234637192378",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "b3ec8669fad397caaf4deb8d3ac9c4b946534ff97ad62350d35bc754d111f1ab"
+              },
+              "energy": {
+                "v12": 1.0350439794684834,
+                "matched_v11": 1.0162745371251438,
+                "matched_empf": 1.2282960560004375,
+                "tuned_v11": 1.0359731272904045,
+                "tuned_empf": 1.0237620003620436
+              }
+            }
+          ]
+        },
+        "second": {
+          "seeds": [
+            251,
+            252,
+            253
+          ],
+          "means": {
+            "v12": 0.9253323401051075,
+            "matched_v11": 0.926956416007238,
+            "matched_empf": 1.0087023387000658,
+            "tuned_v11": 0.9303328327928326,
+            "tuned_empf": 0.9041325594600522
+          },
+          "v12_wins": {
+            "matched_v11": 5,
+            "matched_empf": 8,
+            "tuned_v11": 3,
+            "tuned_empf": 4
+          },
+          "empf_mean_at_native_smoothing": 1.0087023387000658,
+          "matched_empf_change": 0.0,
+          "rows": [
+            {
+              "seed": 251,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "37c1b6f1e5b44bb6727ee2b3eceba6da89f185c637b4bb5a1a241d99e09468a4",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "dde3a72737ee81577630c4da56ae2dda3deaf70c92b040bce2b82b2bad93b798"
+              },
+              "energy": {
+                "v12": 1.1770328090731386,
+                "matched_v11": 1.2160711919799887,
+                "matched_empf": 1.2178591190828363,
+                "tuned_v11": 1.2471203081930413,
+                "tuned_empf": 1.1566485332439562
+              }
+            },
+            {
+              "seed": 251,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "37c1b6f1e5b44bb6727ee2b3eceba6da89f185c637b4bb5a1a241d99e09468a4",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "fce0d152e0171eb434dec3ab059d4c0f6522a7353d2ea60d3dd23dbafd3de8dd"
+              },
+              "energy": {
+                "v12": 0.6129019149250172,
+                "matched_v11": 0.6197280142701458,
+                "matched_empf": 0.753468302803721,
+                "tuned_v11": 0.5731604694655941,
+                "tuned_empf": 0.6206967452030661
+              }
+            },
+            {
+              "seed": 251,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "37c1b6f1e5b44bb6727ee2b3eceba6da89f185c637b4bb5a1a241d99e09468a4",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "b09e7ed029a1a57ca608f5e7221125703ccd251c0a71c30d120250ff5b906017"
+              },
+              "energy": {
+                "v12": 0.9797022472472514,
+                "matched_v11": 1.0220694203641425,
+                "matched_empf": 1.0508637302242403,
+                "tuned_v11": 0.9655771799355235,
+                "tuned_empf": 0.9820954604564001
+              }
+            },
+            {
+              "seed": 252,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "3ad24a61fcf8c521119ac4120a98493804afe62c7b396431157945ba95fcb6e8",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "8d0bf3fddf0be37947a89ba4d6724dcbaa80727608258900a8b757619ab62205"
+              },
+              "energy": {
+                "v12": 1.1404059890948983,
+                "matched_v11": 1.1348343821676492,
+                "matched_empf": 1.2750817920794217,
+                "tuned_v11": 1.097044337627287,
+                "tuned_empf": 1.0777784378935291
+              }
+            },
+            {
+              "seed": 252,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "3ad24a61fcf8c521119ac4120a98493804afe62c7b396431157945ba95fcb6e8",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "d7708476357b653925372cc5946922581eb1505c06ee1ec6ce5498521d04d8c5"
+              },
+              "energy": {
+                "v12": 0.6095614996981833,
+                "matched_v11": 0.5959732340954569,
+                "matched_empf": 0.7010548361127142,
+                "tuned_v11": 0.6450300617387121,
+                "tuned_empf": 0.6172634586043444
+              }
+            },
+            {
+              "seed": 252,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "3ad24a61fcf8c521119ac4120a98493804afe62c7b396431157945ba95fcb6e8",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "2998e270704a0803f7506f62e14da9481f228c8f07f8192eccc6b10b754b57bc"
+              },
+              "energy": {
+                "v12": 1.0555966860702308,
+                "matched_v11": 1.0587408827450226,
+                "matched_empf": 1.0843754937893737,
+                "tuned_v11": 1.0388312073600556,
+                "tuned_empf": 0.9421862293921406
+              }
+            },
+            {
+              "seed": 253,
+              "group": "Screen1_1",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "dff75aafac51b66bf4af10a5ebd544631bc91405c3b3b33bb98f7c0ce42d25b7",
+                "projected_data_sha256": "48921c0bddc7fa234a1f86e2fb0bb7fb189ac593c2e54cedff89cf525d49490b",
+                "training_batches_sha256": "0d7e0388610a199b73f5b4e9c3ae924f2e35e133052b59e26fc463073be48639"
+              },
+              "energy": {
+                "v12": 1.1863660282772814,
+                "matched_v11": 1.1491368689105377,
+                "matched_empf": 1.1812706601674314,
+                "tuned_v11": 1.1320638241626846,
+                "tuned_empf": 1.1361177669356388
+              }
+            },
+            {
+              "seed": 253,
+              "group": "Screen1_3",
+              "hashes": {
+                "visible_devices": "0",
+                "initial_parameters_sha256": "dff75aafac51b66bf4af10a5ebd544631bc91405c3b3b33bb98f7c0ce42d25b7",
+                "projected_data_sha256": "5ef3a0eb70af72018957fc4eac5dc9b2eb964e836a3fe270531ac9204d89328f",
+                "training_batches_sha256": "d430b3b285f0a4df8745a19dbc03e129a3c6ca7141e31d64b97ead13a3be9ab4"
+              },
+              "energy": {
+                "v12": 0.6307177305942842,
+                "matched_v11": 0.5954985215209674,
+                "matched_empf": 0.6774728916220092,
+                "tuned_v11": 0.6221521148586688,
+                "tuned_empf": 0.575229532762398
+              }
+            },
+            {
+              "seed": 253,
+              "group": "Screen1_4",
+              "hashes": {
+                "visible_devices": "1",
+                "initial_parameters_sha256": "dff75aafac51b66bf4af10a5ebd544631bc91405c3b3b33bb98f7c0ce42d25b7",
+                "projected_data_sha256": "44d463a0271cd510538661fc357e36bf6a5fc15777d82ba7eef757601fa1018e",
+                "training_batches_sha256": "bf6e4b56e1034060daf6794263f512e0ee510bfef1a5f9c5262a5918bc237abc"
+              },
+              "energy": {
+                "v12": 0.9357061559656823,
+                "matched_v11": 0.9505552280112315,
+                "matched_empf": 1.1368742224188437,
+                "tuned_v11": 1.0520159917939265,
+                "tuned_empf": 1.0291768706489963
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
