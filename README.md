@@ -20,6 +20,8 @@ The original fold 0/seed 0 pilot favored native EMPF over the previous 0.9.7 def
 
 The readout remains **`cellshape@0.5:biascal:stagehalf`**: six late states (15,000 through 19,000 plus final), half-shrunk stage conditioning, fixed within-donor mean contraction and training-only joint bias/dispersion calibration. Each generated donor contains 256 dependent cells; generation uses 32 donors per target. No sealed or external donor counts were used.
 
+The [gene query guide](analysis/query_tool_20261120/README.md) shows how to compare two pathology stages for a panel gene and inspect a recorded query. The [CLEC5A follow-up](analysis/query_tool_20261120/CONFIRMATION_FOLLOWUP.md) compares the stage profile across 18 experimental EMPF fits.
+
 Inspect or use the default:
 
 ```bash
