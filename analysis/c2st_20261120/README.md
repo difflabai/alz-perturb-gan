@@ -15,10 +15,10 @@ generator error on 12 donors: their real-vs-real calibration fails, and
 the bag items are built asymmetrically. The expected link to the PPARG
 blind spot was not found.
 
-Scope: one fold (fold 0) and one fit per generator. Only the 12 held-out
+The original study used one fold (fold 0) and one fit per generator. Only the 12 held-out
 development donors are scored (Not AD 1, Low 2, Intermediate 3, High 6), and
 they were already used for model selection. No default, config or runtime
-source changed.
+source changed. The [covariance follow-up](#covariance-follow-up-on-17-additional-development-fits) below extends the cell-level diagnostic across nine folds.
 
 ## Protocol
 
@@ -121,8 +121,8 @@ resample_blind − empf05 is +.028 [.006, .052].
 
 ### Second-order cell classifiers (Amendment 2, item 2)
 
-All three models below are fit within the declared folds, with
-training-fold standardization:
+All three models below are fit on the training donors of each declared
+classifier fold. The logistic features use training-fold standardization.
 
 - `[z, z²]`: logistic regression on each PC and its square, with no
   cross-PC terms.
@@ -146,6 +146,46 @@ further +.05 [.04, .06] beyond full second order. By the declared rule this
 counts as discrimination beyond second moments, but it is the smaller part.
 Under the second-order models EMPF is still more detectable than empirical
 resampling (.857 vs .796–.816). Those differences were not paired-tested.
+
+### Covariance follow-up on 17 additional development fits
+
+Across the 17 fits beyond the pilot, a Gaussian classifier that used correlations
+between PCs distinguished real from generated cells more easily than a classifier
+using just each PC's mean and variance. This held on all 17 fits for each
+readout. Both classifiers used the same donor-held-out folds, class means and
+Ledoit–Wolf variances. For the pilot and both empirical controls the full
+classifier reproduced the previously recorded AUCs exactly.
+
+We tested one fixed correction. For each fit, we averaged the real and generated
+within-target covariance matrices separately over the GAN's training donors.
+The map whitens generated PC correlations and recolors them with the corresponding
+real correlations, using 1% identity shrinkage for each matrix. For an evaluation
+target, it centers on the target's generated mean and preserves that mean up to
+storage precision. Every Gaussian classifier was then refit and evaluated on
+the same held-out donor splits.
+
+| Mean over 17 additional fits | Default A | Quarter B |
+| --- | ---: | ---: |
+| Diagonal classifier AUC | .696 | .702 |
+| Full classifier AUC, original → mapped | .849 → .705 | .859 → .707 |
+| Mean within-donor full AUC, original → mapped | .852 → .708 | .860 → .709 |
+| SD interval score, original → mapped | .719 → .606 | .640 → .618 |
+| Mean-coordinate interval score, original → mapped | 1.155 → 1.171 | 1.157 → 1.167 |
+| Combined interval score, original → mapped | .937 → .888 | .898 → .892 |
+
+Full-classifier AUC fell in all 17 fits for each readout. For A, SD and combined
+interval scores both improved in all 17. For B, they improved in 13 and 10 fits
+respectively. Keeping A's original mean intervals and taking its mapped SD
+intervals gives an exploratory combined score of .880. That construction was
+identified after seeing the trade-off.
+
+The analysis used the retained CLI A generation (CUDA for the 17 fits), CPU
+B generation, and the original raw 80% PC-summary interval scorer. Each
+unmodified interval score reproduced its frozen result within 1e-10. All
+fits reuse development donors and overlap in their training sets. These
+results describe a correction in 50-dimensional PC space. Gene-expression
+counts and biological stage contrasts were not evaluated under the map.
+[Per-fit results](results/covariance_followup.json) · [Scoring code](covariance_followup.py)
 
 ### PPARG and the blind-spot link
 
@@ -283,9 +323,10 @@ These changes follow the audit.
 
 ## Next steps
 
-1. Re-run the `cell_pc` and `bag_gene` C2STs on the 17 fits of the
-   multi-fold confirmation queue once it finishes (`cli.py score` accepts
-   any generated.npz). Pooling folds lowers the 12-donor noise floor.
+1. The Gaussian cell-level diagnostic now covers all 17 additional fits.
+   Multi-fold MLP comparisons would measure whether higher-order cell differences
+   persist after the covariance map. The bag-level design still needs a matched
+   real-versus-real control.
 2. Fix the bag-construction asymmetry. Either draw real bags so their
    between-bag variance matches the generated bags, or compare at the
    donor-set level. Then rebuild a calibrated bag-level null with more
@@ -305,15 +346,17 @@ These changes follow the audit.
 
 ```bash
 PY=/mnt/nvme/ai/conda/anaconda3/bin/python3
-cd analysis/c2st_20261120
-$PY -B -m pytest -q test_c2st.py                         # 20 synthetic tests (CPU)
+PROJECT=$(git rev-parse --show-toplevel)
+cd "$PROJECT/analysis/c2st_20261120"
+$PY -B -m pytest -q test_c2st.py
 # generic: score any generated.npz (repository contract) against held-out donors
 CUDA_VISIBLE_DEVICES=1 taskset -c 3-23 $PY -B cli.py --device cuda score \
-  --cache runs/improve_20261109/caches/hvg2000/fold0 \
+  --cache "$PROJECT/runs/improve_20261109/caches/hvg2000/fold0" \
   --generated mine=/path/generated.npz --levels cell_pc bag_gene --out c2st.json
 # declared study
-W=runs/research_20261120/c2st/work; CA=runs/improve_20261109/caches/hvg2000/fold0
-$PY -B make_empirical.py --cache $CA --out-dir runs/research_20261120/c2st/empirical
+W="$PROJECT/runs/research_20261120/c2st/work"
+CA="$PROJECT/runs/improve_20261109/caches/hvg2000/fold0"
+$PY -B make_empirical.py --cache $CA --out-dir "$PROJECT/runs/research_20261120/c2st/empirical"
 $PY -B cli.py --device cuda study --phase generators --cache $CA --work $W
 $PY -B cli.py --device cuda study --phase null --cache $CA --work $W
 $PY -B cli.py study --phase merge --work $W --out results/c2st_fold0.json
@@ -324,6 +367,9 @@ $PY -B repairs.py refit --cache $CA --work $W --levels cell_pc   # and --levels 
 $PY -B repairs.py secondorder --cache $CA --work $W
 $PY -B repairs.py pparg --cache $CA --work $W
 $PY -B repairs.py merge --work $W --out results/repairs.json
+# Confirmation archives and fold caches are read from the checkout containing runs/.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  $PY -B covariance_followup.py --data-root "$PROJECT" --out results/covariance_followup.json
 ```
 
 - `c2st.py` holds the reusable core, NumPy plus optional torch with no

@@ -169,3 +169,27 @@ def test_batched_models_score_only_their_test_donors():
     assert np.isfinite(r.score).all()
     imp = C.permutation_importance(r, X, n_repeats=1)
     assert int(np.argmax(imp)) == 0
+
+
+def test_correlation_repair_uses_training_donors_and_refits_detector():
+    pytest.importorskip('sklearn.covariance')
+    import covariance_followup as followup
+
+    rng = np.random.default_rng(40)
+    n_targets = 18
+    heldout = np.arange(n_targets) >= 6
+    positive = [[1, .85], [.85, 1]]
+    negative = [[1, -.85], [-.85, 1]]
+    real = SimpleNamespace(
+        is_heldout=heldout, donors=np.arange(n_targets), stage=np.zeros(n_targets, int),
+        pcs=rng.multivariate_normal([0, 0], positive, (n_targets, 512)),
+    )
+    gen = rng.multivariate_normal([0, 0], negative, (n_targets, 8, 64)).astype(np.float16)
+    result = followup.score(real, {'pcs': gen})['within_donor_auc']
+    assert result['full'] > 0.85
+    assert abs(result['diagonal'] - 0.5) < 0.05
+    assert abs(result['mapped_full'] - 0.5) < 0.08
+    before = followup.training_map(real, gen)
+    real.pcs[heldout] = np.nan
+    gen[heldout] = np.nan
+    np.testing.assert_array_equal(before, followup.training_map(real, gen))
