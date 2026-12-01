@@ -72,3 +72,22 @@ def test_paired_gap_weights_dosages_equally():
     assert record["model_minus_empirical_ed"] == -1.0
     assert record["paired_donor_bootstrap_ci95"] == [-1.0, -1.0]
     assert record["held_out_donors_by_dosage_1_2"] == [18, 5]
+
+
+
+def test_paired_cpu_fits_produce_identical_predictions_and_restore_rng():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("particlegan")
+    from alztest.harness import ConditionalPGAN, seeded_cpu_rng
+
+    x = np.random.default_rng(3).normal(size=(120, 3))
+    labels = np.repeat(np.arange(3), 40)
+    rng_before = torch.random.get_rng_state().clone()
+    draws = []
+    for _ in range(2):
+        with seeded_cpu_rng(11):
+            gan = ConditionalPGAN(3, 3, seed=11)
+            gan.fit(x, labels, steps=2)
+            draws.append(gan.sample(1, 8, seed=19))
+        assert torch.equal(torch.random.get_rng_state(), rng_before)
+    np.testing.assert_array_equal(draws[0], draws[1])

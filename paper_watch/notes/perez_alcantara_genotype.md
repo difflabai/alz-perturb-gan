@@ -168,7 +168,10 @@ define a separate, fixed panel before scoring. The source includes
 the donors evaluated here, so locus selection is cohort-informed.
 [Public release, version 3](https://zenodo.org/records/21471267)
 
-The independently checked release VCF has 90/134/37 complete 0/1/2
+The full untreated ZIP matched the published MD5
+`07168dd9916440f9e827caf74c3ac180`. The release VCF index matched
+MD5 `62ba1e76139de33b938588fbcf3ccc25`. Reading its indexed locus
+and header yielded 90/134/37 complete 0/1/2
 dosages across 261 donors. Untreated metadata contains 862,274 cells
 from 242 donors. The eligible 176 have 63/90/23 donors by dosage.
 All three splits reproduce the recorded capped train/test cell counts

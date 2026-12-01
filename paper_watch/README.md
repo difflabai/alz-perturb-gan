@@ -44,6 +44,12 @@ thresholds can fail when the model falls short of the research target.
 For a single-seed diagnostic, run `scripts/run_once.py` from
 `paper_watch/`, using the module name without the `.py` suffix.
 
+For a paired comparison on CPU, wrap construction **and** training of each
+arm in its own `with alztest.harness.seeded_cpu_rng(seed):` block, with the
+same seed passed to the trainer. The recipe draws its initial prior from
+PyTorch's ambient CPU RNG. Repeating only the trainer seed leaves the two
+prior tables different. The context restores the caller's RNG afterward.
+
 ## Data
 
 Datasets are NOT in git. Tests look in `paper_watch/data/` (or env
