@@ -1,0 +1,480 @@
+{
+ "rule": {
+  "min_cells_per_training_group": 100,
+  "cap_cells_per_group": 256,
+  "n_features": 512,
+  "n_components": 30,
+  "min_reproducibility_cosine": 0.2,
+  "specificity": "reproducibility cosine above the 95th percentile of the target's wrong-target cosines",
+  "require_target_rna_below_int_in_both_training_groups": true,
+  "panel_size": 8,
+  "min_panel_size_to_continue": 4,
+  "baseline_seeds": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905
+  ],
+  "draws_per_condition": 256
+ },
+ "window_cells": 10000,
+ "seed": 0,
+ "source_intervals": [
+  [
+   0,
+   10000
+  ],
+  [
+   25323,
+   35323
+  ],
+  [
+   59060,
+   69060
+  ],
+  [
+   120978,
+   130978
+  ]
+ ],
+ "input_kind": "preextracted_window",
+ "reserved_groups_dropped": [
+  "Screen1_0"
+ ],
+ "development_groups": [
+  "Screen1_1",
+  "Screen1_3",
+  "Screen1_4"
+ ],
+ "folds": [
+  {
+   "heldout": "Screen1_1",
+   "training": [
+    "Screen1_3",
+    "Screen1_4"
+   ],
+   "candidates": [
+    {
+     "target": "SLC2A4RG",
+     "reproducibility_cosine": 0.18545524756221776,
+     "wrong_target_median": 0.08982074367450113,
+     "wrong_target_p95": 0.20187576251562253,
+     "target_rna_minus_int": [
+      -0.012934301048517227,
+      0.0047456976026296616
+     ],
+     "cells": {
+      "Screen1_3": 194,
+      "Screen1_4": 172
+     },
+     "passes": false
+    },
+    {
+     "target": "RASGRF1",
+     "reproducibility_cosine": 0.09392570393967753,
+     "wrong_target_median": 0.12970853817757605,
+     "wrong_target_p95": 0.35387462846076023,
+     "target_rna_minus_int": [
+      -0.0035208091139793396,
+      -0.021872589364647865
+     ],
+     "cells": {
+      "Screen1_3": 100,
+      "Screen1_4": 110
+     },
+     "passes": false
+    },
+    {
+     "target": "CD55",
+     "reproducibility_cosine": 0.05343426291510296,
+     "wrong_target_median": -0.050020339953784916,
+     "wrong_target_p95": 0.19917357704857755,
+     "target_rna_minus_int": [
+      -0.03362671285867691,
+      -0.014603592455387115
+     ],
+     "cells": {
+      "Screen1_3": 104,
+      "Screen1_4": 122
+     },
+     "passes": false
+    },
+    {
+     "target": "MAMSTR",
+     "reproducibility_cosine": 0.016881895143209036,
+     "wrong_target_median": 0.06616443204172368,
+     "wrong_target_p95": 0.22419834532993044,
+     "target_rna_minus_int": [
+      -8.985400199890137e-05,
+      -0.0024190209805965424
+     ],
+     "cells": {
+      "Screen1_3": 112,
+      "Screen1_4": 117
+     },
+     "passes": false
+    },
+    {
+     "target": "PLEKHA1",
+     "reproducibility_cosine": 0.003812483712468713,
+     "wrong_target_median": -0.030791359291884406,
+     "wrong_target_p95": 0.16276825638229486,
+     "target_rna_minus_int": [
+      -0.03269153833389282,
+      0.02767181396484375
+     ],
+     "cells": {
+      "Screen1_3": 118,
+      "Screen1_4": 159
+     },
+     "passes": false
+    },
+    {
+     "target": "RIN3",
+     "reproducibility_cosine": -0.044930717472732584,
+     "wrong_target_median": 0.034245809481513706,
+     "wrong_target_p95": 0.2577289293224967,
+     "target_rna_minus_int": [
+      0.0,
+      0.006584484595805407
+     ],
+     "cells": {
+      "Screen1_3": 108,
+      "Screen1_4": 100
+     },
+     "passes": false
+    },
+    {
+     "target": "HTRA1",
+     "reproducibility_cosine": -0.0683133266876928,
+     "wrong_target_median": -0.06708417907906704,
+     "wrong_target_p95": 0.23875604026935393,
+     "target_rna_minus_int": [
+      -0.0016000047326087952,
+      -0.0017333216965198517
+     ],
+     "cells": {
+      "Screen1_3": 160,
+      "Screen1_4": 127
+     },
+     "passes": false
+    },
+    {
+     "target": "FOXF1",
+     "reproducibility_cosine": -0.10104639343783317,
+     "wrong_target_median": -0.07177096795946611,
+     "wrong_target_p95": 0.1309628628694766,
+     "target_rna_minus_int": [
+      0.0009309463202953339,
+      0.0
+     ],
+     "cells": {
+      "Screen1_3": 126,
+      "Screen1_4": 192
+     },
+     "passes": false
+    },
+    {
+     "target": "GLCCI1",
+     "reproducibility_cosine": -0.14037925286433267,
+     "wrong_target_median": 0.012074380905383996,
+     "wrong_target_p95": 0.20631792560286605,
+     "target_rna_minus_int": [
+      -0.0683133602142334,
+      -0.09662666916847229
+     ],
+     "cells": {
+      "Screen1_3": 211,
+      "Screen1_4": 145
+     },
+     "passes": false
+    }
+   ],
+   "panel": [],
+   "continue": false,
+   "after_selection_heldout_check": {}
+  },
+  {
+   "heldout": "Screen1_3",
+   "training": [
+    "Screen1_1",
+    "Screen1_4"
+   ],
+   "candidates": [
+    {
+     "target": "SPRED2",
+     "reproducibility_cosine": 0.09358414016372077,
+     "wrong_target_median": 0.029724922160767928,
+     "wrong_target_p95": 0.19316682285964049,
+     "target_rna_minus_int": [
+      0.061305493116378784,
+      -0.07600373029708862
+     ],
+     "cells": {
+      "Screen1_1": 104,
+      "Screen1_4": 163
+     },
+     "passes": false
+    },
+    {
+     "target": "PLD3",
+     "reproducibility_cosine": 0.08136058340286394,
+     "wrong_target_median": -0.01500713406824899,
+     "wrong_target_p95": 0.15806110984349497,
+     "target_rna_minus_int": [
+      -0.17370152473449707,
+      -0.2197420597076416
+     ],
+     "cells": {
+      "Screen1_1": 124,
+      "Screen1_4": 112
+     },
+     "passes": false
+    },
+    {
+     "target": "MAMSTR",
+     "reproducibility_cosine": 0.04561124436116738,
+     "wrong_target_median": -0.004868908298182749,
+     "wrong_target_p95": 0.19854850629539697,
+     "target_rna_minus_int": [
+      0.011424411088228226,
+      -0.0024190209805965424
+     ],
+     "cells": {
+      "Screen1_1": 110,
+      "Screen1_4": 117
+     },
+     "passes": false
+    },
+    {
+     "target": "FOXF1",
+     "reproducibility_cosine": 0.024542980360075947,
+     "wrong_target_median": -0.025754350329542014,
+     "wrong_target_p95": 0.2688383738466663,
+     "target_rna_minus_int": [
+      0.0,
+      0.0
+     ],
+     "cells": {
+      "Screen1_1": 160,
+      "Screen1_4": 192
+     },
+     "passes": false
+    },
+    {
+     "target": "APP",
+     "reproducibility_cosine": -0.00761289388457266,
+     "wrong_target_median": 0.024609970606965723,
+     "wrong_target_p95": 0.3092751076350002,
+     "target_rna_minus_int": [
+      -0.012856483459472656,
+      -0.614600658416748
+     ],
+     "cells": {
+      "Screen1_1": 122,
+      "Screen1_4": 122
+     },
+     "passes": false
+    },
+    {
+     "target": "GLCCI1",
+     "reproducibility_cosine": -0.019831890655727352,
+     "wrong_target_median": -0.050675351128565804,
+     "wrong_target_p95": 0.13098417821122063,
+     "target_rna_minus_int": [
+      -0.04848170280456543,
+      -0.09662666916847229
+     ],
+     "cells": {
+      "Screen1_1": 166,
+      "Screen1_4": 145
+     },
+     "passes": false
+    },
+    {
+     "target": "SLC2A4RG",
+     "reproducibility_cosine": -0.07650579430879981,
+     "wrong_target_median": -0.04871380482883994,
+     "wrong_target_p95": 0.14247653556346762,
+     "target_rna_minus_int": [
+      -0.01372777670621872,
+      0.0047456976026296616
+     ],
+     "cells": {
+      "Screen1_1": 136,
+      "Screen1_4": 172
+     },
+     "passes": false
+    },
+    {
+     "target": "RIN3",
+     "reproducibility_cosine": -0.10932372674063963,
+     "wrong_target_median": -0.08168324882906766,
+     "wrong_target_p95": 0.05112352603342204,
+     "target_rna_minus_int": [
+      -0.00796438567340374,
+      0.006584484595805407
+     ],
+     "cells": {
+      "Screen1_1": 139,
+      "Screen1_4": 100
+     },
+     "passes": false
+    },
+    {
+     "target": "HTRA1",
+     "reproducibility_cosine": -0.10944590420078348,
+     "wrong_target_median": -0.001214913375071451,
+     "wrong_target_p95": 0.19934763497495947,
+     "target_rna_minus_int": [
+      -0.02075483649969101,
+      -0.0017333216965198517
+     ],
+     "cells": {
+      "Screen1_1": 112,
+      "Screen1_4": 127
+     },
+     "passes": false
+    },
+    {
+     "target": "PLEKHA1",
+     "reproducibility_cosine": -0.2396762049438984,
+     "wrong_target_median": -0.06384517141254782,
+     "wrong_target_p95": 0.21140750333072172,
+     "target_rna_minus_int": [
+      -0.08196493983268738,
+      0.02767181396484375
+     ],
+     "cells": {
+      "Screen1_1": 218,
+      "Screen1_4": 159
+     },
+     "passes": false
+    }
+   ],
+   "panel": [],
+   "continue": false,
+   "after_selection_heldout_check": {}
+  },
+  {
+   "heldout": "Screen1_4",
+   "training": [
+    "Screen1_1",
+    "Screen1_3"
+   ],
+   "candidates": [
+    {
+     "target": "SLC2A4RG",
+     "reproducibility_cosine": 0.12182491288861395,
+     "wrong_target_median": 0.045897063229956944,
+     "wrong_target_p95": 0.14463386401874406,
+     "target_rna_minus_int": [
+      -0.01372777670621872,
+      -0.012934301048517227
+     ],
+     "cells": {
+      "Screen1_1": 136,
+      "Screen1_3": 194
+     },
+     "passes": false
+    },
+    {
+     "target": "PLEKHA1",
+     "reproducibility_cosine": 0.01215497431842926,
+     "wrong_target_median": 0.01897473764432843,
+     "wrong_target_p95": 0.17592690151937102,
+     "target_rna_minus_int": [
+      -0.08196493983268738,
+      -0.03269153833389282
+     ],
+     "cells": {
+      "Screen1_1": 218,
+      "Screen1_3": 118
+     },
+     "passes": false
+    },
+    {
+     "target": "RIN3",
+     "reproducibility_cosine": -0.050154885983804486,
+     "wrong_target_median": -0.05256848694350835,
+     "wrong_target_p95": 0.08694967744380341,
+     "target_rna_minus_int": [
+      -0.00796438567340374,
+      0.0
+     ],
+     "cells": {
+      "Screen1_1": 139,
+      "Screen1_3": 108
+     },
+     "passes": false
+    },
+    {
+     "target": "FOXF1",
+     "reproducibility_cosine": -0.06812500691116107,
+     "wrong_target_median": -0.021248131101857817,
+     "wrong_target_p95": 0.09703931059823111,
+     "target_rna_minus_int": [
+      0.0,
+      0.0009309463202953339
+     ],
+     "cells": {
+      "Screen1_1": 160,
+      "Screen1_3": 126
+     },
+     "passes": false
+    },
+    {
+     "target": "HTRA1",
+     "reproducibility_cosine": -0.11545098971047059,
+     "wrong_target_median": -0.013130571626758689,
+     "wrong_target_p95": 0.07672842566176256,
+     "target_rna_minus_int": [
+      -0.02075483649969101,
+      -0.0016000047326087952
+     ],
+     "cells": {
+      "Screen1_1": 112,
+      "Screen1_3": 160
+     },
+     "passes": false
+    },
+    {
+     "target": "MAMSTR",
+     "reproducibility_cosine": -0.14579628961768895,
+     "wrong_target_median": -0.012094228515697887,
+     "wrong_target_p95": 0.15250232610751976,
+     "target_rna_minus_int": [
+      0.011424411088228226,
+      -8.985400199890137e-05
+     ],
+     "cells": {
+      "Screen1_1": 110,
+      "Screen1_3": 112
+     },
+     "passes": false
+    },
+    {
+     "target": "GLCCI1",
+     "reproducibility_cosine": -0.16090868188535176,
+     "wrong_target_median": -0.09834047192794204,
+     "wrong_target_p95": 0.16332988258902603,
+     "target_rna_minus_int": [
+      -0.04848170280456543,
+      -0.0683133602142334
+     ],
+     "cells": {
+      "Screen1_1": 166,
+      "Screen1_3": 211
+     },
+     "passes": false
+    }
+   ],
+   "panel": [],
+   "continue": false,
+   "after_selection_heldout_check": {}
+  }
+ ],
+ "stop": true
+}
