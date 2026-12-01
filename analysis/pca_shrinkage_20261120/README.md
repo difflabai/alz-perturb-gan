@@ -59,6 +59,38 @@ scores .617: paired G0 minus E_train -.031 [-.062, +.006], indistinguishable
 (exploratory). Stage-conditional (Mondrian) calibration cannot be done for 3
 of the 4 stages in this fold, because their intervals are unbounded.
 
+## Matched-donor check across nine development folds
+
+All nine folds contain the same 17,032 cells from 37 donors. Each of the three
+split repeats allows a within-donor comparison of cell spread in one held-out
+and two training roles. Gene selection, PC directions and scaling follow each
+fold's training data. The comparison uses the same 64-cell subsamples of each
+donor in every role and adjusts for donor and fold effects.
+
+| PC ranks | Held-out minus training log SD, repeat 1 | Repeat 2 | Repeat 3 | Default EMPF / real log SD, range over 18 fits |
+| --- | ---: | ---: | ---: | ---: |
+| 1–10 | −0.019 | −0.043 | −0.036 | −0.433 to −0.262 |
+| 11–30 | −0.179 | −0.196 | −0.186 | −0.140 to −0.015 |
+| 31–50 | −0.263 | −0.276 | −0.261 | −0.015 to +0.121 |
+
+For the same donors, excluding their cells from a fitted feature space reduced
+their measured SD by roughly 2–4% on PCs 1–10 and 23–24% on PCs 31–50. In all
+18 fits, the default generator's SD on PCs 1–10 was 23–35% below the observed
+held-out SD in the very same basis. Percentages are geometric means across PC
+ranks and donors. The small early-PC role effect makes projection shrinkage
+alone a poor explanation for this larger early-PC deficit.
+
+The contrast measures the whole train-fitted feature space. It cannot isolate
+individual gene-selection, PCA or scaling contributions. Each repeat reuses
+the same development donors, and the original pilot is one of the 18 fits.
+See the [analysis specification](MATCHED_DONOR.md) and
+[per-fit results with input hashes](matched_donor.json).
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B analysis/pca_shrinkage_20261120/matched_donor.py \
+  --workspace /ml2/alz --out /tmp/matched_donor.json
+```
+
 ## Views and numbers (12 held-out donors; donor-bootstrap 95% CIs)
 
 Log SD ratio = mean over donors and coordinates of log(median generated bag SD /
@@ -76,9 +108,9 @@ are miss rates: the real value lies below or above the generated 10/90 range.
 | E_heldpool, oracle (uses held-out cells) | 76.5% [70.9, 81.4] | 10.7 / 12.8 | .474 | -.008 [-.030, .016] | +.050 | -.003 | -.041 |
 
 Per-block SD coverage for G0 is 24.6% / 58.5% / 75.0% on PCs 1-10 / 11-30 /
-31-50; for G1 it is 44.8% / 71.7% / 61.4%. Pool size has no effect: E_train
-minus E_train11 is +.002 [-.007, .012] in log ratio. Even the oracle reaches
-only 76.5%, so the attainable stage-blind coverage in this basis is below 80%.
+31-50; for G1 it is 44.8% / 71.7% / 61.4%. The pool-size control gives a
+small log-ratio difference of +.002 [-.007, .012]. Oracle coverage is
+76.5% [70.9, 81.4], an interval that includes the nominal 80%.
 Paired G0 minus oracle: SD coverage -18.2 points [-22.4, -13.7], log ratio
 -.114 [-.123, -.104].
 
@@ -105,10 +137,9 @@ gave .95 / .86 / .82.
 Multiplying generated SD coordinates by the factor fixes the in-sample
 reference: E_train goes from 69.8% to 82.9%. On PCs 31-50 the factor
 over-corrects E_train (-.12 log afterwards), so the late-PC factors are
-larger than the oracle contrast implies. The correction makes G0 much worse
-(20.9%). G0 therefore does not carry TRAIN's in-sample inflation, the
-correction does not apply to it, and for G0 this view is an upper bound on
-under-dispersion, not an estimate. Rescaling real and generated coordinates
+larger than the oracle contrast implies. Applying these factors lowers G0
+coverage to 20.9%. The TRAIN correction lacks empirical support for G0 in
+this fold. Rescaling real and generated coordinates
 by the same per-coordinate constant cannot change coverage (tested).
 
 The first run reported that late PCs are unstable across refits of the
