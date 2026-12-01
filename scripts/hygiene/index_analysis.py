@@ -30,7 +30,7 @@ CURRENT = (
     ('default_empf_20261117', 'Owner selection of native EMPF as the CLI default; runtime setup'),
     ('empf_comparison_20261117', 'Fixed fold 0/seed 0 comparison of EMPF against the 0.9.7 default'),
     ('coverage_empf_20261117', 'Coverage pilot: quarter-contraction readout and SD-only calibration'),
-    ('coverage_empf_confirm_20261120', 'In progress: 17-fit fold/seed confirmation of the default and readout'),
+    ('coverage_empf_confirm_20261120', 'Completed 17-fit fold/seed confirmation of the default and readout'),
     ('particlegan_review_20261117', 'CPU probe of EMPF conditional residual at wide input widths'),
     ('particlegan_upgrade_20261117', 'Isolated ParticleGAN 0.10.0 release test'),
 )
