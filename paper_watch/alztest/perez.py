@@ -168,7 +168,7 @@ def run_once(seed=0, steps=300, *, cis=None):
 
     base = xtr[ctr == 0]
     real0 = xte[cte == 0]
-    arms = {name: [] for name in ("model", "shuffled", "meanshift", "controlonly")}
+    arms = {name: [] for name in ("model", "shuffled", "meanshift", "controlonly", "empirical")}
     for dosage in (1, 2):
         real = xte[cte == dosage]
         if min(len(real), len(real0)) < 40:
@@ -178,6 +178,10 @@ def run_once(seed=0, steps=300, *, cis=None):
             ref = gan.sample(0, len(real0), seed=seed)
             arms[name].append((energy_distance_v(pred, real, seed=seed),
                                shift_cosine(pred, ref, real, real0)))
+        target = xtr[ctr == dosage]
+        matched = target[np.random.default_rng(seed + dosage).integers(len(target), size=len(real))]
+        arms["empirical"].append((energy_distance_v(matched, real, seed=seed),
+                                  shift_cosine(target, base, real, real0)))
         # Compare both references on identical sampled control cells.
         take = np.random.default_rng(seed + dosage).integers(len(base), size=len(real))
         shifted = mean_shift_prediction(base, xtr[ctr == dosage])
@@ -187,6 +191,8 @@ def run_once(seed=0, steps=300, *, cis=None):
     out = {"seed": seed, "steps": steps, "train_cells": len(xtr), "test_cells": len(xte)}
     for name, metrics in arms.items():
         out[f"ed_{name}"], out[f"cos_{name}"] = np.mean(metrics, axis=0).tolist()
+    out["by_dosage"] = {g: {name: {"ed_v": scores[g - 1][0], "shift_cosine": scores[g - 1][1]}
+                              for name, scores in arms.items()} for g in (1, 2)}
     return out
 
 

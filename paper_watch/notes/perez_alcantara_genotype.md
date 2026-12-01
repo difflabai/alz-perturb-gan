@@ -209,3 +209,7 @@ cosine. Add `--require-proven` to exit nonzero when the gate fails.
 `--space genome` runs the 30-PC comparison with the same corrected donor
 shuffle. These are pooled, capped-cell scores from overlapping donor
 splits and have no independent-cohort uncertainty interval.
+
+The follow-up also scores sampling real training cells of the matching
+dosage as an empirical reference. Each seed reports both dosage groups
+separately. The historical gate retains its three original comparators.
