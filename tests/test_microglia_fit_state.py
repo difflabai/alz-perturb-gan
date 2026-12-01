@@ -197,7 +197,7 @@ class Policy:
         self._phase = 'ready'
 
 
-def make_trainer(root=ROOT, sleep_at_first_step=0.0):
+def make_trainer(root=ROOT, wait_on_first_step=False):
     """(T, G): the derived trainer's run() and helpers in a module with stub collaborators."""
     source = derived_trainer_source(root)
     tree = ast.parse(source)
@@ -223,8 +223,10 @@ def make_trainer(root=ROOT, sleep_at_first_step=0.0):
 
     def advance(ctx, b, g, r, u, **kw):
         b[-1].completed_steps += 1
-        if sleep_at_first_step and b[-1].completed_steps == 1:
-            time.sleep(sleep_at_first_step)
+        if wait_on_first_step and b[-1].completed_steps == 1:
+            (Path(os.environ['FIT_WORK'])/'holding_fit_lock').touch()
+            if sys.stdin.readline().strip() != 'release':
+                raise RuntimeError('fit race ended before release')
         return {'step': b[-1].completed_steps}
 
     def snapshot(ctx, b, g, r, u, seed, streams, status, *, endpoint, stream_root, wall_seconds):
@@ -256,10 +258,10 @@ def make_trainer(root=ROOT, sleep_at_first_step=0.0):
     return T, G
 
 
-def install(setattr_, work, T=None, G=None, sleep_at_first_step=0.0):
+def install(setattr_, work, T=None, G=None, wait_on_first_step=False):
     """Stub the runtime's environment: manifest, sources, cache anchors and host activation."""
     if T is None:
-        T, G = make_trainer(sleep_at_first_step=sleep_at_first_step)
+        T, G = make_trainer(wait_on_first_step=wait_on_first_step)
     setattr_(R, 'SOURCE_MANIFEST', work/'manifest.json')
     setattr_(R, 'check_sources', lambda: {'sources': {}})
     setattr_(R, 'check_cache', lambda cache, fold, held=False: {'anchor': fold})
@@ -339,7 +341,7 @@ def child_main():
     if os.environ.get('FIT_FAIL_EVENT'):
         _install_event_failure(os.environ['FIT_FAIL_EVENT'])
     install(lambda obj, name, value: setattr(obj, name, value), work,
-            sleep_at_first_step=float(os.environ.get('FIT_SLEEP', '0')))
+            wait_on_first_step=os.environ.get('FIT_WAIT') == '1')
     extra = json.loads(os.environ.get('FIT_ARGS', '[]'))
     try:
         rc = R.main(['train', '--cache', str(work/'cache'), '--out-root', str(work/'fits'), *extra])
@@ -354,8 +356,8 @@ def child_main():
     os._exit(rc)
 
 
-def run_child(work, crash=None, args=(), sleep=0.0, timeout=120, start=False, fail_event=None):
-    env = dict(os.environ, FIT_WORK=str(work), FIT_ARGS=json.dumps(list(args)), FIT_SLEEP=str(sleep),
+def run_child(work, crash=None, args=(), wait_on_first_step=False, timeout=120, start=False, fail_event=None):
+    env = dict(os.environ, FIT_WORK=str(work), FIT_ARGS=json.dumps(list(args)), FIT_WAIT=str(int(wait_on_first_step)),
                PYTHONDONTWRITEBYTECODE='1')
     for key in ('FIT_CRASH', 'FIT_FAIL_EVENT', ds.FAULT_ENV):
         env.pop(key, None)
@@ -365,7 +367,7 @@ def run_child(work, crash=None, args=(), sleep=0.0, timeout=120, start=False, fa
         env['FIT_FAIL_EVENT'] = fail_event
     code = f'import sys; sys.path.insert(0, {str(TESTS)!r}); import test_microglia_fit_state as H; H.child_main()'
     proc = subprocess.Popen([sys.executable, '-B', '-c', code], env=env, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True)
+                            stderr=subprocess.PIPE, stdin=subprocess.PIPE if wait_on_first_step else None, text=True)
     if start:
         return proc
     out, err = proc.communicate(timeout=timeout)
@@ -517,16 +519,27 @@ def test_epoch_change_mid_fit_strands_until_explicit_adoption(tmp_path):
 
 def _race(index, base):
     work = prepare_work(base/f'r{index}')
-    rng = random.Random(index)
-    procs = []
-    for k in range(2):
-        time.sleep(rng.uniform(0, .15))
-        procs.append(run_child(work, sleep=2.0, start=True))
-    results = []
-    for proc in procs:
-        out, err = proc.communicate(timeout=180)
-        results.append((proc.returncode, out, err, proc.pid))
-    return work, results
+    holder = run_child(work, wait_on_first_step=True, start=True)
+    try:
+        deadline = time.monotonic() + 120
+        while not (work/'holding_fit_lock').exists():
+            if holder.poll() is not None or time.monotonic() > deadline:
+                raise RuntimeError('first trainer did not reach its locked training step')
+            time.sleep(.02)
+        contender = run_child(work, start=True)
+        try:
+            out, err = contender.communicate(timeout=120)
+            contender_result = (contender.returncode, out, err, contender.pid)
+        finally:
+            if contender.poll() is None:
+                contender.kill()
+                contender.wait()
+        out, err = holder.communicate(input='release\n', timeout=120)
+        return work, [(holder.returncode, out, err, holder.pid), contender_result]
+    finally:
+        if holder.poll() is None:
+            holder.kill()
+            holder.wait()
 
 
 def test_two_trainers_on_one_fit_one_runs_one_exits_75(tmp_path):
