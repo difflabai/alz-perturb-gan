@@ -1,6 +1,8 @@
 # ALZ: a generative model of human microglia
 
-[**Read the evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
+[**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
+
+[**NeuroKO benchmark and model downloads →**](https://difflabai.github.io/alz-perturb-gan/neuroko-40k/) — ParticleGAN v12 compared with v11 and EMPF over 40,000 updates on human neuronal gene-knockout data.
 
 The published report examines five frozen ParticleGAN 0.9.7 models of human microglial gene-expression distributions at four Alzheimer’s neuropathology stages. The current experimental CLI default uses native EMPF on ParticleGAN 0.10.0. This repository contains the research code, experiment history, aggregate results, and a shareable report examining what the trained models actually support. [STATUS.md](STATUS.md) gives the current state, work in progress and a reading order.
 
@@ -14,9 +16,11 @@ The [application config](configs/microglia_default.json) and [CLI](scripts/micro
 
 Both EMPF comparison fits completed 20,000 updates. Each final checkpoint records exactly **20,000 regularizer calls in 20,000 updates (`lazy_k=1`)**. The selected native preset uses generator/critic/prior learning rates **0.012/0.018/0.03**, prior regularization 0.01 and EBI beta 6. The shared-parameter variant tested separately is not selected.
 
-In the one-fold/seed pilot, native EMPF improves profile RMSE **1.57%**, SD interval score **2.36%**, and combined interval score **0.67%** against the previous default. Gene mean, detection and log-variance errors worsen, and coverage also regresses. Empirical resampling still wins both interval scores. This application choice does **not** change those results, pass the prospective promotion rule, or establish population qualification. See the [comparison](analysis/empf_comparison_20261117/completion/comparison.json), [independent audit](analysis/empf_comparison_20261117/completion/independent_final_review.json), and [owner-selection record](analysis/default_empf_20261117/selection.json).
+The original fold 0/seed 0 pilot favored native EMPF over the previous 0.9.7 default on profile RMSE (1.57% lower), SD interval score (2.36% lower) and combined interval score (0.67% lower). Across the other 17 fold/seed pairs, EMPF had slightly higher means on all three metrics. The pilot also showed higher gene mean, detection and log-variance errors. The owner selected this experimental default using the pilot. [Pilot comparison](analysis/empf_comparison_20261117/completion/comparison.json) · [Selection record](analysis/default_empf_20261117/selection.json) · [17-fit confirmation](analysis/coverage_empf_confirm_20261120/README.md)
 
 The readout remains **`cellshape@0.5:biascal:stagehalf`**: six late states (15,000 through 19,000 plus final), half-shrunk stage conditioning, fixed within-donor mean contraction and training-only joint bias/dispersion calibration. Each generated donor contains 256 dependent cells; generation uses 32 donors per target. No sealed or external donor counts were used.
+
+The [gene query guide](analysis/query_tool_20261120/README.md) shows how to compare two pathology stages for a panel gene and inspect a recorded query. The [CLEC5A follow-up](analysis/query_tool_20261120/CONFIRMATION_FOLLOWUP.md) compares the stage profile across 18 experimental EMPF fits.
 
 Inspect or use the default:
 
@@ -35,13 +39,13 @@ The [runtime instructions](analysis/default_empf_20261117/README.md) describe se
 
 The lipid–lysosome feature audit found one of seven lipid markers and zero of nine lysosome markers in the default EMPF panel. The [paper-watch readout and panel check](paper_watch/notes/seaad_ll_microglia_readout.md#applicability-to-the-default-microglia-model) document the centroid baseline and the gene coverage needed for a cross-module analysis.
 
-The public PsychAD diagnostic uses a broader gene panel to show how training duration changes the generated relationship between lipid and lysosome expression. [Diagnostic and results](paper_watch/notes/psychad_program_readout.md)
+The public PsychAD diagnostic uses a broader gene panel to check the generated relationship between lipid and lysosome expression. With the rate and checkpoint chosen on training donors, EMPF had a larger correlation error than mean-shift and empirical sampling on held-out donors in this exploratory three-split readout; the intervals cover held-out donor resampling only. [Diagnostic and results](paper_watch/notes/psychad_program_readout.md)
 
 The [previous 0.9.7 default config](analysis/improve_20261109/default_config.json), its [selection evidence](analysis/improve_20261109/default_config_distribution_evidence_20261113.json), and all original benchmark receipts remain historical records. Their source hashes are preserved; the previous public entrypoint is [archived byte for byte](analysis/default_empf_20261117/previous/microglia.py). The published report and the biological findings below still describe the original frozen 0.9.7 models; they were not recomputed using EMPF.
 
-A subsequent [coverage improvement pilot](analysis/coverage_empf_20261117/README.md) halves the inherited count-readout contraction. On the same native EMPF fold/seed, variability coverage rises **58.3% → 62.2%**, combined coverage **69.2% → 71.5%**, and their proper interval scores improve **17.2% and 7.4%**. Separate SD-only calibration with disjoint six-donor calibration/test halves gives **86.7% / 83.7%** coverage with wider ranges and better proper scores. This is an experimental count-readout and interval-calibration result; additional native folds/seeds are needed before changing the public default. A [pre-declared 17-fit fold/seed confirmation](analysis/coverage_empf_confirm_20261120/PROTOCOL.md) of the default and this readout started on 2026-11-20; [STATUS.md](STATUS.md) records whether it has finished.
+Across 17 confirmation fits, reducing count-readout contraction from 0.5 to 0.25 lowered mean held-out SD interval score from **0.720 to 0.640** and combined interval score from **0.937 to 0.898**. Both improved in each of three repeats. SD coverage rose from 60.2% to 63.5%, while cell energy rose from 0.721 to 0.730. With the default contraction, calibrating the SD intervals on separate development donors lowered SD and combined scores to **0.605 and 0.879** and raised coverage to 87.5% and 84.1%. The experiment used 37 previously studied development donors. [Pilot](analysis/coverage_empf_20261117/README.md) · [Confirmation and comparisons](analysis/coverage_empf_confirm_20261120/README.md)
 
-A separate [CPU probe of ParticleGAN 0.10.0](analysis/particlegan_review_20261117/README.md) found that, in a controlled two-group example, EMPF's transport residual reports a perfect match after two conditions swap their spreads when inputs are wider than 64 features (tested at 65 and 2,150); the default trains with 2,150. Whether this affects trained samples, including the undercoverage above, is untested.
+A separate [CPU probe of ParticleGAN 0.10.0](analysis/particlegan_review_20261117/README.md) found that, in a controlled two-group example, EMPF's transport residual reports a perfect match after two conditions swap their spreads when inputs are wider than 64 features (tested at 65 and 2,150); the default trains with 2,150. The probe measures the training objective directly. A separate [training study](https://github.com/difflabai/alz-perturb-gan/pull/28) tested a condition-aware alternative.
 
 ## Frozen report findings (ParticleGAN 0.9.7)
 
