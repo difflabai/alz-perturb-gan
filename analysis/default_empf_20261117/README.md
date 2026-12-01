@@ -61,9 +61,13 @@ These are gitignored and are not fetched by any script:
 | `runs/improve_20261109/caches/hvg2000/fold{f}/` | `train` and `generate` | `analysis/empirical_challenge_20261114/cache_and_fit_anchors.json` |
 | `runs/empf_comparison_20261117/fits/native/pbulk/hvg2000/fold0/seed0/` | `generate` from the selected model | [`selected_model.json`](selected_model.json) and the fit receipts |
 
-The source manifest checks both releases before training or generation. After installing 0.10.0 above, install the historical 0.9.7 wheel into its own empty target and check both installations against the manifest. The wheel digest comes from the [0.9.7 release inventory](../faithful097/native_release.json).
+The source manifest checks both releases before training or generation. For a fresh checkout using published wheels, the following commands install both versions into separate empty targets. The 0.10.0 wheel contains all 87 package files from the pinned Git build above, with identical bytes. The historical wheel digest comes from the [0.9.7 release inventory](../faithful097/native_release.json). If you already installed 0.10.0 above, start at the 0.9.7 command.
 
 ```bash
+$PY -m pip install --no-deps --no-compile --only-binary=:all: --require-hashes \
+  --target artifacts/native-releases/particlegan-0.10.0/site-packages -r /dev/stdin <<'REQUIREMENTS'
+particlegan==0.10.0 --hash=sha256:135f8507956d5ef70eabf212cf117e2cf94ffb6338d3520adcb813b5b1be2bed
+REQUIREMENTS
 $PY -m pip install --no-deps --no-compile --only-binary=:all: --require-hashes \
   --target artifacts/native-releases/particlegan-0.9.7/site-packages -r /dev/stdin <<'REQUIREMENTS'
 particlegan==0.9.7 --hash=sha256:8e6e748c84984e9fe979261c262e0a1300fe1225d1f3bc63c6d6a2e2f94c8189
