@@ -12,6 +12,7 @@ way the production ALZ adapter wraps the trainer.
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -97,6 +98,18 @@ class TrainingSettings:
             raise ValueError("prior sigma must be finite and nonnegative")
         if not np.isfinite(self.generator_output_init_gain) or self.generator_output_init_gain <= 0:
             raise ValueError("generator output initialization gain must be finite and positive")
+
+
+@contextmanager
+def seeded_cpu_rng(seed: int):
+    """Pair ambient CPU draws (including recipe.make_prior) and restore caller RNG on exit.
+
+    Wrap both construction and fitting of each CPU arm separately with the same seed.
+    The trainer seed still controls its own generators.
+    """
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(seed)
+        yield
 
 
 class ConditionalPGAN:
