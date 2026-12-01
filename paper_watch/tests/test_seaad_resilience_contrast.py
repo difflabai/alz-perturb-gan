@@ -49,11 +49,13 @@ from scipy.stats import rankdata
 from alztest.data import DataUnavailable, adnc_group, load_seaad_obs, seaad_annotations
 from alztest.harness import (
     donor_bootstrap_ci,
-    energy_distance,
+    energy_distances_to_donors,
     fit_unconditional,
-    pca_fit_transform,
+    pca_fit,
+    pca_apply,
     permutation_pvalue,
-    standardize,
+    standardize_fit,
+    standardize_apply,
 )
 
 REGIONS = ("AnG", "LEC")
@@ -108,8 +110,10 @@ def _load_region(region):
     # cells per donor — cap at 600/donor before any dense work.
     rng = np.random.default_rng(12345)
     cap_keep = []
+    raw_counts = {}
     for d in np.unique(donors):
         idx = np.where(donors == d)[0]
+        raw_counts[d] = int(idx.size)
         if idx.size > 600:
             idx = rng.choice(idx, 600, replace=False)
         cap_keep.append(idx)
@@ -126,11 +130,16 @@ def _load_region(region):
     if len(prog_idx) < 30:
         raise DataUnavailable(f"only {len(prog_idx)} mito program genes")
     n = S.shape[0]
+    ctrl_sorted = group[order] == "CTRL"
+    n_ctrl = int(ctrl_sorted.sum())
+    if n_ctrl < N_COMP:
+        raise ValueError(f"{region} needs at least {N_COMP} CTRL cells; found {n_ctrl}")
     s1 = np.zeros(S.shape[1]); s2 = np.zeros(S.shape[1])
     for lo in range(0, n, 512):
         C = np.asarray(S[lo:lo + 512].todense(), dtype=np.float64)
+        C = C[ctrl_sorted[lo:lo + 512]]
         s1 += C.sum(0); s2 += (C * C).sum(0)
-    var = s2 / n - (s1 / n) ** 2
+    var = s2 / n_ctrl - (s1 / n_ctrl) ** 2
     top = [i for i in np.argsort(var)[::-1][:1500] if i not in prog_idx]
     cols = np.sort(np.array(top + prog_idx))
     X = np.empty((n, len(cols)), dtype=np.float64)
@@ -139,7 +148,7 @@ def _load_region(region):
                                     dtype=np.float64)
     X = X[np.argsort(order)]
     prog_pos = [int(np.where(cols == i)[0][0]) for i in prog_idx]
-    return X, group, cog, donors, prog_pos
+    return X, group, cog, donors, prog_pos, raw_counts
 
 
 def run_once(seed: int = 0, steps: int = 300, *, n_perm: int = N_PERM,
@@ -148,13 +157,13 @@ def run_once(seed: int = 0, steps: int = 300, *, n_perm: int = N_PERM,
     unit_donor, n_cells = [], []
     n_arm = {"demented": 0, "resilient": 0}
     for region in REGIONS:
-        X, group, cog, donors, prog_pos = _load_region(region)
+        X, group, cog, donors, prog_pos, raw_counts = _load_region(region)
         ctrl = group == "CTRL"
         # per-cell mito program score, z-scored on CTRL cells
         mu, sd = X[ctrl][:, prog_pos].mean(0), X[ctrl][:, prog_pos].std(0) + 1e-9
         pscore = ((X[:, prog_pos] - mu) / sd).mean(1)
-        Xp, _ = pca_fit_transform(X, n_comp=N_COMP)
-        Xp = standardize(Xp)
+        Xp = pca_apply(X, pca_fit(X[ctrl], n_comp=N_COMP))
+        Xp = standardize_apply(Xp, standardize_fit(Xp[ctrl]))
         # Iteration 3: ensemble of 3 independent fits. Revision: each
         # fit's energy distance is computed on all of its draws and the
         # per-fit distances are averaged (iteration 3 pooled the draws
@@ -168,6 +177,7 @@ def run_once(seed: int = 0, steps: int = 300, *, n_perm: int = N_PERM,
         gs = np.random.default_rng(seed + 23).multivariate_normal(gmu, gcov, MODEL_DRAWS)
         centroid = Xp[ctrl].mean(0)
         depth_rng = np.random.default_rng(seed + 7)
+        scored_cells = []
         for d in np.unique(donors):
             m = donors == d
             if group[m][0] != "AD" or m.sum() < MIN_CELLS_PER_DONOR:
@@ -178,15 +188,16 @@ def run_once(seed: int = 0, steps: int = 300, *, n_perm: int = N_PERM,
             labels.append(1 if c == "Dementia" else 0)
             n_arm["demented" if c == "Dementia" else "resilient"] += 1
             unit_donor.append(d)
-            n_cells.append(int(m.sum()))
+            n_cells.append(raw_counts[d])
             prog.append(float(pscore[m].mean()))
             # Depth matching: the same number of cells for every donor.
             cells = Xp[depth_rng.choice(np.flatnonzero(m), MIN_CELLS_PER_DONOR,
                                         replace=False)]
-            dev_m.append(float(np.mean([
-                energy_distance(s_k, cells, max_n=None) for s_k in ens_samples])))
-            dev_g.append(energy_distance(gs, cells, max_n=None))
+            scored_cells.append(cells)
             dev_l.append(float(np.linalg.norm(cells.mean(0) - centroid)))
+        model_by_fit = [energy_distances_to_donors(sample, scored_cells) for sample in ens_samples]
+        dev_m.extend(np.mean(model_by_fit, axis=0))
+        dev_g.extend(energy_distances_to_donors(gs, scored_cells))
     labels = np.array(labels)
     unit_donor = np.array(unit_donor)
     scores = {
@@ -258,7 +269,8 @@ def _synthetic_region(region):
     donors = np.array([r[2] for r in rows])
     X = rng.normal(size=(len(rows), 50))
     X[cog == "Dementia", :10] += 0.8
-    return X, group, cog, donors, list(range(30, 50))
+    raw_counts = {d: int((donors == d).sum()) for d in np.unique(donors)}
+    return X, group, cog, donors, list(range(30, 50)), raw_counts
 
 
 def test_resilience_runs_on_synthetic_donors(monkeypatch):

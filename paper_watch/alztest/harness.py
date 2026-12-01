@@ -1,10 +1,9 @@
 """Shared harness for ALZ paper-watch toy tests.
 
-Everything here is deliberately small and CPU-bound: a conditional
-ParticleGAN (EMPF recipe, company-standard configuration, unmodified)
-with caller-side condition concatenation, the two standing control arms
-(mean/linear baseline and shuffled-condition training), and distribution
-metrics (energy distance, shift-direction cosine).
+The small conditional ParticleGAN networks run on CPU by default and support
+CUDA. The harness uses public trainer recipes, caller-side condition
+concatenation, mean-shift and shuffled-condition controls, and distribution
+metrics including energy distance and shift-direction cosine.
 
 The GAN formulation is never touched by this harness or by the tests:
 conditioning lives entirely in the caller-supplied networks, exactly the
@@ -13,6 +12,7 @@ way the production ALZ adapter wraps the trainer.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import asdict, dataclass
 
 import numpy as np
 import torch
@@ -57,10 +57,46 @@ class _CondCritic(nn.Module):
         return self.net(torch.cat([x, c], dim=1))
 
 
-def _onehot(idx: int, n_cond: int) -> torch.Tensor:
-    v = torch.zeros(n_cond)
-    v[idx] = 1.0
-    return v
+@dataclass(frozen=True)
+class TrainingSettings:
+    z_dim: int = Z_DIM
+    num_particles: int = NUM_PARTICLES
+    batch_size: int = BATCH
+    d_lr_mult: float | None = None
+    prior_lr_mult: float | None = None
+    prior_sigma: float = 0.025
+    stratified_prior: bool = False
+    optimizer_smoothing: float | None = None
+    betas: tuple[float, float] | None = None
+    total_steps: int | None = None
+    lr_anneal_start: float | None = None
+    lr_floor: float | None = None
+    network_lr_floor: float | None = None
+    prior_reg: float | None = None
+    prior_reg_target_std: float | None = None
+    reg_coeff: float | None = None
+    reg_kappa: float | None = None
+    rhbi_eps: float | None = None
+    rhbi_iters: int | None = None
+    rhbi_rho: float | None = None
+    rhbi_tau: float | None = None
+    rhbi_relativistic_weight: float | None = None
+    rhbi_nn_quantile: float | None = None
+    rhbi_self_coupling: str | None = None
+    generator_output_init_gain: float = 1.0
+    output_noise_std: float | None = None
+
+    def recipe_overrides(self):
+        harness_fields = {"prior_sigma", "stratified_prior", "generator_output_init_gain"}
+        return {key: value for key, value in asdict(self).items() if value is not None and key not in harness_fields}
+
+    def __post_init__(self):
+        if type(self.stratified_prior) is not bool:
+            raise ValueError("stratified_prior must be a boolean")
+        if not np.isfinite(self.prior_sigma) or self.prior_sigma < 0:
+            raise ValueError("prior sigma must be finite and nonnegative")
+        if not np.isfinite(self.generator_output_init_gain) or self.generator_output_init_gain <= 0:
+            raise ValueError("generator output initialization gain must be finite and positive")
 
 
 class ConditionalPGAN:
@@ -72,55 +108,89 @@ class ConditionalPGAN:
     """
 
     def __init__(
-        self, data_dim: int, n_cond: int, seed: int = 0, *, learning_rate: float = 0.005
+        self, data_dim: int, n_cond: int, seed: int = 0, *,
+        learning_rate: float | None = None, recipe_name: str = "empf",
+        device: str | torch.device = "cpu", use_recipe_defaults: bool = False,
+        settings: TrainingSettings | None = None,
     ):
         self.n_cond = n_cond
-        self.G = _CondGenerator(Z_DIM, n_cond, data_dim)
+        self.device = torch.device(device)
+        if use_recipe_defaults:
+            if learning_rate is not None or settings is not None:
+                raise ValueError("explicit training overrides cannot be used with recipe defaults")
+            recipe = get_recipe(recipe_name)
+        else:
+            settings = settings or TrainingSettings()
+            recipe = get_recipe(recipe_name, lr=0.005 if learning_rate is None else learning_rate,
+                                **settings.recipe_overrides())
+        self.G = _CondGenerator(recipe.z_dim, n_cond, data_dim)
         self.D = _CondCritic(data_dim, n_cond)
         deterministic_orthogonal_(self.G, seed=seed)
         deterministic_orthogonal_(self.D, seed=seed + 1)
-        recipe = get_recipe(
-            "empf", z_dim=Z_DIM, num_particles=NUM_PARTICLES,
-            batch_size=BATCH, lr=learning_rate,
-        )
-        self.prior = recipe.make_prior(sigma=0.025)
-        self.trainer = GANTrainer(recipe, self.G, self.D, prior=self.prior,
-                                  seed=seed, serial_backward=True)
+        if settings is not None and settings.generator_output_init_gain != 1.0:
+            with torch.no_grad():
+                self.G.net[-1].weight.mul_(settings.generator_output_init_gain)
+        self.G.to(self.device)
+        self.D.to(self.device)
+        prior = None
+        if settings is not None:
+            if settings.stratified_prior:
+                from particlegan.priors import StratifiedSamplingManipulator
+
+                sampler = StratifiedSamplingManipulator(recipe.num_particles, jitter_std=0.)
+                prior = recipe.make_prior(sigma=settings.prior_sigma, manipulators=[sampler])
+            else:
+                prior = recipe.make_prior(sigma=settings.prior_sigma)
+            prior.to(self.device)
+        self.trainer = GANTrainer(recipe, self.G, self.D, prior=prior, seed=seed, serial_backward=True)
+        self.prior = self.trainer.prior
         self._rng = np.random.default_rng(seed)
 
     def _set_cond(self, idx: int) -> None:
-        v = _onehot(idx, self.n_cond)
-        self.G.cond.copy_(v)
-        self.D.cond.copy_(v)
+        self.G.cond.zero_()
+        self.G.cond[idx] = 1.0
+        self.D.cond.copy_(self.G.cond)
 
     def fit(
         self, X: np.ndarray, cond: np.ndarray, steps: int = 300, *,
-        min_condition_rows: int = 32, after_step: Callable[[int], None] | None = None
+        min_condition_rows: int = 32, after_step: Callable[[int], None] | None = None,
+        replay_batches: int = 0,
+        on_batch: Callable[[int, np.ndarray], None] | None = None,
     ) -> None:
         if min_condition_rows < 1:
             raise ValueError("min_condition_rows must be positive")
+        if replay_batches and replay_batches != self.trainer.completed_steps:
+            raise ValueError("batch replay must match the restored trainer's update count")
         by_cond = [np.flatnonzero(cond == k) for k in range(self.n_cond)]
         order = [k for k, indices in enumerate(by_cond) if len(indices) >= min_condition_rows]
         if not order:
             raise ValueError(f"training needs at least {min_condition_rows} rows in one condition")
-        for s in range(steps):
+        data = torch.tensor(X, dtype=torch.float32, device=self.device)
+        batch_size = self.trainer.recipe.batch_size
+        # A restored trainer has its own RNG state. Replay the inexpensive NumPy
+        # draws from the original seed to recover the data cursor and label order.
+        for s in range(replay_batches + steps):
             if s % len(order) == 0:
                 self._rng.shuffle(order)
             k = order[s % len(order)]
             ix = by_cond[k]
-            pick = self._rng.choice(ix, size=BATCH, replace=len(ix) < BATCH)
+            pick = self._rng.choice(ix, size=batch_size, replace=len(ix) < batch_size)
+            if s < replay_batches:
+                continue
+            if on_batch is not None:
+                on_batch(k, pick)
             self._set_cond(k)
-            batch = torch.tensor(X[pick], dtype=torch.float32)
-            self.trainer.step(batch)
+            rows = torch.as_tensor(pick, device=self.device)
+            self.trainer.step(data.index_select(0, rows))
             if after_step is not None:
                 after_step(self.trainer.completed_steps)
 
     @torch.no_grad()
     def sample(self, cond_idx: int, n: int, seed: int = 999) -> np.ndarray:
         self._set_cond(cond_idx)
-        gen = torch.Generator().manual_seed(seed)
+        gen = torch.Generator(device=self.device).manual_seed(seed)
         out = self.trainer.sample(n, generator=gen, output_noise=False)
-        return out.numpy().astype(np.float64)
+        return out.cpu().numpy().astype(np.float64)
 
 
 def fit_unconditional(X: np.ndarray, steps: int = 300, seed: int = 0) -> ConditionalPGAN:
@@ -133,40 +203,61 @@ def fit_unconditional(X: np.ndarray, steps: int = 300, seed: int = 0) -> Conditi
 # ---------------------------------------------------------------- metrics
 
 def energy_distance(a: np.ndarray, b: np.ndarray, max_n: int | None = 512,
-                    seed: int = 0, *, unbiased: bool = True) -> float:
+                    seed: int = 0) -> float:
     """Energy distance between two samples (subsampled for speed).
 
-    ``unbiased=True`` (the default) uses the U-statistic: the within-sample
-    mean distances exclude the zero diagonal, ``sum / (n (n - 1))``. Its
-    expectation is 0 when both samples come from one distribution, whatever
-    the two sample sizes are. ``unbiased=False`` reproduces the earlier
-    V-statistic, whose within-sample means include the diagonal. That
-    estimator carries an extra ``E|X - X'| / n`` term per sample, so a
-    donor with fewer cells reads as farther away. Recorded results that
-    used the V-statistic pin ``unbiased=False``.
-
-    ``max_n=None`` disables subsampling. Subsampling uses one generator
-    seeded by ``seed``, so repeated calls draw the same rows.
+    This is the V-statistic: the within-sample means include the zero
+    self-distances, which adds about mean(|a-a'|)/len(a) + mean(|b-b'|)/len(b).
+    With 256 draws the generated term grows with the generator's spread, so
+    arms that differ in spread_ratio carry slightly different offsets. See
+    energy_distance_unbiased for the U-statistic on the same subsample.
     """
     rng = np.random.default_rng(seed)
-    if max_n is not None:
-        if len(a) > max_n:
-            a = a[rng.choice(len(a), max_n, replace=False)]
-        if len(b) > max_n:
-            b = b[rng.choice(len(b), max_n, replace=False)]
-    if unbiased and (len(a) < 2 or len(b) < 2):
-        raise ValueError("the unbiased energy distance needs at least 2 rows per sample")
+    if max_n is not None and len(a) > max_n:
+        a = a[rng.choice(len(a), max_n, replace=False)]
+    if max_n is not None and len(b) > max_n:
+        b = b[rng.choice(len(b), max_n, replace=False)]
     a = torch.tensor(a, dtype=torch.float64)
     b = torch.tensor(b, dtype=torch.float64)
     dab = torch.cdist(a, b).mean()
-    if unbiased:
-        n, m = len(a), len(b)
-        daa = torch.cdist(a, a).sum() / (n * (n - 1))
-        dbb = torch.cdist(b, b).sum() / (m * (m - 1))
-    else:
-        daa = torch.cdist(a, a).mean()
-        dbb = torch.cdist(b, b).mean()
+    daa = torch.cdist(a, a).mean()
+    dbb = torch.cdist(b, b).mean()
     return float(2 * dab - daa - dbb)
+
+
+def energy_distance_unbiased(a: np.ndarray, b: np.ndarray, max_n: int | None = 512,
+                             seed: int = 0) -> float:
+    """U-statistic energy distance on the same subsample as energy_distance.
+
+    Within-sample means exclude self-pairs, so the estimate is unbiased for
+    the population energy distance and does not depend on the draw count.
+    It can be slightly negative when the two distributions match.
+    """
+    rng = np.random.default_rng(seed)
+    if max_n is not None and len(a) > max_n:
+        a = a[rng.choice(len(a), max_n, replace=False)]
+    if max_n is not None and len(b) > max_n:
+        b = b[rng.choice(len(b), max_n, replace=False)]
+    return energy_distances_to_donors(a, [b])[0]
+
+
+def energy_distances_to_donors(reference, donors) -> list[float]:
+    """Compute U-statistics for full donor samples against one fixed reference.
+
+    Each distinct within-reference pair is evaluated once for the entire
+    cohort. pdist excludes self-pairs and cdist includes all cross-pairs.
+    """
+    from scipy.spatial.distance import cdist, pdist
+
+    if len(reference) < 2:
+        raise ValueError("the unbiased energy distance needs at least two rows per sample")
+    within_ref = pdist(reference).mean()
+    scores = []
+    for donor in donors:
+        if len(donor) < 2:
+            raise ValueError("the unbiased energy distance needs at least two rows per sample")
+        scores.append(float(2 * cdist(reference, donor).mean() - within_ref - pdist(donor).mean()))
+    return scores
 
 
 def shift_cosine(gen_cond: np.ndarray, gen_ctrl: np.ndarray,
@@ -258,6 +349,12 @@ def grouped_permutations(labels, groups=None, *, within=None, n_perm: int = 2000
     (group, within) pair must identify one unit.
     """
     labels = np.asarray(labels)
+    if labels.ndim != 1 or not len(labels) or n_perm < 1:
+        raise ValueError("supply a nonempty label vector and a positive permutation count")
+    if groups is not None and np.shape(groups) != labels.shape:
+        raise ValueError("groups and labels must identify the same units")
+    if within is not None and (groups is None or np.shape(within) != labels.shape):
+        raise ValueError("within must identify a key for every grouped unit")
     rng = np.random.default_rng(seed)
     if groups is None:
         for _ in range(n_perm):
@@ -311,11 +408,12 @@ def permutation_pvalue(stat_fn: Callable[[np.ndarray], float], labels, groups=No
     """
     if alternative not in ("greater", "less", "two-sided"):
         raise ValueError(f"unknown alternative {alternative!r}")
-    observed = float(stat_fn(np.asarray(labels)))
-    if not np.isfinite(observed):
+    observed = stat_fn(np.asarray(labels))
+    if observed is None or not np.isfinite(observed):
         raise ValueError(f"observed statistic is not finite ({observed})")
-    null = np.array([float(stat_fn(perm)) for perm in grouped_permutations(
-        labels, groups, within=within, n_perm=n_perm, seed=seed)])
+    observed = float(observed)
+    null = np.array([stat_fn(perm) for perm in grouped_permutations(
+        labels, groups, within=within, n_perm=n_perm, seed=seed)], dtype=float)
     finite = np.isfinite(null)
     if alternative == "greater":
         hits = np.sum(null[finite] >= observed - 1e-12)

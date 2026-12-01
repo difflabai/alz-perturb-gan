@@ -82,7 +82,7 @@ numbers above have not been rerun under these changes.
   fit donors only. Scored units are held-out CTRL plus all non-CTRL
   donors, and rho over non-CTRL donors only is also reported.
 - Depth bias: the harness energy distance was a V-statistic that grows
-  as a donor's cell count falls. It now defaults to the unbiased
+  as a donor's cell count falls. The revised readout uses the unbiased
   U-statistic, and every scored donor is subsampled to
   MIN_CELLS_PER_DONOR (25) cells for the energy-distance and centroid
   arms. The Spearman of raw cell count with burden is reported.

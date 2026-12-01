@@ -53,7 +53,7 @@ from alztest.ll_panel import LIPID, LYSO
 from alztest.data import DataUnavailable, adnc_group, load_seaad_obs, seaad_annotations
 from alztest.harness import (
     donor_bootstrap_ci,
-    energy_distance,
+    energy_distances_to_donors,
     fit_unconditional,
     pca_apply,
     pca_fit,
@@ -109,6 +109,8 @@ def _load_microglia(seed: int = 0, region: str = "AnG"):
     # Gene variance from fit-donor cells only (rows in file order here).
     fit_sorted = fit[order]
     n_fit = int(fit_sorted.sum())
+    if n_fit < N_COMP:
+        raise ValueError(f"{region} needs at least {N_COMP} fit-control cells; found {n_fit}")
     s1 = np.zeros(S.shape[1]); s2 = np.zeros(S.shape[1])
     for lo in range(0, n, 512):
         C = np.asarray(S[lo:lo + 512].todense(), dtype=np.float64)
@@ -141,7 +143,7 @@ def _ll_burden(X, fit, donors, lip_pos, lys_pos, score_donors):
 
 
 def _spearman(x, y):
-    if np.ptp(x) == 0 or np.ptp(y) == 0:
+    if len(x) < 2 or np.ptp(x) == 0 or np.ptp(y) == 0:
         return None
     return float(spearmanr(x, y).statistic)
 
@@ -182,13 +184,11 @@ def run_once(seed: int = 0, steps: int = 300, *, n_perm: int = N_PERM,
         ref = Xp[fit]
         model = fit_unconditional(ref, steps=steps, seed=seed)
         samples = model.sample(0, MODEL_DRAWS, seed=seed + 5)
-        devs["model"].extend(
-            energy_distance(samples, dev_cells[d], max_n=None)
-            for d in score_ids)
+        scored_cells = [dev_cells[d] for d in score_ids]
+        devs["model"].extend(energy_distances_to_donors(samples, scored_cells))
         mu, cov = ref.mean(0), np.cov(ref.T) + 1e-3 * np.eye(N_COMP)
         gs = np.random.default_rng(seed + 23).multivariate_normal(mu, cov, MODEL_DRAWS)
-        devs["gauss"].extend(
-            energy_distance(gs, dev_cells[d], max_n=None) for d in score_ids)
+        devs["gauss"].extend(energy_distances_to_donors(gs, scored_cells))
         centroid = ref.mean(0)
         devs["lin"].extend(
             float(np.linalg.norm(dev_cells[d].mean(0) - centroid))
@@ -207,7 +207,7 @@ def run_once(seed: int = 0, steps: int = 300, *, n_perm: int = N_PERM,
         out[f"{key}_rho"] = _spearman(dev[arm], b)
         out[f"{key}_rho_non_ctrl"] = _spearman(dev[arm][non_ctrl], b[non_ctrl])
         perm = permutation_pvalue(
-            lambda labels, arm=arm: _spearman(dev[arm], labels) or 0.0,
+            lambda labels, arm=arm: _spearman(dev[arm], labels),
             b, unit_donor, within=unit_region, n_perm=n_perm, seed=seed + 31)
         out[f"{key}_p"] = perm["p"]
         if key == "model":

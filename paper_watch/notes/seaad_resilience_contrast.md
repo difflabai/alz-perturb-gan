@@ -25,25 +25,19 @@ microglia one); seam fix = cap 600 cells/donor before densifying
 Model deviation was above every control arm on every seed, but far
 under the 0.65 bar. See the inference revision below: these arms are
 not calibrated, so this is not evidence of a signal.
-**Program AUROC = 0.489 (deterministic, identical every seed): the
-paper's mito-suppression direction does not reproduce in IT neurons
-under this scoring at all.** The model signal is therefore NOT the
-named program — something else in the IT distribution shifts with
-dementia status at matched pathology.
+The program score had an AUROC of 0.489 (identical across seeds).
+These exploratory scores leave the cognition association unresolved.
 
 ## Iteration 2 RESULT (all-neuron compartment)
 Model {0.540, 0.526, 0.574} mean **0.547** — WORSE than iteration
 1's 0.580; program still a coin flip (0.497); seed 2's shuffled arm
-hit 0.600 (small-n null noise at 14 resilient units). Widening the
-compartment diluted the signal: the cognition-associated shift
-concentrates in IT neurons, and interneuron/ET/CT distributions add
-variance, not signal. Iteration 2's change is DISCARDED.
+hit 0.600 (small-n null noise at 14 resilient units). The smaller observed separation led iteration 3 to return to the IT
+compartment. These samples could not localize a cognition-associated shift.
 
 ## Iteration 3 RESULT (IT restored + 3-fit pooled ensemble)
-Model {0.571, 0.560, 0.540} mean **0.557** — ensembling bought
-NOTHING here (iteration 1's single-fit mean was 0.580; seed 2 dips
-below the linear arm). Unlike the SEA-AD ordering readout, this
-signal is not fit-variance-limited.
+Model {0.571, 0.560, 0.540} mean **0.557**. Iteration 1's single-fit
+mean was 0.580. The pooled draw subsampling described below limits
+what the comparison can establish about fit variance.
 
 ## LOOP CLOSED at iteration 3 — honest partial/negative
 Not proven (0.65/seed bar unmet in every iteration; assertions
@@ -77,8 +71,9 @@ because the SEA-AD inputs are not on the current machine.
   with fewer cells reads as farther from any reference (in 30-d
   N(0, I), about +0.33 at 25 cells vs +0.03 at 600 for identical
   distributions). The centroid norm has the same small-n inflation.
-  Donors had 40-600 IT nuclei. The harness now defaults to the
-  unbiased U-statistic, and every scored donor is subsampled to
+  Donors had 40-600 IT nuclei. The revised readout uses the
+  unbiased U-statistic. Feature selection, PCA and scaling use control cells only.
+  The depth diagnostic uses the IT-cell count before the 600-cell cap, and every scored donor is subsampled to
   MIN_CELLS_PER_DONOR cells. The AUROC of raw cell count is reported
   as a confound check.
 - Shuffled arm: one label permutation per seed is one null draw (one
