@@ -28,11 +28,11 @@ def _write_screen(path, real=("G01", "G02", "G03", "G04", "G05"), null=12, cells
         eff[gene_names.index(t)] = 0.1
         effects[t] = eff
     rows, obs = [], []
-    for group in ("Screen1_1", "Screen1_2", "Screen1_3", "Screen1_4"):
+    for group in ("Screen1_1", "Screen1_0", "Screen1_3", "Screen1_4"):
         for t in targets:
             rate = base * effects.get(t, np.ones(genes))
             counts = rng.poisson(rate, size=(cells, genes)).astype(np.float32)
-            if group == "Screen1_2":
+            if group == "Screen1_0":
                 counts[:] = -1  # reading a reserved row must fail loudly
             rows.append(counts)
             obs += [{"perturbation": t, "target_vector": f"{t}_v1", "Replicate": group}] * cells
@@ -48,7 +48,7 @@ def test_stage_a_selects_reproducible_knockouts_without_reading_reserved_rows(tm
     out = tmp_path / "out"
     stage_a.main(["--data", str(tmp_path), "--out", str(out), "--window-cells", "100000"])
     result = json.loads((out / "stageA_panels.json").read_text())
-    assert result["reserved_groups_dropped"] == ["Screen1_2"]
+    assert result["reserved_groups_dropped"] == ["Screen1_0"]
     assert result["stop"] is False
     for fold in result["folds"]:
         assert set(fold["panel"]) == real
@@ -78,3 +78,30 @@ def test_energy_estimators_differ_by_within_sample_terms():
     assert v > u
     # The U-statistic of two samples from one distribution is centered near zero.
     assert abs(u) < 0.2
+
+
+def test_unrelated_groups_and_targets_cannot_change_a_training_draw():
+    obs = pd.DataFrame([(g, t) for g in stage_a.DEV_GROUPS for t in ("INT", "A", "B")
+                        for _ in range(36)], columns=["group", "target"])
+    before = stage_a.sample_rows(obs, stage_a.DEV_GROUPS, ["INT", "A", "B"], 20, 7)
+    after = stage_a.sample_rows(obs, ["Screen1_4"], ["B"], 20, 7)
+    np.testing.assert_array_equal(before["Screen1_4", "B"], after["Screen1_4", "B"])
+
+
+def test_saved_window_size_matches_the_released_extract(tmp_path):
+    _write_screen(tmp_path, real=(), null=2, cells=3, genes=80)
+    source = tmp_path / "iNeurons.h5ad"
+    window = anndata.read_h5ad(source)
+    rows = window.obs.groupby("Replicate", observed=True).size()
+    size = int(rows.iloc[0])
+    window.uns["neuroko_pilot"] = {"intervals": np.array(
+        [[i * size, (i + 1) * size] for i in range(len(rows))])}
+    window.write_h5ad(source)
+    out = tmp_path / "out"
+    args = ["--data", str(tmp_path), "--out", str(out), "--preextracted-window"]
+    with pytest.raises(ValueError, match="does not match"):
+        stage_a.main(args + ["--window-cells", str(size + 1)])
+    stage_a.main(args + ["--window-cells", str(size)])
+    result = json.loads((out / "stageA_panels.json").read_text())
+    assert result["input_kind"] == "preextracted_window"
+    assert result["stop"]

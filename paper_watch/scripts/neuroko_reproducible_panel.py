@@ -15,8 +15,8 @@ the other two used for training) the script:
    estimators and exports the projected arrays so later ParticleGAN arms use
    identical inputs.
 
-The reserved holdout group (Screen1_2 by default) is never read: its rows are
-dropped from the annotation table before any expression row is loaded.
+Only the three development groups supply expression rows. Screen1_0 is the
+reserved neuronal holdout.
 
     python paper_watch/scripts/neuroko_reproducible_panel.py \
         --data paper_watch/data/neuroko --out runs/neuroko-sharpen/stageA
@@ -39,7 +39,7 @@ if str(ROOT) not in sys.path:
 from paper_watch.alztest.neuroko import CONTROL, normalize_counts, open_screen  # noqa: E402
 
 DEV_GROUPS = ("Screen1_1", "Screen1_3", "Screen1_4")
-RESERVED = ("Screen1_2",)
+RESERVED = ("Screen1_0",)
 RULE = {
     "min_cells_per_training_group": 100,
     "cap_cells_per_group": 256,
@@ -70,15 +70,21 @@ def energy_pair(a, b):
     a = np.asarray(a, dtype=np.float64)
     b = np.asarray(b, dtype=np.float64)
     n, m = len(a), len(b)
+    if min(n, m) < 2:
+        raise ValueError("energy distance needs at least two rows per sample")
     ab = _distances(a, b).mean()
-    aa = _distances(a, a).sum()
-    bb = _distances(b, b).sum()
+    within_a = _distances(a, a)
+    within_b = _distances(b, b)
+    np.fill_diagonal(within_a, 0)
+    np.fill_diagonal(within_b, 0)
+    aa = within_a.sum()
+    bb = within_b.sum()
     v = 2 * ab - aa / n**2 - bb / m**2
     u = 2 * ab - aa / (n * (n - 1)) - bb / (m * (m - 1))
     return float(v), float(u)
 
 
-def sample_rows(obs, groups, targets, cap, rng):
+def sample_rows(obs, groups, targets, cap, seed):
     """Pick up to `cap` file rows per (group, target).
 
     Returns original file row numbers (the labels of the annotation index), not
@@ -92,6 +98,9 @@ def sample_rows(obs, groups, targets, cap, rng):
             rows = index.get((group, target))
             if rows is None or len(rows) == 0:
                 continue
+            # A held-out group or an unrelated target cannot change a training draw.
+            key = json.dumps([seed, group, target]).encode()
+            rng = np.random.default_rng(int.from_bytes(hashlib.sha256(key).digest(), "big"))
             take = min(cap, len(rows))
             picked[(group, target)] = np.sort(rng.choice(rows, size=take, replace=False))
     return picked
@@ -204,11 +213,15 @@ def score_baselines(train, test, panel, seeds, draws, matches):
     return summary, out
 
 
-def run_fold(screen, blocks, heldout, training, candidates, gene_index, rule, out_dir):
+def run_fold(blocks, heldout, training, candidates, gene_index, rule, out_dir):
     fold = {"heldout": heldout, "training": list(training)}
     t1, t2 = training
+    if len(candidates) < 2:
+        return {**fold, "unevaluable_training_targets": candidates, "candidates": [], "panel": [],
+                "continue": False, "reason": "too few training candidates for the specificity comparison"}
     features, center, axes, scale = fold_projection(
-        [blocks[k] for k in blocks if k[0] in training], rule["n_features"], rule["n_components"])
+        [blocks[(g, t)] for g in training for t in [CONTROL, *candidates]],
+        rule["n_features"], rule["n_components"])
     shifts = {g: {t: shift(blocks, g, t, features) for t in candidates} for g in training}
     rows = []
     for t in candidates:
@@ -257,6 +270,16 @@ def run_fold(screen, blocks, heldout, training, candidates, gene_index, rule, ou
     if not fold["continue"]:
         return fold
 
+    missing = [t for t in [CONTROL, *panel]
+               if (heldout, t) not in blocks or blocks[(heldout, t)].shape[0] < 2]
+    if missing:
+        fold.update({"continue": False, "reason": "insufficient held-out rows for energy distance",
+                     "unscorable_conditions": missing})
+        return fold
+    if len(panel) == len(candidates):
+        fold.update({"continue": False, "reason": "no unselected training target for the wrong-target baseline"})
+        return fold
+
     # Matched wrong target: nearest training INT expression of the target gene, within candidates.
     int_expr = {}
     for t in candidates:
@@ -302,35 +325,45 @@ def main(argv=None):
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--window-cells", type=int, default=10_000)
+    parser.add_argument("--preextracted-window", action="store_true",
+                        help="use the released pilot extract of the first --window-cells per group")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     rule = dict(RULE)
     with ExitStack() as stack:
-        screen = stack.enter_context(open_screen(args.data, "iNeurons", args.window_cells))
-        obs = screen.obs[~screen.obs["group"].isin(RESERVED)]
+        window = None if args.preextracted_window else args.window_cells
+        screen = stack.enter_context(open_screen(args.data, "iNeurons", window))
+        if args.preextracted_window:
+            intervals = screen.pilot_intervals
+            if (not intervals or any(stop - start != args.window_cells for start, stop in intervals)
+                    or len(intervals) != screen.obs["group"].nunique()
+                    or not (screen.obs.groupby("group").size() == args.window_cells).all()):
+                raise ValueError("preextracted pilot does not match the requested window")
+        obs = screen.obs[screen.obs["group"].isin(DEV_GROUPS)]
         groups = [g for g in DEV_GROUPS if g in set(obs["group"])]
         if len(groups) != 3:
             raise ValueError(f"expected development groups {DEV_GROUPS}, found {sorted(set(obs['group']))}")
         counts = obs.groupby(["target", "group"]).size().unstack(fill_value=0)
-        if CONTROL not in counts.index:
+        if CONTROL not in counts.index or (counts.loc[CONTROL, groups] < 2).any():
             raise ValueError("intergenic controls missing")
         # Candidates must have enough cells in at least two development groups; each fold
         # then filters on its own two training groups.
         loose = counts.drop(CONTROL)
         loose = loose[(loose[groups] >= rule["min_cells_per_training_group"]).sum(axis=1) >= 2].index.tolist()
-        rng = np.random.default_rng(args.seed)
-        picked = sample_rows(obs, groups, [CONTROL, *loose], rule["cap_cells_per_group"], rng)
+        picked = sample_rows(obs, groups, [CONTROL, *loose], rule["cap_cells_per_group"], args.seed)
         blocks = load_rows(screen, picked)
         gene_index = {g: i for i, g in enumerate(screen.adata.var_names.astype(str))}
         result = {"rule": rule, "window_cells": args.window_cells, "seed": args.seed,
+                  "source_intervals": screen.pilot_intervals,
+                  "input_kind": "preextracted_window" if args.preextracted_window else "original_h5ad",
                   "reserved_groups_dropped": list(RESERVED), "development_groups": groups,
                   "folds": []}
         for heldout in groups:
             training = tuple(g for g in groups if g != heldout)
             candidates = [t for t in loose
                           if all(counts.at[t, g] >= rule["min_cells_per_training_group"] for g in training)]
-            fold = run_fold(screen, blocks, heldout, training, candidates, gene_index, rule, args.out)
+            fold = run_fold(blocks, heldout, training, candidates, gene_index, rule, args.out)
             result["folds"].append(fold)
             print(f"{heldout}: {len(candidates)} candidates, panel {fold['panel']}", flush=True)
     result["stop"] = not all(f["continue"] for f in result["folds"])
