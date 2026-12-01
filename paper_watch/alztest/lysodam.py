@@ -43,15 +43,20 @@ def expression(adata):
     return np.vstack(blocks), lyso, dam
 
 
-def donor_split(donors, diagnoses):
+def eligible_donors(donors, diagnoses, cells):
     eligible = {}
     for donor in np.unique(donors):
         rows = np.flatnonzero(donors == donor)
         labels = np.unique(diagnoses[rows])
         if len(labels) != 1:
             raise ValueError(f"inconsistent diagnosis for {donor}")
-        if labels[0] in {"control", "Alzheimer"} and len(rows) >= N_CELLS:
+        if labels[0] in {"control", "Alzheimer"} and len(rows) >= cells:
             eligible[donor] = (labels[0], rows)
+    return eligible
+
+
+def donor_split(donors, diagnoses):
+    eligible = eligible_donors(donors, diagnoses, N_CELLS)
     controls = sorted(d for d, (label, _) in eligible.items() if label == "control")
     shuffled = np.random.default_rng(0).permutation(controls)
     reference = set(shuffled[:len(shuffled) // 2])
@@ -60,38 +65,53 @@ def donor_split(donors, diagnoses):
     return eligible, reference
 
 
-def donor_scores(matrix, eligible, reference, seed, n_lyso, *, within_donor_covariance=False):
+class UndefinedMarkerScale(ValueError):
+    def __init__(self, spread):
+        self.columns = np.flatnonzero((spread <= 0) | ~np.isfinite(spread))
+        super().__init__(f"undefined scale for reference marker columns {self.columns.tolist()}")
+
+
+def scores_by_donor(matrix, eligible, reference, seed, n_lyso, *, cells,
+                    within_donor_covariance, gene_scale=None):
     rng = np.random.default_rng(seed)
-    sample = {d: rng.choice(rows, N_CELLS, replace=False) for d, (_, rows) in eligible.items()}
+    sample = {d: rng.choice(rows, cells, replace=False) for d, (_, rows) in eligible.items()}
     train = np.concatenate([sample[d] for d in sorted(reference)])
-    spread = matrix[train].std(0)
+    mu, spread = (matrix[train].mean(0), matrix[train].std(0)) if gene_scale is None else gene_scale
     if not np.isfinite(spread).all() or (spread <= 0).any():
-        raise ValueError("program marker has undefined scale on reference donors")
-    z = (matrix - matrix[train].mean(0)) / spread
+        raise UndefinedMarkerScale(spread)
+    z = (matrix - mu) / spread
     programs = np.column_stack([z[:, :n_lyso].mean(1), z[:, n_lyso:].mean(1)])
     center = programs[train].mean(0)
     if within_donor_covariance:
         cov = np.mean([np.cov(programs[sample[d]].T) for d in sorted(reference)], axis=0)
     else:
         cov = np.cov(programs[train].T)
-    scores = {"control": [], "Alzheimer": []}
+    scores = {}
     for d in sorted(sample.keys() - reference):
-        first, second = np.split(programs[sample[d]], 2)
+        first, second = np.split(programs[sample[d]], [cells // 2])
         if np.any(second.std(0) == 0):
             raise ValueError(f"undefined coupling for donor {d}")
-        scores[eligible[d][0]].append([
+        scores[d] = [
             np.linalg.norm(first.mean(0) - center),
             np.linalg.norm(np.cov(first.T) - cov),
             np.corrcoef(second.T)[0, 1],
-        ])
-    return {label: np.asarray(rows) for label, rows in scores.items()}
+        ]
+    return scores
+
+
+def donor_scores(matrix, eligible, reference, seed, n_lyso, *, within_donor_covariance=False):
+    scores = scores_by_donor(matrix, eligible, reference, seed, n_lyso, cells=N_CELLS,
+                             within_donor_covariance=within_donor_covariance)
+    return {label: np.array([value for d, value in scores.items() if eligible[d][0] == label])
+            for label in ("control", "Alzheimer")}
 
 
 def correlations(rows):
     """Last axis holds centroid, covariance and coupling. Rank donors independently."""
     ranks = rankdata(rows, axis=-2)
     ranks -= ranks.mean(axis=-2, keepdims=True)
-    unit = ranks / np.linalg.norm(ranks, axis=-2, keepdims=True)
+    norm = np.linalg.norm(ranks, axis=-2, keepdims=True)
+    unit = np.divide(ranks, norm, out=np.full_like(ranks, np.nan), where=norm > 0)
     return (unit[..., :2] * unit[..., 2:]).sum(axis=-2)
 
 
@@ -103,12 +123,18 @@ def summarize(scores, seed):
         rhos = correlations(rows)
         indices = rng.integers(len(rows), size=(RESAMPLES, len(rows)))
         boot = correlations(rows[indices])
+        differences = boot[:, 1] - boot[:, 0]
+        usable = differences[np.isfinite(differences)]
+        if not np.isfinite(rhos).all() or not len(usable):
+            raise ValueError(f"undefined donor rank correlation in {label}")
         means[label] = rows[indices, 2].mean(axis=1)
         result[label] = {
             "donors": len(rows), "centroid_rho": rhos[0], "covariance_rho": rhos[1],
             "rho_difference": rhos[1] - rhos[0],
-            "rho_difference_ci95": np.quantile(boot[:, 1] - boot[:, 0], [.025, .975]).tolist(),
+            "rho_difference_ci95": np.quantile(usable, [.025, .975]).tolist(),
         }
+        if len(usable) < len(boot):
+            result[label]["undefined_bootstrap_draws"] = len(boot) - len(usable)
     ad, ctrl = scores["Alzheimer"][:, 2], scores["control"][:, 2]
     delta = ad.mean() - ctrl.mean()
     coupling = np.concatenate((ad, ctrl))
