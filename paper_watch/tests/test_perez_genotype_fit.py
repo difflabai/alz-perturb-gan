@@ -62,3 +62,13 @@ def test_cis_uses_full_library_depth(tmp_path):
         var["ids"] = np.array([g[0] for g in CIS] + ["other"], dtype="S20")
     expected = np.log1p(raw[:, :3] * (10_000 / raw.sum(axis=1))[:, None])
     np.testing.assert_allclose(read_cis(path), expected, rtol=1e-6)
+
+
+def test_paired_gap_weights_dosages_equally():
+    from alztest.perez import bootstrap_donor_gap
+
+    groups = [np.full(18, 1.0), np.full(5, -3.0)]
+    record = bootstrap_donor_gap(groups, seed=11)
+    assert record["model_minus_empirical_ed"] == -1.0
+    assert record["paired_donor_bootstrap_ci95"] == [-1.0, -1.0]
+    assert record["held_out_donors_by_dosage_1_2"] == [18, 5]

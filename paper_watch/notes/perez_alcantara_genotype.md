@@ -207,9 +207,14 @@ dosages 1 and 2, the corresponding shift cosines and a scientific gate
 requiring all three seeds to beat every comparator on ED and exceed 0.3
 cosine. Add `--require-proven` to exit nonzero when the gate fails.
 `--space genome` runs the 30-PC comparison with the same corrected donor
-shuffle. These are pooled, capped-cell scores from overlapping donor
-splits and have no independent-cohort uncertainty interval.
+shuffle. The gate uses pooled, capped-cell scores from overlapping donor splits.
 
 The follow-up also scores sampling real training cells of the matching
 dosage as an empirical reference. Each seed reports both dosage groups
 separately. The historical gate retains its three original comparators.
+A second comparison scores each held-out dosage-1 or dosage-2 donor
+against the same-size empirical and model draws (512 cells), then averages
+the model-minus-empirical difference equally over dosages and over donors
+within dosage. Its paired percentile interval resamples donors 5,000
+times within each dosage. It is conditional on one training split and fit;
+the five dosage-2 donors limit precision.

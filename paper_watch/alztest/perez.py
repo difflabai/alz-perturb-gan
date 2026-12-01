@@ -154,13 +154,13 @@ def prepare(seed, *, cis=None):
     ctr = np.array([geno[d] for d in donors[tr]])
     cte = np.array([geno[d] for d in donors[te]])
     shuffled = permute_dosages(donors[tr], geno, np.random.default_rng(seed))
-    return xtr, ctr, xte, cte, shuffled
+    return xtr, ctr, xte, cte, shuffled, donors[te]
 
 
 def run_once(seed=0, steps=300, *, cis=None):
     from .harness import ConditionalPGAN, energy_distance as energy_distance_v, mean_shift_prediction, shift_cosine
 
-    xtr, ctr, xte, cte, shuffled = prepare(seed, cis=cis)
+    xtr, ctr, xte, cte, shuffled, test_donors = prepare(seed, cis=cis)
     model = ConditionalPGAN(xtr.shape[1], 3, seed=seed)
     model.fit(xtr, ctr, steps=steps)
     sham = ConditionalPGAN(xtr.shape[1], 3, seed=seed)
@@ -169,6 +169,7 @@ def run_once(seed=0, steps=300, *, cis=None):
     base = xtr[ctr == 0]
     real0 = xte[cte == 0]
     arms = {name: [] for name in ("model", "shuffled", "meanshift", "controlonly", "empirical")}
+    donor_differences = []
     for dosage in (1, 2):
         real = xte[cte == dosage]
         if min(len(real), len(real0)) < 40:
@@ -188,12 +189,34 @@ def run_once(seed=0, steps=300, *, cis=None):
         for name, pred in (("meanshift", shifted), ("controlonly", base)):
             arms[name].append((energy_distance_v(pred[take], real, seed=seed),
                                shift_cosine(pred, base, real, real0)))
+        # A shared predictive draw for each arm keeps the donor bootstrap conditional on this fit.
+        reference_rng = np.random.default_rng(seed + dosage)
+        same_dosage = target[reference_rng.integers(len(target), size=512)]
+        model_draw = model.sample(dosage, 512, seed=seed)
+        donors_in_group = test_donors[cte == dosage]
+        diffs = []
+        for donor in np.unique(donors_in_group):
+            observed = real[donors_in_group == donor]
+            diffs.append(energy_distance_v(model_draw, observed, seed=seed)
+                         - energy_distance_v(same_dosage, observed, seed=seed))
+        donor_differences.append(np.asarray(diffs))
     out = {"seed": seed, "steps": steps, "train_cells": len(xtr), "test_cells": len(xte)}
     for name, metrics in arms.items():
         out[f"ed_{name}"], out[f"cos_{name}"] = np.mean(metrics, axis=0).tolist()
     out["by_dosage"] = {g: {name: {"ed_v": scores[g - 1][0], "shift_cosine": scores[g - 1][1]}
                               for name, scores in arms.items()} for g in (1, 2)}
+    out["donor_matched_empirical_comparison"] = bootstrap_donor_gap(donor_differences, seed)
     return out
+
+
+def bootstrap_donor_gap(differences, seed):
+    """Equal-weight the two nonreference dosages, then resample donors within each."""
+    rng = np.random.default_rng(seed)
+    replicates = np.mean([rng.choice(group, (5000, len(group))).mean(axis=1)
+                          for group in differences], axis=0)
+    return {"model_minus_empirical_ed": float(np.mean([np.mean(g) for g in differences])),
+            "held_out_donors_by_dosage_1_2": [len(g) for g in differences],
+            "paired_donor_bootstrap_ci95": np.quantile(replicates, [0.025, 0.975]).tolist()}
 
 
 def passes_gate(row):
