@@ -72,16 +72,27 @@ def select_donors(donors, cond_raw, exclude=EXCLUDE_DONORS):
     property and a renamed donor would otherwise stay in the AD group silently.
     """
     donors = np.asarray(donors, dtype=str)
+    cond_raw = np.asarray(cond_raw, dtype=str)
+    if donors.ndim != 1 or cond_raw.shape != donors.shape:
+        raise ValueError("donors and conditions must have one entry per cell")
     normalized = np.array([_norm_id(d) for d in donors])
+    conditions = np.array([_norm_id(c) for c in cond_raw])
     excluded = np.zeros(len(donors), dtype=bool)
     for name in exclude:
-        hit = normalized == _norm_id(name)
+        # In the GEO release, AD_44 is a condition and its donor ID is AD7.
+        matched_ids = np.unique(donors[(normalized == _norm_id(name)) | (conditions == _norm_id(name))])
+        if len(matched_ids) > 1:
+            raise ValueError(f"excluded donor {name!r} maps to multiple donor IDs: {matched_ids.tolist()}")
+        hit = np.isin(donors, matched_ids)
         if not hit.any():
             raise ValueError(
                 f"excluded donor {name!r} not found; donors are {sorted(set(donors))}")
         excluded |= hit
     group = classify_condition(cond_raw)
     group[excluded] = "OTHER"
+    for d in np.unique(donors):
+        if np.unique(group[donors == d]).size != 1:
+            raise ValueError(f"inconsistent diagnosis for donor {d!r}")
     return group != "OTHER", group
 
 
@@ -160,7 +171,7 @@ def fit_feature_transform(X, fit_mask, mod_idx, n_top: int = N_TOP_GENES,
     Xf = X[np.flatnonzero(fit_mask)]
     var = _col_var(Xf)
     order = np.argsort(-var, kind="stable")
-    top = [int(i) for i in order if i not in set(mod_idx)][:n_top]
+    top = order[~np.isin(order, mod_idx)][:n_top].tolist()
     cols = np.sort(np.array(top + mod_idx.tolist(), dtype=int))
     D = _dense_cols(Xf, cols)
     gene_mu, gene_sd = D.mean(0), D.std(0) + 1e-9

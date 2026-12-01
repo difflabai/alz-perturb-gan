@@ -26,6 +26,15 @@ def _script(name):
 
 # ------------------------------------------------------------ donor selection
 
+def test_family_exclusion_via_geos_condition_field():
+    donors = ["AD7", "AD7", "AD1", "CTL1", "Y1"]
+    keep, group = hypoad.select_donors(donors, ["AD_44", "AD", "AD", "CTL", "Young"])
+    assert keep.tolist() == [False, False, True, True, False]
+    assert group.tolist() == ["OTHER", "OTHER", "AD", "CTRL", "OTHER"]
+    with pytest.raises(ValueError, match="multiple donor IDs"):
+        hypoad.select_donors(["AD7", "AD8"], ["AD_44", "AD_44"])
+
+
 def test_ad44_and_young_donors_are_excluded_before_grouping():
     donors = ["AD_43", "AD_44", "CTL_1", "Y_1", "CTL_2"]
     cond = ["AD", "AD", "Control", "Young control", "Control"]
@@ -345,12 +354,8 @@ def test_readout_runs_on_a_synthetic_extract(tmp_path, monkeypatch):
     ad.AnnData(X=sparse.csr_matrix(counts), obs=obs, var=pd.DataFrame(index=genes)).write_h5ad(path)
     monkeypatch.setenv("HYPOAD_H5AD", str(path))
     monkeypatch.syspath_prepend(str(SCRIPTS.parent))
-    spec = importlib.util.spec_from_file_location(
-        "_hypoad_readout", SCRIPTS.parent / "tests" / "test_hypoad_microglia_readout.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-
-    data = mod._prepare()
+    from alztest import hypoad_readout as mod
+    data = mod.prepare()
     _, group, kept_donors, *_ = data
     assert "AD_44" not in set(kept_donors) and not any(d.startswith("Y") for d in kept_donors)
     assert sorted(set(group)) == ["AD", "CTRL"]
@@ -361,3 +366,14 @@ def test_readout_runs_on_a_synthetic_extract(tmp_path, monkeypatch):
     assert r["model_p_exact"] and 0 < r["model_p"] <= 1
     lo, hi = r["model_ci95"]
     assert 0 <= lo <= hi <= 1
+
+    recorded = r["donor_scores"]
+    assert set(r["fit_donors"]).isdisjoint(row["donor"] for row in recorded)
+    assert len(recorded) == len(r["scored_donors"]) == 10
+    for arm, field in (("model", "model_auroc"), ("dam", "program_auroc")):
+        reconstructed = hypoad.auroc([row[arm] for row in recorded], [row["ad"] for row in recorded])
+        assert reconstructed == pytest.approx(r[field])
+    # A valid run can miss genuine scientific gates.
+    weak = [dict(r, seed=s, model_p=0.6, model_ci95=(0.2, 0.8), model_auroc=0.5,
+                 shuffled_auroc=0.5, program_auroc=0.7, gaussian_auroc=0.6) for s in (0, 1, 2)]
+    assert set(mod.hypothesis_checks(weak).values()) == {False}

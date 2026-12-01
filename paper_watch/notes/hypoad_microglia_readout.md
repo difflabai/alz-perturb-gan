@@ -1,4 +1,7 @@
-# HypoAD microglia readout — iteration log
+# HypoAD microglia readout
+
+The historical single-fit and ensemble evaluations both fell below the DAM-program
+baseline in average donor AUROC. [Recorded results and corrected evaluation](#recorded-cohort-results)
 
 Find: Yu et al., Nature 2026 (doi 10.1038/s41586-026-11305-w),
 published 2026-11-18 — the ALZ paper watch's cycle-4 top find.
@@ -17,7 +20,7 @@ HTTP backend) did not connect. Access recheck on 2026-11-20 from
 pop-os: `curl -I` returns HTTP 200, a range read returns 206 with
 `Content-Range: bytes 0-7/51107823722`, and the first bytes are the
 HDF5 signature. Access is therefore not the blocker from this host;
-the remaining cost is the transfer of the 51,107,823,722-byte object
+at that checkpoint the remaining cost was the transfer of the 51,107,823,722-byte object
 (CPU/network only, roughly 1-6 h depending on throughput).
 
 Design: donor is the unit (DREAM-Challenge leakage lesson). Per
@@ -130,34 +133,59 @@ hypothalamic cohort, which does not exist yet.
   healthy and normal are now read as controls, and the readout stops
   with the donor counts per raw condition label when fewer than 3
   control or 2 AD donors remain. Still no fit has been run.
-## Iteration 1 — COMPLETE 2026-11-27 (cycle 14), NOT PROVEN
-Gate history: the 51,107,823,722 B object finished assembling
-2026-11-26 (48/48 parts, exact size). Obs map learned locally:
-614,403 x 36,601; Microglia 55,765 nuclei; condition AD (AD1-6)
-/ AD_44 (AD7, familial) / CTL (CTL1-7) / Young (3 donors);
-microglia per usable donor 815-7,222. Slim extract built by
-scripts/hypoad_extract_local.py (pure h5py row copy from
-layers/counts; data/hypoad_microglia.h5ad, 1,700,705,438 B,
-105,192,366 nnz, indptr + anndata backed read verified).
-Run via scripts/hypoad_fit_driver.py: the test's run_once and
-assertions unmodified; _prepare replaced by a streaming lean
-prep (float32; AD_44 excluded as in the paper — the test's
-string map would have folded it into AD; Young excluded as in
-the test). Prep: 48,591 cells x 1,509 cols (top-1500 + module).
-n_scored = 10 donors per seed (6 AD + 4 held-out CTL).
-| seed | model | gauss | linear | DAM program | shuffled |
-| 0 | 0.667 | 0.583 | 0.583 | 0.625 | 0.125 |
-| 1 | 0.625 | 0.625 | 0.625 | 0.667 | 0.417 |
-| 2 | 0.583 | 0.500 | 0.500 | 0.708 | 0.458 |
-Verdict: NOT PROVEN. Fails the >0.65 every-seed bar on seeds
-1-2; mean model 0.625 beats shuffled mean 0.333 (+0.29) and
-Gaussian mean 0.569 but NOT the DAM-program-only mean 0.667 —
-the paper's own program score is the arm to beat and it wins
-on seeds 1-2. Seed 0 is the first seed in this watch where
-the model cleared every arm. Binding limit is the one stated
-before any run: 13 usable donors (10 scored) — AUROC moves in
-1/24 steps and the readout is donor-bound from birth. Loop
-status: iteration 1 of 10; the honest next lever is none
-in-scope (remaining variance is donor count, not readout
-design). The conversion stays open at iteration 1; no
-biological claim rests on this toy test.
+## Recorded cohort results
+
+The 51,107,823,722-byte GEO file yielded 55,765 microglia. The reported
+analysis used 48,591 cells from 13 donors after removing three young donors
+and the familial case. In the release the familial donor is `AD7` and its
+condition is `AD_44`. Each split used three controls for fitting and scored
+the other four controls and all six sporadic AD donors.
+
+| Seed | Single fit | Three-fit ensemble | Gaussian | Centroid | DAM program | Shuffled (single) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.667 | 0.667 | 0.583 | 0.583 | 0.625 | 0.125 |
+| 1 | 0.625 | 0.583 | 0.625 | 0.625 | 0.667 | 0.417 |
+| 2 | 0.583 | 0.542 | 0.500 | 0.500 | 0.708 | 0.458 |
+
+The three-fit ensemble moved one of 24 case–control pairs in the wrong
+direction on each of splits 1 and 2. Both single-fit and ensemble means
+fell below the DAM-program mean. The six cases recur in every split, so
+the three AUROCs describe sensitivity to the control split and training
+seed. The experiment ended after the ensemble. [Single-fit report](https://github.com/difflabai/alz-perturb-gan/pull/17#issuecomment-7228982353), [ensemble report](https://github.com/difflabai/alz-perturb-gan/pull/17#issuecomment-7293061562)
+
+### Exact rank resolution
+
+With four scored controls and six cases there are 210 assignments of six case
+labels. In the absence of ties, the reported DAM scores correspond to 15, 16,
+and 17 correctly ordered pairs out of 24. Enumerating the 210 assignments gives
+one-sided tail probabilities of 64/210 (0.305), 50/210 (0.238) and 37/210
+(0.176), respectively. Even 20/24 correctly ordered pairs gives 12/210
+(0.057). At least 21/24 (AUROC 0.875) is needed to clear 0.05. This reconstruction
+assumes exchangeable scored donors and distinct scores. The aggregate table
+cannot establish whether there were ties, recover donor-bootstrap intervals,
+or test the paired difference between DAM and the model.
+
+### Corrected evaluation
+
+The historical driver in commit `e557e8a` selected variable genes on all
+eligible cells before the donor split. Its five-array return matches the
+older readout in `f547804`, which also fitted PCA on all cells. The reviewed
+readout expects six inputs. Thus the published table records exploratory
+outcomes from the historical workflow. A score receipt from the corrected
+design is still needed for a held-out performance claim.
+
+The driver now uses the same preparation path as the tests. The familial
+case is excluded when its marker appears in the donor or condition field.
+Each split chooses genes, learns PCA, and estimates normalization parameters
+using only its three fit controls. The JSON includes donor scores, both donor
+sets and the outcomes of all five declared gates. Run from the repository
+root in the paper-watch environment with the HypoAD microglia extract:
+
+```bash
+HYPOAD_H5AD=/path/to/hypoad_microglia.h5ad python paper_watch/scripts/hypoad_fit_driver.py --require-gate > hypoad-fit-controls.json
+```
+
+A completed run that misses a scientific gate writes its results and exits
+with status 1 when `--require-gate` is set. The retained public material
+contains aggregate AUROCs; no per-donor score vectors or corrected cohort
+results are included here.
