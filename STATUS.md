@@ -83,6 +83,10 @@ failures. The scorer reproduces the pilot exactly.
   stage-blind empirical resampling (.898 against .876). Comparing calibrated
   default EMPF with raw resampling gave SD scores of .605 and .665 and
   combined scores of .879 and .876.
+- In a [post-hoc matched comparison](analysis/coverage_empf_confirm_20261120/README.md#matched-empirical-calibration-follow-up), applying the same SD calibration to both methods
+  gave lower SD scores for default EMPF in all 17 fits (.605 against .669)
+  at similar coverage (87.5% against 87.2%). Combined scores were .879 and
+  .877. All 37 donors had participated in development.
 
 No default was changed. Whether to adopt the quarter readout and/or the SD
 calibration, and whether to keep EMPF as the default, are owner decisions.
