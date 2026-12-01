@@ -1,0 +1,204 @@
+{
+  "input": {
+    "AnG": {
+      "shape": [
+        255953,
+        36601
+      ],
+      "donors": 43,
+      "immune": 10279,
+      "adnc_counts": {
+        "High": 135323,
+        "Intermediate": 48160,
+        "Low": 46728,
+        "Not AD": 25742
+      }
+    },
+    "LEC": {
+      "shape": [
+        182260,
+        36601
+      ],
+      "donors": 34,
+      "immune": 11791,
+      "adnc_counts": {
+        "High": 86561,
+        "Intermediate": 40455,
+        "Low": 36119,
+        "Not AD": 19125
+      }
+    },
+    "source_sha256": {
+      "AnG-10X-log2.h5ad": "fd4edc11ea4a61898ce387368c712aef9b069cf6a2dac05823c84729533d02fc",
+      "LEC-10X-log2.h5ad": "7a40a190d13ca84f4edbc4e9c8e9ad7c6935c75bef294c5d695d9f534b252137",
+      "cell_metadata.csv": "376a0b28492e2abe31364eb938578d9b8eeca6090a5e209757f7564aae2240a4",
+      "cell_to_cluster_membership.csv": "fb56939d3862e92317eb1b37a417e11c329c401985e944dd56571c0e501c746b",
+      "cluster_annotation_term.csv": "3ccc7c52285eaf64e716e6dc5b71dce1ddfddb4b069f7e48ed036350f0c42c04",
+      "disease.csv": "c7cfedf608cd5d3d779383e32648b2764cf9b6732acb64a70e50a623123102b0"
+    },
+    "derived_sha256": {
+      "ang_cells.csv": "4114b897e00746b48e8512e21c85e365f2fa74993d08a45a4b8696416f7225eb",
+      "ang_clusters.csv": "cc1f56c1bc4fa852ffa36a7a9db54f43c13935cb3e6b5b000fb18219e9cd9398",
+      "lec_cells.csv": "2c62905c82256ebae7fcb118dc0749afa690d19639abef9268135b5b940035a6",
+      "lec_clusters.csv": "98aa123a7bf79d0bdfb4e3faf4007bef4d615e686b07faea6e9cc8af88b4dcf5",
+      "cluster_terms.csv": "0b4c3993476df8c0890219e9a7666bd6e23fe4c40b049c3bf999e91221f07f38"
+    },
+    "unique_donors": 43,
+    "shared_donors": 34
+  },
+  "settings": {
+    "particlegan_version": "0.10.0",
+    "steps_per_fit": 300,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "bootstrap_replicates": 2000,
+    "permutations": 2000,
+    "cpu_threads": 1
+  },
+  "studies": {
+    "ll_microglia_readout": {
+      "runs": [
+        {
+          "seed": 0,
+          "model_rho": -0.24377069675783417,
+          "model_rho_non_ctrl": -0.18723436699354357,
+          "model_p": 0.9405297351324338,
+          "shuffled_rho_mean": -0.031506036055525335,
+          "shuffled_rho_q95": 0.19710364836230157,
+          "gaussian_rho": -0.1398837642137619,
+          "gaussian_rho_non_ctrl": -0.06964112143672721,
+          "gaussian_p": 0.816591704147926,
+          "linear_rho": -0.04449025165537985,
+          "linear_rho_non_ctrl": 0.05359355048715844,
+          "linear_p": 0.5817091454272864,
+          "model_rho_ci": {
+            "lo": -0.49276702081523055,
+            "hi": 0.031777403910168256,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 38
+          },
+          "model_minus_gaussian_ci": {
+            "lo": -0.17688229252480997,
+            "hi": -0.038521635107434754,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 38
+          },
+          "model_minus_linear_ci": {
+            "lo": -0.32137417278710917,
+            "hi": -0.08212957386521817,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 38
+          },
+          "n_units": 68,
+          "n_donors": 38,
+          "n_non_ctrl_units": 54,
+          "n_per_region": {
+            "AnG": 38,
+            "LEC": 30
+          },
+          "cells_per_donor_scored": 25,
+          "n_cells_median": 258.0,
+          "n_cells_burden_rho": -0.07959686216867556
+        },
+        {
+          "seed": 1,
+          "model_rho": 0.18361175115207373,
+          "model_rho_non_ctrl": 0.28690680388793594,
+          "model_p": 0.12493753123438281,
+          "shuffled_rho_mean": 0.031716205837173585,
+          "shuffled_rho_q95": 0.24579493087557605,
+          "gaussian_rho": 0.20602918586789554,
+          "gaussian_rho_non_ctrl": 0.28728797408042683,
+          "gaussian_p": 0.08745627186406797,
+          "linear_rho": 0.24006336405529954,
+          "linear_rho_non_ctrl": 0.33371450352582427,
+          "linear_p": 0.04447776111944028,
+          "model_rho_ci": {
+            "lo": -0.11270186664245835,
+            "hi": 0.4607702904582933,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 36
+          },
+          "model_minus_gaussian_ci": {
+            "lo": -0.08652204323758174,
+            "hi": 0.04815268179534286,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 36
+          },
+          "model_minus_linear_ci": {
+            "lo": -0.17836382534767262,
+            "hi": 0.060820862580345185,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 36
+          },
+          "n_units": 63,
+          "n_donors": 36,
+          "n_non_ctrl_units": 54,
+          "n_per_region": {
+            "AnG": 36,
+            "LEC": 27
+          },
+          "cells_per_donor_scored": 25,
+          "n_cells_median": 278.0,
+          "n_cells_burden_rho": -0.07047443046437932
+        },
+        {
+          "seed": 2,
+          "model_rho": 0.14559331797235023,
+          "model_rho_non_ctrl": 0.21661902039260525,
+          "model_p": 0.11294352823588207,
+          "shuffled_rho_mean": -0.013961717549923197,
+          "shuffled_rho_q95": 0.19884312596006132,
+          "gaussian_rho": 0.23084677419354838,
+          "gaussian_rho_non_ctrl": 0.30177244139508286,
+          "gaussian_p": 0.05247376311844078,
+          "linear_rho": 0.2700172811059908,
+          "linear_rho_non_ctrl": 0.3538402896893463,
+          "linear_p": 0.03298350824587706,
+          "model_rho_ci": {
+            "lo": -0.13763762556558698,
+            "hi": 0.4102641645648568,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 36
+          },
+          "model_minus_gaussian_ci": {
+            "lo": -0.1610396573062997,
+            "hi": -0.012824178683698293,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 36
+          },
+          "model_minus_linear_ci": {
+            "lo": -0.27293767621113163,
+            "hi": 0.035568308199546185,
+            "n_valid": 2000,
+            "n_boot": 2000,
+            "n_donors": 36
+          },
+          "n_units": 63,
+          "n_donors": 36,
+          "n_non_ctrl_units": 54,
+          "n_per_region": {
+            "AnG": 36,
+            "LEC": 27
+          },
+          "cells_per_donor_scored": 25,
+          "n_cells_median": 278.0,
+          "n_cells_burden_rho": -0.07047443046437932
+        }
+      ],
+      "passes_declared_gate": false,
+      "first_failed_assertion": "model rhos not all > 0.3: [-0.2437707   0.18361175  0.14559332]"
+    }
+  }
+}

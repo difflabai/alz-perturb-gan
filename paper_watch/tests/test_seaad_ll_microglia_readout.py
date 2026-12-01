@@ -18,7 +18,7 @@ Salient claim under test (toy scale):
     seeds, clear of a shuffled-burden arm, a Gaussian sampler arm, and
     a linear centroid-distance baseline.
 
-Inference (revision after the iteration-3 close; not yet rerun):
+Inference (rerun results in notes/seaad_donor_inference.md):
     - Half of the CTRL donors (by a seeded hash of the donor label, so a
       donor is on the same side in both regions) are fit donors. Gene
       selection, PCA, standardization, burden thresholds, the

@@ -1,5 +1,24 @@
 # SEA-AD readouts with donor-grouped inference
 
+## Lipid–lysosome burden in held-out microglial donors
+
+On the three splits, EMPF distance from control microglia had an inconsistent
+association with donor lipid–lysosome burden. None reached the predeclared
+correlation of 0.30. Every donor-bootstrap 95% interval for the model
+correlation included zero. The Gaussian and centroid comparisons both
+exceeded the model’s correlation in all three splits.
+
+| Seed | Unique scored donors | Model Spearman ρ | Donor-grouped one-sided p | Gaussian ρ | Centroid ρ |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 38 | −0.244 | 0.941 | −0.140 | −0.044 |
+| 1 | 36 | 0.184 | 0.125 | 0.206 | 0.240 |
+| 2 | 36 | 0.146 | 0.113 | 0.231 | 0.270 |
+
+The split seed affects which control donors establish the reference, the
+fit, the generated draws and the 25 cells selected per scored donor.
+These results provide little support for using model distance as a proxy
+for donor burden in this cohort. [Full results and input checksums](seaad_donor_inference_results.json)
+
 ## Cohort and reproduction
 
 The AnG matrix contains 255,953 cells from 43 donors. The LEC matrix contains
