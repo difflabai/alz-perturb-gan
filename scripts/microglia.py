@@ -121,6 +121,16 @@ def receipt_path(out):
     return Path(out).with_name(Path(out).stem + '.receipt.json')
 
 
+def output_matches_request(out, fit, mode, device):
+    """A committed NPZ may have been produced for a different request at the same explicit path."""
+    receipt = json.loads(receipt_path(out).read_text())
+    if receipt.get('mode') != mode or receipt.get('generation_device', device) != device:
+        return False
+    if 'fit_receipt_sha256' in receipt:
+        return receipt['fit_receipt_sha256'] == hashlib.sha256((fit / 'fit_receipt.json').read_bytes()).hexdigest()
+    return receipt.get('fit') == str(fit.resolve())
+
+
 def output_state(out):
     """Read-only state of a generation output (see microglia_runtime.Out): never writes or locks.
 
@@ -302,7 +312,7 @@ def main(argv=None):
                    'Without --out it generates into generated/explicit/<sha12 of the fit path>/fold{f}/seed{s}/')
     p.add_argument('--out', type=Path, help='generation NPZ output; original fit folders are never modified')
     p.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
-    p.add_argument('--profile', choices=['default', 'count-shape', 'profile-rmse'], default='default',
+    p.add_argument('--profile', choices=['default', 'count-shape', 'profile-rmse', 'quarter-contraction'], default='default',
                    help='choose the committed default or an explicit distribution/profile-RMSE read-out')
     p.add_argument('--fit-source', choices=['auto', 'selected', 'trained'], default='auto',
                    help='generate: auto uses the retained selected fit at its fold/seed and a trained fit elsewhere; '
@@ -379,6 +389,9 @@ def main(argv=None):
     if state != 'NONE' and state not in RECOVERABLE_OUTPUT and not args.force:
         if state == 'COMMITTED' and not train_needed:
             check_fit(fit, cfg, args.fold, args.seed)
+            if not output_matches_request(out, fit, cfg['generation']['mode'], args.device):
+                p.error(f'{out} is COMMITTED for a different or unidentified fit, mode or device; '
+                        'choose another --out or use --force to regenerate')
             print(f'microglia: {out} is already generated (COMMITTED) from the complete fit {fit}; '
                   f'use --force to regenerate (exit {ALREADY_DONE})', flush=True)
             return ALREADY_DONE
@@ -386,7 +399,7 @@ def main(argv=None):
         what = ', '.join(existing) if existing else f'no output files; {out.stem}.state.json records it'
         if state == 'UNREADABLE':
             p.error(f'the state file of generation output {out} is damaged ({what}); inspect it, then run '
-                    f'scripts/microglia_runtime.py generate --readopt (or --force) for this output')
+                    f'scripts/microglia_runtime.py generate --readopt for this output')
         p.error(f'generation output exists ({state}): {what}; use --force to replace it or choose --out')
     if state in RECOVERABLE_OUTPUT:
         plan['recovery'] = (f'output {out} was {state} when its run stopped; the runtime rolls it '

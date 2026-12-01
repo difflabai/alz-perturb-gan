@@ -43,10 +43,10 @@ def fake_root(tmp_path, monkeypatch):
     return tmp_path
 
 
-def commit_pair(out, payload=b'npz bytes'):
+def commit_pair(out, payload=b'npz bytes', **request):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(payload)
-    M.receipt_path(out).write_text(json.dumps({'generated_SHA256': hashlib.sha256(payload).hexdigest()}))
+    M.receipt_path(out).write_text(json.dumps({'generated_SHA256': hashlib.sha256(payload).hexdigest(), **request}))
 
 
 def no_subprocess(monkeypatch):
@@ -125,8 +125,8 @@ def test_auto_requires_a_choice_when_selected_and_trained_both_exist(capsys, fak
 def test_complete_fit_with_committed_output_exits_3_without_a_subprocess(capsys, fake_root, monkeypatch):
     no_subprocess(monkeypatch)
     out = fake_root/'g.npz'
-    commit_pair(out)
     fit = fake_root/'fit'
+    commit_pair(out, fit=str(fit), mode=MODE)
     fit.mkdir()
     (fit/'no_skip_audit.json').write_text('{}')
     monkeypatch.setattr(M, 'choose_fit', lambda *a, **kw: (fit, 'trained'))
@@ -213,3 +213,22 @@ def test_runtime_train_busy_and_done_codes(tmp_path, monkeypatch):
         lock.release()
     assert R.cli(argv) == 0
     assert R.cli(argv) == R.ALREADY_DONE
+
+def test_committed_output_for_other_mode_is_preserved(fake_root, monkeypatch):
+    no_subprocess(monkeypatch)
+    fit = fake_root/'fit'
+    out = fake_root/'g.npz'
+    commit_pair(out, fit=str(fit), mode=MODE)
+    with pytest.raises(SystemExit) as usage:
+        M.main(['generate', '--fit', str(fit), '--out', str(out), '--profile', 'quarter-contraction'])
+    assert usage.value.code == M.EX_USAGE and out.read_bytes() == b'npz bytes'
+
+
+def test_runtime_checks_output_mode_and_fit_identity(tmp_path, monkeypatch):
+    work = H.prepare(tmp_path/'w')
+    H.install(monkeypatch.setattr, work, H.Stub())
+    assert R.cli(H.gen_argv(work)) == 0
+    assert R.cli(H.gen_argv(work, '--mode', 'cellshape@0.25:biascal:stagehalf')) == 1
+    assert R.cli(H.gen_argv(work, '--device', 'cuda')) == 1
+    (work/'fit/fit_receipt.json').write_text('{"updated": true}')
+    assert R.cli(H.gen_argv(work)) == 1

@@ -271,7 +271,7 @@ def test_review_records_flag_the_stale_application_sources():
     assert {'scripts/microglia.py', 'scripts/microglia_runtime.py',
             'analysis/default_empf_20261117/runtime_source_manifest.json'} <= stale
     by_path = {r['path']: r for r in rows}
-    assert by_path['configs/microglia_default.json']['status'] == 'OK'
+    assert by_path['configs/microglia_default.json']['status'] == 'STALE'  # the later quarter-readout option
     assert by_path['analysis/default_empf_20261117/selected_model.json']['status'] == 'OK'
     assert {p: p.read_bytes() for p in records} == before  # never mutated
     summary = C.summary(rows)

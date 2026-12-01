@@ -479,7 +479,8 @@ def _legacy(out, kind):
             np.savez_compressed(fh, x=np.arange(4))
     if kind in ('pair', 'mismatch', 'receipt'):
         digest = R.sha(out) if kind == 'pair' else 'a'*64
-        R.receipt_path(out).write_text(json.dumps({'generated_SHA256': digest, 'payload': 4}))
+        R.receipt_path(out).write_text(json.dumps({'generated_SHA256': digest, 'payload': 4,
+                                                         'fit': str(out.parents[1]/'fit'), 'mode': DEFAULT_MODE}))
 
 
 @pytest.mark.parametrize('kind,state', [('pair', Out.COMMITTED), ('mismatch', Out.INCONSISTENT),

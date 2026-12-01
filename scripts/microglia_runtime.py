@@ -1548,6 +1548,9 @@ def generate(args,M,fit,saved,out,cache,fold,cache_anchor,manifest,manifest_dige
     """Generate under the output lock: open (adopt/recover), stage, post-check, promote; return the exit code."""
     sf,snap=open_output(out,readopt=args.readopt)
     if snap.state is Out.COMMITTED and not args.force:
+        if not M.output_matches_request(out,fit,mode,args.device):
+            raise FileExistsError(f'{out} is COMMITTED for a different or unidentified fit, mode or device; '
+                                  'choose another --out or use --force to regenerate')
         print(f'microglia runtime: output {out} is already COMMITTED (npz {snap.data.get("npz_sha")}); nothing to '
               f'generate without --force (exit {ALREADY_DONE})',flush=True)
         return ALREADY_DONE
@@ -1556,6 +1559,7 @@ def generate(args,M,fit,saved,out,cache,fold,cache_anchor,manifest,manifest_dige
         raise FileExistsError(f'generation output exists ({snap.state.name}): {", ".join(existing)} '
                               '(use --force to replace)')
     print(f'microglia runtime: generating from fit {fit} (profile {profile}, mode {mode}) -> {out}',flush=True)
+    fit_receipt_sha=sha(fit/'fit_receipt.json')
     T,G,provenance,cpus=activate(args.device,args.gpu_mem_fraction)
     expected=json.loads(M.RECIPE.read_text())['native']['recipe']
     if json.loads(json.dumps(T.recipe().to_dict()))!=expected:
@@ -1581,6 +1585,7 @@ def generate(args,M,fit,saved,out,cache,fold,cache_anchor,manifest,manifest_dige
             raise ValueError('generated output changed before it was receipted')
         receipt.update(generation_streams=[20261114,6,fold,'development donor index',0],
             cache_anchor=cache_anchor,output=str(out),cpu_affinity=cpus,generation_run=run_id,
+            fit_receipt_sha256=fit_receipt_sha,generation_device=args.device,mode=mode,
             application_default=dict(name=resolved['name'],status=resolved['status'],profile=profile,
                 profile_inferred_from_mode=inferred,mode=mode,
                 calibration=resolved['generation']['calibration'],evidence=resolved['evidence'],

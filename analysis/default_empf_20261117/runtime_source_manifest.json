@@ -330,9 +330,9 @@
     "analysis/particlegan_upgrade_20261117/completion/lazy_regularizer_audit.json": "9e6db52b9414bb0a87ddf4a751fd38e1f3f84f9a0063bd973d78335ff4ac0379",
     "analysis/particlegan_upgrade_20261117/prelaunch.json": "5697092af84c7a6c82003ac04e38de143755b83af236eec07c0e759fd4016ab1",
     "analysis/particlegan_upgrade_20261117/verification/verification_0.10.0.json": "38b85e4b3ce1129077cf6443634d966fefd65974d394db103ad0a3dba52fef5f",
-    "scripts/microglia.py": "de52f191522babe2f627bfac4903a79782573cc32701db3ed7ace952a5d15af0",
-    "scripts/microglia_runtime.py": "052d5126cf832baeb696e7da63d8c94265997bac8172019241b3b63a40be50a2",
-    "configs/microglia_default.json": "ab6434b002bdefc2022573eea3c4118a46e41fd90fb52ad4d1f8c0ea4ec4108a",
+    "scripts/microglia.py": "cac2ba8976e5b04b5b7b4f2611d01e134a796a7d26ad09446aa423f26966b4e4",
+    "scripts/microglia_runtime.py": "c03dc2469fda998c832be3930fca3351d1d32136b147352d2aab227aeab58557",
+    "configs/microglia_default.json": "48543c6a2e899fbf3e40028ec3dc7727a49930a6207b397da10722ec0296f8e9",
     "analysis/default_empf_20261117/selected_model.json": "79f43ae7186a5c244234e0340c8caa413a14ae6a047e8825dd3caa96928457ca",
     "analysis/default_empf_20261117/selection.json": "c4e6a2cbe31f14ef7614c7fa4ef23d6b5f531e06ad0307e976bee7e067dcdf5b",
     "analysis/empf_comparison_20261117/source_manifest.json": "6e09a80b60b49d53be13f9e50b0bcd34c90cfcdce0313d93c25e92e9981c2958",
@@ -349,11 +349,12 @@
     "sha256": "40d6102e77fa6a4ece2c64cd431db3d907449d7bd69335cb597370d5f860b80e"
   },
   "previous_runtime_manifest": {
-    "archive": "analysis/default_empf_20261117/previous/runtime_source_manifest.20261120T083207Z-71ca01085bb7.json",
-    "sha256": "71ca01085bb7646ea64413b695f93509699489fd99142daae405446db46159c2",
-    "reason": "adversarial review fixes for output promotion and the source-epoch lease: CLI recovery of interrupted outputs, foreign-pair observation, damaged-state readopt, pending-path confinement, temp sweeping, library lease, intent gate, read-only epoch dir",
-    "refrozen_utc": "20261120T083207Z",
+    "archive": "analysis/default_empf_20261117/previous/runtime_source_manifest.20261201T153748Z-3b9170771bfe.json",
+    "sha256": "3b9170771bfeaa275f7efee990e2bafd7e4fea8b490d58a041f557f6a3adbcbf",
+    "reason": "Expose the confirmed quarter-contraction readout and verify committed output identity",
+    "refrozen_utc": "20261201T153748Z",
     "changed": [
+      "configs/microglia_default.json",
       "scripts/microglia.py",
       "scripts/microglia_runtime.py"
     ],

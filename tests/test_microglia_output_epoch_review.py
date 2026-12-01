@@ -223,7 +223,8 @@ def test_legacy_consistent_pair_is_still_adopted_committed(work):
     work.out.parent.mkdir(parents=True)
     with open(work.out, 'wb') as fh:
         np.savez_compressed(fh, x=np.arange(3))
-    R.receipt_path(work.out).write_text(json.dumps({'generated_SHA256': R.sha(work.out), 'payload': 3}))
+    R.receipt_path(work.out).write_text(json.dumps({'generated_SHA256': R.sha(work.out), 'payload': 3,
+                                                        'fit': str(work.path/'fit'), 'mode': H.DEFAULT_MODE}))
     assert R.is_committed(work.out) and M.output_state(work.out) == 'COMMITTED'
     assert cli(H.gen_argv(work.path)) == R.ALREADY_DONE and R.is_committed(work.out)
 
