@@ -38,3 +38,40 @@ def test_common_reference_preserves_donor_shift_and_disjoint_cell_halves():
 def test_rejects_conflicting_diagnosis_for_same_donor():
     with pytest.raises(ValueError, match="inconsistent diagnosis"):
         donor_split(np.array([1, 1]), np.array(["control", "Alzheimer"]))
+
+
+def test_seaad_regions_share_control_partition_and_count_each_donor_once():
+    from alztest.lysodam_seaad_donors import pooled_donors
+
+    rng = np.random.default_rng(10)
+    matrix = rng.normal(size=(20 * 25, len(LYSO + DAM)))
+    eligible = {d: ("control" if d < 12 else "Alzheimer", np.arange(d * 25, (d + 1) * 25))
+                for d in range(20)}
+    region = matrix, LYSO + DAM, eligible
+    result = pooled_donors({"AnG": region, "LEC": region}, LYSO + DAM)
+    for row in result:
+        assert row["fit_control_donors"] == 6
+        assert row["Not AD/Low"]["donors"] == 6
+        assert row["High"]["donors"] == 8
+        assert row["donors_scored_in_both_regions"] == 14
+        for label in ("Not AD/Low", "High"):
+            region_rho = row["regions"]["AnG"][label]["covariance_rho"]
+            assert region_rho == row["regions"]["LEC"][label]["covariance_rho"]
+            assert region_rho == pytest.approx(row[label]["covariance_rho"])
+
+
+def test_zero_reference_marker_is_reported_in_seaad_primary_and_sensitivity():
+    from alztest.lysodam_seaad_donors import pooled_donors
+
+    rng = np.random.default_rng(53)
+    matrix = rng.normal(size=(16 * 25, len(LYSO + DAM)))
+    eligible = {d: ("control" if d < 10 else "Alzheimer", np.arange(d * 25, (d + 1) * 25))
+                for d in range(16)}
+    matrix[:, 0] = 0
+    region = {"AnG": (matrix, LYSO + DAM, eligible)}
+    for row in pooled_donors(region, LYSO + DAM):
+        assert row["markers_by_region"] == {"AnG": [LYSO[0]]}
+        assert "coupling_difference" not in row
+    for row in pooled_donors(region, LYSO + DAM, full_reference_scale=True):
+        assert row["regions"]["AnG"]["absent_in_reference"] == [LYSO[0]]
+        assert row["High"]["donors"] == 6

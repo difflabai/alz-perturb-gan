@@ -4,7 +4,7 @@ The three-fit control-trained generator tracked the full-program readout across 
 
 The original centroid comparison cannot tell whether covariance carries more information than mean expression. Each donor's projected cells were centered and scaled using that donor's own mean and standard deviation. With at most 512 cells, this sets its scored centroid to zero up to rounding. Larger donors were subsampled **after** centering, so their centroid can move through subsampling. The Gaussian drew independent normal coordinates in standardized control PC space. Selected genes used variance across the entire region, and some controls used to fit the reference were scored in the pooled analysis. The V-statistic energy distance also depends on the donor's cell count. A single shuffle per seed provides no calibrated significance test.
 
-A [donor-held-out follow-up on public PsychAD microglia](lysodam_psychad_design.md) evaluates centroid and covariance in common, control-fitted program coordinates with equally sized, disjoint samples of each donor's cells.
+A [corrected check on the original SEA-AD regions](lysodam_seaad_donor_design.md) scored 29 unique held-out donors. The donor intervals for the covariance-versus-centroid comparison spanned zero on every completed draw. A [donor-held-out follow-up on public PsychAD microglia](lysodam_psychad_design.md) evaluates centroid and covariance in common, control-fitted program coordinates with equally sized, disjoint samples of each donor's cells.
 
 ## SEA-AD design and recorded results
 

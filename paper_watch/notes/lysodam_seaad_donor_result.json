@@ -1,0 +1,355 @@
+{
+  "design": "lysodam-seaad-donors/1",
+  "source_sha256": {
+    "cluster_terms.csv": "0b4c3993476df8c0890219e9a7666bd6e23fe4c40b049c3bf999e91221f07f38",
+    "disease.csv": "c7cfedf608cd5d3d779383e32648b2764cf9b6732acb64a70e50a623123102b0",
+    "AnG-10X-log2.h5ad": "fd4edc11ea4a61898ce387368c712aef9b069cf6a2dac05823c84729533d02fc",
+    "ang_cells.csv": "4114b897e00746b48e8512e21c85e365f2fa74993d08a45a4b8696416f7225eb",
+    "ang_clusters.csv": "cc1f56c1bc4fa852ffa36a7a9db54f43c13935cb3e6b5b000fb18219e9cd9398",
+    "LEC-10X-log2.h5ad": "7a40a190d13ca84f4edbc4e9c8e9ad7c6935c75bef294c5d695d9f534b252137",
+    "lec_cells.csv": "2c62905c82256ebae7fcb118dc0749afa690d19639abef9268135b5b940035a6",
+    "lec_clusters.csv": "98aa123a7bf79d0bdfb4e3faf4007bef4d615e686b07faea6e9cc8af88b4dcf5"
+  },
+  "lyso_genes": [
+    "LAMP1",
+    "LAMP2",
+    "CTSD",
+    "CTSB",
+    "CTSS",
+    "NPC1",
+    "NPC2",
+    "LIPA",
+    "GBA",
+    "PSAP",
+    "ATP6V1H"
+  ],
+  "dam_genes": [
+    "APOE",
+    "TREM2",
+    "TYROBP",
+    "LPL",
+    "CST7",
+    "SPP1",
+    "ITGAX",
+    "CLEC7A",
+    "AXL",
+    "CD9",
+    "GPNMB"
+  ],
+  "cells_per_donor_region": 25,
+  "coupling_difference": "High minus Not AD/Low",
+  "results": [
+    {
+      "seed": 0,
+      "status": "undefined reference scale",
+      "markers_by_region": {
+        "LEC": [
+          "GBA"
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "coupling_difference": 0.0686518322641107,
+      "coupling_difference_ci95": [
+        -0.07355569163725303,
+        0.21987807966431724
+      ],
+      "permutation_p_two_sided": 0.5027486256871564,
+      "High": {
+        "donors": 23,
+        "centroid_rho": 0.012845849802371537,
+        "covariance_rho": 0.16798418972332013,
+        "rho_difference": 0.1551383399209486,
+        "rho_difference_ci95": [
+          -0.5450105256683453,
+          0.8258030904540664
+        ]
+      },
+      "Not AD/Low": {
+        "donors": 6,
+        "centroid_rho": 0.3714285714285714,
+        "covariance_rho": 0.7142857142857143,
+        "rho_difference": 0.3428571428571429,
+        "rho_difference_ci95": [
+          -0.5,
+          1.501893939393929
+        ]
+      },
+      "fit_control_donors": 6,
+      "donors_scored_in_both_regions": 21,
+      "regions": {
+        "AnG": {
+          "fit_controls": 6,
+          "Not AD/Low": {
+            "donors": 6,
+            "centroid_rho": 0.7714285714285714,
+            "covariance_rho": -0.14285714285714285
+          },
+          "High": {
+            "donors": 23,
+            "centroid_rho": -0.20849802371541504,
+            "covariance_rho": -0.052371541501976294
+          }
+        },
+        "LEC": {
+          "fit_controls": 6,
+          "Not AD/Low": {
+            "donors": 5,
+            "centroid_rho": -0.2,
+            "covariance_rho": -0.30000000000000004
+          },
+          "High": {
+            "donors": 16,
+            "centroid_rho": 0.04999999999999996,
+            "covariance_rho": 0.10000000000000003
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "coupling_difference": 0.06670940480092263,
+      "coupling_difference_ci95": [
+        -0.09315378034622465,
+        0.23270159437737167
+      ],
+      "permutation_p_two_sided": 0.5482258870564718,
+      "High": {
+        "donors": 23,
+        "centroid_rho": -0.31719367588932806,
+        "covariance_rho": -0.30830039525691705,
+        "rho_difference": 0.008893280632411016,
+        "rho_difference_ci95": [
+          -0.5430586084305247,
+          0.5323897709855506
+        ]
+      },
+      "Not AD/Low": {
+        "donors": 6,
+        "centroid_rho": 0.7714285714285714,
+        "covariance_rho": 0.02857142857142861,
+        "rho_difference": -0.7428571428571428,
+        "rho_difference_ci95": [
+          -1.9999999999999996,
+          0.3030303030303031
+        ]
+      },
+      "fit_control_donors": 6,
+      "donors_scored_in_both_regions": 21,
+      "regions": {
+        "AnG": {
+          "fit_controls": 6,
+          "Not AD/Low": {
+            "donors": 6,
+            "centroid_rho": 0.7714285714285712,
+            "covariance_rho": 0.3714285714285714
+          },
+          "High": {
+            "donors": 23,
+            "centroid_rho": -0.3270750988142293,
+            "covariance_rho": 0.12648221343873517
+          }
+        },
+        "LEC": {
+          "fit_controls": 6,
+          "Not AD/Low": {
+            "donors": 5,
+            "centroid_rho": 0.10000000000000003,
+            "covariance_rho": -0.5
+          },
+          "High": {
+            "donors": 16,
+            "centroid_rho": -0.02647058823529408,
+            "covariance_rho": -0.17058823529411765
+          }
+        }
+      }
+    }
+  ],
+  "full_reference_scale_sensitivity": [
+    {
+      "seed": 0,
+      "coupling_difference": -0.10651724667838974,
+      "coupling_difference_ci95": [
+        -0.2636075511628206,
+        0.05505933893289015
+      ],
+      "permutation_p_two_sided": 0.30634682658670664,
+      "High": {
+        "donors": 23,
+        "centroid_rho": -0.2509881422924901,
+        "covariance_rho": 0.08201581027667981,
+        "rho_difference": 0.3330039525691699,
+        "rho_difference_ci95": [
+          -0.2735875912788735,
+          0.9298971063779423
+        ]
+      },
+      "Not AD/Low": {
+        "donors": 6,
+        "centroid_rho": -0.02857142857142858,
+        "covariance_rho": -0.5428571428571428,
+        "rho_difference": -0.5142857142857142,
+        "rho_difference_ci95": [
+          -1.6,
+          0.9999999999999998
+        ]
+      },
+      "fit_control_donors": 6,
+      "donors_scored_in_both_regions": 21,
+      "regions": {
+        "AnG": {
+          "fit_controls": 6,
+          "absent_in_reference": [],
+          "Not AD/Low": {
+            "donors": 6,
+            "centroid_rho": 0.08571428571428566,
+            "covariance_rho": 0.4857142857142856
+          },
+          "High": {
+            "donors": 23,
+            "centroid_rho": -0.03260869565217392,
+            "covariance_rho": 0.21837944664031622
+          }
+        },
+        "LEC": {
+          "fit_controls": 6,
+          "absent_in_reference": [],
+          "Not AD/Low": {
+            "donors": 5,
+            "centroid_rho": -0.8,
+            "covariance_rho": -0.8
+          },
+          "High": {
+            "donors": 16,
+            "centroid_rho": -0.33529411764705885,
+            "covariance_rho": 0.1676470588235294
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "coupling_difference": 0.0871062133097788,
+      "coupling_difference_ci95": [
+        -0.05616373963014238,
+        0.23423643561747642
+      ],
+      "permutation_p_two_sided": 0.4032983508245877,
+      "High": {
+        "donors": 23,
+        "centroid_rho": 0.02964426877470354,
+        "covariance_rho": 0.15513833992094864,
+        "rho_difference": 0.1254940711462451,
+        "rho_difference_ci95": [
+          -0.5547849209723498,
+          0.8317293544028372
+        ]
+      },
+      "Not AD/Low": {
+        "donors": 6,
+        "centroid_rho": -0.20000000000000004,
+        "covariance_rho": 0.6,
+        "rho_difference": 0.8,
+        "rho_difference_ci95": [
+          -0.48484848484848464,
+          1.8
+        ]
+      },
+      "fit_control_donors": 6,
+      "donors_scored_in_both_regions": 21,
+      "regions": {
+        "AnG": {
+          "fit_controls": 6,
+          "absent_in_reference": [],
+          "Not AD/Low": {
+            "donors": 6,
+            "centroid_rho": 0.7142857142857142,
+            "covariance_rho": -0.3142857142857143
+          },
+          "High": {
+            "donors": 23,
+            "centroid_rho": -0.17786561264822132,
+            "covariance_rho": -0.03853754940711462
+          }
+        },
+        "LEC": {
+          "fit_controls": 6,
+          "absent_in_reference": [],
+          "Not AD/Low": {
+            "donors": 5,
+            "centroid_rho": -0.2,
+            "covariance_rho": -0.6000000000000001
+          },
+          "High": {
+            "donors": 16,
+            "centroid_rho": 0.16470588235294117,
+            "covariance_rho": 0.20294117647058826
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "coupling_difference": 0.043470956324696,
+      "coupling_difference_ci95": [
+        -0.11710399749778762,
+        0.21120505664930164
+      ],
+      "permutation_p_two_sided": 0.6861569215392304,
+      "High": {
+        "donors": 23,
+        "centroid_rho": -0.25395256916996045,
+        "covariance_rho": -0.1264822134387352,
+        "rho_difference": 0.12747035573122525,
+        "rho_difference_ci95": [
+          -0.5363384497542186,
+          0.7457547567154024
+        ]
+      },
+      "Not AD/Low": {
+        "donors": 6,
+        "centroid_rho": 0.8285714285714285,
+        "covariance_rho": 0.02857142857142858,
+        "rho_difference": -0.7999999999999999,
+        "rho_difference_ci95": [
+          -1.9999999999999998,
+          0.0
+        ]
+      },
+      "fit_control_donors": 6,
+      "donors_scored_in_both_regions": 21,
+      "regions": {
+        "AnG": {
+          "fit_controls": 6,
+          "absent_in_reference": [],
+          "Not AD/Low": {
+            "donors": 6,
+            "centroid_rho": 0.7142857142857143,
+            "covariance_rho": 0.4857142857142857
+          },
+          "High": {
+            "donors": 23,
+            "centroid_rho": -0.3102766798418973,
+            "covariance_rho": 0.20256916996047428
+          }
+        },
+        "LEC": {
+          "fit_controls": 6,
+          "absent_in_reference": [],
+          "Not AD/Low": {
+            "donors": 5,
+            "centroid_rho": 0.10000000000000003,
+            "covariance_rho": -0.2
+          },
+          "High": {
+            "donors": 16,
+            "centroid_rho": -0.0676470588235294,
+            "covariance_rho": -0.09999999999999998
+          }
+        }
+      }
+    }
+  ]
+}
