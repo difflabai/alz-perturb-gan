@@ -44,8 +44,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def check_selected(fit):
-    selected = json.loads(SELECTION.read_text())
+def check_fit(fit, selected):
     for name, digest in selected['weights_sha256'].items():
         if sha(fit / name) != digest:
             raise ValueError(f'selected weight differs: {name}')
@@ -69,6 +68,8 @@ def main(argv=None):
     p.add_argument('--device', choices=('cpu', 'cuda'), default='cpu')
     p.add_argument('--gpu-mem-fraction', type=float, default=.06)
     p.add_argument('--mode', choices=MODES, default=MODE)
+    p.add_argument('--confirmation-score', type=Path,
+                   help='use the audited fit and cache from a completed confirmation score.json')
     p.add_argument('--max-targets', type=int, default=None, help='validation runs only')
     p.add_argument('--self-check', action='store_true',
                    help='also run the frozen generate.generate_arrays on the same models/plans and require bitwise equality')
@@ -82,8 +83,22 @@ def main(argv=None):
         raise FileExistsError(f'{out} exists')
     if a.device == 'cpu':
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
-    weights = check_selected(FIT)
-    cache_manifest = sha(CACHE / 'manifest.json')
+    fit, cache = FIT, CACHE
+    selected = json.loads(SELECTION.read_text())
+    if a.confirmation_score:
+        score = json.loads(a.confirmation_score.read_text())
+        if score['status'] != 'scored' or score['fit']['receipt_status'] != 'training_completed':
+            raise ValueError('confirmation fit has no completed training and scoring record')
+        selected = score['fit']
+        fit = ROOT / selected['fit']
+        cache = ROOT / f"runs/improve_20261109/caches/hvg2000/fold{score['fold']}"
+        if sha(cache / 'manifest.json') != selected['cache_anchor']['manifest_sha256']:
+            raise ValueError('confirmation cache manifest differs from scoring record')
+        for name, digest in selected['cache_anchor']['payload_sha256'].items():
+            if sha(cache / name) != digest:
+                raise ValueError(f'confirmation cache differs: {name}')
+    weights = check_fit(fit, selected)
+    cache_manifest = sha(cache / 'manifest.json')
     private = out.parent / f'.host_{out.stem}'
     T, G, provenance = native_host.activate(private)
     torch, np = T.torch, T.np
@@ -100,22 +115,22 @@ def main(argv=None):
                 for key, child in zip(G.GEN_STREAMS, children)}
     G.generation_streams = streams
 
-    config = json.loads((FIT / 'config.json').read_text())
+    config = json.loads((fit / 'config.json').read_text())
     if config['cache_manifest_SHA256'] != cache_manifest:
         raise ValueError('cache differs from the fit')
-    ctx = T.Context(CACHE, a.device, tuple(config['flags']), allow_nonprotocol_split=not config['protocol_split'])
+    ctx = T.Context(cache, a.device, tuple(config['flags']), allow_nonprotocol_split=not config['protocol_split'])
     targets = G.targets(ctx)
-    states = G.available_states(FIT, config)
+    states = G.available_states(fit, config)
     plans, spec, value = G.mode_plans(ctx, a.mode, targets, states, updates=config.get('updates'))
     used = [s for s in states if any(s in names for _, names in plans)]
     started = time.monotonic()
-    models = G.load_models(ctx, FIT, config, used)
+    models = G.load_models(ctx, fit, config, used)
     with torch.no_grad():
         for name, (Gm, Pm) in models.items():
             spec.prepare(ctx, value, name, Gm, Pm)
-    space = np.load(CACHE / 'space.npz', allow_pickle=False)
+    space = np.load(cache / 'space.npz', allow_pickle=False)
     pc_sd = torch.as_tensor(space['pc_sd'], device=ctx.device)
-    clf = classifier(torch, CACHE / 'type_classifier.pt', ctx.device)
+    clf = classifier(torch, cache / 'type_classifier.pt', ctx.device)
     if a.max_targets is not None:
         targets, plans = targets[:a.max_targets], plans[:a.max_targets]
 
@@ -195,16 +210,16 @@ def main(argv=None):
     tmp = out.with_name('.' + out.stem + '.partial.npz')
     np.savez_compressed(tmp, **arr)
     tmp.replace(out)
-    if check_selected(FIT) != weights or sha(CACHE / 'manifest.json') != cache_manifest:
+    if check_fit(fit, selected) != weights or sha(cache / 'manifest.json') != cache_manifest:
         raise ValueError('fit or cache changed during generation')
     receipt = dict(replicate=a.replicate, mode=a.mode, device=a.device, targets=n_t, M=M, K=K,
                    generation_streams=[20261114, 6, ctx.fold, 'development donor index', a.replicate],
                    states_used=used, seconds=time.monotonic() - started, output_sha256=sha(out),
-                   fit=str(FIT), weights_sha256=weights, cache_manifest_sha256=cache_manifest,
-                   classifier_sha256=sha(CACHE / 'type_classifier.pt'), host_snapshot=provenance,
+                   fit=str(fit), fold=ctx.fold, seed=config['seed'], weights_sha256=weights, cache_manifest_sha256=cache_manifest,
+                   classifier_sha256=sha(cache / 'type_classifier.pt'), host_snapshot=provenance,
                    source_sha256=sha(__file__), loader_sha256=sha(native_host.__file__),
                    archive_check=check, training_updates=0, weights_changed=False,
-                   subtype_assignment='frozen fold0 TRAIN-only classifier on (z@W)/pc_sd; predictions, not observed labels')
+                   subtype_assignment='frozen fold-specific TRAIN-only classifier on (z@W)/pc_sd; predictions, not observed labels')
     out.with_suffix('.receipt.json').write_text(json.dumps(receipt, indent=2, default=str) + '\n')
     print(json.dumps({k: receipt[k] for k in ('replicate', 'device', 'targets', 'seconds', 'archive_check')}), flush=True)
     if check is not None and not all(v for k, v in check.items() if k not in ('archive_sha256', 'reference')):

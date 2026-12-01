@@ -1,6 +1,6 @@
 """Evaluate gene-level donor intervals (PROTOCOL part B), compute gene flags (part D), write a query bundle.
 
-Inputs: the Monte Carlo replicate archives from generate_cells.py and the frozen fold0 cache.
+Inputs: the Monte Carlo replicate archives from generate_cells.py and the matching frozen fold cache.
 Outputs: ``--eval-out`` (JSON scores) and ``--bundle`` (.npz plus .json sidecar) for
 scripts/microglia_query.py. CPU and NumPy only; no weights are loaded.
 """
@@ -33,10 +33,21 @@ def load_reps(paths):
         if receipt['output_sha256'] != C.sha(p) or receipt['targets'] != 37:
             raise ValueError(f'replicate receipt mismatch or validation-only archive: {p}')
         with np.load(p, allow_pickle=False) as z:
+            if len(z['targets']) != receipt['targets']:
+                raise ValueError(f'replicate target count differs from receipt: {p}')
             reps.append({k: z[k] for k in z.files if k != 'pcs'} | {'receipt': receipt})
-    for r in reps[1:]:
-        if not (np.array_equal(r['targets'], reps[0]['targets']) and np.array_equal(r['genes'], reps[0]['genes'])):
-            raise ValueError('replicates differ in targets or genes')
+    first = reps[0]
+    streams = set()
+    for r in reps:
+        if any(not np.array_equal(r[k], first[k]) for k in ('targets', 'genes', 'is_heldout', 'stage')):
+            raise ValueError('replicates differ in target metadata or genes')
+        receipt = r['receipt']
+        if any(receipt[k] != first['receipt'][k] for k in ('weights_sha256', 'mode', 'cache_manifest_sha256')):
+            raise ValueError('replicates differ in weights, readout or fold cache')
+        if (int(r['replicate']) != receipt['replicate'] or str(r['mode']) != receipt['mode']
+                or receipt['replicate'] in streams):
+            raise ValueError('duplicate or mismatched replicate stream or readout')
+        streams.add(receipt['replicate'])
     return reps
 
 
@@ -108,11 +119,26 @@ def main(argv=None):
     p.add_argument('--replicates', type=Path, nargs='+', required=True)
     p.add_argument('--eval-out', type=Path, required=True)
     p.add_argument('--bundle', type=Path, required=True)
+    p.add_argument('--confirmation-score', type=Path, help='completed score.json for these replicates')
     a = p.parse_args(argv)
     reps = load_reps(a.replicates)
     genes = reps[0]['genes'].astype(str)
     stage_t = reps[0]['stage']; held_t = reps[0]['is_heldout']; targets = reps[0]['targets'].astype(str)
-    obs = C.load_observed()
+    receipt0 = reps[0]['receipt']
+    cache = C.CACHE
+    halves = C.pilot_halves()
+    fold = 0
+    if a.confirmation_score:
+        score = json.loads(a.confirmation_score.read_text())
+        fold = score['fold']
+        if score['status'] != 'scored' or score['fit']['weights_sha256'] != receipt0['weights_sha256']:
+            raise ValueError('replicate fit differs from confirmation score')
+        cache = cache.parent / f'fold{fold}'
+        c, e = score['split']['half0'], score['split']['half1']
+        halves = [(c, e), (e, c)]
+    if C.sha(cache / 'manifest.json') != receipt0['cache_manifest_sha256']:
+        raise ValueError('replicate cache differs; supply its matching confirmation score')
+    obs = C.load_observed(cache)
     if not np.array_equal(obs['genes'], genes):
         raise ValueError('gene axes differ')
     train_donors = [str(d) for d in obs['train_donors']]
@@ -136,9 +162,8 @@ def main(argv=None):
     y_mean = obs['bag_mean'][held].transpose(1, 0, 2)    # [R,D,G]
     y_sd = obs['bag_sd'][held].transpose(1, 0, 2)
     hstage = obs['stage'][held]
-    halves = C.pilot_halves()
     if sorted(sum((list(c) for c, _ in halves), [])) != sorted(hdonors):
-        raise ValueError('pilot halves differ from the held-out donors')
+        raise ValueError('calibration halves differ from the held-out donors')
     model_eval, model_gene_cov, model_donor_is = evaluate('model', raw, y_mean, y_sd, hdonors, hstage, train_donors, halves)
     emp_eval, _, emp_donor_is = evaluate('empirical', emp_raw, y_mean, y_sd, hdonors, hstage, train_donors, halves)
     rng = np.random.default_rng(20261121)
@@ -197,8 +222,7 @@ def main(argv=None):
         within_rep[i], cells = C.synthetic_stage_means(r['subtype_sums'], r['subtype_n'], stage_t)
         within_cells.append(cells)
 
-    receipt0 = reps[0]['receipt']
-    meta = dict(schema=BUNDLE_SCHEMA, fit=receipt0['fit'], readout=receipt0['mode'], fold=0,
+    meta = dict(schema=BUNDLE_SCHEMA, fit=receipt0['fit'], readout=receipt0['mode'], fold=fold,
                 weights_sha256=receipt0['weights_sha256'], cache_manifest_sha256=receipt0['cache_manifest_sha256'],
                 replicates=[int(r['replicate']) for r in reps], replicate_sha256=[r['receipt']['output_sha256'] for r in reps],
                 generation_devices=sorted({r['receipt']['device'] for r in reps}), M=32, K=256,
@@ -209,8 +233,7 @@ def main(argv=None):
                 interval_definition='10%/90% percentiles of generated donor bags pooled over targets of the stage and replicates',
                 calibration=dict(rule='coverage pilot nonnegative split-CQR, rank ceil((n+1)*0.8)', alpha=C.ALPHA,
                                  deployed_calibration_donors=hdonors, deployed_rank=deployed['mean']['rank'],
-                                 deployed_note='fit on all 12 held-out donors; its own coverage is not evaluable on them; '
-                                               'cross-fitted 6/6 evaluation is in the evaluation JSON',
+                                 deployed_note=f'fit on all {len(hdonors)} held-out donors; see the separate cross-fitted evaluation',
                                  crossfit_halves=[dict(calibration=list(c), evaluation=list(t)) for c, t in halves]),
                 flags=dict(poorly_fit=f'held-out donor mean-log RMSE > panel {RMSE_QUANTILE:.0%} quantile ({rmse_cut:.4f}) '
                                       f'or > {RMSE_EMPIRICAL_RATIO} x stage-blind empirical RMSE',
@@ -249,8 +272,8 @@ def main(argv=None):
     j = list(genes).index('PPARG') if 'PPARG' in genes else None
     result = dict(
         status='completed_gene_level_interval_evaluation', protocol='analysis/query_tool_20261120/PROTOCOL.md',
-        scope='one native EMPF fit (fold0/seed0); 12 held-out development donors x 24 bags x 2000 genes; '
-              'cross-fitted with the coverage pilot halves; reused cohort, no independent coverage guarantee',
+        scope=f'one native EMPF fit ({receipt0["fit"]}); {len(hdonors)} held-out development donors x '
+              f'{C.REPEATS} bags x {G} genes; cross-fitted on reused donors, no independent coverage guarantee',
         replicates=meta['replicates'], model=model_eval, stage_blind_empirical=emp_eval,
         model_minus_empirical_interval_score=model_vs_emp,
         deployed_correction=dict(rank=deployed['mean']['rank'], n=deployed['mean']['n_calibration_donors'],

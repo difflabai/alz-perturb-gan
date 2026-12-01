@@ -19,6 +19,7 @@ stage-conditioned generator; they are not treatment-response predictions.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -26,7 +27,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BUNDLE = Path('/ml2/alz/runs/research_20261120/query-tool/bundle_fold0_seed0.npz')
+DEFAULT_BUNDLE = ROOT / 'runs/research_20261120/query-tool/bundle_fold0_seed0.npz'
 SCHEMA = 'microglia-query/1'
 BUNDLE_SCHEMA = 'microglia-query-bundle/1'
 STAGES = ['Not AD', 'Low', 'Intermediate', 'High']
@@ -74,6 +75,9 @@ class Bundle:
         self.meta = json.loads(path.with_suffix('.json').read_text())
         if self.meta.get('schema') != BUNDLE_SCHEMA:
             raise ValueError(f'{path}: not a {BUNDLE_SCHEMA} bundle')
+        digest = self.meta.get('bundle_npz_sha256')
+        if digest and hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f'{path}: NPZ checksum differs from its JSON sidecar')
         with np.load(path, allow_pickle=False) as z:
             self.z = {k: z[k] for k in z.files}
         self.genes = [str(g) for g in self.z['genes']]
@@ -85,7 +89,8 @@ class Bundle:
                     readout_note=(STAGEHALF_NOTE if 'stagehalf' in str(m['readout']) else None),
                     final_weights_sha256=m['weights_sha256'].get('final.pt'), replicates=m['replicates'],
                     generation_devices=m.get('generation_devices'), panel_genes=len(self.genes),
-                    bundle_sha256=m.get('bundle_npz_sha256'))
+                    bundle_sha256=m.get('bundle_npz_sha256'), calibration=m['calibration'],
+                    flag_definitions=m['flags'])
 
 
 def observed_contrast(sums, n, stage, a, b, columns, rng, n_boot):
@@ -133,19 +138,22 @@ def summarize_contrast(per_fit_reps):
     fit_means = np.asarray(fit_means)
     est = fit_means.mean()
     between = fit_means.std(ddof=1) if len(fit_means) > 1 else None
-    mc_part = np.sqrt(np.nanmean(np.square(mc_se)) / len(fit_means)) if np.isfinite(mc_se).any() else None
-    total = np.sqrt((between ** 2 / len(fit_means) if between is not None else 0) + (mc_part or 0) ** 2)
+    # Shared generation streams, donors and overlapping folds do not identify an
+    # independent-fit standard error. Preserve the observed spread descriptively.
+    single_fit = len(fit_means) == 1
+    mc_part = mc_se[0] if single_fit and np.isfinite(mc_se[0]) else None
     allv = np.concatenate(reps_all)
-    df = (len(fit_means) - 1) if between is not None else (min(len(v) for v in reps_all) - 1)
+    df = len(reps_all[0]) - 1 if single_fit else None
     q = t975(df)
+    interval = pair(est - q * mc_part, est + q * mc_part) if q and mc_part is not None else [None, None]
     return dict(estimate=num(est), per_fit=[num(x) for x in fit_means],
                 mc_replicate_sd=[num(x) for x in mc_sd], mc_standard_error=num(mc_part),
-                between_fit_sd=num(between), standard_error_total=num(total),
-                mc_interval95=(pair(est - q * total, est + q * total) if q is not None else [None, None]),
-                mc_interval95_t_df=df,
-                mc_interval95_note=('Student-t interval for the generator mean from generation Monte Carlo'
-                                    + (' and between-fit spread' if between is not None else '')
-                                    + '; not an inferential CI for the biological effect'),
+                between_fit_sd=num(between), standard_error_total=num(mc_part),
+                mc_interval95=interval, mc_interval95_t_df=df,
+                mc_interval95_note=('Student-t interval for the generator mean from generation Monte Carlo; '
+                                    'not an inferential CI for the biological effect' if single_fit else
+                                    'Shared donors or generation streams can correlate fits; only descriptive '
+                                    'between-fit spread is reported.'),
                 replicate_range=pair(allv.min(), allv.max()),
                 fraction_replicates_positive=num((allv > 0).mean()), replicates=int(len(allv)),
                 uncertainty_scope=('generation Monte Carlo and between-fit' if between is not None else
@@ -153,6 +161,17 @@ def summarize_contrast(per_fit_reps):
 
 
 def query(bundles, genes, a, b, n_boot=2000, seed=20261120):
+    if not bundles:
+        raise ValueError('supply at least one query bundle')
+    weights = [bundle.meta['weights_sha256']['final.pt'] for bundle in bundles]
+    if len(weights) != len(set(weights)):
+        raise ValueError('supply each trained fit once; two bundles have the same final weights')
+    for field in ('readout', 'units', 'stage_mean_definition', 'within_subtype_definition', 'interval_definition',
+                  'stages', 'subtype_groups', 'M', 'K'):
+        if any(bundle.meta.get(field) != bundles[0].meta.get(field) for bundle in bundles[1:]):
+            raise ValueError(f'cannot pool bundles with different {field}')
+    if n_boot < 1:
+        raise ValueError('bootstrap draw count must be positive')
     if a == b:
         raise ValueError('choose two different stages')
     rows = []
@@ -250,16 +269,16 @@ def main(argv=None):
         model=dict(ensemble_size=len(bundles), fits=[B.describe() for B in bundles],
                    units=bundles[0].meta['units'], stage_mean_definition=bundles[0].meta['stage_mean_definition'],
                    within_subtype_definition=bundles[0].meta['within_subtype_definition'],
-                   interval_definition=bundles[0].meta['interval_definition'], calibration=bundles[0].meta['calibration'],
-                   flag_definitions=bundles[0].meta['flags'],
-                   status='owner-selected experimental EMPF default; not population qualified'),
+                   interval_definition=bundles[0].meta['interval_definition'],
+                   calibration=bundles[0].meta['calibration'] if len(bundles) == 1 else None,
+                   flag_definitions=bundles[0].meta['flags'] if len(bundles) == 1 else None,
+                   status='experimental stage-conditioned EMPF query on the supplied fits'),
         scope=['Stage-conditioned observational generator; no gene, drug or dose inputs.',
                'Calibrated lower bounds are clipped at 0 (both coordinates are nonnegative); see '
-               'model.calibration.heldout_crossfit_evaluation before preferring calibrated over raw intervals.',
+               'each fit’s calibration.heldout_crossfit_evaluation before preferring calibrated over raw intervals.',
                'Intervals are for one donor bag (K=256 cells) at the queried stage, nominal 80%.',
                'Uncertainty excludes biological donor variability of the effect unless stated (observed reference).',
-               'mc_interval95 covers generator noise (and between-fit spread when several bundles); with one fit it is '
-               'far narrower than the scientific uncertainty.'] + readout_notes,
+               'mc_interval95 describes generation noise within one fit; ensembles report descriptive between-fit spread.'] + readout_notes,
         genes=rows)
     text = json.dumps(result, indent=2, allow_nan=False)
     if args.out:

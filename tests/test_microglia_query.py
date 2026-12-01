@@ -55,7 +55,7 @@ def make_bundle(tmp, name='b', shift=0.0, genes=('AAA', 'BBB', 'CCC'), reps=3):
         flag_poorly_fit=np.array([False, True, False]), flag_pc_blind_spot=np.array([False, False, True]),
         flag_low_expression=np.array([False, False, True]))
     meta = dict(schema='microglia-query-bundle/1', fit=f'fit-{name}', readout='r', fold=0,
-                weights_sha256={'final.pt': 'x'}, replicates=list(range(1, reps + 1)), generation_devices=['cuda'],
+                weights_sha256={'final.pt': f'weights-{name}'}, replicates=list(range(1, reps + 1)), generation_devices=['cuda'],
                 units='u', stage_mean_definition='s', within_subtype_definition='w', interval_definition='i',
                 calibration={}, flags={})
     path.with_suffix('.json').write_text(json.dumps(meta))
@@ -104,6 +104,7 @@ def test_ensemble_between_fit(tmp_path):
     row = {r['gene']: r for r in Q.query([b1, b2], ['AAA', 'CCC'], 0, 3, n_boot=50)}
     c = row['AAA']['generated']['contrast']
     assert len(c['per_fit']) == 2 and c['between_fit_sd'] > 0 and 'between-fit' in c['uncertainty_scope']
+    assert c['mc_interval95'] == [None, None] and c['standard_error_total'] is None
     assert row['CCC']['flags']['not_in_panel_of_some_fits'] and row['CCC']['in_panel_by_fit'] == [True, False]
 
 
@@ -177,3 +178,42 @@ def test_stagehalf_readout_note(tmp_path, capsys):
     assert 'halved' in value['model']['fits'][0]['readout_note']
     assert any('halved' in s for s in value['scope'])
     assert 'halved' in capsys.readouterr().err
+
+def test_ensemble_requires_distinct_weights_and_matching_readouts(tmp_path):
+    first = Q.Bundle(make_bundle(tmp_path, 'one'))
+    with pytest.raises(ValueError, match='same final weights'):
+        Q.query([first, first], ['AAA'], 0, 3)
+    second = Q.Bundle(make_bundle(tmp_path, 'two'))
+    second.meta['readout'] = 'other'
+    with pytest.raises(ValueError, match='different readout'):
+        Q.query([first, second], ['AAA'], 0, 3)
+
+
+def test_bundle_verifies_recorded_npz_digest(tmp_path):
+    path = make_bundle(tmp_path)
+    sidecar = path.with_suffix('.json')
+    meta = json.loads(sidecar.read_text())
+    meta['bundle_npz_sha256'] = 'wrong'
+    sidecar.write_text(json.dumps(meta))
+    with pytest.raises(ValueError, match='checksum'):
+        Q.Bundle(path)
+
+
+def test_builder_rejects_duplicate_or_different_fits(tmp_path):
+    builder = load('query_bundle_builder', ROOT / 'analysis/query_tool_20261120/build_bundle.py')
+
+    def replicate(name, stream, weights):
+        path = tmp_path / (name + '.npz')
+        np.savez(path, replicate=stream, mode='r', targets=np.arange(37), genes=['g'],
+                 is_heldout=np.zeros(37, dtype=bool), stage=np.zeros(37, dtype=int))
+        receipt = dict(replicate=stream, mode='r', weights_sha256={'final.pt': weights},
+                       cache_manifest_sha256='cache', output_sha256=C.sha(path), targets=37)
+        path.with_suffix('.receipt.json').write_text(json.dumps(receipt))
+        return path
+
+    a = replicate('a', 0, 'one')
+    b = replicate('b', 1, 'two')
+    with pytest.raises(ValueError, match='duplicate'):
+        builder.load_reps([a, a])
+    with pytest.raises(ValueError, match='differ in weights'):
+        builder.load_reps([a, b])

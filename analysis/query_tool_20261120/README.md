@@ -1,6 +1,6 @@
 # Query tool and EMPF recomputation of the headline biology
 
-This pass turns the current experimental default into a query tool. That default is native EMPF on ParticleGAN 0.10.0, fold 0/seed 0. The pass also recomputes the README's headline biology on that model. Nothing else changed: the frozen 0.9.7 report, `docs/`, the default config and every pinned source are as they were.
+This pass turns the current experimental default into a query tool. That default is native EMPF on ParticleGAN 0.10.0, fold 0/seed 0. The pass also recomputes the README's headline biology on that model. The frozen 0.9.7 report is a separate five-model analysis. The [confirmation follow-up](CONFIRMATION_FOLLOWUP.md) examines how the CLEC5A result varies on the retained native EMPF fits.
 
 **Verdict: mixed.** The tool works and its outputs say what they can and cannot support. The biology recomputation is mostly negative for the single EMPF fit:
 - The CLEC5A direction holds.
@@ -62,7 +62,9 @@ $PY -B scripts/microglia_query.py --genes CLEC5A --stages "Not AD" Low --out q.j
 $PY -B scripts/microglia_query.py --genes CLEC5A --stages 0 3 --bundle fitA.npz fitB.npz
 ```
 
-The tool needs NumPy only, with no torch, weights or raw cells. It reads a query bundle (`.npz` plus a `.json` sidecar of about 3 MB). The default bundle is `runs/research_20261120/query-tool/bundle_fold0_seed0.npz`, kept outside git. To rebuild it, generate the replicates with GPU or CPU, then build:
+To inspect the published outputs from any checkout, open the [High versus Not AD example](results/example_query_NotAD_High.json) or the [Low versus Not AD example](results/example_query_NotAD_Low.json). These record the original single-fit analysis.
+
+Running a new query takes NumPy and a bundle pair (a 2.6 MB NPZ and a 6 KB JSON sidecar). By default the CLI looks under this checkout at `runs/research_20261120/query-tool/bundle_fold0_seed0.npz`. The retained pair lives outside Git. In another checkout use `--bundle /path/to/bundle_fold0_seed0.npz` with both files in the same directory. The reader checks the archive against the digest in its sidecar. To rebuild it, generate the replicates with GPU or CPU, then build:
 
 ```bash
 export PYTHONPATH=artifacts/native-releases/particlegan-0.10.0/site-packages
@@ -73,7 +75,7 @@ $PY -B analysis/query_tool_20261120/build_bundle.py --replicates $O/rep{1..8}.np
   --eval-out analysis/query_tool_20261120/results/interval_evaluation.json --bundle $O/bundle_fold0_seed0.npz
 ```
 
-`generate_cells.py` checks the selected weights and metadata against `selected_model.json`. It imports the derived native host from a private, hash-verified snapshot (`native_host.py`) and never calls `host.activate`, which rewrites shared files (the recorded activation race). Each replicate takes about 2-3 minutes on a shared A6000 at 6% memory. To add a fit to an ensemble, build one bundle from that fit's replicates. This first version hardcodes the selected fold0/seed0 fit and cache, so another fit needs `FIT` and `CACHE` parameterised. No confirmation-queue fit was read in this pass.
+`generate_cells.py` checks the selected weights and metadata against `selected_model.json`. It imports the derived native host from a private, hash-verified snapshot (`native_host.py`) and never calls `host.activate`, which rewrites shared files (the recorded activation race). Each replicate takes about 2-3 minutes on a shared A6000 at 6% memory. For another native EMPF fit, add `--confirmation-score /path/to/scores/foldN/seedS/score.json` to both generation and bundle building. The generator checks weights, fit metadata and cache contents against that scoring record. The builder uses the recorded donor split. Build one bundle per fit from distinct replicate streams, and pass bundles with matching readouts to the query tool. A single-draw bundle supports point estimates only.
 
 ### Output schema `microglia-query/1`
 
@@ -102,7 +104,7 @@ SUMMARY = {estimate, per_fit, mc_replicate_sd, mc_standard_error, between_fit_sd
 OBS = {stage_a_mean, stage_b_mean, contrast, ci95_donor_bootstrap, bootstrap_valid_draws}
 ```
 
-A gene outside the panel returns only `{gene, in_panel:false, flags:{not_in_panel:true}, note}`. Units throughout are the mean per-cell log1p(panel CP10k). Donor SD intervals use the same units over a K=256-cell bag. Generated stage means weight every generated target donor of the stage equally. That covers 37 development-donor conditions × 32 generated donors × 8 replicates. `mc_interval95` is a Student-t interval for the generator's mean (df = replicates − 1 for one fit, fits − 1 for several). It covers generation Monte Carlo, plus between-fit spread when there are several bundles. It is **not** an inferential CI for the biological effect: with one fit it is far narrower than the scientific uncertainty (CLEC5A within-subtype [0.198, 0.272] against an observed donor CI of [0.20, 0.76]), and `uncertainty_scope` says that fit-to-fit variability is unmeasured. When a bundle uses the `stagehalf` readout (the default bundle does), the tool writes a `readout_note`, adds it to `scope` and prints it to stderr: generated stage contrasts are about halved by construction. Before Amendment 2 this field was `approx_ci95` with z = 1.96. The observed reference covers the fold's 37 development donors. It is data, not model output, and its CI comes from a stage-stratified percentile donor bootstrap. With only 3 Not AD donors in most references, that CI has discrete support and is anticonservative; the bootstrap does not re-enforce the ≥3-distinct-donor rule within each resample. Calibrated lower bounds are clipped at 0, since both coordinates are nonnegative. Clipping does not change coverage. The held-out evaluation applied it to SD only.
+A gene outside the panel returns only `{gene, in_panel:false, flags:{not_in_panel:true}, note}`. Units throughout are the mean per-cell log1p(panel CP10k). Donor SD intervals use the same units over a K=256-cell bag. Generated stage means weight every generated target donor of the stage equally. That covers 37 development-donor conditions × 32 generated donors × 8 replicates. `mc_interval95` is a Student-t interval for a single fit's generator mean (df = replicates − 1). Ensembles report the standard deviation of fit means. Shared donors and generation streams can correlate the fits, so pooled interval and standard-error fields are null. Per-fit calibration and flag definitions are available in `model.fits`; top-level copies are available for single-fit queries. It is **not** an inferential CI for the biological effect: with one fit it is far narrower than the scientific uncertainty (CLEC5A within-subtype [0.198, 0.272] against an observed donor CI of [0.20, 0.76]), and `uncertainty_scope` says that fit-to-fit variability is unmeasured. When a bundle uses the `stagehalf` readout (the default bundle does), the tool writes a `readout_note`, adds it to `scope` and prints it to stderr: generated stage contrasts are about halved by construction. Before Amendment 2 this field was `approx_ci95` with z = 1.96. The observed reference covers the fold's 37 development donors. It is data, not model output, and its CI comes from a stage-stratified percentile donor bootstrap. With only 3 Not AD donors in most references, that CI has discrete support and is anticonservative; the bootstrap does not re-enforce the ≥3-distinct-donor rule within each resample. Calibrated lower bounds are clipped at 0, since both coordinates are nonnegative. Clipping does not change coverage. The held-out evaluation applied it to SD only.
 
 Examples: [Not AD vs High](results/example_query_NotAD_High.json) for CLEC5A, PPARG, GPNMB and the absent APOE and TREM2, and [Not AD vs Low](results/example_query_NotAD_Low.json).
 
@@ -229,19 +231,18 @@ The earlier README offered a causal explanation for PPARG: that the joint bias c
 
 ## Limits
 
-- **One fit only** (fold 0/seed 0, 25 GAN-training donors). Fit-to-fit variability is unmeasured. For 0.9.7, single-model CLEC5A contrasts ranged from .17 to .61. The 17-fit confirmation queue was deliberately not read. Every model-side uncertainty here is generation Monte Carlo only, so 8/8 sign agreement says little about robustness.
+- **Original bundle and recomputation used one fit** (fold 0/seed 0, 25 GAN-training donors). Fit-to-fit variability is unmeasured. For 0.9.7, single-model CLEC5A contrasts ranged from .17 to .61. The 17-fit confirmation queue was deliberately not read. Every model-side uncertainty here is generation Monte Carlo only, so 8/8 sign agreement says little about robustness.
 - **No held-out stage contrast.** The across-gene comparisons use correlated genes and observational stage labels. They are descriptive training-association checks, not held-out prediction accuracy.
 - **References are unmatched.** The 33-donor reference is in-sample for 0.9.7 but partly held-out for EMPF. The panels differ (1613 shared genes, panel-specific CP10k). The readouts differ (0.9.7 used full stage conditioning).
 - **The own-stage readout is post hoc.** It explains the attenuation; it is not a readout selection. It worsens held-out distribution metrics.
 - **The protocol-required CPU bitwise check did not finish.** Replicates 1–8 are GPU draws, and their exchangeability with the CPU archive is assumed. Each replicate also refits the training-only joint calibration on its own streams, so the Monte Carlo spread includes that calibration's variation.
 - **Part A has no donor-bootstrap CIs**, and its comparators have no Monte Carlo spread of their own.
 - **The bootstrap CIs are approximate.** Observed-reference CIs rest on 3 Not AD donors and are anticonservative. The Part B CIs do not include calibration-fit uncertainty.
-- **`generate_cells.py` hardcodes the fold0/seed0 fit and cache.** Another fit needs them parameterised.
 - **No result here changes** the default, the frozen report or the population-qualification status.
 
 ## Next steps
 
-1. After the confirmation queue finishes, parameterise the fit and cache in `generate_cells.py`. Then build one bundle per completed fit and pass them together to `--bundle`. That gives between-fit uncertainty and lets the biology be recomputed across folds and seeds. Folds whose held-out set has ≥3 Not AD donors would also allow a held-out contrast.
+1. Build multi-draw subtype bundles for the remaining confirmation fits to estimate their Monte Carlo variability. Folds whose held-out set has ≥3 Not AD donors would also allow a held-out contrast.
 2. Decide explicitly which readout serves biology queries: stagehalf for held-out profile accuracy, own-stage for contrast magnitude. The tool can take a bundle for each.
 3. Replace the widening-only calibration for gene-level intervals with one that can also narrow, then re-evaluate it against stage-blind empirical resampling.
 4. Test whether pre-calibration gaps change the PC blind-spot flags.
