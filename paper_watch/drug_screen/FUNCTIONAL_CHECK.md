@@ -1,0 +1,5 @@
+# Independent neurite screen
+
+Before evaluating the tau-screen models, inspect the three supplementary workbooks from [Sherman and Bang](https://pubmed.ncbi.nlm.nih.gov/29361516/). They list cytotoxic compounds (S2), neurite growth promoters (S3) and inhibitors (S4) in human induced neurons, with observations at nominal 0.5 and 5 µM. Only selected outcomes are listed. Without an enumerated whole-screen outcome table, missing entries cannot be labeled inactive.
+
+Resolve the compound names independently with PubChem. Match only a single resolved chemical structure with the same standardized parent as the tau study. Propagate merged Excel name cells within a table. Report coverage, dose and effect category for all matched parent compounds; explicitly summarize overlap with measured repeat tau-plus-viability hits and with each model's fixed-size shortlist. A growth effect in healthy developing neurons can motivate a protection assay. It does not show rescue of Alzheimer injury. Require additional evidence on achievable exposure before any drug recommendation.
