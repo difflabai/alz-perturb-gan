@@ -1,0 +1,147 @@
+{
+  "calcium": {
+    "n": 19,
+    "reductions_24h": 15,
+    "p_sign_two_sided": 0.0192108154296875,
+    "means_pct": {
+      "1h": -4.797368421052631,
+      "24h": -9.84736842105263
+    },
+    "range_24h_pct": [
+      -39.0,
+      6.44
+    ],
+    "mae_percentage_points": {
+      "zero": 11.443157894736842,
+      "mean": 10.115964912280702,
+      "ridge": 7.793066872329792
+    },
+    "spearman_ridge_vs_observed": 0.5508771929824561,
+    "spearman_loo_mean_vs_observed": -1.0,
+    "mean_minus_ridge_mae": 2.3228980399509083,
+    "paired_95pct_interval_conditional_on_fits": [
+      -0.6814145967585837,
+      5.205879140934494
+    ],
+    "p_sign_holm": 0.0192108154296875
+  },
+  "ros": {
+    "n": 19,
+    "reductions_24h": 19,
+    "p_sign_two_sided": 3.814697265625e-06,
+    "means_pct": {
+      "1h": -16.657894736842106,
+      "24h": -26.04684210526316
+    },
+    "range_24h_pct": [
+      -72.21,
+      -4.23
+    ],
+    "mae_percentage_points": {
+      "zero": 26.04684210526316,
+      "mean": 12.060935672514619,
+      "ridge": 9.939874057027955
+    },
+    "spearman_ridge_vs_observed": 0.5087719298245614,
+    "spearman_loo_mean_vs_observed": -1.0,
+    "mean_minus_ridge_mae": 2.1210616154866657,
+    "paired_95pct_interval_conditional_on_fits": [
+      -1.499633650010754,
+      6.242080897375307
+    ],
+    "p_sign_holm": 7.62939453125e-06
+  },
+  "both_endpoints_pass": false,
+  "frozen_tau_screen": {
+    "memantine": {
+      "compound": "MEMANTINE HYDROCHLORIDE",
+      "cas": "19982-08-2",
+      "assayed": true,
+      "ranks": {
+        "network": 29,
+        "neighbor": 301,
+        "ridge": 111
+      },
+      "fold": 2,
+      "fold_size": 303,
+      "hit": false,
+      "selected": false,
+      "mean_tau_z": -0.932625146,
+      "worst_tau_z": 0.0677543803,
+      "mean_atp_z": 1.23732637,
+      "worst_atp_z": -0.937639609
+    },
+    "donepezil": {
+      "compound": "DONEPEZIL HYDROCHLORIDE, acetylcholinesterase inhibitor (reversible), cognitive enhancer",
+      "cas": "120011-70-3",
+      "assayed": true,
+      "ranks": {
+        "network": 77,
+        "neighbor": 167,
+        "ridge": 236
+      },
+      "fold": 3,
+      "fold_size": 303,
+      "hit": false,
+      "selected": false,
+      "mean_tau_z": 0.170390558,
+      "worst_tau_z": 0.768063727,
+      "mean_atp_z": 3.95580282,
+      "worst_atp_z": 3.41560756
+    },
+    "galantamine": {
+      "compound": "GALANTHAMINE HYDROBROMIDE",
+      "cas": "357-70-0",
+      "assayed": true,
+      "ranks": {
+        "network": 161,
+        "neighbor": 290,
+        "ridge": 133
+      },
+      "fold": 0,
+      "fold_size": 304,
+      "hit": false,
+      "selected": false,
+      "mean_tau_z": 0.106661016,
+      "worst_tau_z": 0.512209244,
+      "mean_atp_z": 1.16420851,
+      "worst_atp_z": 0.516657052
+    },
+    "rivastigmine": {
+      "compound": "Rivastigmine Nootropic butyryl- and acetylcholinesterase inhibitor",
+      "cas": "123441-03-2",
+      "assayed": true,
+      "ranks": {
+        "network": 117,
+        "neighbor": 166,
+        "ridge": 140
+      },
+      "fold": 0,
+      "fold_size": 304,
+      "hit": false,
+      "selected": false,
+      "mean_tau_z": -0.0665593755,
+      "worst_tau_z": -0.0447615359,
+      "mean_atp_z": -0.308768458,
+      "worst_atp_z": -0.432041288
+    },
+    "efavirenz": {
+      "compound": "EFAVIRENZ",
+      "cas": "154598-52-4",
+      "assayed": true,
+      "ranks": {
+        "network": 6,
+        "neighbor": 26,
+        "ridge": 14
+      },
+      "fold": 2,
+      "fold_size": 303,
+      "hit": false,
+      "selected": true,
+      "mean_tau_z": -1.12400108,
+      "worst_tau_z": -0.360089051,
+      "mean_atp_z": 2.59391908,
+      "worst_atp_z": 1.78073603
+    }
+  }
+}

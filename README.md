@@ -4,6 +4,8 @@ Our goal is to find treatments that help people at risk of or living with Alzhei
 
 This repository connects human brain data, measured knockout responses and drug screens to decisions about what to test next. The first milestone is a blinded test of drugs for protection of human neurons at achievable brain exposures. The microglia models below provide evidence about disease stage. [Program goal](AGENTS.md) · [Evidence and open decisions](STATUS.md#treatment-research)
 
+A known treatment gives us a reference for discovery. In published human-neuron cultures, memantine preserved about half the axon length lost under amyloid stress. Our network missed memantine and shortlisted efavirenz, an experimental lead with a measurable effect on brain cholesterol turnover and a potential risk to neuronal connections. [Functional benchmark](paper_watch/functional_rescue/README.md) · [Efavirenz evidence and prediction](paper_watch/functional_rescue/EFAVIRENZ.md)
+
 The first drug-ranking study trained on a published human-neuron screen. First-pass lab measurements helped prioritize repeat assays. Molecular structure alone did not reliably select drugs that both lowered tau and cleared the viability cutoff. [Discovery update and trained models](paper_watch/drug_screen/README.md)
 
 [**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
