@@ -1,0 +1,116 @@
+{
+  "queried_genes": [
+    "APOE",
+    "MAF",
+    "SLC9A8",
+    "STK11"
+  ],
+  "arrayed_log2_changes": {
+    "APOE": {
+      "cellrox_flow": -0.558675467847252,
+      "cellrox_imaging": -0.228922783,
+      "bip_flow": 0.904614764797741,
+      "bip_imaging": 0.488028555
+    }
+  },
+  "no_arrayed_measurement": [
+    "MAF",
+    "SLC9A8",
+    "STK11"
+  ],
+  "held_replicate_calls": [
+    {
+      "rep": "rep1",
+      "control": 6476.24,
+      "challenge": 14384.47,
+      "threshold_from_other_reps": 12201.4475,
+      "classified_control_correctly": true,
+      "classified_challenge_correctly": true,
+      "challenge_to_control_ratio": 2.2211144120662607,
+      "six_level_rho": 1.0
+    },
+    {
+      "rep": "rep2",
+      "control": 6546.48,
+      "challenge": 12882.23,
+      "threshold_from_other_reps": 12559.447499999998,
+      "classified_control_correctly": true,
+      "classified_challenge_correctly": true,
+      "challenge_to_control_ratio": 1.967810181960382,
+      "six_level_rho": 1.0
+    },
+    {
+      "rep": "rep3",
+      "control": 6806.95,
+      "challenge": 22570.13,
+      "threshold_from_other_reps": 10072.355,
+      "classified_control_correctly": true,
+      "classified_challenge_correctly": true,
+      "challenge_to_control_ratio": 3.315747875333299,
+      "six_level_rho": 1.0
+    }
+  ],
+  "exploratory_calibration_at_100_uM": [
+    {
+      "rep": "rep1",
+      "control": 6476.24,
+      "screening_exposure": 10166.22,
+      "screening_to_control_ratio": 1.5697719664496683,
+      "threshold_from_other_reps": 8357.955,
+      "classified_control_correctly": true,
+      "classified_screening_exposure_correctly": true
+    },
+    {
+      "rep": "rep2",
+      "control": 6546.48,
+      "screening_exposure": 10166.22,
+      "screening_to_control_ratio": 1.5529292077574512,
+      "threshold_from_other_reps": 8340.395,
+      "classified_control_correctly": true,
+      "classified_screening_exposure_correctly": true
+    },
+    {
+      "rep": "rep3",
+      "control": 6806.95,
+      "screening_exposure": 9912.17,
+      "screening_to_control_ratio": 1.4561837533697177,
+      "threshold_from_other_reps": 8338.789999999999,
+      "classified_control_correctly": true,
+      "classified_screening_exposure_correctly": true
+    }
+  ],
+  "calls_by_dose": [
+    {
+      "dose_index": 0,
+      "called_exposed": 0,
+      "n": 3
+    },
+    {
+      "dose_index": 1,
+      "called_exposed": 0,
+      "n": 3
+    },
+    {
+      "dose_index": 2,
+      "called_exposed": 0,
+      "n": 3
+    },
+    {
+      "dose_index": 3,
+      "called_exposed": 0,
+      "n": 3
+    },
+    {
+      "dose_index": 4,
+      "called_exposed": 1,
+      "n": 3
+    },
+    {
+      "dose_index": 5,
+      "called_exposed": 3,
+      "n": 3
+    }
+  ],
+  "correct": 6,
+  "total": 6
+}

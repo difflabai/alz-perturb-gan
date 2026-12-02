@@ -1,0 +1,66 @@
+{
+  "scope": "post-gate exploratory analysis on development targets only",
+  "development": 123,
+  "reserved_responses_accessed": false,
+  "SEA_shortlist": {
+    "n": 123,
+    "overlap": 2,
+    "expected": 0.8130081300813008,
+    "p_upper": 0.18817125779736968,
+    "shared": [
+      "SLC9A8",
+      "STK11"
+    ]
+  },
+  "cross_guide": {
+    "eligible": 120,
+    "guide1_batch1_vs_guide2_batch2": 0.12035558024862834,
+    "guide2_batch1_vs_guide1_batch2": 0.11188276963678032
+  },
+  "independent_reference": {
+    "astrocytes_per_pool": {
+      "Ct3_Ct4": 853,
+      "Ct5_Ct6": 680,
+      "AD3_AD4": 235,
+      "Ct1_Ct2": 166,
+      "AD5_AD6": 141,
+      "AD1_AD2": 96
+    },
+    "diagnosis_per_pool": {
+      "AD1_AD2": "AD",
+      "AD3_AD4": "AD",
+      "AD5_AD6": "AD",
+      "Ct1_Ct2": "ct",
+      "Ct3_Ct4": "ct",
+      "Ct5_Ct6": "ct"
+    },
+    "deposited_genes": 10850,
+    "shared_genes": 9870,
+    "signature_spearman": 0.10586666609926608,
+    "between_study_rank_rho_by_batch": [
+      0.46931549960660895,
+      0.3056390347086972
+    ],
+    "independent_batch_repeatability": 0.28195818446814824,
+    "shortlist_shared_across_references": []
+  },
+  "cellrox": {
+    "replicate_rho": -0.06561622251522627,
+    "low10": {
+      "n": 123,
+      "overlap": 3,
+      "expected": 0.8130081300813008,
+      "p_upper": 0.03467422670863704,
+      "shared": [
+        "APOE",
+        "MAF",
+        "STK11"
+      ]
+    },
+    "intergenic_guides": 30,
+    "functional_leads": [],
+    "survival_rho": 0.35888654022707794,
+    "mean_sea_vs_mean_cellrox": -0.11308452802680653
+  },
+  "joint_leads": []
+}
