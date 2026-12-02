@@ -6,6 +6,8 @@ This repository connects human brain data, measured knockout responses and drug 
 
 A known treatment gives us a reference for discovery. In published human-neuron cultures, memantine preserved about half the axon length lost under amyloid stress. Our network missed memantine and shortlisted efavirenz, an experimental lead with a measurable effect on brain cholesterol turnover and a potential risk to neuronal connections. [Functional benchmark](paper_watch/functional_rescue/README.md) · [Efavirenz evidence and prediction](paper_watch/functional_rescue/EFAVIRENZ.md)
 
+The treatment-harm review follows all 50 frozen network picks and all 13 repeat screen hits. It compares the leads with changes that reduced specific harms in randomized patient trials, and quantifies how three cholesterol drugs affected human brain support cells at a matched tau response. [Which harms can be reduced?](paper_watch/treatment_harms/README.md)
+
 The first drug-ranking study trained on a published human-neuron screen. First-pass lab measurements helped prioritize repeat assays. Molecular structure alone did not reliably select drugs that both lowered tau and cleared the viability cutoff. [Discovery update and trained models](paper_watch/drug_screen/README.md)
 
 [**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
