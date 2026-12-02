@@ -6,12 +6,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from rank_retests import score as exported_score
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-
-from rank_retests import score as exported_score
 from structures import BATCHES, load_panel
 from train import random_tail, select_by_fold
 

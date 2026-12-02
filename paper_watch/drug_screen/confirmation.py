@@ -8,7 +8,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
-
 from structures import parent_structure, registry_number
 
 S3_SHA256 = "110a134f996e7ecff05734b71c51ff47a1c0f9572b77d13c6d2cdcad03b27722"

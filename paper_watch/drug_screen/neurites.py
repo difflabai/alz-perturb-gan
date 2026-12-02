@@ -9,7 +9,6 @@ from pathlib import Path
 import pandas as pd
 import requests
 from openpyxl import load_workbook
-
 from structures import compound_properties, parent_structure
 
 SOURCES = {

@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 import torch
-
 from predict import predict
 from rank_retests import rank
 from structures import parent_structure, registry_number, structure_groups

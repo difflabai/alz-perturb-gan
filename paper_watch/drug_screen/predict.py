@@ -6,7 +6,6 @@ from pathlib import Path
 import numpy as np
 import torch
 from rdkit import Chem
-
 from structures import FINGERPRINT, parent_structure
 from train import HEADS, SEEDS, margin, network
 
