@@ -10,3 +10,7 @@ Memantine was deliberately chosen as a positive control after reading the abstra
 ## Figure-reading amendment
 
 Inspection of the four array panels revealed unequal stimulation responses before drug dosing across groups. We retain the prespecified post-dose comparison wherever the raw control exceeds the raw injury. We will additionally report post-dose divided by post-stimulation for each group, using the published group means. We will describe the four patch-clamp readouts in the memantine panel and use spontaneous firing as a common comparison across drugs. These secondary summaries were chosen after viewing the figures. For firing rates, crossing the control mean is reported as overshoot. Experimental-unit data are unavailable for biological intervals.
+
+## Audit the other established symptomatic treatments
+
+Memantine's rank is already known. Before inspecting the other ranks, extend the check to the three established cholinesterase inhibitors donepezil, galantamine and rivastigmine. Together these four drugs form a small clinical reference set for symptomatic Alzheimer’s treatment available at the time of the original screen. Map the active parent, retain missing coverage, and use the frozen per-fold top ten for each model. Also report whether each drug met the original measured criterion. Count how many clinical reference drugs each method retrieved among those assayed. This is a retrospective sensitivity check. Its small, intentionally selected set cannot estimate clinical predictive value for a new compound.
