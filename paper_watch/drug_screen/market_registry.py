@@ -59,9 +59,18 @@ def resolver(cache):
                     time.sleep(wait)
                 next_request = time.monotonic() + 0.30
             try:
-                response = requests.get(
-                    PUBCHEM + quote(name, safe="") + "/property/SMILES/JSON", timeout=25
-                )
+                if "/" in name:
+                    # Encoded slashes in a path can be rejected before PubChem sees the name.
+                    response = requests.get(
+                        PUBCHEM + "property/SMILES/JSON",
+                        params={"name": name},
+                        timeout=25,
+                    )
+                else:
+                    response = requests.get(
+                        PUBCHEM + quote(name, safe="") + "/property/SMILES/JSON",
+                        timeout=25,
+                    )
                 if (
                     response.status_code == 404
                     and response.json().get("Fault", {}).get("Code")
