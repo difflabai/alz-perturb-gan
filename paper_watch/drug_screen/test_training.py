@@ -1,8 +1,15 @@
 """Regression checks for boundaries that would otherwise inflate the chemistry benchmark."""
 
+import csv
+import json
+from pathlib import Path
+
 import numpy as np
+import pytest
 import torch
+
 from predict import predict
+from rank_retests import rank
 from structures import parent_structure, registry_number, structure_groups
 from train import fit_ensemble, margin
 
@@ -36,3 +43,25 @@ def test_checkpoint_matches_in_memory_predictions(tmp_path):
     expected = fit_ensemble(x, y, x, file)
     np.testing.assert_allclose(predict(file, mols), expected, atol=1e-6)
     assert margin(np.array([[0, 0, -3, 1], [0, 0, -3, -2]])).tolist() == [1, -1]
+
+
+def test_retest_tool_exports_both_rankings(tmp_path):
+    source = tmp_path / "measured.csv"
+    output = tmp_path / "ranked.csv"
+    source.write_text("compound,tau_z,viability_z\ncontrol,0,0\na,-3,0\nb,-3,0\n")
+    parameters = json.loads(
+        (Path(__file__).parent / "results/retest_model.json").read_text()
+    )
+    rank(source, parameters, output)
+    with output.open() as f:
+        rows = list(csv.DictReader(f))
+    assert [(r["compound"], r["retest_rank"], r["margin_rank"]) for r in rows] == [
+        ("a", "1", "1"),
+        ("b", "2", "2"),
+        ("control", "3", "3"),
+    ]
+    with pytest.raises(FileExistsError):
+        rank(source, parameters, output)
+    source.write_text("compound,tau_z,viability_z\na,nan,0\n")
+    with pytest.raises(ValueError, match="finite"):
+        rank(source, parameters, tmp_path / "bad.csv")

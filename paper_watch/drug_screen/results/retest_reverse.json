@@ -1,0 +1,69 @@
+{
+  "parents": 1516,
+  "second_replicate_positives": 52,
+  "random_expected_hits": 1.7156287997220776,
+  "methods": {
+    "first_measurement_margin": {
+      "second_positives_at_50": 16,
+      "both_replicates_pass_at_50": 13,
+      "per_fold": [
+        2,
+        3,
+        3,
+        5,
+        3
+      ],
+      "average_precision": 0.25022187883961866,
+      "random_tail_p": 6.230149118472669e-13
+    },
+    "tau_alone": {
+      "second_positives_at_50": 8,
+      "both_replicates_pass_at_50": 7,
+      "per_fold": [
+        2,
+        4,
+        0,
+        1,
+        1
+      ],
+      "average_precision": 0.12008398898879391,
+      "random_tail_p": 0.00019403408544207938
+    },
+    "trained_first_measurement": {
+      "second_positives_at_50": 15,
+      "both_replicates_pass_at_50": 13,
+      "per_fold": [
+        2,
+        3,
+        3,
+        5,
+        2
+      ],
+      "average_precision": 0.2693575010848227,
+      "random_tail_p": 1.1238984190176742e-11
+    },
+    "chemistry_network_only": {
+      "second_positives_at_50": 3,
+      "both_replicates_pass_at_50": 1,
+      "per_fold": [
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "average_precision": 0.05681087797855436,
+      "random_tail_p": 0.2440251448509023
+    }
+  },
+  "difference_in_hits_per_50_bootstrap_95": {
+    "first_measurement_margin": [
+      -4.590572533484248,
+      2.190215303066027
+    ],
+    "tau_alone": [
+      1.4246892224010985,
+      13.442626587341993
+    ]
+  }
+}

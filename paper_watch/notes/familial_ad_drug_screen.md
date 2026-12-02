@@ -15,6 +15,10 @@ Across all 1,673 complete rows, 43 passed the combined rule in replicate two (2.
 
 The secondary table contains 96 compounds selected for passing the tau criterion in both the initial and confirmation screens. Of those, 54 had a four-measurement average viability Z below −1. The remaining 42 cleared that cutoff. The table omits unconfirmed compounds. An absent confirmation measurement is unknown. Counting all absences as failed experiments would distort a whole-library benchmark.
 
+## Training follow-up
+
+The [completed chemical-family holdout](../drug_screen/README.md) trained the proposed structure ranker and a separate model that selects repeat assays after one actual measurement. The linked study includes the saved models, confirmation measurements and independent neurite outcomes.
+
 ## First prediction test that these data can support
 
 Use the full primary table for an exploratory retrospective benchmark. Group duplicate chemical identities and close structural analogues before assigning training and test groups. When predicting a held-out compound from molecular or prior biological evidence, withhold **both** of its assay replicates and any features derived from them. Compare the fraction of the fixed-size shortlist passing both assays with random selection and a simple chemical-neighbor ranking on the same splits. Report hit counts, coverage of chemical identities and uncertainty. Assess known exposures separately. A model or literature-based method that has already seen these published hit lists needs a fresh blinded panel for a prospective claim.

@@ -1,0 +1,143 @@
+{
+  "study": "Retrospective familial AD neuron tau and ATP at nominal 5 uM",
+  "protocol_sha256": "69f8b4052f51be74d04fcc940919f241bb411bd19311353de510be0278e3d531",
+  "identity_snapshot_sha256": "9dcaf2c33cd3c203ed596d46bc9c56d85939b218efba47b02f3681921607584e",
+  "versions": {
+    "rdkit": "2026.09.3",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0",
+    "sklearn": "1.4.2",
+    "pandas": "1.5.3"
+  },
+  "coverage": {
+    "excluded_rows": {
+      "no single organic parent": 59,
+      "missing or ambiguous PubChem structure": 44,
+      "missing assay": 11,
+      "invalid registry number": 16
+    },
+    "retained_rows": 1554,
+    "raw_hit_rows": 15,
+    "retained_hit_rows": 13,
+    "collapsed_rows": 38
+  },
+  "parents": 1516,
+  "groups": 805,
+  "largest_group": 218,
+  "folds": [
+    {
+      "n": 304,
+      "hits": 2
+    },
+    {
+      "n": 303,
+      "hits": 3
+    },
+    {
+      "n": 303,
+      "hits": 3
+    },
+    {
+      "n": 303,
+      "hits": 4
+    },
+    {
+      "n": 303,
+      "hits": 1
+    }
+  ],
+  "max_cross_fold_tanimoto": 0.6491228070175439,
+  "repeat_hits": 13,
+  "prevalence": 0.008575197889182058,
+  "random_expected_hits": 0.4288257773145736,
+  "oof_network_fits": 15,
+  "full_network_fits": 3,
+  "promotion_passed": false,
+  "methods": {
+    "network": {
+      "selected": 50,
+      "hits": 1,
+      "per_fold_hits": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "precision": 0.02,
+      "average_precision": 0.020503420168786736,
+      "random_tail_p": 0.35437155696851136,
+      "precision_group_bootstrap_95": [
+        0.0,
+        0.06976744186046512
+      ],
+      "spearman": {
+        "mean_tau": 0.15825315935607803,
+        "mean_viability": 0.08732195444132194,
+        "worst_tau": 0.15742280410464357,
+        "worst_viability": 0.08349012086977214
+      },
+      "selected_repeat_tau": 9,
+      "selected_repeat_viability": 38,
+      "tau_only_ranking_repeat_tau": 16,
+      "tau_only_ranking_repeat_joint": 2
+    },
+    "neighbor": {
+      "selected": 50,
+      "hits": 1,
+      "per_fold_hits": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "precision": 0.02,
+      "average_precision": 0.03156662840794095,
+      "random_tail_p": 0.35437155696851136,
+      "precision_group_bootstrap_95": [
+        0.0,
+        0.07272727272727272
+      ],
+      "spearman": {
+        "mean_tau": 0.12999568032073422,
+        "mean_viability": 0.12084259198917029,
+        "worst_tau": 0.1337317924704402,
+        "worst_viability": 0.0679257003899388
+      },
+      "selected_repeat_tau": 11,
+      "selected_repeat_viability": 35,
+      "tau_only_ranking_repeat_tau": 13,
+      "tau_only_ranking_repeat_joint": 1
+    },
+    "ridge": {
+      "selected": 50,
+      "hits": 2,
+      "per_fold_hits": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "precision": 0.04,
+      "average_precision": 0.0234158308237223,
+      "random_tail_p": 0.06609478999097282,
+      "precision_group_bootstrap_95": [
+        0.0,
+        0.08955223880597014
+      ],
+      "spearman": {
+        "mean_tau": 0.16634671085111352,
+        "mean_viability": 0.1202844546518142,
+        "worst_tau": 0.1644952883701283,
+        "worst_viability": 0.10235893110062592
+      },
+      "selected_repeat_tau": 15,
+      "selected_repeat_viability": 34,
+      "tau_only_ranking_repeat_tau": 18,
+      "tau_only_ranking_repeat_joint": 2
+    }
+  }
+}

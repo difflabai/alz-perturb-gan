@@ -73,6 +73,7 @@ public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 
 | Experiment | Recorded finding |
 |---|---|
+| [Chemical-family drug ranking and retest selection](drug_screen/README.md) | The neural network found one repeat tau-plus-viability hit in 50 structure-only picks. A first lab measurement improved retest selection. An independent human-neuron screen flagged toxicity for the measured hit berberine. |
 | [GSE289721 microglia shift transfer](notes/gse289721_library_transfer.md) | A target-matched mean shift beats zero in two of four individual library holdouts. Zero shift wins all four when the entire experimental run is held out |
 | [SEA-AD cross-region ordering](notes/seaad_vulnerability_readout.md) | EMPF ranked above the Gaussian on two of three reruns. The type-permutation p-values were 0.0105, 0.2079 and 0.0015 |
 | [Lipid–lysosome microglia readout](notes/seaad_ll_microglia_readout.md) | The centroid and Gaussian exceeded EMPF on all three donor-held-out splits. The default gene panel lacks both complete modules |

@@ -14,8 +14,9 @@ import torch
 from scipy.stats import hypergeom, spearmanr
 from sklearn.linear_model import Ridge
 from sklearn.metrics import average_precision_score
-from structures import BATCHES, FP_SIZE, load_panel, structure_groups
 from torch import nn
+
+from structures import BATCHES, FP_SIZE, load_panel, structure_groups
 
 SEEDS = (17, 39, 73)
 MODELS = ("network", "neighbor", "ridge")

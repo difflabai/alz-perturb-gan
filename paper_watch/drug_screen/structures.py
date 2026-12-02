@@ -8,6 +8,7 @@ import re
 import time
 from collections import Counter
 from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 import pandas as pd
@@ -50,6 +51,25 @@ def registry_number(raw):
     return key if check % 10 == int(digits[-1]) else ""
 
 
+def compound_properties(session, query):
+    url = (
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"
+        + quote(query, safe="")
+        + "/property/SMILES,InChIKey/JSON"
+    )
+    for attempt in range(4):
+        time.sleep(0.35 * 2**attempt)
+        try:
+            response = session.get(url, timeout=30)
+            if response.status_code in (400, 404):
+                return []
+            response.raise_for_status()
+            return response.json()["PropertyTable"]["Properties"]
+        except (requests.RequestException, ValueError, KeyError):
+            if attempt == 3:
+                raise
+
+
 def catalog(workbook, cache, output):
     """Use exact CAS-as-name PubChem requests. Unknown and ambiguous hits are retained."""
     cache.mkdir(parents=True, exist_ok=True)
@@ -59,18 +79,7 @@ def catalog(workbook, cache, output):
         for number in numbers:
             path = cache / f"{number}.json"
             if not path.exists():
-                url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{number}/property/SMILES,InChIKey/JSON"
-                for attempt in range(4):
-                    time.sleep(0.35 * 2**attempt)
-                    response = session.get(url, timeout=30)
-                    if response.status_code == 404:
-                        properties = []
-                        break
-                    if response.ok:
-                        properties = response.json()["PropertyTable"]["Properties"]
-                        break
-                    if attempt == 3:
-                        response.raise_for_status()
+                properties = compound_properties(session, number)
                 path.write_text(json.dumps(properties))
             properties = json.loads(path.read_text())
             prop = properties[0] if len(properties) == 1 else {}

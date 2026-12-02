@@ -4,6 +4,8 @@ Our goal is to find treatments that help people at risk of or living with Alzhei
 
 This repository connects human brain data, measured knockout responses and drug screens to decisions about what to test next. The first milestone is a blinded test of drugs for protection of human neurons at achievable brain exposures. The microglia models below provide evidence about disease stage. [Program goal](AGENTS.md) · [Evidence and open decisions](STATUS.md#treatment-research)
 
+The first drug-ranking study trained on a published human-neuron screen. First-pass lab measurements helped prioritize repeat assays. Molecular structure alone did not reliably select drugs that both lowered tau and cleared the viability cutoff. [Discovery update and trained models](paper_watch/drug_screen/README.md)
+
 [**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
 
 [**NeuroKO benchmark and model downloads →**](https://difflabai.github.io/alz-perturb-gan/neuroko-40k/) — ParticleGAN v12 compared with v11 and EMPF over 40,000 updates on human neuronal gene-knockout data.

@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from rdkit import Chem
+
 from structures import FINGERPRINT, parent_structure
 from train import HEADS, SEEDS, margin, network
 
@@ -14,11 +15,13 @@ def predict(checkpoint, smiles):
     parents = [parent_structure(s) for s in smiles]
     if not all(parents):
         raise ValueError("Supply one organic parent per SMILES")
-    features = torch.Tensor(
-        [
-            FINGERPRINT.GetFingerprintAsNumPy(Chem.MolFromSmiles(s)).tolist()
-            for s in parents
-        ]
+    features = torch.from_numpy(
+        np.stack(
+            [
+                FINGERPRINT.GetFingerprintAsNumPy(Chem.MolFromSmiles(parent))
+                for parent in parents
+            ]
+        ).astype(np.float32)
     )
     result = []
     with np.load(checkpoint, allow_pickle=False) as saved, torch.no_grad():
