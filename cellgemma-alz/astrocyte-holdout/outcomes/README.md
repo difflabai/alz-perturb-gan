@@ -46,6 +46,16 @@ A treatment-relevant result would be a knockout that closes a measurable gap bet
 
 Measure glutamate uptake alongside viable-cell counts to tell whether the surviving astrocytes still perform a normal function. Measure BiP as well, because the APOE result shows that the two stress markers can move in opposite directions. Repeating that combination in independent donors would support a cellular rescue claim. To credit a model with **predicting** rescue, record its ranking before seeing any responses from those knockouts and compare that ranking with the measured outcomes.
 
+## A direct test for treatment discovery
+
+If we can fund one new experiment, I would ask whether an existing drug can preserve the branches that human neurons use to communicate. Start with compounds for which we have evidence about how much active drug reaches the human brain at tolerated doses. Record the predicted rankings before the lab measures the compounds. Give a simple ranking based on existing evidence the same test as the model.
+
+There is a positive control for this experiment. Halim and colleagues grew human neurons with astrocytes and induced a buildup of fats inside the cells. Astrocytes carrying the common APOE3 variant reduced damage to the branches of APOE4 neurons. Astrocytes carrying APOE4 or lacking APOE did not produce that rescue. A lab can first reproduce this difference to establish how much improvement its assay can see. This model reproduces one form of injury relevant to Alzheimer’s. [Human neuron and astrocyte study](https://pubmed.ncbi.nlm.nih.gov/41867897/)
+
+Compare treated and untreated cultures by scoring damage to the branches without knowing which compound each culture received. Count surviving neurons and astrocytes, test whether the neurons still communicate electrically, and repeat the most promising effects in cells from independent donors. Advance a compound if those effects repeat at a concentration achievable in the brain with an acceptable margin before harm. An improvement confined to a concentration people cannot tolerate is a reason to stop. Trials in people would ultimately have to show a benefit in memory or everyday function over time.
+
+SLC9A8 merits a comparison as a biological hypothesis. Its deletion shifted astrocyte RNA in our data. Reducing the same gene in adult mouse eyes damaged the light-sensing cells, which makes the retina a specific concern for a drug that inhibits this target throughout the body. That experiment does not quantify the risk in humans. It does change the priority I would give a broad inhibitor, relative to testing whether we can protect neurons with compounds whose brain exposure is already known. [Adult mouse retinal study](https://pubmed.ncbi.nlm.nih.gov/29958869/)
+
 ## Background from PR 45 and the original repeatability test
 
 The original screen included 192 astrocyte, 209 neuronal and six microglial targets. COG3 knockout in astrocytes scored +0.146 against the SEA-AD astrocyte reference. The score measures directional similarity. Its magnitude cannot be interpreted as percentage recovery. In microglia, the measured AGFG2 response scored +0.145 against HypoAD and −0.032 against SEA-AD. The donor reference alone could change the sign. [Measured scores](https://github.com/difflabai/alz-perturb-gan/blob/6b79cde/cellgemma-alz/run/p2_screen.csv)
