@@ -1,0 +1,9 @@
+# Compare benefit and harm at the same exposure
+
+This is a retrospective, targeted review started on 2 December 2026. The published IDEAL rivastigmine and TRAILBLAZER-ALZ 6 donanemab results were known before computing our contrasts. They are clinical reference cases. Efavirenz was selected from the previously frozen network ranking. The 13 repeat tau-plus-viability hits form a fixed additional inventory. This review cannot estimate a model’s clinical accuracy or replace a systematic review.
+
+For each proposed change, record the clinical population or cell model, comparator, timing, observed benefit, targeted adverse effect and competing harms. Distinguish a randomized comparison of two regimens in the same population from efficacy demonstrated in a different study. Target engagement, cell viability, memory in mice and daily function in people answer different questions.
+
+Compute the absolute difference in the proportion of participants with each event as modified minus reference, in percentage points, from published counts and safety denominators. Report two-sided pointwise 95% Newcombe intervals using Wilson score limits for independent groups without continuity correction. Do not combine different event definitions, follow-up windows, or multiple events from the same participant. If a study used adjusted, Bayesian or time-to-event analysis, retain its published primary conclusion alongside the descriptive calculation. A small interval for adverse events cannot establish retained efficacy.
+
+For retained benefit, show the active arms' patient outcomes and any prespecified noninferiority margin with its interval. Similar means alone leave equivalence open. If only a biochemical outcome was tested, record exactly which biological effect was preserved and leave the clinical benefit question open. Look for a change in other harms, discontinuation or exposure that would change the conclusion.
