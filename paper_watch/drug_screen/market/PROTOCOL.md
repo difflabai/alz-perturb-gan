@@ -9,3 +9,5 @@ Frozen December 2, 2026, before resolving the registry ingredients or scoring th
 5. The outputs are molecular-structure predictions and cell assays. The research objective requires independent evidence on neuronal function, brain exposure, tolerability and ultimately patients’ cognition and everyday function. Keep those outcomes unknown unless measured.
 
 [Registry definition](https://open.fda.gov/data/orangebook/) · [PubChem chemical identity API](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) · [Frozen training and evaluation rules](../PROTOCOL.md)
+
+Before inspecting any predictions, we also specified a descriptive safety check. Match frozen ranked parents against all uniquely structure-mapped outcomes in the three archived human-neuron morphology workbooks, including entries outside the tau training set. Report cell toxicity, inhibited or increased neurite growth, and missing outcome coverage for the top five. These outcome-selected tables are incomplete and play no role in selection or ordering.
