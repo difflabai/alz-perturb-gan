@@ -16,6 +16,7 @@ from train import fit_ensemble, margin
 
 def test_chemical_identity_boundaries():
     assert registry_number(965526) == "965-52-6"
+    assert registry_number(542449.0) == "542-44-9"
     assert registry_number("965-52-7") == ""
     assert parent_structure("C[NH3+].[Cl-]") == parent_structure("CN")
     assert parent_structure("CCN.CCCCCCOCCCCCC") == ""

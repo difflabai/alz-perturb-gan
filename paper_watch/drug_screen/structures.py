@@ -41,6 +41,8 @@ def workbook_rows(path):
 
 def registry_number(raw):
     """Repair unambiguous formatting only, then verify the CAS check digit."""
+    if isinstance(raw, float) and raw.is_integer():
+        raw = int(raw)
     key = str(raw).strip().rstrip(",").removesuffix(" (HCl)")
     if key.isdigit() and len(key) >= 5:
         key = f"{key[:-3]}-{key[-3:-1]}-{key[-1]}"
