@@ -54,6 +54,8 @@ correlation to the prespecified baselines and shuffled-target control within
 the two-GPU-hour cap. The neuronal Stage A pilot stopped at its first gate.
 PR 45 contains no astrocyte gate result. [Stage A record](../paper_watch/notes/neuroko_stage_a.md)
 
+The subsequent [astrocyte test](astrocyte-holdout/README.md) stopped at 0.277 across 123 development knockouts, below its 0.30 repeatability threshold. The 61 reserved responses stayed sealed. The [functional follow-up](astrocyte-holdout/outcomes/README.md) compared RNA, oxidation and protein-folding stress in published measurements. The [program status](../STATUS.md#treatment-research) records how those findings affect drug selection.
+
 ## Reproduction and provenance
 
 - Run `python -m pytest tests/test_cellgemma_record.py` from the repo root

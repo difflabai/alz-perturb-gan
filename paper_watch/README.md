@@ -2,12 +2,17 @@
 
 This directory holds the ALZ Perturb GAN **paper watch** test
 conversions. The watch scans new Alzheimer's research (bioRxiv/medRxiv,
-arXiv, PubMed, dataset hubs) on a Mon/Wed/Fri cadence and judges every
-find by one question: does it give us a distribution to model, tell us
-which distribution matters, or help us read what the model learned?
+arXiv, PubMed, dataset hubs) on a Mon/Wed/Fri cadence. Prioritize papers
+by the treatment decision their evidence could change. Look for measured
+intervention effects, preservation of function, realistic exposure, and
+adverse effects. An observational dataset can help identify a population or
+mechanism. A screen with repeat measurements can test whether a shortlist is
+worth sending to a lab. [ALZ program goal](../AGENTS.md) · [Open decisions](../STATUS.md#treatment-research)
 
 Top-ranked finds are converted here into small CPU tests — one PR per
-find, research-note style, **nothing merged by the watch**. Each test
+find, research-note style, **nothing merged by the watch**. For a drug
+screen, audit the measurement, controls and replication before fitting a
+model. For the existing distribution-modeling experiments, the harness
 uses the released ParticleGAN EMPF API with small CPU-specific network
 and optimizer settings. Refinements inside a 10-iteration loop may touch data handling,
 conditioning, splits, and readouts — never the GAN. Minimum control

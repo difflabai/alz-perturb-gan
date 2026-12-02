@@ -1,12 +1,29 @@
 # Project status
 
-Updated 2026-12-01. This is the single current index of where the project
+Updated 2026-12-02. This is the single current index of where the project
 stands. Older handoff files (`CONTINUATION.txt`, `analysis/*CONTINUATION*.txt`,
 `analysis/empf_comparison_20261117/TAKEOVER.txt`,
 `analysis/particlegan_upgrade_20261117/README.txt` and `TAKEOVER.txt`) are
 historical. Each now starts with a SUPERSEDED line pointing here; their content
 is unchanged. If this page disagrees with a committed result record (a JSON
 receipt or completion file), the record is right and this page needs fixing.
+
+## Treatment research
+
+**Program aim.** Preserve memory and everyday independence with acceptable harms. The human studies here describe disease and the intervention studies measure cells. We have a drug-screen benchmark and hypotheses for experiments. A treatment benefit in people remains an open question. [Standing agent goal](AGENTS.md)
+
+| Treatment decision | What we have | What would change the decision |
+| --- | --- | --- |
+| Which measured drug effects deserve a repeat? | In human neurons from a familial Alzheimer’s line, 60 of 1,673 complete screen rows lowered a tau marker and cleared our viability cutoff in replicate one. Only 15 of those 60 did both in replicate two. [Drug-screen audit](paper_watch/notes/familial_ad_drug_screen.md) | Benchmark a shortlist on unseen compounds against simple rankings. Carry forward the active concentration and viability evidence for each compound. |
+| Does a shortlist protect neurons? | A separate lab reported that astrocytes with APOE3 reduced damage to the branches of lipid-stressed human neurons. This gives a lab a positive control for a specific injury. [Human coculture study](https://pubmed.ncbi.nlm.nih.gov/41867897/) | Freeze the model’s ranking and an evidence-based comparator before a blinded experiment. Advance compounds that preserve branches and electrical activity, with surviving neurons and astrocytes, across independent donors. |
+| Which genetic findings justify a functional test? | SLC9A8 shifted astrocyte RNA toward control in both batches. APOE deletion lowered oxidation-sensitive fluorescence and raised a protein-folding stress marker. CLEC5A has a disease-stage association and supporting mouse work. [Astrocyte measurements](cellgemma-alz/astrocyte-holdout/outcomes/README.md) · [CLEC5A evidence](docs/prima-mente-suggestion.md) | Test whether astrocyte changes preserve neighboring neurons. For CLEC5A, measure amyloid handling, inflammation and synapse loss together. Retinal damage after reducing SLC9A8 in mice weighs against broad inhibition. [Retinal evidence](https://pubmed.ncbi.nlm.nih.gov/29958869/) |
+| Can the models choose an unseen intervention? | PR 45 scored measured knockouts. The neuronal repeatability test stopped. The astrocyte test stopped at 0.277 against a required 0.30, with 61 reserved targets still sealed. The NeuroKO model comparison scored distributions of known targets. [PR 45 audit](cellgemma-alz/README.md) · [Neuronal gate](paper_watch/notes/neuroko_stage_a.md) · [Astrocyte gate](cellgemma-alz/astrocyte-holdout/README.md) · [Model card](paper_watch/notes/neuroko_v12_40k_model_card.md) | Reopen prediction when a measured outcome repeats well enough to rank interventions. Freeze the ranking without access to held-out responses. |
+| Which human observations can guide selection? | The SEA-AD cognition-at-matched-pathology analysis had 23 distinct donors and all three uncertainty intervals included chance. The microglia models and the HypoAD and PsychAD comparisons characterize disease states. [Cognition readout](paper_watch/notes/seaad_resilience_contrast.md) · [Cohort studies and access gaps](paper_watch/README.md) | Validate a human subgroup or readout in independent donors and show how it changes who or what to test. Model fit and calibration remain useful where they change that choice. |
+| Is a cellular effect reachable and tolerable in people? | The drug screen used one nominal concentration. It supplies neither human brain exposure nor long-term safety or patient outcomes. [Screen conditions](paper_watch/notes/familial_ad_drug_screen.md) | Compare active concentration with free drug exposure at the site of action at tolerated doses. Record relevant harms and exposure uncertainty. A clinical study must measure cognition or daily function over time. |
+
+**Next decision.** Start with the repeat drug-screen data. Decide whether a ranking enriches for reproducible effects among previously unseen drugs over a simple comparator. The prospective milestone is to do this for neuronal protection in a blinded experiment at plausible exposures. As of December 2 the repository had no open GitHub issues or pull requests. The scientific questions above remain open.
+
+**Stretch goal.** To test reversal, document a loss of function before starting treatment, follow the same outcome over time and compare recovery with untreated controls. Preventing additional damage is already a worthwhile result. Recovery in a dish would justify further study. Evidence for regained memory or independence would have to come from people.
 
 ## Current default
 

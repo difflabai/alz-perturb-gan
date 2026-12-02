@@ -1,4 +1,8 @@
-# ALZ: a generative model of human microglia
+# ALZ treatment research
+
+Our goal is to find treatments that help people at risk of or living with Alzheimer’s preserve memory and everyday independence, with harms they can tolerate. Preventing or slowing decline is the primary aim. Restoring function after damage has occurred is a stretch goal.
+
+This repository connects human brain data, measured knockout responses and drug screens to decisions about what to test next. The first milestone is a blinded test of drugs for protection of human neurons at achievable brain exposures. The microglia models below provide evidence about disease stage. [Program goal](AGENTS.md) · [Evidence and open decisions](STATUS.md#treatment-research)
 
 [**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
 
