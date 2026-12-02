@@ -1,74 +1,146 @@
-import numpy as np, anndata as ad, gzip
-from scipy import sparse
-import pandas as pd
-BASE="/home/hatch/workspace/cellgemma-alz"
+"""Describe measured target-minus-control shifts along donor-level AD signatures."""
+
+import argparse
+import csv
+import gzip
+from pathlib import Path
+
+import numpy as np
+
+
 def bulks(path, col, symmap=None, min_cells=300, cache=None):
-    import os
-    if cache and os.path.exists(cache):
-        z=np.load(cache, allow_pickle=True)
-        return [str(x) for x in z["genes"]], {str(k): z["b_"+str(k)] for k in z["keys"]}
-    a=ad.read_h5ad(path, backed='r'); labels=np.asarray(a.obs[col].astype(str))
-    genes=np.asarray(a.var_names.astype(str)); X=a.X; raw={}
-    cnt={}
-    for t in sorted(set(labels)):
-        idx=np.where(labels==t)[0]; cnt[t]=len(idx)
-        if len(idx)<min_cells: continue
-        s=None
-        for i in range(0,len(idx),4000):
-            blk=X[idx[i:i+4000]]; blk=blk.toarray() if sparse.issparse(blk) else np.asarray(blk)
-            s=blk.sum(0) if s is None else s+blk.sum(0)
-        raw[t]=s
+    if cache and cache.exists():
+        with np.load(cache, allow_pickle=True) as z:
+            return list(map(str, z["genes"])), {str(k): z[f"b_{k}"] for k in z["keys"]}
+
+    import anndata as ad
+
+    dataset = ad.read_h5ad(path, backed="r")
+    try:
+        labels = np.asarray(dataset.obs[col].astype(str))
+        genes = list(dataset.var_names.astype(str))
+        matrix = dataset.X
+        counts = {}
+        for target in sorted(set(labels)):
+            indices = np.flatnonzero(labels == target)
+            if len(indices) < min_cells:
+                continue
+            total = np.zeros(len(genes), dtype=np.float64)
+            for start in range(0, len(indices), 4000):
+                block = matrix[indices[start : start + 4000]]
+                total += np.asarray(block.sum(axis=0)).ravel()
+            counts[target] = total
+    finally:
+        dataset.file.close()
+
     if symmap is not None:
-        syms=np.array([symmap.get(g) for g in genes]); keep=syms!=None
-        uniq=sorted(set(syms[keep])); pos={s:i for i,s in enumerate(uniq)}
-        agg={}
-        for t,s in raw.items():
-            v=np.zeros(len(uniq)); np.add.at(v,[pos[x] for x in syms[keep]], s[keep]); agg[t]=v
-        out={t: np.log1p(v/max(v.sum(),1)*1e4) for t,v in agg.items()}
-        if cache: np.savez_compressed(cache, genes=np.array(uniq), keys=np.array(list(out.keys())), **{"b_"+k:v for k,v in out.items()})
-        return uniq, out
-    out={t: np.log1p(s/max(s.sum(),1)*1e4) for t,s in raw.items()}
-    if cache: np.savez_compressed(cache, genes=np.array(list(genes)), keys=np.array(list(out.keys())), **{"b_"+k:v for k,v in out.items()})
-    return list(genes), out
-def cos(a,b):
-    d=np.linalg.norm(a)*np.linalg.norm(b); return float(a@b/d) if d>0 else 0.0
-rng=np.random.default_rng(0)
-def screen(lfcs, sig, genes_sig, genes_lfc, label, topk=2000, nperm=200):
-    gi={g:i for i,g in enumerate(genes_lfc)}; si={g:i for i,g in enumerate(genes_sig)}
-    shared=[g for g in genes_sig if g in gi]
-    s=np.array([sig[si[g]] for g in shared]); support=np.argsort(-np.abs(s))[:topk]
-    ss=s[support]; rows=[]
-    for ko,lfc in lfcs.items():
-        v=np.array([lfc[gi[g]] for g in shared])[support]
-        c=cos(v,-ss)
-        null=np.array([cos(v,-rng.permutation(ss)) for _ in range(nperm)])
-        rows.append(dict(screen=label, ko=ko, reversal_cosine=round(c,4), null_mean=round(float(null.mean()),4), null_sd=round(float(null.std()),4), p=(1+int((null>=c).sum()))/(nperm+1)))
-    rows.sort(key=lambda r:-r["reversal_cosine"]); return rows
-z1=np.load(f"{BASE}/run/p2_signatures_partial.npz", allow_pickle=True); z2=np.load(f"{BASE}/run/p2_seaad_signatures.npz", allow_pickle=True)
-sigs={"hypo_micro":(z1["sig_micro_hypo"], [str(g) for g in z1["genes_hypo"]]),
-      "seaad_astro":(z2["sig_seaad_Astrocyte"], [str(g) for g in z2["genes"]]),
-      "seaad_micro":(z2["sig_seaad_Immune"], [str(g) for g in z2["genes"]])}
-allrows=[]
-g,b=bulks("/home/hatch/workspace/alz-perturb-gan/data/iAstrocytes.h5ad","target_gene",cache=f"{BASE}/run/bulks_astro.npz")
-lfcs={t:v-b["INT"] for t,v in b.items() if t!="INT"}
-print("astro KOs:", len(lfcs), flush=True)
-allrows+=screen(lfcs, *sigs["seaad_astro"], g, label="neuroko_astro_vs_seaad_astro"); pd.DataFrame(allrows).to_csv(f"{BASE}/run/p2_screen.csv", index=False)
-allrows+=screen(lfcs, *sigs["hypo_micro"], g, label="neuroko_astro_vs_hypo_micro_crosscell"); pd.DataFrame(allrows).to_csv(f"{BASE}/run/p2_screen.csv", index=False)
-g,b=bulks("/home/hatch/workspace/alz-perturb-gan/data/iNeurons.h5ad","perturbation",cache=f"{BASE}/run/bulks_neuron.npz")
-lfcs={t:v-b["INT"] for t,v in b.items() if t!="NT"}
-print("neuron KOs:", len(lfcs), flush=True)
-allrows+=screen(lfcs, *sigs["seaad_astro"], g, label="neuroko_neuron_vs_seaad_astro_crosscontext"); pd.DataFrame(allrows).to_csv(f"{BASE}/run/p2_screen.csv", index=False)
-symmap={}
-with gzip.open("/home/hatch/workspace/alz-perturb-gan/data/gse289721/GSM8797509_SS001_features.tsv.gz","rt") as f:
-    for line in f:
-        p=line.rstrip("\n").split("\t")
-        if len(p)>=3 and p[2]=="Gene Expression": symmap[p[0]]=p[1]
-g,b=bulks("/home/hatch/workspace/alz-perturb-gan/data/gse289721_perturbseq.h5ad","target",symmap=symmap,min_cells=200,cache=f"{BASE}/run/bulks_gse.npz")
-lfcs={t:v-b["Non-Targeting"] for t,v in b.items() if t!="Non-Targeting"}
-print("gse targets:", len(lfcs), flush=True)
-allrows+=screen(lfcs, *sigs["hypo_micro"], g, label="gse_micro_vs_hypo_micro")
-allrows+=screen(lfcs, *sigs["seaad_micro"], g, label="gse_micro_vs_seaad_micro")
-df=pd.DataFrame(allrows); df.to_csv(f"{BASE}/run/p2_screen.csv", index=False)
-for sname, sub in df.groupby("screen"):
-    print("\n==",sname); print(sub.head(8).to_string(index=False))
-print("\nsaved run/p2_screen.csv")
+        mapped = [i for i, g in enumerate(genes) if g in symmap]
+        symbols = [symmap[genes[i]] for i in mapped]
+        genes, locations = np.unique(symbols, return_inverse=True)
+        counts = {
+            target: np.bincount(locations, weights=row[mapped], minlength=len(genes))
+            for target, row in counts.items()
+        }
+
+    normalized = {
+        target: np.log1p(row / max(row.sum(), 1) * 1e4)
+        for target, row in counts.items()
+    }
+    if cache:
+        np.savez_compressed(
+            cache,
+            genes=np.asarray(genes),
+            keys=list(normalized),
+            **{f"b_{k}": v for k, v in normalized.items()},
+        )
+    return genes, normalized
+
+
+def screen(bulks, control, genes, signature, signature_genes, label, topk=2000):
+    gene_index = {gene: i for i, gene in enumerate(genes)}
+    pairs = [
+        (i, gene_index[gene])
+        for i, gene in enumerate(signature_genes)
+        if gene in gene_index
+    ]
+    if not pairs:
+        raise ValueError(f"{label} has no shared genes")
+    sig_columns, bulk_columns = np.array(pairs).T
+    common = signature[sig_columns]
+    support = np.argsort(-np.abs(common))[:topk]
+    reversal = -common[support]
+    columns = bulk_columns[support]
+    reference = bulks[control][columns]
+    rows = []
+    for ko, bulk in bulks.items():
+        if ko in (control, "NT"):
+            continue
+        shift = bulk[columns] - reference
+        denom = np.linalg.norm(shift) * np.linalg.norm(reversal)
+        if not denom:
+            raise ValueError(f"Undefined reversal cosine for {label}/{ko}")
+        cosine = float(shift @ reversal / denom)
+        rows.append(dict(screen=label, ko=ko, reversal_cosine=round(cosine, 4)))
+    return sorted(rows, key=lambda row: -row["reversal_cosine"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", required=True, type=Path)
+    parser.add_argument(
+        "--run-dir",
+        type=Path,
+        default=Path(__file__).parent / "run",
+        help="Directory containing the archived signature NPZ files",
+    )
+    parser.add_argument(
+        "--cache-dir",
+        type=Path,
+        help="Optional bulk cache directory specific to this data release",
+    )
+    args = parser.parse_args()
+    data, run = args.data_dir, args.run_dir
+
+    def cache(name):
+        if args.cache_dir:
+            args.cache_dir.mkdir(parents=True, exist_ok=True)
+            return args.cache_dir / f"bulks_{name}.npz"
+
+    with np.load(run / "p2_seaad_signatures.npz", allow_pickle=True) as seaad:
+        astro = seaad["sig_seaad_Astrocyte"], seaad["genes"]
+        immune = seaad["sig_seaad_Immune"], seaad["genes"]
+    with np.load(run / "p2_signatures_partial.npz", allow_pickle=True) as hypo:
+        micro = hypo["sig_micro_hypo"], hypo["genes_hypo"]
+
+    genes, bulk = bulks(data / "iAstrocytes.h5ad", "target_gene", cache=cache("astro"))
+    rows = screen(bulk, "INT", genes, *astro, "neuroko_astro_vs_seaad_astro")
+    rows += screen(bulk, "INT", genes, *micro, "neuroko_astro_vs_hypo_micro_crosscell")
+    genes, bulk = bulks(data / "iNeurons.h5ad", "perturbation", cache=cache("neuron"))
+    rows += screen(
+        bulk, "INT", genes, *astro, "neuroko_neuron_vs_seaad_astro_crosscontext"
+    )
+    with gzip.open(data / "gse289721/GSM8797509_SS001_features.tsv.gz", "rt") as f:
+        symmap = {
+            row[0]: row[1]
+            for row in csv.reader(f, delimiter="\t")
+            if len(row) >= 3 and row[2] == "Gene Expression"
+        }
+    genes, bulk = bulks(
+        data / "gse289721_perturbseq.h5ad",
+        "target",
+        symmap,
+        min_cells=200,
+        cache=cache("gse"),
+    )
+    rows += screen(bulk, "Non-Targeting", genes, *micro, "gse_micro_vs_hypo_micro")
+    rows += screen(bulk, "Non-Targeting", genes, *immune, "gse_micro_vs_seaad_micro")
+    with (run / "p2_screen.csv").open("w", newline="") as out:
+        writer = csv.DictWriter(
+            out, ("screen", "ko", "reversal_cosine"), lineterminator="\n"
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

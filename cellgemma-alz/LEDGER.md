@@ -7,6 +7,11 @@ hypothesis, what was done, evidence, verdict, what it changes next.
 Charter (from the ALZ paper watch): rival model families are mined for what
 transfers, not adopted wholesale.
 
+**Review disposition (2026-12-02).** The disease-signature screen describes
+measured perturbations. Candidate significance and the P2-7 unseen-knockout
+interpretation are withdrawn. The Phase 1 entries below retain their original
+design hypotheses. [Reviewed results and handoff](README.md)
+
 ## Ground rules in force
 - PG formulation unchanged, no gradient clip, no extra losses — nothing in
   this lane touches the GAN. All combination designs are caller-side
@@ -559,7 +564,7 @@ variance is part of the measurement).
 partial case (≤ ~600 s). **Total draw ≈ 0.78 GPU-h worst case against
 the 1.0 h authorization. ALZ cap: 4.469 − 0.78 ≈ 3.69 h remaining.**
 
-## Results — BOTH BARS FAILED on BOTH datasets (honest negative)
+## Results — the joint gate failed on both datasets
 Pre-registered bars: mean Pearson Δ ≥ baseline + 0.05 AND median
 gene-specific fraction ≥ 0.35.
 
@@ -620,28 +625,34 @@ Full per-case table: run/scores.json. Outputs: run/outputs.jsonl.
 **P2-1 Signatures (CPU).** HypoAD microglia: AD vs CTL donor-level
 pseudobulk LFC, 6 AD / 7 CTL donors, ‖sig‖ 8.80. SEA-AD (AnG) astrocyte
 and Immune signatures: ADNC High (23 donors) vs Not AD (4 donors) —
-control side thin; every SEA-AD claim below is bootstrap-checked
-against exactly this weakness. Gene spaces aligned positionally
+the four controls limit precision. The bootstrap below resamples
+disease donors. Gene spaces aligned positionally
 (36,591/36,601 verified Ensembl↔symbol agreement; SEA-AD var is
 Ensembl, an all-zero first screen run caught this).
 
-**P2-2/3 Measured screen + controls (CPU).** 402 measured KOs scored by
-reversal cosine vs each signature (top-2,000 signature genes), each
-with a 200-permutation null; reported as excess-over-null + z.
-Astrocytes vs SEA-AD astro signature — top reversers: COG3 +0.109
-(z 6.4), C1orf159 +0.110 (z 6.3), EED +0.100 (z 5.0), NEK1 +0.098
-(z 5.4), DRG2 +0.094 (z 5.3). Microglia (GSE) vs HypoAD signature —
-AGFG2 reversal +0.151 (z 6.8); INPP5D −0.178 (z −8.7), RABEP1 −0.164
-(z −8.0), MS4A6A −0.117 (z −5.7) are MIMICKERS: their loss pushes
-iPSC microglia toward the postmortem AD microglia state.
-**P2-9 bootstrap gate (run early because it decides what is a
-candidate):** 200 donor bootstraps of each signature — AGFG2,
-INPP5D, RABEP1, MS4A6A and all five astrocyte reversers are 99–100%
-sign-stable (astro excess medians +0.086…+0.098). PVR, EED-microglia,
-SLC9A8 and astrocyte-INPP5D (+0.002, 56%) do not survive. Caveat kept:
-AGFG2 does not replicate against the SEA-AD Immune signature
-(excess +0.002) — the two microglia signatures disagree there;
-HypoAD is the donor-balanced one (6v7 vs 23v4).
+**P2-2/3 Measured screen and calibration audit.** The [measured
+table](run/p2_screen.csv) contains 605 target/signature comparisons.
+The three assays contribute 192 astrocyte, 209 neuronal and six
+microglia targets. The original export included one additional neuronal
+INT-versus-itself row. Each cosine uses the observed shift of the scored
+target, so this screen could only score perturbations already measured.
+
+The historical null permuted the signature values among its selected
+genes 200 times per target, breaking co-expression. Using the archived
+values, 52 of the 192 within-astrocyte scores exceeded +3 shuffle
+standard deviations and 13 fell below −3. The observed two-sided rate
+was 65/192 (33.85%). The corresponding standard normal reference is
+0.27%. The observed targets can contain real effects, so the flag rate
+alone cannot identify how many are false positives. There is no
+validated candidate-level significance estimate in this record. The
+per-gene shuffle and the p-values it produced are kept only for
+reconstructing this audit. [Historical inputs](run/archive/p2_screen_gene_shuffle.csv)
+
+**P2-9 Donor bootstrap.** Across 200 resamples of the disease-signature
+donors, several selected target shifts kept the same sign. Their perturbation
+cells and control profiles were fixed in every resample. This measures
+sensitivity to the sampled disease donors and supplies no independent
+replication of a knockout or correction for screening many targets.
 
 **P2-4 Oracle decoder (CPU).** With TRUE residual lists on GSE289721:
 shipped k562 decoder lifts mean Pearson only 0.424 → 0.447; a decoder
@@ -666,45 +677,23 @@ cosines −0.04…+0.05. **No usable signal — no candidate ranking from
 this route.** Phase 2 GPU total ≈ 0.98 h; **ALZ cap remaining ≈
 3.49 h** (D2, sequencing vs ALZ Cycles B/C, still Mikkel's call).
 
-**P2-7 Residual-embedding PGAN (CPU, harness, PG formulation
-untouched).** Held-out FOXF1 and APP, NeuroKO astrocytes, 300 steps,
-2 seeds. Embedding-conditioned (PCA of measured train-KO LFCs) beats
-its shuffled-embedding control in 4/4 comparisons (ED and bulk
-Pearson) — the conditioning signal is real — but loses to the
-degenerate untrained one-hot (bulk Pearson 0.39–0.44 vs 0.54–0.58),
-and every arm's shift cosine ≈ 0: at 300 steps in raw 2,000-gene
-space the generator does not form the conditional shift at all.
-Bottleneck = generator training regime, not the embedding. A fair
-test needs PC space + longer training (Phase 3 decision, not fudged).
+**P2-7 Measured-input oracle (CPU).** The generator fit excluded FOXF1
+or APP in turn. At sampling, `emb_held` was computed by projecting that
+knockout's own measured pseudobulk minus INT into the training PCA basis.
+Only the evaluation cells were separate. Across two seeds per target, the
+oracle's shift cosines ranged from −0.034 to −0.011. The comparison to a
+different knockout's vector cannot establish prediction for an unseen KO
+or identify the training regime as the bottleneck.
+[Implementation](p2_embed_pgan.py) · [Historical output](run/archive/p2_embed_pgan_oracle.json)
 
-**P2-8 Cross-context concordance (CPU).** Astrocyte vs neuron reversal
-excess over the same signature, 188 shared KOs: Spearman −0.016.
-Reversal is entirely context-specific; neuron excesses run larger,
-tracking perturbation strength rather than reversal biology. There is
-no generic reversal-KO list — candidates are per-cell-type claims.
+**P2-8 Cross-context concordance (CPU).** For the 188 shared measured
+knockouts, the astrocyte and neuronal cosine ranks against the same SEA-AD
+astrocyte signature had Spearman correlation −0.153. The earlier −0.016
+used excess over the withdrawn gene-shuffle reference.
 
-**P2-9 Validation design (for the surviving candidates).** (1) Done
-here: donor-bootstrap sign stability (above). (2) Orthogonal local
-check available: INPP5D is a Perez-panel gene — test whether Perez
-INPP5D-variant microglia-like cells sit toward the AD signature, an
-independent-genetics replication of the mimicry claim. (3) Prospective:
-CRISPR knockdown of COG3/C1orf159/EED/NEK1/DRG2 in iAstrocytes and
-AGFG2 in iPSC microglia with signature-score as the primary readout
-(pre-registered: excess ≥ +0.05 vs matched non-targeting controls),
-plus the NeuroKO FACS phenotype panel for the astrocyte hits.
-(4) Any compound claim would need a compound perturbation dataset —
-none exists locally; genetic candidates only at this stage.
-
-**P2-10 Loop status.** Prediction: mean-shift baseline is the working
-engine (0.61/0.42); the oracle experiment shows the two-stage shape
-reaches 0.70 in-distribution. Understanding: AD-state signatures are
-built and bootstrap-stable; loss of INPP5D/MS4A6A/RABEP1 recreates an
-AD-like microglia state in vitro (a usable disease-model assay);
-reversal does not transfer across cell types. Candidates (in-silico
-hypotheses, NOT treatments): astrocyte COG3, C1orf159, EED, NEK1,
-DRG2 knockdowns predicted to partially reverse the astrocyte AD
-signature; microglia AGFG2 knockdown predicted to partially reverse
-the microglia AD signature (single-signature support — flagged).
-Effect sizes are partial (excess cosine ≈ +0.09…+0.15): these are
-signature nudges, not cures, and the next step is experimental
-validation design above, not bigger claims.
+**P2-10 Disposition.** The zero-shot benchmark favored the mean shift.
+The measured screen gives descriptive directions along postmortem
+signatures. No knockout graduated as a statistically supported reversal
+candidate, and this lane measured no treatment outcomes. The prospective
+test of an unseen-knockout ranking has a separate two-GPU-hour cap.
+[Handoff](README.md#handoff)

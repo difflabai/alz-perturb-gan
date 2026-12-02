@@ -1,67 +1,68 @@
 # CellGemma × ALZ lane
 
-Mining Google DeepMind's CellGemma (`google/cellgemma-e4b`, HuggingFace)
-for what transfers into this repo's Alzheimer's perturbation program —
-and proving each transfer before spending on it. Full record:
-[LEDGER.md](LEDGER.md). All work caller-side; the ParticleGAN
-formulation is untouched.
+PR 45 records a zero-shot benchmark and a retrospective screen of measured
+perturbations. It establishes neither a ranking of unseen knockouts by
+Alzheimer's signature reversal nor a treatment effect.
 
-## Headline results (2026-12-01)
+| Dataset | Scored targets | Leave-one-target-out mean shift | Zero-shot CellGemma |
+| --- | ---: | ---: | ---: |
+| NeuroKO iAstrocytes | 11 | 0.607 | 0.358 |
+| GSE289721 iPSC microglia | 6 | 0.424 | 0.262 |
 
-- **Zero-shot head-to-head (D1): honest negative.** CellGemma exactly as
-  published (ungated weights, verbatim prompt contract, shipped k562
-  ExpressionDecoder) vs the free leave-one-out mean-shift baseline,
-  Pearson Δ on pseudobulk: NeuroKO iAstrocytes 0.607 → 0.358;
-  GSE289721 iPSC microglia 0.424 → 0.262. Both pre-registered bars
-  failed on both datasets. Predicted-residual ranks correlate ≈ 0 with
-  the true residual — the residual injects noise.
-- **Oracle decomposition:** with true residual lists, the shipped k562
-  decoder adds only +0.02; a decoder trained on the target assay
-  reaches 0.701 vs the 0.424 baseline. The two-stage architecture works
-  in-distribution; the zero-shot lists are the failure.
-- **Measured screen (Phase 2):** 402 measured knockouts scored for
-  reversal of donor-level AD signatures (HypoAD microglia; SEA-AD
-  astrocytes), permutation nulls + 200× donor bootstraps.
-  Microglia mimickers: INPP5D / MS4A6A / RABEP1 loss pushes iPSC
-  microglia toward the AD state (z −5.7…−8.7, 100% bootstrap-stable;
-  INPP5D exactly 0 in astrocytes). Astrocyte reversal candidates:
-  COG3, C1orf159, EED, NEK1, DRG2 (excess +0.09…+0.11). Microglia
-  reversal candidate AGFG2 carries single-signature support (flagged
-  in the ledger). Reversal does not transfer across cell types
-  (astro vs neuron Spearman −0.02). **All candidates are in-silico
-  hypotheses for experimental validation, not treatment claims.**
-- **Extrapolator probe:** CellGemma predictions for TREM2, APOE, SPI1,
-  BIN1, PICALM, CR1 — well-formed lists, no usable signal. Route closed.
-- **Residual-embedding PGAN conditioning:** beats its shuffled control
-  4/4 but underfits at harness scale (300 steps, raw gene space) —
-  bottleneck is the generator training regime, not the embedding.
+Values are mean Pearson correlations between predicted and measured
+pseudobulk expression changes across genes. CellGemma missed the preset
+improvement of 0.05 on both datasets. The assay-trained microglia decoder
+reached 0.701 when supplied the true residual gene list for the test
+target. That value describes an oracle ceiling. The six-target
+extrapolator probe produced nearly identical reversal scores across
+targets and supplied no validated ranking. [Per-target benchmark](run/scores.json)
 
-GPU accounting: total lane draw ≈ 0.98 GPU-h against the ALZ program's
-24 h cap (≈ 3.49 h remaining at lane close). Runs executed on the
-Framework off-seat; production services untouched.
+## What the measured screen supports
 
-## Layout
+Each score is the cosine between an observed target-minus-control shift
+and the negative AD signature, on the 2,000 shared genes with the largest
+absolute signature values. Positive values indicate a shift pointing
+toward control along that signature. They measure direction, not how far
+a cell moved or whether its function improved. The table covers 192
+astrocyte targets, 209 neuronal targets and six microglia targets. Some
+targets occur in multiple cell types or signature comparisons. [Measured cosines](run/p2_screen.csv)
 
-- `LEDGER.md` — the complete lane record (Phase 1 iterations 1–10,
-  head-to-head run, Phase 2 iterations 1–10).
-- `prototype_meanshift.py` — LOO mean-shift baselines.
-- `prep_prompts.py`, `run_generate.py` — CellGemma prompt construction
-  (card contract verbatim) and generation.
-- `score.py` — head-to-head scoring vs the pre-registered bars,
-  including the expression-matched gene-specificity control.
-- `p2b_seaad_sig.py`, `p2_signature_screen.py` — AD signature
-  construction (HypoAD + SEA-AD).
-- `p2c_screen.py` — measured-KO reversal screen with permutation nulls.
-- `p2_oracle_pathway.py` — oracle-decoder ceiling + KG-neighborhood audit.
-- `p2_bootstrap.py`, `p2_bootstrap_astro.py` — donor-bootstrap
-  sign-stability gate for screen candidates.
-- `p2_embed_pgan.py` — residual-embedding conditioning test.
-- `run/` — results: `scores.json` (head-to-head per-KO),
-  `p2_screen_scored.csv` (full screen with nulls/excess/z),
-  `outputs*.jsonl` (raw CellGemma generations), signature objects.
+The original gene shuffle flagged **65 of 192 astrocyte knockouts (33.9%)**
+against the SEA-AD astrocyte signature at a two-sided three-standard-deviation
+cutoff. A standard normal null puts **0.27%** beyond that cutoff. The shuffle
+breaks gene correlations. The 33.9% is the observed flag rate in measured
+knockouts, not an estimate of the false-positive rate from known-null targets.
+We withdraw the candidate z-values, permutation p-values and associated hit
+calls. Resampling the disease donors tested sign stability while holding the
+knockout measurements fixed. [Archived shuffle inputs for the audit](run/archive/p2_screen_gene_shuffle.csv)
 
-Data and model weights are not in this repo: perturbation data lives in
-the ALZ program's data directory; CellGemma weights, KG sentences and
-decoders come from `google/cellgemma-e4b` on HuggingFace (Apache 2.0).
-Derived bulk caches (bulks_*.npz, scoring.npz) are regenerable from the
-scripts and were left out.
+P2-7 used the held knockout's own measured cells to construct its conditioning
+vector for FOXF1 and APP. The generator fit excluded those cells, but sampling
+still required them. The run is retained as an oracle reconstruction, and its
+comparison to another knockout's vector supplies no evidence of unseen-target
+prediction. [Oracle code](p2_embed_pgan.py) · [Archived output](run/archive/p2_embed_pgan_oracle.json)
+
+## Handoff
+
+Can a model rank previously unseen knockouts by their measured reversal of
+the SEA-AD astrocyte signature? The first gate is whether that target ranking
+repeats across NeuroKO astrocyte sequencing batches. If it fails the preset
+repeatability rule, stop before fitting models. If it passes, hold out entire
+knockouts across batches and guides. Freeze preprocessing and predictions
+before using any held knockout cells to score the ranking. Compare the rank
+correlation to the prespecified baselines and shuffled-target control within
+the two-GPU-hour cap. The neuronal Stage A pilot stopped at its first gate.
+PR 45 contains no astrocyte gate result. [Stage A record](../paper_watch/notes/neuroko_stage_a.md)
+
+## Reproduction and provenance
+
+- Run `python -m pytest tests/test_cellgemma_record.py` from the repo root
+  to verify the descriptive table, three-sigma count, oracle input and
+  zero-shot summary against the committed record.
+- With the source H5ADs and GSE feature map, regenerate the measured table
+  with `python cellgemma-alz/p2c_screen.py --data-dir /path/to/data`.
+  The donor signatures are in `run/`. The full matrices, derived bulk
+  caches and model weights are external.
+- The original lane used about 0.98 GPU-hours. The ledger records its
+  prompts, model settings, phase-by-phase decisions and limitations.
+  [Experiment ledger](LEDGER.md)
