@@ -1,0 +1,39 @@
+{
+  "eligible_ingredients": 953,
+  "ingredient_resolution": {
+    "included": 852,
+    "no single organic parent": 67,
+    "missing or ambiguous identity": 20,
+    "parent above 900 Da": 14
+  },
+  "distinct_eligible_parents": 826,
+  "relationship": {
+    "training connectivity": 23,
+    "training parent": 402,
+    "unseen, no direct family link": 319,
+    "unseen analog": 82
+  },
+  "predicted_passes": {
+    "unseen analog": 0,
+    "unseen, no direct family link": 0
+  },
+  "retrospective": {
+    "matched_parents": 402,
+    "original_hits": 4,
+    "picks_per_model": 5,
+    "successful_picks": {
+      "neighbor": 1,
+      "network": 0,
+      "ridge": 0
+    },
+    "expected_random_hits": 0.046590909090909086
+  },
+  "rdkit_version": "2026.09.3",
+  "torch_version": "2.14.1+cu130",
+  "input_sha256": {
+    "network.npz": "0782dff74c917d5c78954378f7dd5eaa80399030b0c0c09202f195cf3dec9c7e",
+    "held_out_predictions.csv": "4425657576e307da4b256f9077867e1cd04a426f450e1d592f36764525793938",
+    "confirmation_subset.csv": "3bd9895d7e8902bf93fd14c1fabb46cce1fa47a76f510fdceb468d6758fbe7c6",
+    "ingredients.csv": "c28a1eb94469047f0d4017f5a0bde3ec98aea3101ef15f3953dac1513775313c"
+  }
+}

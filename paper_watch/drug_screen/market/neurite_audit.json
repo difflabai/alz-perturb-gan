@@ -1,0 +1,101 @@
+{
+  "scope": "Exact standardized parent matches to selected published morphology and cytotoxicity outcomes. Missing means unknown.",
+  "source_coverage": {
+    "reported_rows": 489,
+    "distinct_source_names": 406,
+    "resolved_rows": 426,
+    "source_names_with_unique_parent": 350,
+    "unresolved_source_names": 56,
+    "all_mapped_outcome_parents": 348,
+    "exact_training_panel_parents": 1516,
+    "mapped_outcome_parents_outside_exact_training_panel": 229,
+    "reported_rows_outside_exact_training_panel": 266
+  },
+  "all_ranked": {
+    "ranked_parents": 401,
+    "with_reported_outcome": 4,
+    "without_reported_outcome": 397,
+    "distinct_parents_by_effect": {
+      "cytotoxic": 2,
+      "growth_promoting": 1,
+      "growth_inhibiting": 1
+    },
+    "parents_with_multiple_effect_categories": 0,
+    "matched_source_rows": 5
+  },
+  "by_stratum": {
+    "unseen analog": {
+      "ranked_parents": 82,
+      "with_reported_outcome": 3,
+      "without_reported_outcome": 79,
+      "distinct_parents_by_effect": {
+        "cytotoxic": 1,
+        "growth_promoting": 1,
+        "growth_inhibiting": 1
+      },
+      "parents_with_multiple_effect_categories": 0,
+      "matched_source_rows": 4
+    },
+    "unseen, no direct family link": {
+      "ranked_parents": 319,
+      "with_reported_outcome": 1,
+      "without_reported_outcome": 318,
+      "distinct_parents_by_effect": {
+        "cytotoxic": 1,
+        "growth_promoting": 0,
+        "growth_inhibiting": 0
+      },
+      "parents_with_multiple_effect_categories": 0,
+      "matched_source_rows": 1
+    }
+  },
+  "primary_top_five": {
+    "ranked_parents": 5,
+    "with_reported_outcome": 0,
+    "without_reported_outcome": 5,
+    "distinct_parents_by_effect": {
+      "cytotoxic": 0,
+      "growth_promoting": 0,
+      "growth_inhibiting": 0
+    },
+    "parents_with_multiple_effect_categories": 0,
+    "matched_source_rows": 0
+  },
+  "primary_top_five_outcomes": [
+    {
+      "rank": 1,
+      "ingredient": "ELIGLUSTAT TARTRATE",
+      "reported_outcomes": []
+    },
+    {
+      "rank": 2,
+      "ingredient": "LETERMOVIR",
+      "reported_outcomes": []
+    },
+    {
+      "rank": 3,
+      "ingredient": "ATRASENTAN HYDROCHLORIDE",
+      "reported_outcomes": []
+    },
+    {
+      "rank": 4,
+      "ingredient": "PITAVASTATIN CALCIUM | PITAVASTATIN MAGNESIUM",
+      "reported_outcomes": []
+    },
+    {
+      "rank": 5,
+      "ingredient": "MARALIXIBAT CHLORIDE",
+      "reported_outcomes": []
+    }
+  ],
+  "input_sha256": {
+    "predictions.csv": "f23d5c213724fc77f1b7bb5d3ac06f1da1eba80ffb1d958e4f8f1aab89581de0",
+    "neurite_pubchem.csv": "4c591639edd06f5840d6106a4ca8346404a984537578f135af6df7969ae2ff58",
+    "held_out_predictions.csv": "4425657576e307da4b256f9077867e1cd04a426f450e1d592f36764525793938"
+  },
+  "workbook_sha256": {
+    "neurite-S2.xlsx": "abf3283096ffacbe67ab85e87fd1e7df74b58b00c38367cb8f6c3555ec627111",
+    "neurite-S3.xlsx": "0daa7b25dd2b84b1f299f1516ca5f636e8d0e6de80cb01c24c7bbb27968cdafb",
+    "neurite-S4.xlsx": "4fa0c2b3fdcd295889e464bd08d2d9124ba28f76ad8b22b9c4e4ae7138c38f95"
+  }
+}

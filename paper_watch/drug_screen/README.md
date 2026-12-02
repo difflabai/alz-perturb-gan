@@ -2,6 +2,8 @@
 
 **Use the first lab measurement to choose which drugs to retest. Keep the simple rule as the benchmark.** A neural network given only chemical structure found one repeat hit in 50 picks. Once a first measurement was available, a small trained regression found 18 positives in the second measurement. Its advantage over the simple rule changed direction when we swapped replicates. Neither model qualified a drug for treatment or for a claim of neuronal protection.
 
+We subsequently used the frozen network to score 401 marketed oral drugs absent from training. None cleared both predicted cutoffs. The new analysis also identifies the four marketed drugs that passed the original measured assay. [Ranked drug names and follow-up measurements](market/README.md)
+
 ## Training on unseen chemical families
 
 The screen measured a form of tau and an ATP-based viability signal twice in neurons derived from a person with familial Alzheimer’s disease, at nominal 5 µM for five days. A repeat hit lowered the phosphorylated-to-total tau ratio (Z < −2) and cleared the ATP cutoff (Z ≥ −1) in **both** replicates. Of 1,684 source rows, 11 lacked assay values, 16 had invalid registry numbers, 44 lacked a unique PubChem structure and 59 lacked a single organic parent under the mapping rules. We combined 38 duplicate entries. The resulting **1,516 parent structures included 13 of the 15 original hit rows**. Drug names or a registry entry alone cannot authenticate the contents of a library vial. [Primary study](https://pubmed.ncbi.nlm.nih.gov/30686764/) · [Full primary screen](https://ars.els-cdn.com/content/image/1-s2.0-S1934590918306039-mmc2.xlsx) · [Identity snapshot](pubchem.csv)
