@@ -42,7 +42,8 @@ state and the journal is reconciled by the next write. Retry loops should pass
 Locks are not reentrant. Re-acquiring an exclusive lock the same thread
 already holds raises ``RuntimeError`` instead of deadlocking, and
 ``StateFile`` operations run inside ``with sf.lock():`` reuse the caller's
-lock.
+lock. A guard, update or adoption callback may read the same file, but it
+cannot start another write to it while the outer write is in progress.
 
 Invariants every ``StateFile`` keeps:
 
@@ -68,6 +69,7 @@ import errno
 import fcntl
 import hashlib
 import json
+import math
 import os
 import socket
 import tempfile
@@ -407,13 +409,19 @@ def _held_key(lock_path: str) -> tuple:
     return (os.getpid(), threading.get_ident(), os.path.realpath(lock_path))
 
 
-def held_mode(path) -> str | None:
-    """``exclusive``, ``shared`` or None: this thread's FileLock on ``path``."""
+def _held_lock(path):
     with _held_mutex:
         locks = _held.get(_held_key(os.fspath(path) + LOCK_SUFFIX), [])
-        if any(lock.exclusive for lock in locks):
-            return "exclusive"
-        return "shared" if locks else None
+        # Multiple locks in the same thread on this path must all be shared.
+        return locks[0] if locks else None
+
+
+def held_mode(path) -> str | None:
+    """``exclusive``, ``shared`` or None: this thread's FileLock on ``path``."""
+    lock = _held_lock(path)
+    if lock is None:
+        return None
+    return "exclusive" if lock.exclusive else "shared"
 
 
 class FileLock:
@@ -427,7 +435,8 @@ class FileLock:
     path for which this thread already holds an exclusive lock (or of an
     exclusive lock while it holds a shared one) would deadlock, so it raises
     ``RuntimeError`` instead. Non-blocking and timed attempts raise ``Busy``
-    as usual, and other threads block or get ``Busy`` as usual.
+    as usual, and other threads block or get ``Busy`` as usual. A forked child
+    can release its inherited descriptor without unlocking the parent's lock.
 
     The lock file itself is never deleted (deleting it would let two
     processes lock different inodes). An exclusive holder writes
@@ -447,6 +456,7 @@ class FileLock:
         self.record_owner = record_owner and exclusive
         self._fd: int | None = None
         self._key: tuple | None = None
+        self._in_state_write = False
 
     @property
     def held(self) -> bool:
@@ -480,7 +490,9 @@ class FileLock:
                 )
         try:
             fd = os.open(self.lock_path, os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, _default_mode())
-        except PermissionError as denied:
+        except OSError as denied:
+            if not isinstance(denied, PermissionError) and denied.errno != errno.EROFS:
+                raise
             # A read-only consumer can still flock an existing lock file.
             try:
                 fd = os.open(self.lock_path, os.O_RDONLY | os.O_CLOEXEC)
@@ -527,6 +539,10 @@ class FileLock:
         fd, self._fd = self._fd, None
         if fd is None:
             return
+        if self._key[0] != os.getpid():
+            # flock is shared across fork. LOCK_UN here would unlock the parent.
+            os.close(fd)
+            return
         with _held_mutex:
             locks = _held.get(self._key, [])
             if self in locks:
@@ -560,8 +576,9 @@ class Machine:
 
     ``transitions`` maps ``(from_state, event) -> to_state``. ``events`` is
     the declared event vocabulary (defaults to the events the table uses).
-    ``adopt_entries`` lists states that only legacy adoption can reach; they
-    count as roots for the reachability check. Validation runs at
+    ``adopt_entries`` supplies additional roots for the reachability check
+    (states that may be reachable only through legacy adoption). The legacy
+    reader chooses which valid states its evidence supports. Validation runs at
     construction and raises ``InvalidMachine``: unknown states, undeclared or
     reserved events, edges out of a terminal state, unreachable states, and
     non-terminal sinks (a state with no way out must be declared terminal).
@@ -671,10 +688,17 @@ def _reject_constant(name):
     raise ValueError(f"non-finite number {name} is not allowed")
 
 
+def _finite_float(raw):
+    value = float(raw)
+    if not math.isfinite(value):
+        _reject_constant(raw)
+    return value
+
+
 def _loads(raw: bytes, where: str):
     """Strict JSON (no NaN/Infinity); any parse failure is ``CorruptState``."""
     try:
-        return json.loads(raw, parse_constant=_reject_constant)
+        return json.loads(raw, parse_constant=_reject_constant, parse_float=_finite_float)
     except (ValueError, TypeError, RecursionError) as exc:  # incl. JSON/Unicode errors
         raise CorruptState(f"{where}: invalid JSON: {exc}") from None
 
@@ -691,36 +715,51 @@ def _journal_entry(line: bytes, where: str) -> dict:
     return entry
 
 
-def read_journal(journal_path) -> list[dict]:
-    """Every complete journal line, parsed. A torn final line is skipped.
-
-    A complete line that is not a valid entry raises ``CorruptState``.
-    """
-    journal_path = os.fspath(journal_path)
+def _journal_entries(journal_path, *, repair_tail=False):
+    """Yield complete entries in order. Only a locked writer may cut a torn tail."""
     try:
-        with open(journal_path, "rb") as fh:
-            raw = fh.read()
+        journal = open(journal_path, "rb")
     except FileNotFoundError:
-        return []
-    lines = raw.split(b"\n")
-    if lines and lines[-1] != b"":
-        lines = lines[:-1]  # incomplete tail written by a crashed appender
-    return [_journal_entry(line, f"{journal_path}:{i + 1}")
-            for i, line in enumerate(lines) if line.strip()]
+        return
+    with journal:
+        last_seq = 0
+        for number, line in enumerate(journal, 1):
+            if not line.endswith(b"\n"):
+                if repair_tail:
+                    # Open for writing only when truncation is actually needed.
+                    with open(journal_path, "r+b") as writer:
+                        writer.truncate(journal.tell() - len(line))
+                        os.fsync(writer.fileno())
+                break
+            if not line.strip():
+                continue
+            entry = _journal_entry(line, f"{journal_path}:{number}")
+            if entry["seq"] <= last_seq:
+                raise CorruptState(f"{journal_path}: seq {entry['seq']} after {last_seq}")
+            last_seq = entry["seq"]
+            yield entry
+
+
+def read_journal(journal_path) -> list[dict]:
+    """Read complete, ordered entries. An incomplete final line is skipped."""
+    return list(_journal_entries(journal_path))
+
+
+def _journal_stamp(stat):
+    """Identify unmodified journal bytes on the local filesystem."""
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def _journal_tip(journal_path, *, repair_tail=False) -> tuple[str | None, int]:
+    state, seq = None, 0
+    for entry in _journal_entries(journal_path, repair_tail=repair_tail):
+        state, seq = entry["to"], entry["seq"]
+    return state, seq
 
 
 def replay_journal(journal_path) -> tuple[str | None, int]:
-    """(state name, last seq) obtained by replaying the journal.
-
-    Raises ``CorruptState`` for a malformed line or a seq that does not
-    increase.
-    """
-    state, seq = None, 0
-    for entry in read_journal(journal_path):
-        if entry["seq"] <= seq:
-            raise CorruptState(f"{journal_path}: seq {entry['seq']} after {seq}")
-        state, seq = entry["to"], entry["seq"]
-    return state, seq
+    """Read (state name, last seq). Malformed or out-of-order entries raise CorruptState."""
+    return _journal_tip(journal_path)
 
 
 def _as_dict(value, what: str) -> dict:
@@ -738,7 +777,8 @@ class StateFile:
     The file holds ``{schema, machine, state, version, updated_at,
     owner: {pid, host}, data}``. ``<path>.journal.jsonl`` gets one line per
     accepted transition: ``{seq, from, event, to, at, pid, host,
-    data_sha256}``.
+    data_sha256}``. Writers must use the same state filename. A symlink to the
+    state file itself names different lock and journal sidecars.
 
     Construction never blocks and never fails on a read-only directory. With
     ``recover=True`` (the default) it reconciles a lagging journal only when
@@ -755,6 +795,7 @@ class StateFile:
         self.path = os.fspath(path)
         self.machine = machine
         self.journal_path = self.path + JOURNAL_SUFFIX
+        self._last_append = None
         if recover and os.path.exists(self.path):
             self._try_recover()
 
@@ -803,6 +844,19 @@ class StateFile:
             return None
         return self._parse(raw)
 
+    def read_checked(self) -> Snapshot | None:
+        """Read the snapshot and check the journal without locking or repairing either file.
+
+        A writer commits the snapshot before appending its journal entry. Read the
+        journal first so an intervening commit can only leave it behind the snapshot.
+        A lag or a torn final line is recoverable. A journal ahead of the snapshot,
+        or malformed complete entries, cannot result from an interrupted commit.
+        """
+        _, seq = replay_journal(self.journal_path)
+        snap = self.read()
+        self._check_journal_version(seq, snap)
+        return snap
+
     def exists(self) -> bool:
         return os.path.exists(self.path)
 
@@ -815,60 +869,28 @@ class StateFile:
     @contextlib.contextmanager
     def _write_lock(self, purpose: str):
         """The exclusive lock, or the caller's when this thread already holds it."""
-        mode = held_mode(self.path)
-        if mode == "exclusive":
-            yield
-            return
-        if mode == "shared":
+        outer = _held_lock(self.path)
+        if outer is not None and not outer.exclusive:
             raise RuntimeError(f"{self.path}: cannot write while this thread holds a shared lock")
-        with self.lock(purpose=purpose):
-            yield
+        scope = contextlib.nullcontext(outer) if outer is not None else self.lock(purpose=purpose)
+        with scope as lock:
+            if lock._in_state_write:
+                raise RuntimeError(f"{self.path}: nested state write would overwrite the outer transition")
+            lock._in_state_write = True
+            try:
+                yield
+            finally:
+                lock._in_state_write = False
 
     # -- journal ------------------------------------------------------------
 
-    def _journal_tail_seq(self) -> int:
-        """Last complete seq; truncates an incomplete final line. Lock held.
-
-        Opens the journal read-only unless a torn tail has to be cut, so a
-        read-only journal that needs no repair does not block anything.
-        """
-        try:
-            fd = os.open(self.journal_path, os.O_RDONLY | os.O_CLOEXEC)
-        except FileNotFoundError:
-            return 0
-        try:
-            size = os.fstat(fd).st_size
-            if size == 0:
-                return 0
-            chunk = 4096
-            while True:
-                start = max(0, size - chunk)
-                buf = os.pread(fd, size - start, start)
-                if not buf.endswith(b"\n"):
-                    cut = buf.rfind(b"\n")
-                    if cut < 0 and start > 0:
-                        chunk *= 2
-                        continue
-                    new_size = start + cut + 1
-                    self._truncate_journal(new_size)
-                    size = new_size
-                    if size == 0:
-                        return 0
-                    continue
-                lines = buf.rstrip(b"\n").split(b"\n")
-                if len(lines) >= 2 or start == 0:
-                    return _journal_entry(lines[-1], f"{self.journal_path}:last")["seq"]
-                chunk *= 2
-        finally:
-            os.close(fd)
-
-    def _truncate_journal(self, size: int) -> None:
-        fd = os.open(self.journal_path, os.O_WRONLY | os.O_CLOEXEC)
-        try:
-            os.ftruncate(fd, size)
-            os.fsync(fd)
-        finally:
-            os.close(fd)
+    def _check_journal_version(self, seq: int, snap: Snapshot | None) -> None:
+        if seq and snap is None:
+            raise CorruptState(f"{self.journal_path}: journal exists but the state file is missing")
+        if snap is not None and seq > snap.version:
+            raise CorruptState(
+                f"{self.journal_path}: journal seq {seq} is ahead of state version {snap.version}"
+            )
 
     def _open_journal(self) -> tuple[int, bool]:
         """(append fd, created). Opened before a commit so a journal that
@@ -886,22 +908,30 @@ class StateFile:
             while view:
                 view = view[os.write(fd, view):]
             os.fsync(fd)
+            self._last_append = (_journal_stamp(os.fstat(fd)), entry["seq"])
         finally:
             os.close(fd)
         if created:
             _fsync_dir(os.path.dirname(os.path.abspath(self.journal_path)))
         _fault("after_journal")
 
-    def _reconcile_locked(self, snap: Snapshot) -> None:
-        tail = self._journal_tail_seq()
-        if tail > snap.version:
-            raise CorruptState(
-                f"{self.journal_path}: journal seq {tail} is ahead of state version {snap.version}"
-            )
-        if tail < snap.version:
-            # Rare path: validate the whole journal before extending it, so
-            # mid-journal corruption is reported instead of papered over.
-            replay_journal(self.journal_path)
+    def _validated_tail(self) -> int:
+        # One trainer can write hundreds of checkpoints. Our last successful
+        # append already validated its prefix. Replay when the journal changes
+        # through any other writer, replacement or truncation.
+        if self._last_append is not None:
+            stamp, seq = self._last_append
+            try:
+                if _journal_stamp(os.stat(self.journal_path)) == stamp:
+                    return seq
+            except FileNotFoundError:
+                return 0
+        return _journal_tip(self.journal_path, repair_tail=True)[1]
+
+    def _reconcile_locked(self, snap: Snapshot | None) -> None:
+        tail = self._validated_tail()
+        self._check_journal_version(tail, snap)
+        if snap is not None and tail < snap.version:
             ident = _identity()
             self._append_journal({
                 "seq": snap.version,
@@ -919,14 +949,14 @@ class StateFile:
         """Take the lock (blocking) and bring the journal level with the state (I2)."""
         with self._write_lock(f"{self.machine.name}:recover"):
             snap = self.read()
-            if snap is not None:
-                self._reconcile_locked(snap)
+            self._reconcile_locked(snap)
             return snap
 
     def _try_recover(self) -> None:
         """recover() if it can run without blocking and the files are writable."""
-        if held_mode(self.path) is not None:
-            if held_mode(self.path) == "exclusive":
+        outer = _held_lock(self.path)
+        if outer is not None:
+            if outer.exclusive and not outer._in_state_write:
                 self.recover()
             return
         try:
@@ -1000,7 +1030,7 @@ class StateFile:
                     self._reconcile_locked(snap)
                     return snap
                 raise AlreadyExists(self.path)
-            self._check_fresh_journal()
+            self._reconcile_locked(None)
             return self._write_locked(self.machine.initial, 1, data, CREATE_EVENT, None)
 
     def adopt(self, infer_legacy, legacy_dir=None, data=None) -> Snapshot:
@@ -1020,19 +1050,13 @@ class StateFile:
             if snap is not None:
                 self._reconcile_locked(snap)
                 return snap
-            self._check_fresh_journal()
+            self._reconcile_locked(None)
             state, evidence = infer_legacy(legacy_dir)
             state = self.machine.state(state)
             evidence = _as_dict(evidence, "adopt evidence")
             body["adopted"] = {"evidence": evidence, "legacy_dir": legacy_dir}
             return self._write_locked(state, 1, body, ADOPT_EVENT, None,
                                       extra={"evidence": evidence})
-
-    def _check_fresh_journal(self) -> None:
-        if self._journal_tail_seq() != 0:
-            raise CorruptState(
-                f"{self.journal_path}: journal exists but the state file is missing"
-            )
 
     def transition(self, event, guard=None, update=None, expect_version=None) -> Snapshot:
         """Apply ``event`` under the lock and return the new snapshot.

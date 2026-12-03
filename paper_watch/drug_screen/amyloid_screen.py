@@ -27,24 +27,36 @@ def normalize_id(value):
 
 
 def join_retests(rows, retest, identities):
-    """Require the same library ID and verified name or parent, even across concentrations."""
-    retest = retest.copy()
-    retest["id"] = retest.library_id.map(normalize_id)
-    singles = retest.loc[~retest.id.duplicated(keep=False)].set_index("id")
+    """Pair samples only when the library ID and name or resolved parent agree."""
     rows = rows.copy()
     rows["id"] = rows.library_id.map(normalize_id)
     rows["parent"] = rows.screen_name.map(identities).fillna("")
     rows["primary_pass"] = primary_gate(rows)
-    assert rows.loc[rows.id.ne(""), "id"].is_unique
-    second_name = rows.id.map(singles.screen_name)
-    second_parent = second_name.map(identities)
-    verified = rows.screen_name.eq(second_name) | (
-        rows.parent.ne("") & rows.parent.eq(second_parent)
+    retest = retest.assign(
+        id=retest.library_id.map(normalize_id),
+        parent=retest.screen_name.map(identities).fillna(""),
     )
-    for col in ("source_row", "ab40", "ab42", "ratio"):
-        rows["retest_" + col] = rows.id.map(singles[col]).where(verified)
-    rows["retest_pass"] = (rows.retest_ab42 <= 0.90) & (rows.retest_ratio <= 1.0)
-    rows.loc[rows.retest_ab42.isna(), "retest_pass"] = pd.NA
+    candidates = rows.loc[
+        rows.id.ne(""), ["source_row", "screen_name", "parent", "id"]
+    ].merge(retest, on="id", suffixes=("", "_retest"))
+    verified = candidates[
+        candidates.screen_name.eq(candidates.screen_name_retest)
+        | (candidates.parent.ne("") & candidates.parent.eq(candidates.parent_retest))
+    ]
+    # Even with a matching ID, an ambiguous formulation or sample is unpaired.
+    pairs = verified.loc[
+        ~verified.source_row.duplicated(keep=False)
+        & ~verified.source_row_retest.duplicated(keep=False)
+    ].set_index("source_row")
+    rows["retest_source_row"] = rows.source_row.map(pairs.source_row_retest)
+    for col in ("ab40", "ab42", "ratio"):
+        rows["retest_" + col] = rows.source_row.map(pairs[col])
+    complete = rows.retest_ab42.notna() & rows.retest_ratio.notna()
+    rows["retest_pass"] = (
+        ((rows.retest_ab42 <= 0.90) & (rows.retest_ratio <= 1.0))
+        .astype("boolean")
+        .where(complete)
+    )
     return rows
 
 
@@ -58,15 +70,18 @@ def parents_table(rows):
         ab42=("ab42", "max"),
         ratio=("ratio", "max"),
         survival=("survival", "min"),
-        retest_count=("retest_ab42", "count"),
+        retest_count=("retest_source_row", "count"),
         retest_ab42=("retest_ab42", "max"),
         retest_ratio=("retest_ratio", "max"),
     )
+    # Combine sample decisions. Maxima of separately incomplete readouts can
+    # suggest a pass even though no single retest measured both endpoints.
+    evaluable = grouped.retest_pass.count()
+    passes = grouped.retest_pass.sum()
     table["retest_status"] = "unmeasured"
-    retested = table.retest_count > 0
-    passed = (table.retest_ab42 <= 0.90) & (table.retest_ratio <= 1)
-    table.loc[retested & passed, "retest_status"] = "pass"
-    table.loc[retested & ~passed, "retest_status"] = "miss"
+    table.loc[table.retest_count > 0, "retest_status"] = "incomplete"
+    table.loc[(passes > 0) & passes.eq(table.retest_count), "retest_status"] = "pass"
+    table.loc[evaluable > passes, "retest_status"] = "miss"
     table["repeated"] = table.primary_pass & table.retest_status.eq("pass")
     return table
 
@@ -117,7 +132,10 @@ def main(directory, morphology_dir, output):
         directory / "primary.csv", dtype={"library_id": str}, keep_default_na=False
     )
     retest = pd.read_csv(
-        directory / "retest.csv", dtype={"library_id": str}, keep_default_na=False
+        directory / "retest.csv",
+        dtype={"library_id": str},
+        keep_default_na=False,
+        na_values={name: [""] for name in ("ab40", "ab42", "ratio")},
     )
     identities = pd.read_csv(directory / "identities.csv", keep_default_na=False)
     identities = identities[
@@ -187,9 +205,9 @@ def main(directory, morphology_dir, output):
         "primary_counts_by_survival_floor": {
             str(s): int(primary_gate(rows, s).sum()) for s in [0.80, 0.90, 0.95]
         },
-        "verified_primary_retest_pairs": int(rows.retest_ab42.notna().sum()),
+        "verified_primary_retest_pairs": int(rows.retest_source_row.notna().sum()),
         "primary_pass_rows_with_retest": int(
-            (rows.primary_pass & rows.retest_ab42.notna()).sum()
+            (rows.primary_pass & rows.retest_source_row.notna()).sum()
         ),
         "repeated_rows": int((rows.primary_pass & rows.retest_pass.eq(True)).sum()),
         "structure_mapped_rows": int(rows.parent.ne("").sum()),

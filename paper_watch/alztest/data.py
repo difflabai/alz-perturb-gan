@@ -12,8 +12,13 @@ notes/blocked_finds.md.
 from __future__ import annotations
 
 import csv
+import fcntl
+import hashlib
+import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -118,17 +123,58 @@ def seaad_annotations(region: str = "LEC", *, include_cognition: bool = False):
     return df.set_index("cell_label")
 
 
+def publish_h5ad(matrix, path: Path):
+    """Readers take an existing H5AD as complete. Only rename a finished write."""
+    with TemporaryDirectory(dir=path.parent, prefix=f".{path.stem}-") as staging:
+        staged = Path(staging) / path.name
+        matrix.write_h5ad(staged)
+        staged.replace(path)
+
+
+@contextmanager
+def psychad_publication_lock(directory: Path, *, shared: bool):
+    """Lock the containing directory so standalone read-only inputs need no sidecar."""
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH if shared else fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
 def load_psychad(path: Path | None = None):
     """Public PsychAD MSSM microglial raw counts and three diagnosis labels."""
+    matrix, _ = load_psychad_with_digest(path)
+    return matrix
+
+
+def load_psychad_with_digest(path: Path | None = None):
+    """Read one file snapshot and verify its fetch receipt when present.
+
+    A legacy or manually supplied H5AD can stand alone. A pending receipt,
+    written by fetch before publishing a replacement, marks an incomplete
+    pair even if the H5AD already exists.
+    """
     if path is None:
         path = Path(os.environ.get("PSYCHAD_H5AD", DATA_DIR / "psychad-mssm-microglia.h5ad"))
-    if not path.is_file():
-        raise DataUnavailable(
-            f"PsychAD microglia export missing at {path}. Set PSYCHAD_H5AD "
-            "to the public CELLxGENE extract described in notes/psychad_cross_disorder.md."
-        )
-    import anndata as ad
-    return ad.read_h5ad(path)
+    receipt = path.with_suffix(".receipt.json")
+    if not path.parent.is_dir():
+        raise DataUnavailable(f"PsychAD microglia export directory missing at {path.parent}")
+    with psychad_publication_lock(path.parent, shared=True):
+        if receipt.with_suffix(".pending").exists():
+            raise ValueError(f"incomplete PsychAD publication at {path}; rerun fetch_psychad")
+        if not path.is_file():
+            raise DataUnavailable(
+                f"PsychAD microglia export missing at {path}. Set PSYCHAD_H5AD "
+                "to the public CELLxGENE extract described in notes/psychad_cross_disorder.md."
+            )
+        import anndata as ad
+        with path.open("rb") as source:
+            digest = hashlib.file_digest(source, "sha256").hexdigest()
+            if receipt.exists() and json.loads(receipt.read_text()).get("sha256") != digest:
+                raise ValueError(f"PsychAD SHA-256 differs from {receipt}")
+            source.seek(0)
+            return ad.read_h5ad(source), digest
 
 
 def hypoad_microglia_path() -> Path:
@@ -154,6 +200,8 @@ def load_hypoad_microglia():
     condition and cell_type. Or set HYPOAD_H5AD.
     """
     p = hypoad_microglia_path()
+    if Path(f"{p}.plan").exists():
+        raise ValueError(f"{p} has an unfinished download plan")
     if not p.exists():
         raise DataUnavailable(
             f"HypoAD microglia extract not present at {p}. GEO GSE342635 "
@@ -234,7 +282,7 @@ def load_gse289721():
     adata = ad.AnnData(X=X, obs=obs)
     adata.var_names = [str(v) for v in var_names]
     adata.obs["target"] = adata.obs["target"].astype(str)
-    adata.write_h5ad(cache)
+    publish_h5ad(adata, cache)
     return adata
 
 

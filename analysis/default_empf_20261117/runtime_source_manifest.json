@@ -330,33 +330,41 @@
     "analysis/particlegan_upgrade_20261117/completion/lazy_regularizer_audit.json": "9e6db52b9414bb0a87ddf4a751fd38e1f3f84f9a0063bd973d78335ff4ac0379",
     "analysis/particlegan_upgrade_20261117/prelaunch.json": "5697092af84c7a6c82003ac04e38de143755b83af236eec07c0e759fd4016ab1",
     "analysis/particlegan_upgrade_20261117/verification/verification_0.10.0.json": "38b85e4b3ce1129077cf6443634d966fefd65974d394db103ad0a3dba52fef5f",
-    "scripts/microglia.py": "412838f9d505967c34b8bbea18288c254f3adafe6113df04d869b54a73b62f92",
-    "scripts/microglia_runtime.py": "2306485b1d8dedeff6ebfc59eb43d7ff7c4369e6d56b81a3ed777565e9bed9e8",
+    "scripts/microglia.py": "35b8c35765d990bf5a98eb24136f6ab90a7051f3bd473c33bb395db98a05925b",
+    "scripts/microglia_runtime.py": "9e32f2fce1f810bbfa29c82bf66d910baa6086ecacf67059d3e3e1bcfaee9b83",
     "configs/microglia_default.json": "48543c6a2e899fbf3e40028ec3dc7727a49930a6207b397da10722ec0296f8e9",
     "analysis/default_empf_20261117/selected_model.json": "79f43ae7186a5c244234e0340c8caa413a14ae6a047e8825dd3caa96928457ca",
     "analysis/default_empf_20261117/selection.json": "c4e6a2cbe31f14ef7614c7fa4ef23d6b5f531e06ad0307e976bee7e067dcdf5b",
     "analysis/empf_comparison_20261117/source_manifest.json": "6e09a80b60b49d53be13f9e50b0bcd34c90cfcdce0313d93c25e92e9981c2958",
-    "analysis/default_empf_20261117/vendored_host.py": "ef4815fd47959749fe94a5f9b6772b01846ad6ffe2652f7ac95386ae13eaa015",
+    "analysis/default_empf_20261117/vendored_host.py": "bf62dcea9c783d25638a8eb94858eedcea4f78efb708ca958c7b2fa9b0544974",
     "analysis/default_empf_20261117/vendored/contracts.py": "1ef929b020b87c5a1e7e4a1194a42ded2c0f61c7589f3e8bb49a6f437ae57131",
     "analysis/default_empf_20261117/vendored/stage_law.py": "403b04bbaa285f5cc2ffbace9b67c133448c83c7304083da2aba9cc4daa6c5ae",
     "analysis/default_empf_20261117/vendored/bench_core.py": "fd56394690123ec404fc5aad89d7b381c16aadc837bc9c534465efb53d053a46",
-    "src/alz_perturb_gan/durable_state.py": "0da00d3cc5d1ce205b5b0a7172b76bf8aa7edfd53ad89502bacbeeb2f04e4740",
+    "src/alz_perturb_gan/durable_state.py": "c5858025371b7a78b1c2712555a26877c5f46dc6a9183654242c657175bc1886",
     "src/alz_perturb_gan/__init__.py": "3090403f2b4bb2be6ab90bedd717685db6b79e9002f475613fef646d6b3cac3a",
-    "scripts/check_review_records.py": "d890d6f2dbf13dba398dcabbbef25af33fcdf825c8f6402703382ffc2b4c9a5f"
+    "scripts/check_review_records.py": "1b248b4f4ded28f19522cf19ecdb2407fbe7fedaa40560cc23faa46f8fa8d201",
+    "src/alz_perturb_gan/microglia_fit.py": "16ad3224ab50bca5df9a48d5628c99f49207beea079d522b7b041ed8dbb0b9fe",
+    "src/alz_perturb_gan/microglia_output.py": "2d05ce890315bd044c16480c672071cac031b034300c33159c82e742e82a7fbc"
   },
   "archived_previous_entrypoint": {
     "archive": "analysis/default_empf_20261117/previous/microglia.py",
     "sha256": "40d6102e77fa6a4ece2c64cd431db3d907449d7bd69335cb597370d5f860b80e"
   },
   "previous_runtime_manifest": {
-    "archive": "analysis/default_empf_20261117/previous/runtime_source_manifest.20261201T154038Z-27f6ecfb94df.json",
-    "sha256": "27f6ecfb94df84fe7e7886a3f28eced7f533203cb339f609770a05b13350b892",
-    "reason": "Preserve fit audit provenance in both recovery paths and identify epochs supporting historical re-audit",
-    "refrozen_utc": "20261201T154038Z",
+    "archive": "analysis/default_empf_20261117/previous/runtime_source_manifest.20261203T012809Z-c7d56dcf22ba.json",
+    "sha256": "c7d56dcf22baa10218070efe6292e1c00d4b66f41bbbaf6739f6904f43e55491",
+    "reason": "Share fit and output state checks across callers and correct recovery, locking and audit verification.",
+    "refrozen_utc": "20261203T012809Z",
     "changed": [
+      "analysis/default_empf_20261117/vendored_host.py",
+      "scripts/check_review_records.py",
       "scripts/microglia.py",
-      "scripts/microglia_runtime.py"
+      "scripts/microglia_runtime.py",
+      "src/alz_perturb_gan/durable_state.py"
     ],
-    "added": []
+    "added": [
+      "src/alz_perturb_gan/microglia_fit.py",
+      "src/alz_perturb_gan/microglia_output.py"
+    ]
   }
 }

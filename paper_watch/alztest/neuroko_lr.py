@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 from contextlib import ExitStack
 from importlib.metadata import version
 import os
@@ -127,10 +128,23 @@ def compare_rates(panel, conditions, fit_rows, evaluation_rows, rates, steps, se
 
 
 def selected_rate(records):
-    finite = [row for row in records if "mean_energy_distance" in row]
-    if not finite:
+    """Select from completed attempts. A recorded failed fit counts as tried but cannot win."""
+    seen = set()
+    scored = []
+    for row in records:
+        rate = row["base_rate"]
+        if rate in seen:
+            raise ValueError(f"duplicate validation rate {rate}")
+        seen.add(rate)
+        if "error" in row and "mean_energy_distance" not in row:
+            continue
+        energy = row.get("mean_energy_distance")
+        if energy is None or not np.isfinite(energy) or "error" in row:
+            raise ValueError(f"incomplete or conflicting validation score at rate {rate}")
+        scored.append((energy, rate))
+    if not scored:
         raise FloatingPointError("no finite validation fit")
-    return min(finite, key=lambda row: (row["mean_energy_distance"], row["base_rate"]))["base_rate"]
+    return min(scored)[1]
 
 
 def finer_rates(records):
@@ -144,10 +158,14 @@ def finer_rates(records):
     return tuple(float(f"{(center * neighbor) ** 0.5:.3g}") for neighbor in (lower, upper))
 
 
+def require_validation(tuning, group):
+    if tuning.get("stage") != "validation" or tuning.get("held_out_group") != group:
+        raise ValueError(f"{group} needs its own validation receipt")
+
+
 def refined_selection(tuning, group):
     """Return the validation choice only after the coarse grid and its refinement both finished."""
-    if tuning.get("stage") != "validation" or tuning.get("held_out_group") != group:
-        raise ValueError(f"{group} needs its own validation receipt before the held-out fit")
+    require_validation(tuning, group)
     rows = tuning["rates"]
     try:
         bracket = finer_rates(rows)
@@ -157,6 +175,8 @@ def refined_selection(tuning, group):
     if missing:
         raise ValueError(f"run the refine stage for {group} before the held-out fit; missing rates {missing}")
     selected = selected_rate(rows)
+    if selected not in (*RATES, *bracket):
+        raise ValueError(f"{group}: selected rate {selected} is outside the coarse grid and its refinement")
     if tuning["selected_rate"] != selected:
         raise ValueError(f"the recorded selection for {group} differs from its rate scores")
     return selected
@@ -185,9 +205,12 @@ def evaluate_group(args, conditions, panel, group, device):
         prior = json.loads(validation_file.read_text()) if validation_file.exists() else None
         if args.stage == "refine" and prior is None:
             raise ValueError(f"missing coarse validation for {group}")
-        if prior is not None and (prior["config"] != config or prior["seed"] != args.seed
-                                  or prior["split"] != split):
-            raise ValueError(f"cached validation protocol differs for {group}")
+        if prior is not None:
+            require_validation(prior, group)
+            if prior["config"] != config or prior["seed"] != args.seed or prior["split"] != split:
+                raise ValueError(f"cached validation protocol differs for {group}")
+            if selected_rate(prior["rates"]) != prior["selected_rate"]:
+                raise ValueError(f"cached selection differs from its rate scores for {group}")
         rates = finer_rates(prior["rates"]) if args.stage == "refine" else args.rates
         if prior is not None:
             finished = {row["base_rate"] for row in prior["rates"]}
@@ -203,7 +226,8 @@ def evaluate_group(args, conditions, panel, group, device):
         selected = selected_rate(scores["rates"])
     else:
         tuning = json.loads(validation_file.read_text())
-        if tuning["config"] != config or tuning["held_out_group"] != group:
+        _, _, expected_split = validation_split(panel, group, conditions)
+        if tuning["config"] != config or tuning["split"] != expected_split:
             raise ValueError(f"validation receipt does not match {group}")
         selected = refined_selection(tuning, group)
         split = {"validation_seed": tuning["seed"]}
@@ -214,6 +238,37 @@ def evaluate_group(args, conditions, panel, group, device):
             "held_out_group": group, "config": config, "seed": args.seed,
             "device": str(device), "gpu": torch.cuda.get_device_name(device), "split": split,
             "torch_version": torch.__version__, "selected_rate": selected, **scores}
+
+
+def run_group(args, conditions, panel, group, device):
+    """Publish one group result. Validation and refinement merge under the same lock."""
+    if args.stage == "replay":
+        filename = f"{group}-replay-{args.recipe}-{version('particlegan')}-seed{args.seed}.json"
+    elif args.stage == "heldout":
+        filename = f"{group}-heldout-seed{args.seed}.json"
+    else:
+        filename = f"{group}-validation.json"
+    path = args.output / filename
+    with path.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if args.stage == "replay" and path.is_file():
+            completed = json.loads(path.read_text())
+            attempts = completed["rates"]
+            if (completed.get("stage") == "replay" and completed["config"] == experiment_config(args, conditions)
+                    and completed["selected_rate"] == args.rates[0]
+                    and completed["seed"] == args.seed and completed["held_out_group"] == group
+                    and completed["torch_version"] == torch.__version__
+                    and completed["gpu"] == torch.cuda.get_device_name(device)
+                    and len(attempts) == 1 and attempts[0]["base_rate"] == args.rates[0]
+                    and "target_scores" in attempts[0]):
+                print(f"reused {path}", flush=True)
+                return
+        print(f"{args.stage} {group}, {torch.cuda.get_device_name(device)}", flush=True)
+        result = evaluate_group(args, conditions, panel, group, device)
+        temporary = path.with_suffix(f".{os.getpid()}.tmp")
+        temporary.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+        temporary.replace(path)
+        print(f"  selected {result['selected_rate']:g}, wrote {path}", flush=True)
 
 
 def main():
@@ -251,29 +306,7 @@ def main():
         conditions, panels = load_comparison(screens, 100, 160, 6)
         for group in args.group:
             panel = next(panel for name, panel in panels.items() if group in GROUPS[name])
-            if args.stage == "replay":
-                filename = f"{group}-replay-{args.recipe}-{version('particlegan')}-seed{args.seed}.json"
-            elif args.stage == "heldout":
-                filename = f"{group}-heldout-seed{args.seed}.json"
-            else:
-                filename = f"{group}-validation.json"
-            path = args.output / filename
-            if args.stage == "replay" and path.is_file():
-                completed = json.loads(path.read_text())
-                if (completed["config"] == experiment_config(args, conditions)
-                        and completed["selected_rate"] == args.rates[0]
-                        and completed["seed"] == args.seed and completed["held_out_group"] == group
-                        and completed["torch_version"] == torch.__version__
-                        and completed["gpu"] == torch.cuda.get_device_name(device)
-                        and "target_scores" in completed["rates"][0]):
-                    print(f"reused {path}", flush=True)
-                    continue
-            print(f"{args.stage} {group}, {torch.cuda.get_device_name(device)}", flush=True)
-            result = evaluate_group(args, conditions, panel, group, device)
-            temporary = path.with_suffix(f".{os.getpid()}.tmp")
-            temporary.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-            temporary.replace(path)
-            print(f"  selected {result['selected_rate']:g}, wrote {path}", flush=True)
+            run_group(args, conditions, panel, group, device)
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ Counts below were taken at commit `a662ad3` (2026-11-20).
 | Path | Role |
 | --- | --- |
 | `configs/`, `scripts/microglia.py`, `scripts/microglia_runtime.py` | Current EMPF application: config and CLI |
+| `src/alz_perturb_gan/durable_state.py`, `microglia_fit.py`, `microglia_output.py` | Journaled state and the fit and output transitions used by the current CLI and runtime |
 | `tests/test_microglia_*.py` | Tests for the current application |
 | `paper_watch/` | Literature-conversion CPU harness, tests and notes |
 | `scripts/report/`, `docs/` | Report builder and the published static report |
@@ -36,7 +37,7 @@ The root has 169 tracked entries: 71 files and 98 directories.
 | Other root `*.py` | 9 files | `calibration.py`, `continuation.py`, `ensemble_execution.py`, `ensemble_scope.py`, `hybrid.py`, `monitor_first_fold.py`, `pure_suite.py`, `selection.py` and `verify_first_fold.py`: Nov 3-4 experiment code |
 | Root `*.json` | 33 files | Plans, protocols, incumbents and results of those experiments (`*_plan.json`, `*_protocol.json`, `incumbent.json`, ...) |
 | `CONTINUATION.txt`, `PURE_PARTICLEGAN_RESULTS.txt` | 2 files | Nov 4 handoff and results notes. `CONTINUATION.txt` is superseded by `STATUS.md`. |
-| `src/alz_perturb_gan/`, `tests/` (non-microglia files), `results/smoke_results.json`, `pyproject.toml` | | The earlier synthetic perturbation smoke project (ParticleGAN 0.8.0); see [its archived README](archive/early-perturbation-smoke.md) |
+| Other `src/alz_perturb_gan/` modules, the smoke tests in `tests/`, `results/smoke_results.json`, `pyproject.toml` | | The earlier synthetic perturbation smoke project (ParticleGAN 0.8.0). See [its archived README](archive/early-perturbation-smoke.md). |
 
 The root `pyproject.toml` installs only the smoke project and pins
 ParticleGAN 0.8.0. It is not the environment for the current model; see

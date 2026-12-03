@@ -724,6 +724,7 @@ def test_refrozen_manifest_in_a_tmp_checkout_passes_check_unchanged_sources(tmp_
     F = _load('refreeze_runtime_manifest_fit_state', ROOT/'scripts/refreeze_runtime_manifest.py')
     manifest = json.loads(R.SOURCE_MANIFEST.read_text())
     for name in ('src/alz_perturb_gan/durable_state.py', 'src/alz_perturb_gan/__init__.py',
+                 'src/alz_perturb_gan/microglia_fit.py', 'src/alz_perturb_gan/microglia_output.py',
                  'scripts/microglia_runtime.py', 'analysis/default_empf_20261117/vendored_host.py'):
         assert name in manifest['sources'], f'{name} is imported by the runtime and must be pinned'
     root = tmp_path/'alz'

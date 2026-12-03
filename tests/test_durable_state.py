@@ -1008,6 +1008,7 @@ CORRUPT_STATES = {
     "owner_str": _state_doc(owner="x"),
     "updated_at_str": _state_doc(updated_at="now"),
     "nan": b'{"schema":"durable_state/1","machine":"cyc","state":"A","version":1,"data":{"x":NaN}}',
+    "exponent_overflow": _state_doc(data={"x": 123}).replace(b"123", b"1e999"),
     "truncated": _state_doc()[:30],
 }
 
@@ -1038,6 +1039,7 @@ CORRUPT_JOURNALS = {
     "missing_to": b'{"seq":1}\n',
     "non_dict_line": b"[1]\n",
     "nan_line": b'{"seq":1,"to":"A","x":NaN}\n',
+    "exponent_overflow": b'{"seq":1,"to":"A","at":1e999}\n',
     "mid_garbage": b'{"seq":1,"to":"A"}\nxx\n{"seq":2,"to":"B"}\n',
     "decreasing_mid": b'{"seq":2,"to":"A"}\n{"seq":1,"to":"A"}\n',
     "ahead": b'{"seq":1,"to":"A"}\n{"seq":9,"to":"A"}\n',
@@ -1159,3 +1161,113 @@ def test_long_target_names(tmp_path):
     assert len(temp.encode()) <= 255 and "~" in prefix
     target, pid = ds._temp_owner(temp)
     assert pid == 123 and target.endswith("~")
+
+
+@pytest.mark.parametrize("nested_in", ["guard", "update", "adopt"])
+def test_callback_cannot_reenter_same_state_write(tmp_path, nested_in):
+    path = tmp_path / "state.json"
+    sf = StateFile(path, LINEAR)
+    if nested_in != "adopt":
+        sf.create()
+
+    def reenter(_):
+        # Re-opening for a read remains valid, even from an adoption callback.
+        alias = StateFile(path, LINEAR)
+        assert alias.read() == sf.read()
+        if nested_in == "adopt":
+            alias.create()
+        else:
+            alias.transition("go")
+        pytest.fail("a nested write committed")
+
+    with pytest.raises(RuntimeError, match="nested state write"):
+        if nested_in == "adopt":
+            sf.adopt(reenter)
+        else:
+            sf.transition("go", **{nested_in: reenter})
+
+    if nested_in == "adopt":
+        assert sf.read() is None and sf.journal() == []
+        sf.create()
+    assert sf.read().state is Lin.A and sf.read().version == 1
+    assert sf.transition("go").version == 2
+    assert [entry["seq"] for entry in sf.journal()] == [1, 2]
+
+
+def test_read_checked_observes_recovery_without_writing(tmp_path):
+    sf = StateFile(tmp_path / "s.json", LINEAR, recover=False)
+    assert sf.read_checked() is None
+    assert list(tmp_path.iterdir()) == []
+    sf.create()
+    before = Path(sf.journal_path).read_bytes()
+    sf.transition("go")
+    journal = Path(sf.journal_path)
+    journal.write_bytes(before + b" \r\n\t\n" + b'{"seq": 2')
+    torn = journal.read_bytes()
+    assert sf.read_checked() == sf.read()
+    assert journal.read_bytes() == torn
+    sf.recover()
+    assert sf.read_checked().version == 2
+    assert sf.journal()[-1]["reconciled_from_seq"] == 1
+    Path(sf.path).unlink()
+    with pytest.raises(ds.CorruptState, match="state file is missing"):
+        sf.read_checked()
+    with pytest.raises(ds.CorruptState, match="state file is missing"):
+        sf.recover()
+
+
+@pytest.mark.parametrize("damage", [b"not JSON\n", b'{"seq":1,"to":"A"}\n'])
+def test_read_and_write_refuse_corrupt_history_even_when_tail_matches_state(tmp_path, damage):
+    sf = StateFile(tmp_path / "s.json", LINEAR)
+    sf.create()
+    sf.transition("go")
+    journal = Path(sf.journal_path)
+    first, last = journal.read_bytes().splitlines(keepends=True)
+    corrupt = first + damage + last
+    journal.write_bytes(corrupt)
+    with pytest.raises(ds.CorruptState):
+        sf.read_checked()
+    with pytest.raises(ds.CorruptState):
+        sf.transition("go")
+    assert journal.read_bytes() == corrupt
+    assert sf.read().version == 2
+
+
+def test_child_releasing_inherited_lock_preserves_parent_ownership(tmp_path):
+    path = tmp_path / "lock-target"
+    with FileLock(path) as lock:
+        child = os.fork()
+        if child == 0:
+            try:
+                lock.release()
+            except BaseException:
+                os._exit(1)
+            os._exit(0)
+        _, status = os.waitpid(child, 0)
+        assert os.waitstatus_to_exitcode(status) == 0
+        with pytest.raises(Busy):
+            FileLock(path, blocking=False).acquire()
+        assert lock.read_owner()["pid"] == os.getpid()
+
+
+def test_shared_lock_uses_existing_sidecar_on_readonly_mount(tmp_path, monkeypatch):
+    import errno
+
+    path = tmp_path / "state.json"
+    sidecar = str(path) + ds.LOCK_SUFFIX
+    Path(sidecar).touch()
+    original_open = os.open
+
+    def readonly(file, flags, *args):
+        if file == sidecar and flags & os.O_RDWR:
+            raise OSError(errno.EROFS, "read-only filesystem")
+        return original_open(file, flags, *args)
+
+    monkeypatch.setattr(ds.os, "open", readonly)
+    with FileLock(path, exclusive=False) as lock:
+        assert lock.held
+        assert ds.held_mode(path) == "shared"
+    Path(sidecar).unlink()
+    with pytest.raises(OSError) as error:
+        FileLock(path, exclusive=False).acquire()
+    assert error.value.errno == errno.EROFS

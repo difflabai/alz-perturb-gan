@@ -18,3 +18,20 @@ def test_missing_dose_and_culture_stay_unknown():
     assert scored.at["a", "triple"]
     assert not scored.at["b", "double"]
     assert not scored.at["c", "triple"]
+
+
+def test_missing_required_endpoint_is_unevaluable():
+    data = pd.DataFrame(
+        [
+            ["a", "triple", 12.5, 34, None, None, 52],
+            ["b", "triple", 12.5, 34, -1, 34, 52],
+            ["c", "double", 12.5, 34, None, 34, 52],
+        ],
+        columns=["chemical", "culture", "dose_uM", "map2", "cux2", "synapses", "b3t"],
+    )
+    scored = structural_conditions(data)
+    assert pd.isna(scored.at["a", "triple"])
+    assert not scored.at["b", "triple"]
+    assert pd.isna(scored.at["c", "double"])
+    only_double = structural_conditions(data[data.culture == "double"])
+    assert pd.isna(only_double.at["c", "triple"])

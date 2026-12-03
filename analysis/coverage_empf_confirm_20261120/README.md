@@ -126,6 +126,9 @@ combined scores in 28/37 and 30/37 donor averages, respectively.
 The training and scoring records bind to the CLI, configuration and runtime
 manifest at commit `274c88b`. Use that revision with its retained development
 caches, scores and calibration receipts to replay the original analysis.
+The shell queues recorded the original 17-fit run. Their finish messages
+indicate that the launchers exited. The analysis reports `COMPLETE` after
+checking the 17 score files, source pins and referenced scoring artifacts.
 With those inputs under `runs/`, the following commands verify the committed
 summary from the retained score files.
 
@@ -136,7 +139,8 @@ cmp /tmp/empf-confirmation.json analysis/coverage_empf_confirm_20261120/completi
 
 The [matched comparison script](matched_empirical.py) regenerates the historical
 stage-blind streams from the development caches. Run it from a revision that
-contains this follow-up.
+contains this follow-up. It requires a completed analysis and a `scored` record
+for each declared fold and seed under the original scoring pins.
 
 ```bash
 python -B analysis/coverage_empf_confirm_20261120/matched_empirical.py --runs /ml2/alz/runs --out /tmp/matched-empirical.json

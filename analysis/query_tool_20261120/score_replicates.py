@@ -51,13 +51,14 @@ def main(argv=None):
     p.add_argument('--replicates', type=Path, nargs='+', required=True)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args(argv)
+    entries = C.read_replicate_series(a.replicates)
+    if len(entries) < 2:
+        raise ValueError('at least two distinct generation streams are needed for Monte Carlo SD')
+    C.require_pilot_fit(entries[0][1])
     sys.path.insert(0, str(R5))
     import architecture_score as A
     rows = {}
-    for path in a.replicates:
-        receipt = json.loads(path.with_suffix('.receipt.json').read_text())
-        if receipt['output_sha256'] != C.sha(path) or receipt['targets'] != 37:
-            raise ValueError(f'bad replicate {path}')
+    for path, receipt in entries:
         score = A.score(path, C.CACHE, path.with_name(path.stem + '_score.json'))
         rows[int(receipt['replicate'])] = flat(score)
     recorded = json.loads(RECORDED.read_text())['summary']

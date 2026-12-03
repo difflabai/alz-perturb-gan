@@ -26,6 +26,18 @@ When ParticleGAN is not installed, the repository plugin ([`support/alz_pytest_p
 | `pytest paper_watch/tests` | Paper-watch tests. Install [the paper-watch recipe](../envs/paper-watch.txt). Supply the public data files to run their corresponding scientific checks. |
 | `pytest runtime` | Read-only GPU0 calibration binding tests. They need the local workspace. |
 
+Some research scripts keep their regression tests beside the study. The following
+command exercises score admission, development-split identity and incomplete drug
+retests on fixtures. Use the paper-watch environment with RDKit and openpyxl installed.
+
+```bash
+python -m pytest \
+  analysis/coverage_empf_confirm_20261120/test_matched_empirical.py \
+  cellgemma-alz/astrocyte-holdout/test_protocol.py \
+  paper_watch/drug_screen/test_amyloid_screen.py \
+  paper_watch/drug_screen/amyloid_check/test_crosscheck.py
+```
+
 The `runtime/` tests are not in the default selection. Outside the original workspace they are skipped with the missing path named:
 
 - All of them read absolute `/ml2/codex-storage/...` paths and the deployed calibration authorization.

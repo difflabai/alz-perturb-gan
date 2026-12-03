@@ -1166,22 +1166,6 @@ def compare_prior_weight(args):
         by_key = {key(arm): arm for arm in candidates}
         for role, release in (("matched_v11", "0.11.1"), ("matched_empf", "0.10.0")):
             pinned.append(("original-" + role, [release, *by_key[labels[role]][1:]]))
-    if args.stage == "compare-releases":
-        compare_releases(args, trial, independent_seeds)
-        return
-    if args.stage == "confirm":
-        decision = json.loads((args.output / "selection.json").read_text())
-        protocol = json.loads((args.output / "search.json").read_text())
-        if protocol["arms"][0] != [RELEASE, V12, trial] or protocol["outer_seeds"] != outer_seeds:
-            raise ValueError("the frozen study has a different candidate or holdout seeds")
-        if not decision["advances"] or decision["winner"] != trial["name"]:
-            raise ValueError("the prior-weight candidate did not pass independent validation")
-        # confirm_candidate already includes the rate-matched original EMPF arm.
-        outer_refs = [*references, *(p for p in pinned if p[1][1] == "unified_v11")]
-        confirm_candidate(args, decision, trial, outer_seeds, compare_historical_empf=True,
-                          previous_transport=TRANSPORT["q75-noise25"], reference_arms=outer_refs)
-        return
-
     matches, arms = comparison(trial, False)
     arms.extend(arm for _, arm in references)
     arms[1:1] = screen_only
@@ -1191,7 +1175,20 @@ def compare_prior_weight(args):
         protocol.update(second_screen_seeds=[251, 252, 253], pinned_independent_arms=[arm for _, arm in pinned])
     if calibration is not None:
         protocol["critic_calibration"] = calibration
-    write_frozen(args.output / "search.json", protocol)
+    write_frozen(args.output / "search.json", protocol, read_only=args.stage != "search")
+    if args.stage == "compare-releases":
+        compare_releases(args, trial, independent_seeds)
+        return
+    if args.stage == "confirm":
+        decision = json.loads((args.output / "selection.json").read_text())
+        if not decision["advances"] or decision["winner"] != trial["name"]:
+            raise ValueError("the prior-weight candidate did not pass independent validation")
+        # confirm_candidate already includes the rate-matched original EMPF arm.
+        outer_refs = [*references, *(p for p in pinned if p[1][1] == "unified_v11")]
+        confirm_candidate(args, decision, trial, outer_seeds, compare_historical_empf=True,
+                          previous_transport=TRANSPORT["q75-noise25"], reference_arms=outer_refs)
+        return
+
     screen_args = copy(args)
     if args.shared_screen is not None:
         screen_args.output = args.shared_screen.resolve()
@@ -1325,6 +1322,9 @@ def main():
     if args.shared_screen is not None:
         parser.error("--shared-screen applies to a prior-weight study")
 
+    cells = [{"seed": s, "groups": list(groups)} for s, groups in GROUPS_BY_SEED.items()]
+    write_frozen(args.output / "search.json", dict(rule=RULE, trials=TRIALS, cells=cells),
+                 read_only=args.stage == "confirm")
     if args.stage == "confirm":
         decision = json.loads((args.output / "selection.json").read_text())
         if not decision["advances"]:
@@ -1334,8 +1334,6 @@ def main():
                           previous_transport=TRANSPORT["q75-noise25"], noise_reference=original_noise(trial))
         return
 
-    cells = [{"seed": s, "groups": list(groups)} for s, groups in GROUPS_BY_SEED.items()]
-    write_frozen(args.output / "search.json", dict(rule=RULE, trials=TRIALS, cells=cells))
     references = REFERENCES[1:]
     arms = [arm for trial in TRIALS.values() for arm in paired(trial)]
     screen = evaluate(args, [*arms, *references], list(GROUPS_BY_SEED), groups_by_seed=GROUPS_BY_SEED)

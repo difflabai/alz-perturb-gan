@@ -41,6 +41,9 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from alztest.data import publish_h5ad
+
 PW = Path(__file__).resolve().parent.parent
 DATA_DIR = PW / "data"
 DEFAULT_INPUT = DATA_DIR / "GSE342635_HypoAD.h5ad"
@@ -164,6 +167,11 @@ def extract(src: Path, dst: Path, *, pattern: str = MICROGLIA,
             allow_noninteger: bool = False) -> dict:
     import anndata as ad
 
+    if Path(f"{src}.plan").exists():
+        raise ValueError(f"{src} has an unfinished download plan; finish the download first")
+    if src.resolve() == dst.resolve():
+        raise ValueError("the extracted output must differ from its input")
+
     with h5py.File(src, "r") as f:
         obs = _read_elem(f["obs"])
         var = _read_elem(f["var"])
@@ -209,7 +217,7 @@ def extract(src: Path, dst: Path, *, pattern: str = MICROGLIA,
     }
     adata.uns["hypoad_extract"] = info
     dst.parent.mkdir(parents=True, exist_ok=True)
-    adata.write_h5ad(dst)
+    publish_h5ad(adata, dst)
     return info
 
 

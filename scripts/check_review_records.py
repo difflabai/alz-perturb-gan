@@ -1,19 +1,10 @@
 #!/usr/bin/env python3
-"""Compare the digests that review records bind with the live files; report STALE ones. Never writes.
+"""Check historical application review records against this checkout (read-only).
 
-analysis/default_empf_20261117/independent_application_review.json and verification.json record the
-sha256 of the files they reviewed (the application sources, the runtime source manifest, the config, the
-selection records, the generation receipt and the verified archive). When one of those files changes
-afterwards, the record still reads as a pass for bytes that no longer exist. This tool lists every bound
-digest as:
-
-  OK      the live file has the recorded digest
-  STALE   the live file exists and differs: the record no longer covers it
-  ABSENT  the file is not in this checkout (gitignored local artifacts under runs/ or artifacts/)
-
-It is a warning, not a gate: scripts/microglia.py --dry-run includes its summary under
-preflight.review_records, and tests run it. The records are never rewritten; a new review writes a new
-record. Exit code: 0, or 1 with --strict when anything is STALE.
+Each located digest is OK (matches), STALE (differs), MISSING (a required
+file is gone), or ABSENT (a local run/artifact is unavailable here).
+--strict fails on STALE or MISSING. Malformed records are errors.
+The public CLI reports the result as a non-fatal preflight warning.
 """
 from __future__ import annotations
 
@@ -21,23 +12,35 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD_DIR = 'analysis/default_empf_20261117'
 RECORDS = (f'{RECORD_DIR}/independent_application_review.json', f'{RECORD_DIR}/verification.json')
 MANIFEST = f'{RECORD_DIR}/runtime_source_manifest.json'
-# Top-level digest keys whose file is implied by the key name.
+# These fields have no sibling file path. Their locations come from the retained
+# pilot and its scorer (analysis/improve_20261109/r5/architecture_score.py).
 IMPLIED = {
     'runtime_source_manifest_sha256': MANIFEST,
     'config_sha256': 'configs/microglia_default.json',
     'selection_sha256': f'{RECORD_DIR}/selection.json',
     'selected_model_sha256': f'{RECORD_DIR}/selected_model.json',
+    'runtime_parity.config_sha256': 'configs/microglia_default.json',
+    'runtime_parity.source_manifest_sha256': MANIFEST,
+    'runtime_parity.runtime_generation_receipt_copy_sha256':
+        'runs/microglia_empf/verification/final_generated.receipt.json',
+    'unchanged_score_fingerprint.score_code_sha256': 'analysis/improve_20261109/r5/architecture_score.py',
+    'unchanged_score_fingerprint.interval_code_sha256': 'analysis/improve_20261109/r5/interval_metrics.py',
+    'unchanged_score_fingerprint.generated_sha256': 'runs/microglia_empf/verification/final_generated.npz',
+    'unchanged_score_fingerprint.cache_sha256': 'runs/improve_20261109/caches/hvg2000/fold0/manifest.json',
 }
 
 
 def _sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def _is_digest(value):
@@ -53,21 +56,25 @@ def bound_digests(record):
             return
         for key, value in node.items():
             here = f'{where}.{key}' if where else key
-            if key.startswith('reviewed_') and key.endswith('_sha256') and isinstance(value, dict):
-                found.extend((f'{here}.{name}', name, digest) for name, digest in value.items() if _is_digest(digest))
-            elif key in IMPLIED and _is_digest(value) and not where:
-                found.append((here, IMPLIED[key], value))
-            elif key.endswith('_sha256') and _is_digest(value):
+            if key.startswith('reviewed_') and key.endswith('_sha256'):
+                if not isinstance(value, dict) or not value:
+                    raise ValueError(f'{here} must map reviewed files to SHA256 digests')
+                found.extend((f'{here}.{name}', name, digest) for name, digest in value.items())
+            elif here in IMPLIED:
+                found.append((here, IMPLIED[here], value))
+            elif key.endswith('_sha256'):
                 stem = key[:-len('_sha256')]
                 path = node.get(stem + '_path')
                 if isinstance(path, str):
                     found.append((here, path, value))
             elif isinstance(value, dict):
                 path = value.get('path') or value.get('local_path')
-                if isinstance(path, str) and _is_digest(value.get('sha256')):
+                if isinstance(path, str) and 'sha256' in value:
                     found.append((f'{here}.sha256', path, value['sha256']))
                 walk(value, here)
     walk(record, '')
+    if not found:
+        raise ValueError('no file digests in review record')
     return found
 
 
@@ -78,13 +85,24 @@ def check(root=ROOT, records=RECORDS):
     for name in records:
         record = json.loads((root / name).read_text())
         seen = set()
-        for field, path, recorded in bound_digests(record):
+        try:
+            bindings = bound_digests(record)
+        except ValueError as exc:
+            raise ValueError(f'{name}: {exc}') from exc
+        for field, path, recorded in bindings:
+            if not _is_digest(recorded):
+                raise ValueError(f'{name}: invalid SHA256 in {field}')
             if (path, recorded) in seen:
                 continue
             seen.add((path, recorded))
             target = root / path
             live = _sha(target) if target.is_file() else None
-            status = 'ABSENT' if live is None else 'OK' if live == recorded else 'STALE'
+            if live is not None:
+                status = 'OK' if live == recorded else 'STALE'
+            elif path.startswith(('runs/', 'artifacts/')):
+                status = 'ABSENT'
+            else:
+                status = 'MISSING'
             rows.append({'record': name, 'field': field, 'path': path, 'recorded': recorded, 'live': live,
                          'status': status})
     return rows
@@ -92,29 +110,30 @@ def check(root=ROOT, records=RECORDS):
 
 def summary(rows):
     stale = sorted({row['path'] for row in rows if row['status'] == 'STALE'})
-    return {'ok': not stale, 'checked': len(rows), 'stale': stale,
+    missing = sorted({row['path'] for row in rows if row['status'] == 'MISSING'})
+    return {'ok': not (stale or missing), 'checked': len(rows), 'stale': stale, 'missing': missing,
             'absent': sorted({row['path'] for row in rows if row['status'] == 'ABSENT'}),
-            'note': 'warning only: review records bind digests of files that changed since the review'
-                    if stale else 'every bound digest that is present matches'}
+            'note': 'reviewed files have changed or are missing from the checkout'
+                    if stale or missing else 'every bound digest that is present matches'}
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--root', type=Path, default=ROOT)
     p.add_argument('--json', action='store_true', help='print every row as JSON')
-    p.add_argument('--strict', action='store_true', help='exit 1 when any bound digest is STALE')
+    p.add_argument('--strict', action='store_true', help='exit 1 for changed or missing required files')
     args = p.parse_args(argv)
     rows = check(args.root)
+    result = summary(rows)
     if args.json:
         print(json.dumps(rows, indent=2))
     else:
         for row in rows:
             if row['status'] != 'OK':
                 print(f"{row['status']:6} {row['path']}  ({row['record']}: {row['field']})")
-        result = summary(rows)
         print(f"{result['checked']} bound digests; {len(result['stale'])} stale files, "
-              f"{len(result['absent'])} absent here")
-    return 1 if args.strict and not summary(rows)['ok'] else 0
+              f"{len(result['missing'])} missing, {len(result['absent'])} local artifacts absent here")
+    return 1 if args.strict and not result['ok'] else 0
 
 
 if __name__ == '__main__':

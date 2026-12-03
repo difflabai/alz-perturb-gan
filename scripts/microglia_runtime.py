@@ -23,12 +23,22 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT/'src') not in sys.path:
     sys.path.insert(0, str(ROOT/'src'))
 from alz_perturb_gan import durable_state as ds  # noqa: E402
+from alz_perturb_gan.microglia_fit import (  # noqa: E402
+    AUDIT_PASSED, EPOCH_CHECKED, FIT_LOCK, FIT_MACHINE, FIT_STATE, FIT_TRANSITIONS, TRAINER_RECEIPT_STATUSES, Fit,
+    audited_digest, audited_metadata, check_recorded_metadata, check_selected_fit, check_weights, read_record as _read_json,
+    recorded_metadata, require_audited,
+)
+from alz_perturb_gan.microglia_output import (  # noqa: E402
+    Out, OUT_MACHINE, OUT_TRANSITIONS, STABLE as _OUT_STABLE, file_sha256 as sha,
+    infer_output, is_committed, observe_files, output_state_path, receipt_path,
+)
 SELECTION = ROOT / 'analysis/default_empf_20261117'
 SOURCE_MANIFEST = SELECTION / 'runtime_source_manifest.json'
 CACHE_ANCHORS = ROOT / 'analysis/empirical_challenge_20261114/cache_and_fit_anchors.json'
@@ -41,10 +51,6 @@ HOST_LOCK = ROOT / 'artifacts/native-releases/particlegan-0.10.0/alz-host-empf-n
 CPU_LOCK_DIR = Path(os.environ.get('MICROGLIA_CPU_LOCK_DIR') or f'/tmp/microglia-cpu-slots-{os.getuid()}')
 THREADS = 3
 _CPU_SLOT = None  # open slot-lock handle; held for the life of the process
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def check_sources():
@@ -140,6 +146,24 @@ def cpu_busy(cpus, seconds=.2):
     return {c: 1 - (b[c][1]-a[c][1]) / max(b[c][0]-a[c][0], 1) for c in cpus if c in a and c in b}
 
 
+def claimed_cpus(lock_dir):
+    """Return CPUs in live block claims. Call with select.lock held.
+
+    Different inherited affinity masks can partition the same CPUs into
+    different blocks. The kernel lock, not the presence of a file, is the claim.
+    """
+    claimed = set()
+    for path in lock_dir.glob('cpus-*.lock'):
+        block = re.fullmatch(r'cpus-(\d+(?:-\d+)*)\.lock', path.name)
+        if block:
+            with path.open('rb') as handle:
+                try:
+                    fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    claimed.update(map(int, block[1].split('-')))
+    return claimed
+
+
 def choose_cpus(allowed, threads=THREADS, env=None, lock_dir=None, load=cpu_busy):
     """Pick the CPUs for this process on a shared host.
 
@@ -168,7 +192,8 @@ def choose_cpus(allowed, threads=THREADS, env=None, lock_dir=None, load=cpu_busy
         with open(lock_dir/'select.lock', 'a+') as select:
             fcntl.flock(select, fcntl.LOCK_EX)
             busy = load(allowed)
-            order = sorted(range(len(blocks)),
+            claimed = claimed_cpus(lock_dir)
+            order = sorted((i for i, block in enumerate(blocks) if claimed.isdisjoint(block)),
                            key=lambda i: (round(sum(busy.get(c, 0.) for c in blocks[i]), 1), i))
             for i in order:
                 handle = open(lock_dir/('cpus-' + '-'.join(map(str, blocks[i])) + '.lock'), 'a+')
@@ -234,16 +259,6 @@ def activate(device, memory):
     return T,G,provenance,cpus
 
 
-def check_weights(fit, receipt):
-    expected={'final.pt':receipt['final_SHA256'],
-              **{f'snap_{step}.pt':digest for step,digest in receipt['snapshots_SHA256'].items()}}
-    if set(expected) != {'final.pt', *(f'snap_{step}.pt' for step in (5000,10000,15000,16000,17000,18000,19000))}:
-        raise ValueError('fit does not retain the full declared snapshot set')
-    for name,digest in expected.items():
-        if sha(fit/name) != digest:raise ValueError(f'checkpoint hash mismatch: {name}')
-    return expected
-
-
 def write(path,value):
     """Atomic JSON write through a temp name unique to this writer (durable_state)."""
     ds.atomic_write_bytes(path,(json.dumps(value,indent=2,allow_nan=False)+'\n').encode())
@@ -251,10 +266,6 @@ def write(path,value):
 
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
-
-
-def receipt_path(out):
-    return out.with_name(out.stem+'.receipt.json')
 
 
 def pending_path(out):
@@ -289,61 +300,6 @@ EX_TEMPFAIL=75   # another process holds the fit lock, the output lock or (too l
 ALREADY_DONE=3   # train on an AUDITED fit whose files verify, or generate onto a COMMITTED output without --force
 EX_DAMAGED=4     # the recorded state is ahead of the files (DAMAGED); rerun with --repair
 EX_STRANDED=4    # the fit is STRANDED (another source epoch); --audit-under-epoch from its epoch, or --adopt-epoch
-FIT_STATE='fit_state.json'
-FIT_LOCK='fit'   # FileLock(<fit>/fit) locks <fit>/fit.lock
-AUDIT_PASSED='passed_actual_full_EMPF_no_skips'
-TRAINER_RECEIPT_STATUSES=('training_completed','completed')  # 'completed': written by the native generator
-
-
-class Fit(enum.Enum):
-    ABSENT='absent'
-    CONFIGURED='configured'
-    TRAINING='training'
-    FAILED_RESUMABLE='failed_resumable'
-    TRAINED='trained'            # final.pt, no fit_receipt.json
-    RECEIPTED='receipted'        # final.pt + fit_receipt.json
-    AUDITED='audited'            # no_skip_audit.json passed after check_fit
-    STRANDED='stranded'          # epoch mismatch; left by --adopt-epoch, or --audit-under-epoch from its own epoch
-    DAMAGED='damaged'            # the files no longer support the recorded state; left only by --repair
-
-
-_EPOCH_CHECKED=(Fit.ABSENT,Fit.CONFIGURED,Fit.TRAINING,Fit.FAILED_RESUMABLE,Fit.TRAINED,Fit.RECEIPTED)
-# DAMAGED -repair_to_<state>-> the state the files support (infer_fit without check_fit: at most RECEIPTED).
-_REPAIR_TARGETS=(Fit.ABSENT,Fit.CONFIGURED,Fit.FAILED_RESUMABLE,Fit.TRAINED,Fit.RECEIPTED,Fit.AUDITED)
-FIT_TRANSITIONS={
-    (Fit.ABSENT,'configure'):Fit.CONFIGURED,
-    (Fit.CONFIGURED,'start'):Fit.TRAINING,
-    (Fit.TRAINING,'checkpoint'):Fit.TRAINING,
-    (Fit.TRAINING,'error'):Fit.FAILED_RESUMABLE,
-    (Fit.FAILED_RESUMABLE,'resume'):Fit.TRAINING,
-    (Fit.TRAINING,'final_written'):Fit.TRAINED,
-    (Fit.FAILED_RESUMABLE,'final_written'):Fit.TRAINED,  # reconcile: an error was recorded after final.pt landed
-    (Fit.TRAINED,'receipt_written'):Fit.RECEIPTED,
-    (Fit.TRAINED,'reconstruct_receipt'):Fit.RECEIPTED,
-    (Fit.RECEIPTED,'audit_passed'):Fit.AUDITED,
-    (Fit.RECEIPTED,'audit_failed'):Fit.RECEIPTED,
-    **{(state,'epoch_mismatch'):Fit.STRANDED for state in _EPOCH_CHECKED},
-    # pre-#19 fits without train_start.json: resume or audit only after an explicit --adopt-epoch
-    (Fit.FAILED_RESUMABLE,'adopt_epoch'):Fit.FAILED_RESUMABLE,
-    (Fit.TRAINED,'adopt_epoch'):Fit.TRAINED,
-    (Fit.RECEIPTED,'adopt_epoch'):Fit.RECEIPTED,
-    (Fit.STRANDED,'adopt_epoch'):Fit.FAILED_RESUMABLE,
-    (Fit.STRANDED,'adopt_epoch_trained'):Fit.TRAINED,
-    # guard: the live manifest digest of the running checkout is the fit's own (stranded) epoch
-    (Fit.STRANDED,'audit_under_epoch'):Fit.AUDITED,
-    # A recorded state the files no longer support (a deleted final.pt, receipt or audit) is journaled as
-    # DAMAGED; only an explicit --repair moves it back to the state the files support.
-    **{(state,'damaged'):Fit.DAMAGED for state in (Fit.ABSENT,Fit.CONFIGURED,Fit.TRAINED,Fit.RECEIPTED,Fit.AUDITED)},
-    **{(Fit.DAMAGED,'repair_to_'+state.value):state for state in _REPAIR_TARGETS},
-}
-# No terminal state: AUDITED leaves only through 'damaged', which train records when its files fail to verify.
-FIT_MACHINE=ds.Machine('microglia_fit',Fit,Fit.ABSENT,(),FIT_TRANSITIONS,
-                       adopt_entries=(Fit.CONFIGURED,Fit.FAILED_RESUMABLE,Fit.TRAINED,Fit.RECEIPTED,Fit.AUDITED))
-
-
-def _read_json(path):
-    try:return json.loads(Path(path).read_text())
-    except FileNotFoundError:return None
 
 
 def start_epoch_of(fit):
@@ -352,35 +308,15 @@ def start_epoch_of(fit):
     return None if started is None else started.get('application_source_manifest_sha256')
 
 
-def audited_digest(fit):
-    audit=_read_json(Path(fit)/'no_skip_audit.json')
-    return None if audit is None else audit.get('application_source_manifest_sha256')
-
-
-def audited_metadata(fit):
-    """The receipt pins every snapshot; the audit binds the final checkpoint to its training record."""
-    return {name:sha(Path(fit)/name) for name in ('config.json','fit_receipt.json','no_skip_audit.json')}
-
-
-def recorded_metadata(snap):
-    evidence=snap.data.get('adopted',{}).get('evidence',{})
-    return snap.data.get('audited_metadata') or evidence.get('audited_metadata')
-
-
-def check_recorded_metadata(fit,snap):
-    pins=recorded_metadata(snap)
-    if pins:
-        for name,current in audited_metadata(fit).items():
-            if current!=pins[name]:
-                raise ValueError(f'{name} differs from the recorded audit')
-    elif snap.data.get('audit_sha256'):
-        # Fit states written before the three metadata hashes were recorded.
-        if sha(Path(fit)/'no_skip_audit.json')!=snap.data['audit_sha256']:
-            raise ValueError('no_skip_audit.json differs from the recorded audit')
-    else:
-        evidence=snap.data.get('adopted',{}).get('evidence',{})
-        if 'audit_source_manifest_sha256' in evidence and audited_digest(fit)!=evidence['audit_source_manifest_sha256']:
-            raise ValueError('no_skip_audit.json differs from the adopted source manifest')
+def training_receipt(fit):
+    """Return the receipt and the reason it cannot support RECEIPTED, if any."""
+    try:
+        receipt = _read_json(Path(fit) / 'fit_receipt.json')
+    except ValueError as exc:
+        return None, f'fit_receipt.json is unreadable: {exc}'
+    if receipt is not None and receipt.get('status') not in TRAINER_RECEIPT_STATUSES:
+        return receipt, f"fit_receipt.json status {receipt.get('status')!r} is not a training receipt"
+    return receipt, None
 
 
 def infer_fit(fit,check_fit=None):
@@ -394,14 +330,18 @@ def infer_fit(fit,check_fit=None):
            'fit_receipt.json','no_skip_audit.json')
     evidence={'files':[n for n in names if (fit/n).exists()],'start_epoch':start_epoch_of(fit)}
     if (fit/'final.pt').exists():
-        receipt=_read_json(fit/'fit_receipt.json')
-        if receipt is None:
-            return Fit.TRAINED,evidence
-        evidence['receipt_status']=receipt.get('status')
-        if receipt.get('status') not in TRAINER_RECEIPT_STATUSES:
-            evidence['reason']=f'fit_receipt.json status {receipt.get("status")!r} is not a training receipt'
-            return Fit.TRAINED,evidence
-        audit=_read_json(fit/'no_skip_audit.json')
+        receipt, problem = training_receipt(fit)
+        if receipt is not None:
+            evidence['receipt_status'] = receipt.get('status')
+        if problem:
+            evidence['reason'] = problem
+        if receipt is None or problem:
+            return Fit.TRAINED, evidence
+        try:
+            audit = _read_json(fit/'no_skip_audit.json')
+        except ValueError as exc:
+            evidence['reason'] = f'no_skip_audit.json is unreadable: {exc}'
+            return Fit.RECEIPTED, evidence
         if audit is None or audit.get('status')!=AUDIT_PASSED:
             return Fit.RECEIPTED,evidence
         evidence['audit_source_manifest_sha256']=audit.get('application_source_manifest_sha256')
@@ -448,7 +388,10 @@ def audit_on_disk(fit,check_fit,digest):
     passed, and writes fit_state.json after it; this re-runs the fit-local checks on the files as they are.
     """
     fit=Path(fit)
-    audit=_read_json(fit/'no_skip_audit.json')
+    try:
+        audit = _read_json(fit/'no_skip_audit.json')
+    except ValueError as exc:
+        return f'unreadable no_skip_audit.json: {exc}'
     if audit is None or audit.get('status')!=AUDIT_PASSED:
         return 'no passing no_skip_audit.json'
     if audit.get('application_source_manifest_sha256')!=digest:
@@ -470,6 +413,10 @@ def reconcile_fit(sf,fit,check_fit=None,digest=None):
     """
     for _ in range(5):
         snap=sf.read()
+        if snap.state in (Fit.AUDITED, Fit.DAMAGED, Fit.STRANDED):
+            # These states leave only through explicit damage, repair or epoch handling.
+            # In particular, unreadable files on an audited fit belong in damage_of.
+            return snap
         inferred,evidence=infer_fit(fit)
         event,info,update=None,{},None
         if snap.state is Fit.ABSENT and (Path(fit)/'config.json').exists():
@@ -485,6 +432,8 @@ def reconcile_fit(sf,fit,check_fit=None,digest=None):
         elif snap.state is Fit.TRAINED and inferred is Fit.RECEIPTED:
             event='receipt_written'
         elif snap.state is Fit.RECEIPTED and check_fit is not None and digest is not None:
+            if inferred is not Fit.RECEIPTED or snap.data.get('needs_fresh_audit'):
+                return snap
             start=snap.data.get('start_epoch') or start_epoch_of(fit)
             if (start==digest or snap.data.get('adopted_epoch')==digest) and audit_on_disk(fit,check_fit,digest) is None:
                 event='audit_passed'
@@ -512,6 +461,13 @@ def damage_of(sf,fit,check_fit):
         missing=[n for n in need if not (fit/n).exists()]
         if missing:
             return f'{snap.state.name} fit is missing {", ".join(missing)}'
+        _, problem = training_receipt(fit)
+        if problem:
+            return problem
+        try:
+            _read_json(fit/'no_skip_audit.json')
+        except ValueError as exc:
+            return f'unreadable no_skip_audit.json: {exc}'
     elif snap.state in (Fit.ABSENT,Fit.CONFIGURED) and (fit/'final.pt').exists():
         # final.pt is only written while TRAINING, so no reconcile edge explains it from here
         return f'{snap.state.name} fit already has final.pt'
@@ -521,6 +477,18 @@ def damage_of(sf,fit,check_fit):
 def repair_fit(sf,fit,check_fit):
     """DAMAGED -repair_to_<state>-> the state the files support (journaled with the evidence)."""
     snap=sf.read()
+    # Free the active name only on explicit repair. Keep the exact bytes for inspection.
+    _, receipt_problem = training_receipt(fit)
+    invalid = ['fit_receipt.json'] if receipt_problem else []
+    try:
+        _read_json(fit/'no_skip_audit.json')
+    except ValueError:
+        invalid.append('no_skip_audit.json')
+    for name in invalid:
+        path = Path(fit) / name
+        path.rename(path.with_name(f'{path.stem}.superseded.{sha(path)}.json'))
+    if invalid:
+        ds._fsync_dir(str(fit))
     inferred,evidence=infer_fit(fit)
     if inferred is Fit.RECEIPTED and snap.data.get('damaged_from')=='AUDITED' and recorded_metadata(snap):
         # A restored backup from an earlier epoch can keep its original audit only if all bytes verify.
@@ -534,6 +502,7 @@ def repair_fit(sf,fit,check_fit):
             inferred=Fit.AUDITED
     sf.transition('repair_to_'+inferred.value,expect_version=snap.version,
                   update=lambda d:{**_noted('repair',to=inferred.name,evidence=evidence)(d),
+                                   'needs_fresh_audit': inferred is not Fit.AUDITED,
                                    'repairs':[*d.get('repairs',[]),{'from_reason':d.get('damaged_reason'),
                                               'to':inferred.name,'pid':os.getpid(),'at_utc':utc_now()}]})
     print(f'microglia runtime: repaired DAMAGED fit {fit} to {inferred.name} (journaled)',flush=True)
@@ -639,7 +608,7 @@ def check_epoch(sf,fit,digest,adopt=False,hint=None):
         sf.transition(event,update=_adopt_epoch(digest,snap.data.get('start_epoch')),expect_version=snap.version)
         print(f'microglia runtime: adopted epoch {digest} for stranded fit {fit} (journaled)',flush=True)
         return reconcile_fit(sf,fit)
-    if snap.state not in _EPOCH_CHECKED:
+    if snap.state not in EPOCH_CHECKED:
         return snap
     adopted=snap.data.get('adopted_epoch')==digest
     audited=audited_digest(fit)
@@ -666,6 +635,8 @@ def check_epoch(sf,fit,digest,adopt=False,hint=None):
 
 def describe_fit(sf,fit,digest):
     snap=sf.read()
+    if snap.state is Fit.AUDITED:
+        recorded_metadata(snap)
     start=snap.data.get('start_epoch') or start_epoch_of(fit)
     return {'fit':str(fit),'state':snap.state.name,'version':snap.version,'start_epoch':start,
             'live_epoch':digest,'audited_epoch':audited_digest(fit),
@@ -733,7 +704,8 @@ def audit_fit(sf,fit,T,M,cfg,fold,seed,cache,manifest,manifest_digest,cache_anch
         sf.transition('audit_failed',update=_noted('audit_failed',reason=f'{type(exc).__name__}: {exc}'))
         raise
     sf.transition('audit_passed',update=lambda d:{**_noted('audit_passed')(d),'audited_epoch':manifest_digest,
-                                                   'audit_sha256':sha(path),'audited_metadata':audited_metadata(fit)})
+                                                   'audit_sha256':sha(path),'audited_metadata':audited_metadata(fit),
+                                                   'needs_fresh_audit':False})
     return audit
 
 
@@ -759,7 +731,8 @@ def audit_under_epoch(sf,fit,T,M,cfg,fold,seed,cache,manifest,manifest_digest,ca
     sf.transition('audit_under_epoch',expect_version=snap.version,
                   guard=lambda s:stranded_epoch(s,fit)==manifest_digest==sha(SOURCE_MANIFEST),
                   update=lambda d:{**_noted('audit_under_epoch',epoch=manifest_digest)(d),
-                                   'audited_epoch':manifest_digest,'audit_sha256':sha(path),'audited_metadata':audited_metadata(fit)})
+                                   'audited_epoch':manifest_digest,'audit_sha256':sha(path),'audited_metadata':audited_metadata(fit),
+                                   'needs_fresh_audit':False})
     print(f'microglia runtime: audited stranded fit {fit} under its own epoch {manifest_digest} (AUDITED)',flush=True)
     return audit
 
@@ -800,7 +773,6 @@ def train(args,fit,M,cfg,fold,cache,cache_anchor,manifest,manifest_digest):
             raise ValueError(f'{exc}; fit_state.json or its journal is damaged. Inspect {fit}, then rerun with '
                              f'--readopt to archive both and adopt the directory again from its files') from exc
         ds.sweep_temps(fit,min_age_s=0)  # leftovers of dead writers; nobody else can write without the fit lock
-        remove_superseded_recovery(fit)
         damage=damage_of(sf,fit,checked)
         if damage is not None:
             prior=snap.state.name
@@ -816,6 +788,7 @@ def train(args,fit,M,cfg,fold,cache,cache_anchor,manifest,manifest_digest):
                 return EX_DAMAGED
             repair_fit(sf,fit,checked)
             snap=reconcile_fit(sf,fit,checked,manifest_digest)
+        remove_superseded_recovery(fit)
         print(f'microglia runtime: fit {fit} is {snap.state.name} (state v{snap.version})',flush=True)
         if snap.state is Fit.AUDITED:
             print(f'microglia runtime: fit is complete and audited; nothing to train (exit {ALREADY_DONE})',flush=True)
@@ -869,45 +842,10 @@ def train(args,fit,M,cfg,fold,cache,cache_anchor,manifest,manifest_digest):
 # generation output; FileLock(<out>) (<out>.lock) is held by the one runtime process that may stage,
 # promote or recover it. Pending files carry the run id, so two runs never share a staging name.
 
-class Out(enum.Enum):
-    NONE='none'                        # no output, no receipt
-    STAGING='staging'                  # a run is generating into its own pending names
-    STAGED='staged'                    # pending NPZ and pending receipt written and post-checked (shas recorded)
-    PROMOTING='promoting'              # journaled before any replace; pending files are kept until COMMITTED
-    COMMITTED='committed'              # out.npz and receipt match each other and the recorded shas
-    INCONSISTENT='inconsistent'        # receipt and NPZ do not describe each other (e.g. a pre-state G1 pair)
-    ORPHAN_RECEIPT='orphan_receipt'    # receipt without NPZ
-    UNRECEIPTED_NPZ='unreceipted_npz'  # NPZ without receipt (pre-#19 outputs)
-
-
-_OUT_STABLE=(Out.NONE,Out.COMMITTED,Out.INCONSISTENT,Out.ORPHAN_RECEIPT,Out.UNRECEIPTED_NPZ)
-OUT_TRANSITIONS={
-    # stage: guard in stage_output (NONE always; any other stable state only with --force)
-    **{(state,'stage'):Out.STAGING for state in _OUT_STABLE},
-    (Out.STAGING,'post_checks_passed'):Out.STAGED,
-    # a failed or abandoned run returns to the state it started from; its pending files are unlinked first
-    **{(Out.STAGING,'abort_to_'+state.value):state for state in _OUT_STABLE},
-    **{(Out.STAGED,'abort_to_'+state.value):state for state in _OUT_STABLE},
-    (Out.STAGED,'begin_promote'):Out.PROMOTING,
-    (Out.PROMOTING,'commit'):Out.COMMITTED,
-    (Out.PROMOTING,'lost'):Out.INCONSISTENT,  # pending files gone and the finals do not match (outside interference)
-    # files changed outside the runtime: the recorded stable state follows what is on disk, except that a
-    # consistent pair this machine did not commit is observed as INCONSISTENT (only --force replaces it);
-    # COMMITTED and INCONSISTENT self-loops record new shas
-    **{(a,'observed_'+b.value):b for a in _OUT_STABLE for b in _OUT_STABLE
-       if a is not b or a in (Out.COMMITTED,Out.INCONSISTENT)},
-}
-OUT_MACHINE=ds.Machine('microglia_output',Out,Out.NONE,(),OUT_TRANSITIONS,
-                       adopt_entries=(Out.COMMITTED,Out.INCONSISTENT,Out.ORPHAN_RECEIPT,Out.UNRECEIPTED_NPZ))
 OUTPUT_FAULTS=('out_after_pending_npz','out_after_pending_receipt','out_after_begin_promote',
                'out_after_npz_replace','out_after_receipt_replace','out_before_commit')
 LEGACY_SIDECAR_MIN_AGE_S=6*3600  # #19 fixed-name pending files: a pre-lock runtime may still be writing younger ones
 _RUN_ID=re.compile(r'r\d{8}T\d{6}-\d+-[0-9a-f]{8}')
-
-
-def output_state_path(out):
-    out=Path(out)
-    return out.with_name(out.stem+'.state.json')
 
 
 def new_run_id():
@@ -926,85 +864,21 @@ def _pending_names(out):
     """{'run': [paths of run-specific staging files], 'legacy': [#19 fixed-name staging files]} beside out."""
     out=Path(out)
     stem=re.escape(out.stem)
-    run=re.compile(rf'\.?\.{stem}\.(?P<run>{_RUN_ID.pattern})\.pending[.]')
-    legacy=re.compile(rf'\.?\.{stem}\.pending[.]')
+    # Include only the four names used by generate_fit and its JSON writer.
+    # A backup whose name begins the same way belongs to the user.
+    names=re.compile(rf'(?P<prefix>\.{{1,2}}){stem}(?:\.(?P<run>{_RUN_ID.pattern}))?'
+                     r'\.pending\.(?P<suffix>npz|receipt\.json|partial\.npz|receipt\.json\.tmp)')
     found={'run':[],'legacy':[]}
     if not out.parent.is_dir():
         return found
     for path in sorted(out.parent.iterdir()):
-        if run.match(path.name):found['run'].append(path)
-        elif legacy.match(path.name):found['legacy'].append(path)
+        match=names.fullmatch(path.name)
+        if not match:
+            continue
+        scratch=match['suffix'] in ('partial.npz','receipt.json.tmp')
+        if match['prefix']==('..' if scratch else '.'):
+            found['run' if match['run'] else 'legacy'].append(path)
     return found
-
-
-def _read_receipt(path):
-    """The receipt as a dict; None when absent; {} when unreadable or not a JSON object (a list, string...)."""
-    try:doc=json.loads(Path(path).read_text())
-    except FileNotFoundError:return None
-    except (OSError,ValueError):return {}
-    return doc if isinstance(doc,dict) else {}
-
-
-def infer_output(out):
-    """Read-only legacy reader: (Out, evidence) from out.npz and its receipt. Never writes."""
-    out=Path(out);receipt=receipt_path(out)
-    have_npz,have_receipt=out.exists(),receipt.exists()
-    evidence={'npz':have_npz,'receipt':have_receipt}
-    if have_npz:evidence['npz_sha']=sha(out)
-    if have_receipt:evidence['receipt_sha']=sha(receipt)
-    if have_npz and have_receipt:
-        recorded=(_read_receipt(receipt) or {}).get('generated_SHA256')
-        evidence['receipt_generated_SHA256']=recorded
-        return (Out.COMMITTED if recorded==evidence['npz_sha'] else Out.INCONSISTENT),evidence
-    if have_receipt:return Out.ORPHAN_RECEIPT,evidence
-    if have_npz:return Out.UNRECEIPTED_NPZ,evidence
-    return Out.NONE,evidence
-
-
-def observe_files(out,recorded=None,data=None):
-    """(Out, evidence): the stable state a recorded state `recorded` must follow, from the files. Read-only.
-
-    Like infer_output, except that a consistent pair this machine did not commit (recorded is not COMMITTED,
-    or COMMITTED with other shas: a receipt edited in place, a pair copied in) is INCONSISTENT, so a routine
-    run can never turn bytes the runtime never produced into COMMITTED. recorded=None is legacy adoption.
-    """
-    observed,evidence=infer_output(out)
-    if observed is Out.COMMITTED and recorded is not None:
-        data=data if isinstance(data,dict) else {}
-        if not (recorded is Out.COMMITTED and (data.get('npz_sha'),data.get('receipt_sha'))==
-                (evidence.get('npz_sha'),evidence.get('receipt_sha'))):
-            return Out.INCONSISTENT,{**evidence,'foreign_pair':True}
-    return observed,evidence
-
-
-def _journal_ahead(state_path,version):
-    """True when <state>.journal.jsonl records a seq beyond `version` (the runtime refuses that file)."""
-    return ds.replay_journal(str(state_path)+ds.JOURNAL_SUFFIX)[1]>version
-
-
-def is_committed(out):
-    """score.py-compatible check that out.npz is a complete, receipted generation output. Read-only.
-
-    With <stem>.state.json it must be a valid microglia_output state file (schema, machine, version, journal
-    not ahead) recording COMMITTED, and both files must still have the recorded shas; a legacy output
-    without a state file (and without an orphaned journal) is valid only when its receipt's
-    generated_SHA256 == sha(out.npz). Any parse or type error reads as False, never as an exception.
-    """
-    out=Path(out);receipt=receipt_path(out);state=output_state_path(out)
-    try:
-        if state.exists():
-            snap=ds.StateFile(state,OUT_MACHINE,recover=False).read()
-            if snap is None or snap.state is not Out.COMMITTED or _journal_ahead(state,snap.version):
-                return False
-            if not (out.exists() and receipt.exists()):
-                return False
-            if sha(out)!=snap.data.get('npz_sha') or sha(receipt)!=snap.data.get('receipt_sha'):
-                return False
-        elif Path(str(state)+ds.JOURNAL_SUFFIX).exists():
-            return False  # a journal without its state file is damaged, not legacy (generate --readopt)
-        return infer_output(out)[0] is Out.COMMITTED
-    except (OSError,ValueError,TypeError,AttributeError,KeyError,ds.DurableStateError):
-        return False
 
 
 def output_state_file(out):
@@ -1017,7 +891,8 @@ def _drop(paths):
 
 
 def _run_sidecars(out,run_id):
-    return [p for p in _pending_names(out)['run'] if _RUN_ID.search(p.name).group(0)==run_id]
+    npz,receipt=run_pending(out,run_id)
+    return (npz,receipt,npz.with_name('.'+npz.stem+'.partial.npz'),receipt.with_name('.'+receipt.name+'.tmp'))
 
 
 def _committed_shas(evidence):
@@ -1056,19 +931,25 @@ def _promote(sf,out,snap):
                                                          f'files and shas (pending {pending!r}, run {run_id!r})'))
     npz,receipt=out.parent/expected[0],out.parent/expected[1]
     final_receipt=receipt_path(out)
-    for source,target,key,fault in ((npz,out,'npz_sha','out_after_npz_replace'),
-                                    (receipt,final_receipt,'receipt_sha','out_after_receipt_replace')):
+    replacements=((npz,out,'npz_sha','out_after_npz_replace'),
+                  (receipt,final_receipt,'receipt_sha','out_after_receipt_replace'))
+    # Each member is either still pending or already at its destination.
+    # Check both before moving either, so a missing NPZ can never publish
+    # its new receipt beside a previous run's NPZ.
+    for source,target,key,_ in replacements:
+        available=source if source.exists() else target
+        if not available.is_file() or sha(available)!=data[key]:
+            return sf.transition('lost',expect_version=snap.version,
+                                 update=_noted('lost',reason=f'{available.name} is missing or differs from {key}'))
+    for source,target,_,fault in replacements:
         if source.exists():
-            if sha(source)!=data[key]:
-                return sf.transition('lost',expect_version=snap.version,
-                                     update=_noted('lost',reason=f'{source.name} does not have its recorded {key}'))
             os.replace(source,target)
             ds._fsync_dir(str(out.parent))
             ds._fault(fault)
-    if not (out.exists() and final_receipt.exists() and sha(out)==data['npz_sha']
-            and sha(final_receipt)==data['receipt_sha']):
+    observed,evidence=infer_output(out)
+    if observed is not Out.COMMITTED or _committed_shas(evidence)!=_committed_shas(data):
         return sf.transition('lost',expect_version=snap.version,
-                             update=_noted('lost',reason='pending files are gone and the outputs do not match them'))
+                             update=_noted('lost',reason='the published NPZ and receipt do not match the staged pair'))
     ds._fault('out_before_commit')
     snap=sf.transition('commit',expect_version=snap.version,
                        update=lambda d:{**_noted('commit')(d),'pending':None,'previous':None,
@@ -1131,13 +1012,13 @@ def sweep_output_temps(out):
     out=Path(out)
     state=output_state_path(out).name
     targets={state,state+ds.OWNER_SUFFIX,out.name+ds.OWNER_SUFFIX}
-    run=re.compile(rf'\.{re.escape(out.stem)}\.{_RUN_ID.pattern}\.pending[.]')
+    run=re.compile(rf'\.{re.escape(out.stem)}\.{_RUN_ID.pattern}\.pending\.receipt\.json')
     removed=[]
     if not out.parent.is_dir():
         return removed
     for entry in os.scandir(out.parent):
         own=ds._own_temp(entry.name)
-        if own is None or not (own[0] in targets or run.match(own[0])):
+        if own is None or not (own[0] in targets or run.fullmatch(own[0])):
             continue
         try:mtime=entry.stat(follow_symlinks=False).st_mtime
         except FileNotFoundError:continue
@@ -1186,6 +1067,8 @@ def open_output(out,readopt=False):
 
 def _open_output(out):
     sf=output_state_file(out)
+    if not sf.exists() and Path(sf.journal_path).exists():
+        raise ds.CorruptState(f'{sf.journal_path}: journal exists but the state file is missing')
     inferred,evidence=infer_output(out)  # under the output lock, so the files cannot change in between
     snap=sf.adopt(lambda _dir:(inferred,evidence),data={'pending':None,**_committed_shas(evidence)})
     if snap.state is Out.PROMOTING:
@@ -1219,6 +1102,9 @@ def finish_output(sf,out,run_id,receipt):
     npz,pending_receipt=run_pending(out,run_id)
     write(pending_receipt,receipt)
     ds._fault('out_after_pending_receipt')
+    # The native generator closed the NPZ without syncing its contents.
+    with npz.open('rb') as payload:
+        os.fsync(payload.fileno())
     shas={'npz_sha':sha(npz),'receipt_sha':sha(pending_receipt)}
     if shas['npz_sha']!=receipt['generated_SHA256']:
         raise ValueError('generated output changed before it was receipted')
@@ -1227,7 +1113,10 @@ def finish_output(sf,out,run_id,receipt):
                        guard=lambda s:s.data.get('run_id')==run_id,update=lambda d:{**d,**shas})
     snap=sf.transition('begin_promote',expect_version=snap.version,update=_noted('begin_promote',run_id=run_id))
     ds._fault('out_after_begin_promote')
-    return _promote(sf,out,snap)
+    result=_promote(sf,out,snap)
+    if result.state is not Out.COMMITTED:
+        raise ValueError(f'could not publish {out}: {result.data["last"]["reason"]}')
+    return result
 
 
 def output_failed(sf,out,run_id,exc):
@@ -1280,6 +1169,7 @@ class EpochLease:
         self.cmd=cmd
         self.timeout=float(os.environ.get(EPOCH_WAIT_ENV,'60')) if timeout is None else timeout
         self.optional=optional
+        self.pid=None
         self.lock=None
         self.record=None
         self.degraded=None
@@ -1287,9 +1177,15 @@ class EpochLease:
 
     @property
     def held(self):
-        return self.lock is not None or self.degraded=='no lease'
+        return self.pid==os.getpid() and (self.lock is not None or self.degraded=='no lease')
 
     def acquire(self):
+        if self.held:
+            raise RuntimeError('source-epoch lease is already held')
+        if self.pid is not None:
+            self.release()  # close an inherited descriptor before acquiring our own
+        self.pid=os.getpid()
+        self.info={}
         writable=True
         try:
             (self.directory/'holders').mkdir(parents=True,exist_ok=True)
@@ -1314,22 +1210,32 @@ class EpochLease:
         gate=ds.FileLock(self.directory/'gate',exclusive=False,timeout=self.timeout)
         try:
             gate.acquire()
-        except PermissionError:
-            gate=None  # no gate file and no write access: the gate only orders waiters, the lease still excludes
+        except OSError as exc:
+            if exc.errno not in _READ_ONLY_ERRNOS:
+                raise
+            # Older read-only directories may have a lease file and no gate.
+            # The gate orders waiters. The lease still excludes a refreeze.
+            gate=None
         try:
             lock=ds.FileLock(self.directory/'lease',exclusive=False,timeout=max(0.,deadline-time.monotonic()))
             lock.acquire()
             self.lock=lock
         finally:
             if gate is not None:gate.release()
-        if writable:
-            prune_holders(self.directory)
-            pid=os.getpid()
-            self.record=self.directory/'holders'/f'{pid}-{ds.pid_starttime(pid)}-{secrets.token_hex(4)}.json'
-        self.update(cmd=self.cmd)
+        try:
+            if writable:
+                prune_holders(self.directory)
+                pid=os.getpid()
+                self.record=self.directory/'holders'/f'{pid}-{ds.pid_starttime(pid)}-{secrets.token_hex(4)}.json'
+            self.update(cmd=self.cmd)
+        except BaseException:
+            self.release()
+            raise
         return self
 
     def update(self,**info):
+        if not self.held:
+            raise RuntimeError('source-epoch lease is not held by this process')
         self.info.update(info)
         if self.record is None:
             return
@@ -1338,47 +1244,66 @@ class EpochLease:
                                           'acquired_utc':self.info.setdefault('acquired_utc',utc_now()),**self.info})
 
     def release(self):
-        if self.record is not None:
-            self.record.unlink(missing_ok=True);self.record=None
-        if self.lock is not None:
-            self.lock.release();self.lock=None
-        self.degraded=None
+        try:
+            # A fork inherits the atexit callback too. Only the acquiring
+            # process can remove its holder record or unlock its lease.
+            if self.record is not None and self.pid==os.getpid():
+                self.record.unlink(missing_ok=True)
+        finally:
+            self.pid=None
+            self.record=None
+            if self.lock is not None:
+                self.lock.release()
+                self.lock=None
+            self.degraded=None
 
 
-_PROCESS_LEASE=None  # the lease this process holds (main(), or taken lazily by a library consumer)
+# Nested calls on one thread share a lease. Overlapping consumers on other
+# threads hold their own shared locks and can finish in either order.
+_THREAD_LEASE = threading.local()
+
+
+def _current_epoch_lease():
+    lease = getattr(_THREAD_LEASE, 'current', None)
+    if lease is not None and lease.pid is not None and lease.pid != os.getpid():
+        lease.release()  # drop this child's copy of the parent's lock
+        _THREAD_LEASE.current = None
+    elif lease is not None and lease.held and lease.directory == epoch_dir():
+        return lease
+    return None
+
+
+@contextlib.contextmanager
+def _scope_lease(lease):
+    """Bind an acquired lease for nested calls and release it when its owner exits."""
+    outer = getattr(_THREAD_LEASE, 'current', None)
+    _THREAD_LEASE.current = lease
+    try:
+        yield lease
+    finally:
+        _THREAD_LEASE.current = outer
+        lease.release()
 
 
 def hold_source_epoch(cmd=None):
-    """Hold this process's shared source-epoch lease (taken now if not held yet; released at exit).
-
-    check_sources() and activate() call it, so a library consumer that imports this module holds the lease
-    from its first source check or activation until it exits. Raises ds.Busy while a refreeze holds it.
-    """
-    global _PROCESS_LEASE
-    lease=_PROCESS_LEASE
-    if lease is not None and lease.held and lease.directory==epoch_dir():
-        return lease
-    lease=EpochLease(cmd or ['library',*sys.argv]).acquire()
-    atexit.register(lease.release)
-    _PROCESS_LEASE=lease
+    """Reuse the caller's scoped lease or acquire one that lasts until process exit."""
+    lease = _current_epoch_lease()
+    if lease is None:
+        lease = EpochLease(cmd or ['library', *sys.argv]).acquire()
+        atexit.register(lease.release)
+        _THREAD_LEASE.current = lease
     return lease
 
 
 @contextlib.contextmanager
 def source_epoch_lease(cmd=None):
-    """`with source_epoch_lease(cmd):` holds the shared source-epoch lease for the block (reentrant: an
-    already held process lease is reused and kept)."""
-    global _PROCESS_LEASE
-    if _PROCESS_LEASE is not None and _PROCESS_LEASE.held and _PROCESS_LEASE.directory==epoch_dir():
-        yield _PROCESS_LEASE
-        return
-    lease=EpochLease(cmd or ['library',*sys.argv]).acquire()
-    _PROCESS_LEASE=lease
-    try:
+    """Hold a shared lease for this block. Reentrant on the calling thread."""
+    lease = _current_epoch_lease()
+    if lease is not None:
         yield lease
-    finally:
-        lease.release()
-        if _PROCESS_LEASE is lease:_PROCESS_LEASE=None
+    else:
+        with _scope_lease(EpochLease(cmd or ['library', *sys.argv]).acquire()) as lease:
+            yield lease
 
 
 def prune_holders(directory=None):
@@ -1387,8 +1312,7 @@ def prune_holders(directory=None):
     pruned=[]
     for path in sorted((directory/'holders').glob('*.json')):
         info=_read_json_quiet(path)
-        if isinstance(info,dict) and info.get('pid') is not None and \
-                ds.pid_starttime(info['pid'])!=info.get('pid_starttime'):
+        if isinstance(info,dict) and ds.owner_status(info)=='stale':
             path.unlink(missing_ok=True);pruned.append(path.name)
     return pruned
 
@@ -1399,8 +1323,7 @@ def live_holders(directory=None):
     live=[]
     for path in sorted((directory/'holders').glob('*.json')):
         info=_read_json_quiet(path)
-        if isinstance(info,dict) and info.get('pid') is not None and \
-                ds.pid_starttime(info['pid'])==info.get('pid_starttime'):
+        if isinstance(info,dict) and ds.owner_status(info)=='alive':
             live.append({**info,'record':path.name})
     return live
 
@@ -1524,7 +1447,6 @@ def main(argv=None):
         p.error('train requires --out-root')
     # The shared source-epoch lease is taken before the manifest is read and held until exit, so a refreeze
     # (exclusive) can never land between the digest read here and the last source check.
-    global _PROCESS_LEASE
     lease=EpochLease(['microglia_runtime.py',*(sys.argv[1:] if argv is None else argv)],
                      optional=args.command=='train' and args.dry_run)
     try:
@@ -1533,12 +1455,8 @@ def main(argv=None):
         print(f'microglia runtime: the source-epoch lease {lease.directory/"lease"} is held exclusively (a refreeze '
               f'is running or pending); exit {EX_TEMPFAIL}',file=sys.stderr,flush=True)
         return EX_TEMPFAIL
-    outer,_PROCESS_LEASE=_PROCESS_LEASE,lease
-    try:
+    with _scope_lease(lease):
         return _main(p,args,lease)
-    finally:
-        lease.release()
-        _PROCESS_LEASE=outer
 
 
 def _main(p,args,lease):
@@ -1558,27 +1476,13 @@ def _main(p,args,lease):
     if fit==out.parent or fit in out.parents:p.error('generation output must be outside the fit')
     if out.suffix!='.npz':p.error('--out must end in .npz')
     profile,resolved,mode,inferred=resolve_profile(M,cfg,args.profile,args.mode)
-    # Read-only (recover=False: no lock file, no journal line): a fit with an explicit state must be AUDITED
-    # (legacy fits without one rely on check_fit).
-    fit_state=ds.StateFile(fit/FIT_STATE,FIT_MACHINE,recover=False).read() if (fit/FIT_STATE).exists() else None
-    if fit_state is not None and fit_state.state is not Fit.AUDITED:
-        raise ValueError(f'{fit/FIT_STATE} records {fit_state.state.name}; only an AUDITED fit generates '
-                         f'(microglia_runtime train reconciles, audits or reports it)')
-    if fit_state is not None:
-        check_recorded_metadata(fit,fit_state)
+    require_audited(fit)
     M.check_fit(fit,cfg,fold,args.seed)
     saved=json.loads((fit/'config.json').read_text())
     if sha(cache/'manifest.json')!=saved['cache_manifest_SHA256']:
         raise ValueError('generation cache differs from trained fit')
     weights=check_weights(fit,json.loads((fit/'fit_receipt.json').read_text()))
-    if fit==(ROOT/cfg['runtime']['selected_fit']).resolve():
-        selected=json.loads((SELECTION/'selected_model.json').read_text())
-        if _read_json(fit/'no_skip_audit.json')!=selected['no_skip_audit']:
-            raise ValueError('selected model audit differs from the completed native EMPF pilot')
-        if weights!=selected['weights_sha256']:
-            raise ValueError('selected model weights differ from the completed native EMPF pilot')
-        for name,digest in selected['metadata_sha256'].items():
-            if sha(fit/name)!=digest:raise ValueError(f'selected model metadata changed: {name}')
+    check_selected_fit(fit, ROOT / cfg['runtime']['selected_fit'], SELECTION / 'selected_model.json', weights)
     out.parent.mkdir(parents=True,exist_ok=True)
     lock=ds.FileLock(out,blocking=False,purpose=f'microglia generate {out.name}')
     try:
@@ -1626,7 +1530,7 @@ def generate(args,M,fit,saved,out,cache,fold,cache_anchor,manifest,manifest_dige
     G.generation_streams=streams
     run_id=new_run_id()
     pending,_=run_pending(out,run_id)
-    stage_output(sf,out,sf.read(),args.force,run_id)
+    stage_output(sf,out,snap,args.force,run_id)
     try:
         _,receipt=G.generate_fit(fit,cache,mode=mode,out=pending,device=args.device)
         ds._fault('out_after_pending_npz')

@@ -303,7 +303,7 @@ def test_microglia_main_reports_busy_75_instead_of_a_traceback(work, monkeypatch
 
 def test_microglia_main_accepts_already_done(work, monkeypatch):
     assert H.run_child(work)[0] == 0
-    monkeypatch.setattr(M, 'recorded_fit_state', lambda fit: 'RECEIPTED')  # force the train call
+    monkeypatch.setattr(M, 'fit_readiness', lambda *args: 'absent or incomplete')  # force the train call
     calls = []
     assert microglia(work, monkeypatch, ['train', '--fold', '0', '--seed', '0'], calls) == 0
     assert calls == ['train', 'generate']
@@ -419,3 +419,129 @@ def test_damaged_state_file_needs_readopt(corrupt, work, capsys):
     assert snap.state is Fit.AUDITED and snap.data['readopted']['archived']
     assert [p.name for p in fit.iterdir() if '.superseded.' in p.name]
     assert json.loads((fit/'fit_receipt.json').read_text())['resumed_from'] == 8000
+
+
+@pytest.mark.parametrize('corrupt', [_delete_state, _journal_ahead])
+def test_both_generation_entry_points_refuse_a_damaged_fit_journal(corrupt, work, monkeypatch):
+    assert H.run_child(work)[0] == 0
+    fit = H.fit_path(work)
+    out = work/'gen'/'g.npz'
+    assert generate(work, fit, out) == 0
+    corrupt(fit)
+    before = listing(fit)
+    assert M.recorded_fit_state(fit) == 'UNREADABLE'
+    with pytest.raises(ValueError, match='--readopt'):
+        generate(work, fit, out)
+    with pytest.raises(ValueError, match='--readopt'):
+        microglia(work, monkeypatch, ['generate', '--fit', str(fit), '--out', str(out)])
+    assert listing(fit) == before
+
+
+@pytest.mark.parametrize('changed', ['snap_19000.pt', 'config.json', 'fit_receipt.json', 'no_skip_audit.json'])
+def test_train_routes_a_damaged_audited_fit_to_repair_diagnostics(changed, work, monkeypatch):
+    assert H.run_child(work)[0] == 0
+    fit = H.fit_path(work)
+    out = work/'gen'/'g.npz'
+    assert generate(work, fit, out) == 0
+    path = fit / changed
+    # The first two modifications still pass the older, metadata-only CLI check.
+    if changed == 'config.json':
+        path.write_bytes(path.read_bytes() + b' ')
+    else:
+        path.write_text('[]')
+    calls = []
+    assert microglia(work, monkeypatch, ['train', '--out', str(out)], calls) == R.EX_DAMAGED
+    assert calls == ['train']
+    assert R.fit_state_file(fit).read().state is Fit.DAMAGED
+
+
+def test_committed_output_can_follow_a_reconciled_fit(work, monkeypatch):
+    # Simulate an old completed output next to a fit whose passing audit was
+    # persisted before the AUDITED transition.
+    assert H.run_child(work, crash='replace:no_skip_audit.json')[0] == 137
+    fit = H.fit_path(work)
+    out = work/'gen'/'g.npz'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(b'previous output')
+    R.write(R.receipt_path(out), {'generated_SHA256': R.sha(out), 'fit': str(fit),
+                                  'mode': CFG['generation']['mode']})
+    calls = []
+    assert microglia(work, monkeypatch, ['train', '--out', str(out)], calls) == R.ALREADY_DONE
+    assert calls == ['train', 'generate']
+    assert R.fit_state_file(fit).read().state is Fit.AUDITED
+    assert out.read_bytes() == b'previous output'
+
+
+@pytest.mark.parametrize('broken', ['fit_receipt.json', 'no_skip_audit.json'])
+def test_repair_archives_unreadable_metadata_and_preserves_legacy_generation(work, broken):
+    assert H.run_child(work)[0] == 0
+    fit = H.fit_path(work)
+    generated = fit/'generated.npz'
+    generated.write_bytes(b'legacy generated cells')
+    (fit/broken).write_text('[]')
+    assert runtime(work) == R.EX_DAMAGED
+    assert runtime(work, '--repair') == 0
+    archive, = fit.glob(f'{Path(broken).stem}.superseded.*.json')
+    assert archive.read_bytes() == b'[]'
+    assert generated.read_bytes() == b'legacy generated cells'
+    assert R.fit_state_file(fit).read().state is Fit.AUDITED
+
+
+@pytest.mark.parametrize('source', ['selected', 'explicit'])
+def test_committed_output_checks_retained_training_trace(work, monkeypatch, source):
+    assert H.run_child(work)[0] == 0
+    fit = H.fit_path(work)
+    out = work/'gen'/'g.npz'
+    assert generate(work, fit, out) == 0
+    cfg = M.load_config()
+    cfg['runtime']['selected_fit'] = str(fit)
+    monkeypatch.setattr(M, 'load_config', lambda: cfg)
+    monkeypatch.setattr(M, 'SOURCE_MANIFEST', work/'manifest.json')
+    receipt = json.loads((fit/'fit_receipt.json').read_bytes())
+    R.write(work/'selected_model.json', {
+        'no_skip_audit': json.loads((fit/'no_skip_audit.json').read_bytes()),
+        'weights_sha256': R.check_weights(fit, receipt),
+        'metadata_sha256': {'learning_curve.jsonl': R.sha(fit/'learning_curve.jsonl')},
+    })
+    (fit/'learning_curve.jsonl').unlink()
+    option = ['--fit-source', 'selected'] if source == 'selected' else ['--fit', str(fit)]
+    with pytest.raises(FileNotFoundError, match='learning_curve.jsonl'):
+        M.main(['generate', *option, '--out', str(out)])
+
+
+def test_repair_rechecks_the_checkpoint_before_replacing_damaged_audit_pins(work):
+    assert H.run_child(work)[0] == 0
+    fit = H.fit_path(work)
+    # The file still passes a loose no-skip audit. Its newly edited explanation
+    # has never been checked or written by the trainer, so it must pass a fresh audit.
+    path = fit/'no_skip_audit.json'
+    altered = json.loads(path.read_bytes())
+    altered['review'] = 'altered'
+    path.write_text(json.dumps(altered))
+    assert runtime(work) == R.EX_DAMAGED
+    assert runtime(work, '--repair') == 0
+    assert json.loads(path.read_bytes()) != altered
+    assert json.loads(next(fit.glob('no_skip_audit.superseded.*.json')).read_bytes()) == altered
+    assert 'reconciled' not in R.fit_state_file(fit).read().data['last']
+
+@pytest.mark.parametrize('field, invalid', [('adopted', None), ('evidence', []), ('audited_metadata', []),
+                                            ('audited_metadata', {})])
+def test_malformed_adoption_cannot_bypass_audit_pins(work, field, invalid):
+    fit = H.fit_path(work)
+    H.build_legacy(fit, work/'cache', 'audited')
+    assert runtime(work) == R.ALREADY_DONE
+    path = fit / R.FIT_STATE
+    doc = json.loads(path.read_bytes())
+    record = doc['data']
+    if field != 'adopted':
+        record = record['adopted']
+    if field == 'audited_metadata':
+        record = record['evidence']
+    record[field] = invalid
+    R.write(path, doc)
+    assert M.recorded_fit_state(fit) == 'UNREADABLE'
+    with pytest.raises(ValueError, match='--readopt'):
+        generate(work, fit)
+    assert runtime(work, '--dry-run') == 1
+    assert runtime(work) == 1
+    assert runtime(work, '--readopt') == R.ALREADY_DONE

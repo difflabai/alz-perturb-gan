@@ -145,20 +145,20 @@ def main():
     at_empf_rates = args.rates == "empf"
     trial = EMPF_RATES if at_empf_rates else TRIAL
     rule = EMPF_RULE if at_empf_rates else RULE
+    matches, arms = comparison(trial, at_empf_rates)
+    write_frozen(args.output / "search.json", dict(rule=rule, arms=arms, seeds=SEEDS, groups=list(GROUPS)),
+                 read_only=args.stage != "search")
     if args.stage == "confirm":
-        search = json.loads((args.output / "search.json").read_text())
         decision = json.loads((args.output / "selection.json").read_text())
-        if search["rule"] != rule or decision["trial"] != trial or decision["winner"] != trial["name"]:
+        if decision["trial"] != trial:
             raise ValueError(f"selection.json in {args.output} was not made for --rates {args.rates}")
-        if not decision["advances"]:
+        if not decision["advances"] or decision["winner"] != trial["name"]:
             raise ValueError("the unchanged rate configuration did not beat every reference")
         seeds = list(range(196, 212)) if at_empf_rates else list(range(180, 196))
         confirm_candidate(args, decision, trial, seeds,
                           compare_historical_empf=True, previous_transport=TRANSPORT["q75-noise25"])
         return
 
-    matches, arms = comparison(trial, at_empf_rates)
-    write_frozen(args.output / "search.json", dict(rule=rule, arms=arms, seeds=SEEDS, groups=list(GROUPS)))
     run_args = copy(args)
     if args.shared_validation is not None:
         run_args.output = args.shared_validation.resolve()

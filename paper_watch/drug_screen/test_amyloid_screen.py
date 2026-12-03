@@ -84,3 +84,32 @@ def test_exact_lookup_preserves_a_formulation_slash(monkeypatch, tmp_path):
     monkeypatch.setattr("market_registry.requests.get", get)
     resolve = resolver(tmp_path)
     assert resolve("X W/V IN VEHICLE")["cid"] == 1
+
+
+def test_missing_ids_and_incomplete_retests_cannot_confirm_a_parent():
+    first = pd.DataFrame(
+        {
+            "source_row": range(1, 8),
+            "screen_name": ["A", "A", "B", "B", "C", "NO ID", "D"],
+            "library_id": ["1", "2", "3", "4", "5", "", "5"],
+            "ab42": 0.75,
+            "ratio": 0.9,
+            "survival": 1.0,
+        }
+    )
+    second = first.copy()
+    second["ab40"] = 0.8
+    # The two A retests each lack one required endpoint. B has a definitive
+    # miss plus an incomplete test. C and D share an ID but identify uniquely.
+    second.loc[[1, 3], "ab42"] = float("nan")
+    second.loc[0, "ratio"] = float("nan")
+    second.loc[2, "ratio"] = 1.2
+    ids = pd.Series({n: n for n in first.screen_name.unique()})
+    rows = join_retests(first, second, ids)
+    table = parents_table(rows)
+    assert table.loc["A", "retest_status"] == "incomplete"
+    assert rows.loc[rows.screen_name.eq("A"), "retest_pass"].isna().all()
+    assert not table.loc["A", "repeated"]
+    assert table.loc["B", "retest_status"] == "miss"
+    assert table.loc["NO ID", "retest_status"] == "unmeasured"
+    assert table.loc[["C", "D"], "repeated"].all()

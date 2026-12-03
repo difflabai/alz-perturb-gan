@@ -177,15 +177,57 @@ def summarize(args, freeze):
     temporary.replace(path)
 
 
+def search_protocol(study):
+    settings = SETTINGS if study == "training" else NOISE
+    candidates = {n: dict(name=n, **(BASE | override)) for n, override in settings.items()}
+    count = 4 if study == "training" else 2
+    return {
+        "candidates": candidates, "validation_groups": list(GROUPS), "screen_seed": 0,
+        "rule": "Advance the " + {4:"four", 2:"two"}[count] +
+                " lowest seed-0 three-fold means plus the previous v12 incumbent. "
+                "Select by the nine equally weighted cells across seeds 0, 1 and 2 and three folds, "
+                "with lexical tie breaking. Screen1_0 has no role in this choice.",
+        "confirmation": "Evaluate locked settings on fresh paired seeds 84-99. Include prior strongest "
+                        "v11 and EMPF controls and equal-setting v11/equal-rate EMPF controls. Record "
+                        "point ordering and paired uncertainty. No candidate selection on outer scores.",
+    }, count
+
+
+def shortlist(screen, count):
+    ranked = sorted(screen, key=lambda name: (mean(screen[name]), name))
+    return sorted(set(ranked[:count]) | {"hollow-active2"})
+
+
+def selection_from_scores(screen, followup, candidates, count):
+    if set(screen) != set(candidates) or any(len(values) != len(GROUPS) for values in screen.values()):
+        raise ValueError("incomplete seed-0 training screen")
+    finalists = shortlist(screen, count)
+    if set(followup) != set(finalists) or any(len(values) != 2 * len(GROUPS) for values in followup.values()):
+        raise ValueError("confirmation requires both follow-up seeds for every shortlisted candidate")
+    scores = {name: mean(screen[name] + followup[name]) for name in finalists}
+    return dict(screen=screen, confirm=followup, means=scores, winner=min(scores, key=lambda n: (scores[n], n)))
+
+
 def confirmation(args):
     searches = {}
     candidates = []
-    for directory in [args.output] + ([args.companion] if args.companion else []):
+    directories = [args.output] + ([args.companion] if args.companion else [])
+    unique_names = len({path.name for path in directories}) == len(directories)
+    for directory in directories:
         search = json.loads((directory / "search.json").read_text())
         selection = json.loads((directory / "selection.json").read_text())
+        for study in ("training", "latent-noise"):
+            expected, count = search_protocol(study)
+            if expected == search:
+                break
+        else:
+            raise ValueError(f"unknown frozen retuning protocol at {directory}")
+        if selection_from_scores(selection["screen"], selection["confirm"], search["candidates"], count) != selection:
+            raise ValueError(f"selection differs from its training scores at {directory}")
         winner = selection["winner"]
         candidates.append((selection["means"][winner], winner, search["candidates"][winner]))
-        searches[directory.name] = {"search": search, "selection": selection}
+        label = directory.name if unique_names else str(directory.resolve())
+        searches[label] = {"search": search, "selection": selection}
     finalists = [settings for _, _, settings in sorted(candidates, key=lambda v: (v[0], v[1]))]
     arms, labels = controls(finalists)
     seeds = list(range(84, 100))
@@ -223,26 +265,15 @@ def main():
     if args.stage == "confirm":
         confirmation(args)
         return
-    settings = SETTINGS if args.study == "training" else NOISE
-    candidates = {n: dict(name=n, **(BASE | override)) for n, override in settings.items()}
-    count = 4 if args.study == "training" else 2
-    write_frozen(args.output / "search.json", {
-        "candidates": candidates, "validation_groups": list(GROUPS), "screen_seed": 0,
-        "rule": "Advance the " + {4:"four", 2:"two"}[count] +
-                " lowest seed-0 three-fold means plus the previous v12 incumbent. "
-                "Select by the nine equally weighted cells across seeds 0, 1 and 2 and three folds, "
-                "with lexical tie breaking. Screen1_0 has no role in this choice.",
-        "confirmation": "Evaluate locked settings on fresh paired seeds 84-99. Include prior strongest "
-                        "v11 and EMPF controls and equal-setting v11/equal-rate EMPF controls. Record "
-                        "point ordering and paired uncertainty. No candidate selection on outer scores.",
-    })
+    search, count = search_protocol(args.study)
+    candidates = search["candidates"]
+    write_frozen(args.output / "search.json", search)
     first = validation(args, candidates, list(candidates), [0])
-    finalists = sorted(set(sorted(first, key=lambda n: (mean(first[n]), n))[:count]) | {"hollow-active2"})
+    finalists = shortlist(first, count)
     followup = validation(args, candidates, finalists, [1, 2])
-    scores = {n: mean(first[n] + followup[n]) for n in finalists}
-    selection = dict(screen=first, confirm=followup, means=scores, winner=min(scores, key=lambda n: (scores[n], n)))
+    selection = selection_from_scores(first, followup, candidates, count)
     write_frozen(args.output / "selection.json", selection)
-    print("Selection", selection["winner"], scores, flush=True)
+    print("Selection", selection["winner"], selection["means"], flush=True)
 
 
 if __name__ == "__main__":

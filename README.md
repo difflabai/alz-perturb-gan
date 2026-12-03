@@ -121,6 +121,9 @@ The screen retains 614 stable exploratory signals, 107 with primary ROSMAP suppo
 | --- | --- |
 | `STATUS.md` | Current state, in-progress work and reading order |
 | `configs/`, `scripts/microglia.py`, `scripts/microglia_runtime.py` | Current experimental EMPF application: default config and CLI |
+| [Fit lifecycle](src/alz_perturb_gan/microglia_fit.py) | Training can resume from a checkpoint. Generation requires a verified audit of the completed fit. [Fit states and recovery commands](analysis/default_empf_20261117/README.md#fit-states) |
+| [Generation output](src/alz_perturb_gan/microglia_output.py) | Readers check that the generated archive and its receipt belong to the same completed write. [Publication and recovery](analysis/default_empf_20261117/README.md#generation-output-states) |
+| [Durable state](src/alz_perturb_gan/durable_state.py) | The fit and output machines share file locking, atomic snapshot writes and journal recovery. |
 | `tests/` | Current application tests (`test_microglia_*.py`), repository documentation checks, and the legacy smoke-project tests |
 | `paper_watch/` | CPU harness, tests and notes converting new papers into small checks ([README](paper_watch/README.md)) |
 | `analysis/<study>_<date>/` | Dated, frozen studies; the newest describe the current default ([index](analysis/INDEX.md)) |
@@ -132,7 +135,7 @@ The screen retains 614 stable exploratory signals, 107 with primary ROSMAP suppo
 | `envs/`, `scripts/check_env.py` | Environment recipes (pinned microglia research interpreter, legacy and paper-watch) and a checker ([README](envs/README.md)) |
 | `.github/workflows/`, `scripts/ci/` | CPU-only CI checks without data, checkpoints or GPU ([how to run tests](tests/README.md)) |
 | Root `*_runtime/`, `*model/`, `prepare_*.py`, `test_*.py`, `*.json` | Nov 3-8 experiment snapshots and records, not maintained ([legacy layout](docs/LEGACY_LAYOUT.md)) |
-| `src/alz_perturb_gan/`, `results/smoke_results.json`, `pyproject.toml` | Earlier synthetic perturbation/decision-model experiment, preserved as legacy work |
+| Remaining `src/alz_perturb_gan/` modules, `results/smoke_results.json`, `pyproject.toml` | Earlier synthetic perturbation/decision-model experiment |
 | `runs/`, `artifacts/`, `data/` | Local only and git-ignored: fits and outputs, isolated ParticleGAN releases, raw cells |
 
 The original perturbation smoke experiment used PG 0.8.0, synthetic data, and a different objective. Its [archived README](docs/archive/early-perturbation-smoke.md) explains that experiment. **The root `pyproject.toml` still installs that legacy package; it is not the environment recipe for the current human-microglia model** (see [envs/README.md](envs/README.md)). The [earlier literature-only suggestions](docs/archive/early-literature-suggestions.md) are also archived rather than presented as outputs of the current model.

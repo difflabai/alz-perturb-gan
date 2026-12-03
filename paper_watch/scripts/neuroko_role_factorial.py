@@ -54,6 +54,8 @@ def main():
     for field in ("data", "wheels", "output"):
         setattr(args, field, getattr(args, field).resolve())
     args.output.mkdir(parents=True, exist_ok=True)
+    write_frozen(args.output / "search.json", dict(trials=TRIALS, groups=list(GROUPS), rule=RULE),
+                 read_only=args.stage == "confirm")
     if args.stage == "confirm":
         selection = json.loads((args.output / "selection.json").read_text())
         if not selection["advances"]:
@@ -62,7 +64,6 @@ def main():
                           compare_historical_empf=True, previous_transport=TRANSPORT["q75-noise25"])
         return
 
-    write_frozen(args.output / "search.json", dict(trials=TRIALS, groups=list(GROUPS), rule=RULE))
     candidates = {name: paired(t)[0] for name, t in TRIALS.items()}
     first = evaluate(args, [*candidates.values(), *REFERENCES], [15])
     finalists = sorted(candidates, key=lambda n: (mean(first[key(candidates[n])]), n))[:3]

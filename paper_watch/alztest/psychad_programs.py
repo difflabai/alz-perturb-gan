@@ -7,7 +7,6 @@ mean-shift, empirical-resampling, and shuffled-label EMPF control arms.
 from __future__ import annotations
 
 import argparse
-import hashlib
 from importlib.metadata import version
 import json
 import math
@@ -18,7 +17,7 @@ import numpy as np
 from scipy.stats import spearmanr
 import torch
 
-from .data import load_psychad
+from .data import load_psychad_with_digest
 from .harness import ConditionalPGAN, energy_distance, mean_shift_prediction
 from .ll_panel import LIPID, LYSO
 from .psychad import DRAWS, GROUPS, MIN_TRAIN_DONORS, donor_profiles, split_donors
@@ -442,13 +441,12 @@ def main():
     if args.bootstrap_replicates < 100:
         parser.error("use at least 100 bootstrap replicates")
 
-    data = load_psychad(args.input)
+    data, input_sha256 = load_psychad_with_digest(args.input)
     result = run(
         data, seeds=args.seeds, rates=args.learning_rates, checkpoints=args.checkpoints,
         bootstrap_replicates=args.bootstrap_replicates,
     )
-    with args.input.open("rb") as source:
-        result["input_sha256"] = hashlib.file_digest(source, "sha256").hexdigest()
+    result["input_sha256"] = input_sha256
     print(json.dumps(result, indent=2, allow_nan=False))
 
 
