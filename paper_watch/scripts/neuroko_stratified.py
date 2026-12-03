@@ -201,13 +201,6 @@ def main():
     for field in ("data", "wheels", "output"):
         setattr(args, field, getattr(args, field).resolve())
     args.output.mkdir(parents=True, exist_ok=True)
-    if args.stage == "confirm":
-        selection = json.loads((args.output / "selection.json").read_text())
-        if not selection["advances"]:
-            raise ValueError("no candidate passed the training-group comparisons")
-        confirm_candidate(args, selection, TRIALS[selection["winner"]], list(range(100, 116)))
-        return
-
     write_frozen(
         args.output / "search.json",
         {
@@ -222,7 +215,15 @@ def main():
             "of those five controls and both uniform v12 references. Choose the lowest qualifying energy. "
             "Use lexical tie breaking. Share the evaluation sampler and keep all learning rates constant.",
         },
+        read_only=args.stage == "confirm",
     )
+    if args.stage == "confirm":
+        selection = json.loads((args.output / "selection.json").read_text())
+        if not selection["advances"]:
+            raise ValueError("no candidate passed the training-group comparisons")
+        confirm_candidate(args, selection, TRIALS[selection["winner"]], list(range(100, 116)))
+        return
+
     candidates = [[RELEASE, V12, t] for t in [*TRIALS.values(), PLAIN, NOISY]]
     first = evaluate(args, candidates, [3])
     finalists = sorted(TRIALS, key=lambda n: (mean(first[key([RELEASE, V12, TRIALS[n]])]), n))[:2]

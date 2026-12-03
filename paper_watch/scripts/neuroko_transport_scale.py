@@ -99,6 +99,8 @@ def main():
         trials, rule, screen_seed = TRIALS, RULE, 6
         validation_seeds, outer_seeds = [7, 8, 9], list(range(116, 132))
         previous_transport = None
+    write_frozen(args.output / "search.json", dict(trials=trials, groups=list(GROUPS), rule=rule),
+                 read_only=args.stage == "confirm")
     if args.stage == "confirm":
         selection = json.loads((args.output / "selection.json").read_text())
         if not selection["advances"]:
@@ -107,7 +109,6 @@ def main():
                           compare_historical_empf=True, previous_transport=previous_transport)
         return
 
-    write_frozen(args.output / "search.json", dict(trials=trials, groups=list(GROUPS), rule=rule))
     arms = {key(arm): arm for trial in trials.values() for arm in matched(trial)}
     screen = evaluate(args, list(arms.values()), [screen_seed])
     gaps = {}
