@@ -118,24 +118,34 @@ def donor_sensitivity(pairs):
 
 def compare(runs, bounds_dir):
     record = json.loads((HERE / "completion/analysis.json").read_text())
+    if record["status"] != "COMPLETE":
+        raise ValueError("Matched comparison requires a COMPLETE confirmation analysis")
     fits = record["secondary"]["empirical_stage_blind"]["fits"]
-    expected = {(fold, seed) for fold in range(9) for seed in range(2)} - {(0, 0)}
-    if len(fits) != 17 or {(f["fold"], f["seed"]) for f in fits} != expected:
+    expected = set(confirmation.CONFIRMATION)
+    if len(fits) != len(expected) or {(f["fold"], f["seed"]) for f in fits} != expected:
         raise ValueError("Expected all 17 non-pilot confirmation fits")
+    scoring_digest = confirmation.scoring_digest(json.loads(confirmation.PIN.read_text()))
     by_reference = {}
     rows = {}
     donor_pairs = defaultdict(list)
     for fit in fits:
         fold, seed = fit["fold"], fit["seed"]
         key = f"fold{fold}/seed{seed}"
+        score_path = runs / "coverage_empf_confirm_20261120/scores" / key / "score.json"
+        score = json.loads(score_path.read_text())
+        if score.get("status") != "scored" or score.get("confirmation_fit") is not True:
+            raise ValueError(f"{key} requires a completed non-pilot score")
+        if (score.get("fold"), score.get("seed")) != (fold, seed):
+            raise ValueError(f"Score belongs to a different fold or seed: {score_path}")
+        if score["hashes"]["experiment_manifest_sha256"] != scoring_digest:
+            raise ValueError(f"Score for {key} differs from the frozen scoring sources")
         digest = fit["reference_sha256"]
         if digest not in by_reference:
             print(f"Scoring {fit['reference']}", file=sys.stderr, flush=True)
             by_reference[digest] = empirical_intervals(runs, fit, bounds_dir)
         calibrated = record["per_fit"][key]["calibrated"]
         empirical, by_donor = by_reference[digest]
-        score_path = runs / "coverage_empf_confirm_20261120/scores" / key / "score.json"
-        fit_rows = json.loads(score_path.read_text())["rows"]
+        fit_rows = score["rows"]
         if any(set(fit_rows[arm]["per_donor_heldout"]) != set(by_donor) for arm in ("A", "B")):
             raise ValueError(f"Empirical and model donor identities differ on {key}")
         model_scores = {}

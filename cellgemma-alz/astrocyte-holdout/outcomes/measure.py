@@ -1,6 +1,7 @@
 """Apply DESIGN.md to the existing development panel and three public source files."""
 
 import argparse
+import hashlib
 import itertools
 import json
 import re
@@ -243,14 +244,28 @@ def phenotype(file, dev):
     return panel, summary
 
 
+def load_development_split(results):
+    """Validate the holdout receipt before using its development panel to select cells."""
+    receipt = json.loads((results / "result.json").read_text())
+    source = (results / "split.json").read_bytes()
+    if hashlib.sha256(source).hexdigest() != receipt["split_sha256"]:
+        raise ValueError("Development split does not match the recorded holdout run")
+    if (
+        receipt["release_md5"] != RELEASE_MD5
+        or receipt["signature_sha256"] != SIGNATURE_SHA
+    ):
+        raise ValueError("Holdout receipt uses a different release or signature")
+    return json.loads(source)
+
+
 def run(data, source, out):
+    split = load_development_split(ROOT.parent / "results")
     for name, digest in SHA.items():
         assert file_hash(source / name) == digest
     assert file_hash(source / PHENO, "md5") == "b7996d3a4b806b701802833be47b69a7"
     assert (
         file_hash(data, "md5") == RELEASE_MD5 and file_hash(SIGNATURE) == SIGNATURE_SHA
     )
-    split = json.loads((ROOT.parent / "results/split.json").read_text())
     dev = split["development"]
     pools, groups, gmeta = grubman_pools(source)
     sig2 = disease_contrast(pools, groups)

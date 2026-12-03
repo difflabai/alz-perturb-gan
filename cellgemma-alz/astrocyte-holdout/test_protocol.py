@@ -125,3 +125,20 @@ def test_endpoint_matches_dense_reference_and_signed_distance(tmp_path):
                 np.testing.assert_allclose(
                     actual[b, i], [proj / np.linalg.norm(shift), proj], atol=1e-12
                 )
+
+
+def test_followup_uses_the_recorded_development_split(tmp_path):
+    from outcomes.measure import load_development_split
+
+    results = study.ROOT / "results"
+    frozen = load_development_split(results)
+    assert set(frozen["development"]).isdisjoint(frozen["test"])
+    (tmp_path / "result.json").write_bytes((results / "result.json").read_bytes())
+    # Mixing records from different runs must be detected before selecting cells.
+    frozen["development"][0], frozen["test"][0] = (
+        frozen["test"][0],
+        frozen["development"][0],
+    )
+    (tmp_path / "split.json").write_text(json.dumps(frozen))
+    with pytest.raises(ValueError, match="recorded holdout run"):
+        load_development_split(tmp_path)

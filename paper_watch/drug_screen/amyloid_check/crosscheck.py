@@ -12,13 +12,24 @@ HERE = Path(__file__).resolve().parent
 
 def structural_conditions(readouts):
     valid = readouts.loc[readouts.dose_uM.eq(12.5)].copy()
-    valid["passes"] = (
-        valid.map2.ge(30)
-        & valid.synapses.ge(30)
-        & valid.b3t.ge(0)
-        & (valid.culture.eq("triple") | valid.cux2.ge(0))
+    # CUX2 was measured in double cultures only. Other structural endpoints
+    # are required in both configurations.
+    complete = valid[["map2", "synapses", "b3t"]].notna().all(axis=1) & (
+        valid.culture.eq("triple") | valid.cux2.notna()
     )
-    return valid.pivot(index="chemical", columns="culture", values="passes")
+    valid["passes"] = (
+        (
+            valid.map2.ge(30)
+            & valid.synapses.ge(30)
+            & valid.b3t.ge(0)
+            & (valid.cux2.isna() | valid.cux2.ge(0))
+        )
+        .astype("boolean")
+        .where(complete)
+    )
+    return valid.pivot(index="chemical", columns="culture", values="passes").reindex(
+        columns=["double", "triple"]
+    )
 
 
 def secretion_viability_gate(nishioka):
