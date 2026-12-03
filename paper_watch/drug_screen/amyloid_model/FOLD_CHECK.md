@@ -1,0 +1,3 @@
+# Sensitivity to the choice of held-out chemical families
+
+The original five-fold result is known. Before calculating any additional fold outcomes, fix 20 alternative balanced assignments using random seeds 0 through 19. Keep all chemical families intact, use the original size-first balancing algorithm and randomize only the order of equal-sized families. Keep targets, features, ridge penalty, neighbors, shortlist size and advancement criteria exactly as originally specified. Report every repetition and the range, median and number reaching the original gate for each method. These reruns reuse the same compounds and cell experiment. They diagnose sensitivity to assignment and provide no new independent biological replication.

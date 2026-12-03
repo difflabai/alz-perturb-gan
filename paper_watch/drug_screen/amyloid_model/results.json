@@ -1,0 +1,187 @@
+{
+  "protocol_sha256": "8ff129c70e1c05e7eca58c2c0171ba94d65d496e7741ffc12e399e85ae8b12ac",
+  "primary_sha256": "081321d5d2081e100231a469a8b09ec4500bbc8162cc4603f8038de6edb20879",
+  "identities_sha256": "1eaff6fb672fb242bc0f06d5a6df6823b35330cab6b98f07899990acd9b6cf69",
+  "coverage": {
+    "vehicle_control_summary": {
+      "row_labels": [
+        "DMSO COMPOUND"
+      ],
+      "below_count_floor": 14,
+      "median_relative_count": 0.8791826442286408,
+      "min_relative_count": 0.7188456493222563,
+      "max_relative_count": 0.990235496840896,
+      "joint_hits": 0
+    },
+    "total_rows": 1280,
+    "vehicle_rows": 22,
+    "pharmaceutical_rows": 1258,
+    "unmapped_rows": 84,
+    "unmapped_unique_names": 84,
+    "mapped_incomplete_rows": 0,
+    "included_source_rows": 1174,
+    "included_parents": 1168
+  },
+  "fold_sizes": [
+    234,
+    234,
+    234,
+    233,
+    233
+  ],
+  "family_count": 629,
+  "largest_family": 159,
+  "max_cross_fold_similarity": 0.6491228070175439,
+  "joint_hits": 18,
+  "amyloid_only_hits": 114,
+  "amyloid_hits_failing_survival": 96,
+  "expected_joint_hits_per_fifty": 0.7703312424342466,
+  "assay_survival_failures": 719,
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "1.5.3",
+    "scipy": "1.16.0",
+    "scikit-learn": "1.4.2",
+    "rdkit": "2026.09.3"
+  },
+  "ridge": {
+    "joint": {
+      "picks": 50,
+      "joint_hits": 3,
+      "amyloid_only_hits": 7,
+      "survival_failures": 28,
+      "amyloid_hits_failing_survival": 4,
+      "fold_joint_hits": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "distinct_hit_families": 3,
+      "random_tail_for_joint_hits": 0.03822239988431349,
+      "joint_precision_cluster_interval": [
+        0.0,
+        0.1282051282051282
+      ],
+      "average_precision_joint": 0.04809155844219559,
+      "average_precision_own_endpoint": 0.04809155844219559
+    },
+    "amyloid_only": {
+      "picks": 50,
+      "joint_hits": 0,
+      "amyloid_only_hits": 14,
+      "survival_failures": 33,
+      "amyloid_hits_failing_survival": 14,
+      "fold_joint_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_hit_families": 0,
+      "random_tail_for_joint_hits": 0.9999999999999993,
+      "joint_precision_cluster_interval": [
+        0.0,
+        0.0
+      ],
+      "average_precision_joint": 0.021689870734915156,
+      "average_precision_own_endpoint": 0.17853405268581735
+    },
+    "continuous_spearman": {
+      "ab42": 0.03873955370227175,
+      "ratio": 0.000923056695950837,
+      "survival": 0.07363258741540438
+    },
+    "advance_checks": {
+      "at_least_five_hits": false,
+      "at_least_three_hit_families": true,
+      "at_least_three_hit_folds": true,
+      "double_random_expected_hits": true,
+      "stratified_tail_at_most_0.025": false,
+      "at_least_as_many_hits_as_survival_blind": true,
+      "more_hits_or_fewer_survival_failures": true
+    }
+  },
+  "neighbor": {
+    "joint": {
+      "picks": 50,
+      "joint_hits": 7,
+      "amyloid_only_hits": 11,
+      "survival_failures": 24,
+      "amyloid_hits_failing_survival": 4,
+      "fold_joint_hits": [
+        3,
+        0,
+        3,
+        0,
+        1
+      ],
+      "distinct_hit_families": 5,
+      "random_tail_for_joint_hits": 3.790798050516417e-06,
+      "joint_precision_cluster_interval": [
+        0.030303030303030304,
+        0.24561403508771928
+      ],
+      "average_precision_joint": 0.07815229272382063,
+      "average_precision_own_endpoint": 0.07815229272382063
+    },
+    "amyloid_only": {
+      "picks": 50,
+      "joint_hits": 4,
+      "amyloid_only_hits": 11,
+      "survival_failures": 33,
+      "amyloid_hits_failing_survival": 7,
+      "fold_joint_hits": [
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "distinct_hit_families": 4,
+      "random_tail_for_joint_hits": 0.005824293036091359,
+      "joint_precision_cluster_interval": [
+        0.018518518518518517,
+        0.15384615384615385
+      ],
+      "average_precision_joint": 0.045238251227877176,
+      "average_precision_own_endpoint": 0.14117262420775706
+    },
+    "continuous_spearman": {
+      "ab42": 0.06395810277782406,
+      "ratio": 0.0028801695994817716,
+      "survival": 0.0718809604436388
+    },
+    "advance_checks": {
+      "at_least_five_hits": true,
+      "at_least_three_hit_families": true,
+      "at_least_three_hit_folds": true,
+      "double_random_expected_hits": true,
+      "stratified_tail_at_most_0.025": true,
+      "at_least_as_many_hits_as_survival_blind": true,
+      "more_hits_or_fewer_survival_failures": true
+    }
+  },
+  "chosen": "neighbor",
+  "market": {
+    "eligible": 490,
+    "nonzero_neighbor_joint_votes": 29,
+    "all_predicted_means_pass": 2,
+    "top_ten_predicted_means_pass": 0,
+    "top_ten": [
+      "BALSALAZIDE DISODIUM",
+      "BENZNIDAZOLE",
+      "ISOCARBOXAZID",
+      "PROCARBAZINE HYDROCHLORIDE",
+      "PROCHLORPERAZINE MALEATE",
+      "ERDAFITINIB",
+      "CENOBAMATE",
+      "FESOTERODINE FUMARATE",
+      "ENCORAFENIB",
+      "SELEXIPAG"
+    ],
+    "market_snapshot_sha256": "c28a1eb94469047f0d4017f5a0bde3ec98aea3101ef15f3953dac1513775313c"
+  }
+}

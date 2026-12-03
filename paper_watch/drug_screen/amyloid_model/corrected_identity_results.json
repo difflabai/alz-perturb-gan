@@ -1,0 +1,290 @@
+{
+  "salts_and_aliases": {
+    "conservative": {
+      "parents": 1204,
+      "joint": 19,
+      "families": 644,
+      "n_fold": [
+        241,
+        241,
+        241,
+        241,
+        240
+      ],
+      "expected_hits": 0.789073305670816,
+      "scores": {
+        "ridge": {
+          "hits": 5,
+          "families": 5,
+          "fold_hits": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "p": 0.0007423014556779051,
+          "low_count": 29,
+          "blind_hits": 1,
+          "blind_low_count": 35,
+          "pass_all": true
+        },
+        "neighbor": {
+          "hits": 7,
+          "families": 5,
+          "fold_hits": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "p": 4.5882333851425606e-06,
+          "low_count": 23,
+          "blind_hits": 3,
+          "blind_low_count": 35,
+          "pass_all": true
+        }
+      }
+    },
+    "broader_tautomer": {
+      "parents": 1204,
+      "joint": 19,
+      "families": 643,
+      "n_fold": [
+        241,
+        241,
+        241,
+        241,
+        240
+      ],
+      "expected_hits": 0.789073305670816,
+      "scores": {
+        "ridge": {
+          "hits": 5,
+          "families": 5,
+          "fold_hits": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "p": 0.0007423014556779051,
+          "low_count": 26,
+          "blind_hits": 1,
+          "blind_low_count": 33,
+          "pass_all": true
+        },
+        "neighbor": {
+          "hits": 7,
+          "families": 5,
+          "fold_hits": [
+            3,
+            0,
+            1,
+            1,
+            2
+          ],
+          "p": 4.5882333851425606e-06,
+          "low_count": 20,
+          "blind_hits": 5,
+          "blind_low_count": 33,
+          "pass_all": true
+        }
+      }
+    }
+  },
+  "also_remove_benzalkonium": {
+    "conservative": {
+      "parents": 1203,
+      "joint": 18,
+      "families": 644,
+      "n_fold": [
+        241,
+        241,
+        241,
+        240,
+        240
+      ],
+      "expected_hits": 0.7479253112033194,
+      "scores": {
+        "ridge": {
+          "hits": 1,
+          "families": 1,
+          "fold_hits": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "p": 0.5365271351124564,
+          "low_count": 30,
+          "blind_hits": 1,
+          "blind_low_count": 32,
+          "pass_all": false
+        },
+        "neighbor": {
+          "hits": 4,
+          "families": 3,
+          "fold_hits": [
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "p": 0.005287522567412664,
+          "low_count": 25,
+          "blind_hits": 2,
+          "blind_low_count": 34,
+          "pass_all": false
+        }
+      }
+    },
+    "broader_tautomer": {
+      "parents": 1203,
+      "joint": 18,
+      "families": 643,
+      "n_fold": [
+        241,
+        241,
+        241,
+        240,
+        240
+      ],
+      "expected_hits": 0.7479253112033194,
+      "scores": {
+        "ridge": {
+          "hits": 1,
+          "families": 1,
+          "fold_hits": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "p": 0.5365271351124564,
+          "low_count": 27,
+          "blind_hits": 1,
+          "blind_low_count": 32,
+          "pass_all": false
+        },
+        "neighbor": {
+          "hits": 4,
+          "families": 3,
+          "fold_hits": [
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "p": 0.005287522567412664,
+          "low_count": 24,
+          "blind_hits": 1,
+          "blind_low_count": 31,
+          "pass_all": false
+        }
+      }
+    }
+  },
+  "also_remove_all_registry_mixtures_and_polymers": {
+    "conservative": {
+      "parents": 1186,
+      "joint": 18,
+      "families": 637,
+      "n_fold": [
+        238,
+        237,
+        237,
+        237,
+        237
+      ],
+      "expected_hits": 0.7586072403645002,
+      "scores": {
+        "ridge": {
+          "hits": 1,
+          "families": 1,
+          "fold_hits": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "p": 0.5419957321846943,
+          "low_count": 35,
+          "blind_hits": 1,
+          "blind_low_count": 38,
+          "pass_all": false
+        },
+        "neighbor": {
+          "hits": 6,
+          "families": 5,
+          "fold_hits": [
+            2,
+            1,
+            2,
+            1,
+            0
+          ],
+          "p": 5.195994493396489e-05,
+          "low_count": 26,
+          "blind_hits": 2,
+          "blind_low_count": 35,
+          "pass_all": true
+        }
+      }
+    },
+    "broader_tautomer": {
+      "parents": 1186,
+      "joint": 18,
+      "families": 636,
+      "n_fold": [
+        238,
+        237,
+        237,
+        237,
+        237
+      ],
+      "expected_hits": 0.7586072403645002,
+      "scores": {
+        "ridge": {
+          "hits": 2,
+          "families": 2,
+          "fold_hits": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "p": 0.17367180635507407,
+          "low_count": 29,
+          "blind_hits": 2,
+          "blind_low_count": 37,
+          "pass_all": false
+        },
+        "neighbor": {
+          "hits": 6,
+          "families": 5,
+          "fold_hits": [
+            2,
+            1,
+            2,
+            1,
+            0
+          ],
+          "p": 5.195994493396489e-05,
+          "low_count": 24,
+          "blind_hits": 3,
+          "blind_low_count": 32,
+          "pass_all": true
+        }
+      }
+    }
+  }
+}
