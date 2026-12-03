@@ -21,6 +21,22 @@ def structural_conditions(readouts):
     return valid.pivot(index="chemical", columns="culture", values="passes")
 
 
+def secretion_viability_gate(nishioka):
+    return (
+        (
+            nishioka.ab40_first.le(0.80)
+            & nishioka.ab40_second.le(0.50)
+            & nishioka.viability_second.ge(0.90)
+        )
+        .astype("boolean")
+        .mask(
+            nishioka[["ab40_first", "ab40_second", "viability_second"]]
+            .isna()
+            .any(axis=1)
+        )
+    )
+
+
 def score():
     identity = pd.read_csv(HERE / "pubchem.csv", keep_default_na=False).set_index(
         "chemical", verify_integrity=True
@@ -33,15 +49,7 @@ def score():
     bassil = pd.read_csv(HERE / "bassil_library.csv").set_index("chemical")
     readouts = pd.read_csv(HERE / "bassil_readouts.csv")
     by_culture = structural_conditions(readouts)
-    nishioka["adjusted_ab40_viability_pass"] = (
-        (
-            nishioka.ab40_first.le(0.80)
-            & nishioka.ab40_second.le(0.50)
-            & nishioka.viability_second.ge(0.90)
-        )
-        .astype("boolean")
-        .mask(nishioka.ab40_second.isna() | nishioka.viability_second.isna())
-    )
+    nishioka["adjusted_ab40_viability_pass"] = secretion_viability_gate(nishioka)
     bassil = bassil.join(
         by_culture.rename(columns={"double": "double_pass", "triple": "triple_pass"})
     )

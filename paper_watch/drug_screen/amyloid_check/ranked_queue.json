@@ -1,0 +1,351 @@
+{
+  "coverage": {
+    "original": {
+      "first_five": {
+        "queue_parents": 5,
+        "nishioka_named": 0,
+        "nishioka_evaluable": 0,
+        "nishioka_pass": 0,
+        "bassil_named": 0,
+        "bassil_double_evaluable": 0,
+        "bassil_triple_evaluable": 0,
+        "bassil_both_evaluable": 0,
+        "bassil_both_pass": 0,
+        "greenberg_named": 0,
+        "greenberg_complete": 0,
+        "greenberg_phenotype_pass": 0,
+        "greenberg_market_pass": 0
+      },
+      "first_ten": {
+        "queue_parents": 10,
+        "nishioka_named": 0,
+        "nishioka_evaluable": 0,
+        "nishioka_pass": 0,
+        "bassil_named": 0,
+        "bassil_double_evaluable": 0,
+        "bassil_triple_evaluable": 0,
+        "bassil_both_evaluable": 0,
+        "bassil_both_pass": 0,
+        "greenberg_named": 0,
+        "greenberg_complete": 0,
+        "greenberg_phenotype_pass": 0,
+        "greenberg_market_pass": 0
+      },
+      "all": {
+        "queue_parents": 490,
+        "nishioka_named": 1,
+        "nishioka_evaluable": 1,
+        "nishioka_pass": 0,
+        "bassil_named": 2,
+        "bassil_double_evaluable": 0,
+        "bassil_triple_evaluable": 1,
+        "bassil_both_evaluable": 0,
+        "bassil_both_pass": 0,
+        "greenberg_named": 9,
+        "greenberg_complete": 9,
+        "greenberg_phenotype_pass": 1,
+        "greenberg_market_pass": 1
+      }
+    },
+    "reviewed": {
+      "first_five": {
+        "queue_parents": 5,
+        "nishioka_named": 0,
+        "nishioka_evaluable": 0,
+        "nishioka_pass": 0,
+        "bassil_named": 0,
+        "bassil_double_evaluable": 0,
+        "bassil_triple_evaluable": 0,
+        "bassil_both_evaluable": 0,
+        "bassil_both_pass": 0,
+        "greenberg_named": 0,
+        "greenberg_complete": 0,
+        "greenberg_phenotype_pass": 0,
+        "greenberg_market_pass": 0
+      },
+      "first_ten": {
+        "queue_parents": 10,
+        "nishioka_named": 0,
+        "nishioka_evaluable": 0,
+        "nishioka_pass": 0,
+        "bassil_named": 0,
+        "bassil_double_evaluable": 0,
+        "bassil_triple_evaluable": 0,
+        "bassil_both_evaluable": 0,
+        "bassil_both_pass": 0,
+        "greenberg_named": 0,
+        "greenberg_complete": 0,
+        "greenberg_phenotype_pass": 0,
+        "greenberg_market_pass": 0
+      },
+      "all": {
+        "queue_parents": 463,
+        "nishioka_named": 1,
+        "nishioka_evaluable": 1,
+        "nishioka_pass": 0,
+        "bassil_named": 2,
+        "bassil_double_evaluable": 0,
+        "bassil_triple_evaluable": 1,
+        "bassil_both_evaluable": 0,
+        "bassil_both_pass": 0,
+        "greenberg_named": 9,
+        "greenberg_complete": 9,
+        "greenberg_phenotype_pass": 1,
+        "greenberg_market_pass": 1
+      }
+    }
+  },
+  "greenberg_all_passing_conditions": [
+    "Acetyl-D-leucine",
+    "Allopurinol",
+    "Huperzine-A",
+    "Hydroxychloroquine",
+    "Ketorolac",
+    "Lithium",
+    "Lumiracoxib",
+    "Probenecid",
+    "Telmisartan",
+    "Theophylline"
+  ],
+  "greenberg_source_complete_conditions": 57,
+  "greenberg_all_market_passers": [
+    "Allopurinol",
+    "Hydroxychloroquine",
+    "Probenecid",
+    "Telmisartan",
+    "Theophylline"
+  ],
+  "nishioka_matches": [
+    {
+      "chemical": "Nilotinib",
+      "ab40_first": 0.21,
+      "ab40_second": 0.23,
+      "viability_second": 0.85,
+      "passes": false,
+      "parent": "Cc1cn(-c2cc(NC(=O)c3ccc(C)c(Nc4nccc(-c5cccnc5)n4)c3)cc(C(F)(F)F)c2)cn1",
+      "ingredient": "NILOTINIB | NILOTINIB HYDROCHLORIDE | NILOTINIB TARTRATE",
+      "original_rank": 364,
+      "reviewed_rank": 344
+    }
+  ],
+  "bassil_matches": [
+    {
+      "chemical": "PD 0332991 isethionate",
+      "double": null,
+      "triple": null,
+      "both": null,
+      "parent": "CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCNCC4)cn3)nc2n(C2CCCC2)c1=O",
+      "ingredient": "PALBOCICLIB",
+      "original_rank": 73,
+      "reviewed_rank": 68,
+      "reported_measurements": [
+        {
+          "culture": "double",
+          "dose_uM": 50.0,
+          "map2": -97.0,
+          "cux2": -37.0,
+          "synapses": -15.0,
+          "b3t": 69.0
+        },
+        {
+          "culture": "triple",
+          "dose_uM": 50.0,
+          "map2": -79.0,
+          "cux2": null,
+          "synapses": -29.0,
+          "b3t": 90.0
+        }
+      ]
+    },
+    {
+      "chemical": "PD0325901",
+      "double": null,
+      "triple": false,
+      "both": null,
+      "parent": "O=C(NOC[C@H](O)CO)c1ccc(F)c(F)c1Nc1ccc(I)cc1F",
+      "ingredient": "MIRDAMETINIB",
+      "original_rank": 445,
+      "reviewed_rank": 423,
+      "reported_measurements": [
+        {
+          "culture": "triple",
+          "dose_uM": 50.0,
+          "map2": 27.0,
+          "cux2": null,
+          "synapses": 27.0,
+          "b3t": 59.0
+        },
+        {
+          "culture": "triple",
+          "dose_uM": 12.5,
+          "map2": 8.0,
+          "cux2": null,
+          "synapses": 8.0,
+          "b3t": 43.0
+        },
+        {
+          "culture": "triple",
+          "dose_uM": 3.13,
+          "map2": 23.0,
+          "cux2": null,
+          "synapses": 21.0,
+          "b3t": 52.0
+        },
+        {
+          "culture": "triple",
+          "dose_uM": 0.78,
+          "map2": 19.0,
+          "cux2": null,
+          "synapses": 15.0,
+          "b3t": 48.0
+        }
+      ]
+    }
+  ],
+  "greenberg_matches": [
+    {
+      "condition": "Fingolimod",
+      "parent": "CCCCCCCCc1ccc(CCC(N)(CO)CO)cc1",
+      "dose_um": 1.0,
+      "complete": true,
+      "neurons_score": 0.008032627,
+      "astrocytes_score": 0.09405829,
+      "impedance_score": 0.8155439,
+      "weakest_half": -0.0917255,
+      "least_favorable_plate_score": -1.045049,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "FINGOLIMOD HYDROCHLORIDE",
+      "original_rank": 26,
+      "reviewed_rank": 25
+    },
+    {
+      "condition": "CBD",
+      "parent": "C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O",
+      "dose_um": 10.0,
+      "complete": true,
+      "neurons_score": -0.4603324,
+      "astrocytes_score": -0.04944621,
+      "impedance_score": 0.5921762,
+      "weakest_half": -0.9393616,
+      "least_favorable_plate_score": -2.010635,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "CANNABIDIOL",
+      "original_rank": 27,
+      "reviewed_rank": 26
+    },
+    {
+      "condition": "Progesterone",
+      "parent": "CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C",
+      "dose_um": 0.1,
+      "complete": true,
+      "neurons_score": 0.2941636,
+      "astrocytes_score": -0.03167833,
+      "impedance_score": -0.4483132,
+      "weakest_half": -0.4867706,
+      "least_favorable_plate_score": -1.716644,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "PROGESTERONE",
+      "original_rank": 71,
+      "reviewed_rank": 66
+    },
+    {
+      "condition": "Miglustat",
+      "parent": "CCCCN1C[C@H](O)[C@@H](O)[C@H](O)[C@H]1CO",
+      "dose_um": 100.0,
+      "complete": true,
+      "neurons_score": 0.1764676,
+      "astrocytes_score": -0.2543047,
+      "impedance_score": -3.170547,
+      "weakest_half": -3.457287,
+      "least_favorable_plate_score": -6.82282,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "MIGLUSTAT",
+      "original_rank": 142,
+      "reviewed_rank": 135
+    },
+    {
+      "condition": "Pramipexole",
+      "parent": "CCCN[C@H]1CCc2nc(N)sc2C1",
+      "dose_um": 5.0,
+      "complete": true,
+      "neurons_score": 0.6216962,
+      "astrocytes_score": 0.05520131,
+      "impedance_score": 0.254517,
+      "weakest_half": 0.03275247,
+      "least_favorable_plate_score": -0.3983248,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "PRAMIPEXOLE DIHYDROCHLORIDE",
+      "original_rank": 149,
+      "reviewed_rank": 141
+    },
+    {
+      "condition": "Telmisartan",
+      "parent": "CCCc1nc2c(C)cc(-c3nc4ccccc4n3C)cc2n1Cc1ccc(-c2ccccc2C(=O)O)cc1",
+      "dose_um": 5.0,
+      "complete": true,
+      "neurons_score": 0.4070075,
+      "astrocytes_score": 0.2976073,
+      "impedance_score": 0.5118867,
+      "weakest_half": 0.1940704,
+      "least_favorable_plate_score": -0.2225191,
+      "phenotype_gate": true,
+      "market_pass": true,
+      "ingredient": "TELMISARTAN",
+      "original_rank": 156,
+      "reviewed_rank": 148
+    },
+    {
+      "condition": "Dasatinib",
+      "parent": "Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+      "dose_um": 5.0,
+      "complete": true,
+      "neurons_score": -2.014381,
+      "astrocytes_score": 0.8898778,
+      "impedance_score": 0.6775973,
+      "weakest_half": -2.031333,
+      "least_favorable_plate_score": -5.214476,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "DASATINIB",
+      "original_rank": 371,
+      "reviewed_rank": 351
+    },
+    {
+      "condition": "Perampanel",
+      "parent": "N#Cc1ccccc1-c1cc(-c2ccccn2)cn(-c2ccccc2)c1=O",
+      "dose_um": 0.3,
+      "complete": true,
+      "neurons_score": 0.4013477,
+      "astrocytes_score": 0.02195432,
+      "impedance_score": 0.145894,
+      "weakest_half": -0.02697821,
+      "least_favorable_plate_score": -0.602072,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "PERAMPANEL",
+      "original_rank": 407,
+      "reviewed_rank": 386
+    },
+    {
+      "condition": "Riluzole",
+      "parent": "Nc1nc2ccc(OC(F)(F)F)cc2s1",
+      "dose_um": 1.0,
+      "complete": true,
+      "neurons_score": 0.1559492,
+      "astrocytes_score": 0.0140046,
+      "impedance_score": 0.2420795,
+      "weakest_half": -0.04815865,
+      "least_favorable_plate_score": -0.7401032,
+      "phenotype_gate": false,
+      "market_pass": false,
+      "ingredient": "RILUZOLE",
+      "original_rank": 437,
+      "reviewed_rank": 415
+    }
+  ]
+}

@@ -40,3 +40,5 @@ python -m paper_watch.drug_screen.amyloid_check.crosscheck
 python -m paper_watch.drug_screen.amyloid_check.extract_bassil /path/to/41467_2021_25344_MOESM1_ESM.pdf
 python -m paper_watch.drug_screen.amyloid_check.resolve_external /path/to/cache
 ```
+
+The same source tables also cover a small fraction of the separately trained model's marketed drug ranking. [Post-ranking measurements and their coverage](RANKED_QUEUE.md)
