@@ -24,11 +24,74 @@ MIN_REAL_DONORS = 3
 K = 256
 REPEATS = 24
 ALPHA = .2
+REPLAY_ARRAYS = ('mean_log', 'nonzero', 'lib', 'sq_log', 'pb_counts', 'pcs')
 PILOT = ROOT / 'analysis/coverage_empf_20261117/completion/comparison.json'
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    with Path(path).open('rb') as source:
+        return hashlib.file_digest(source, 'sha256').hexdigest()
+
+
+def require_replay_match(check, label):
+    """A requested replay check passes only when all six recorded arrays match."""
+    if not isinstance(check, dict):
+        raise ValueError(f'{label}: expected replay comparison results')
+    failed = [key for key in REPLAY_ARRAYS if check.get(key) is not True]
+    if failed:
+        raise ValueError(f'{label}: replay mismatch or missing comparison for {", ".join(failed)}')
+
+
+def read_full_replicate_receipt(path):
+    """Scientific readouts require all 37 target donors and every requested replay check."""
+    path = Path(path)
+    receipt = json.loads(path.with_suffix('.receipt.json').read_text())
+    if receipt['targets'] != 37:
+        raise ValueError(f'{path}: validation-only archive (expected all 37 target donors)')
+    for field in ('archive_check', 'self_check'):
+        check = receipt.get(field)
+        if check is not None:
+            require_replay_match(check, f'{path} ({field})')
+    if receipt['output_sha256'] != sha(path):
+        raise ValueError(f'replicate receipt mismatch: {path}')
+    return receipt
+
+
+def read_replicate_series(paths):
+    """Validate one fit and readout with distinct streams before any draw is scored."""
+    entries = []
+    streams = set()
+    axes = ('targets', 'genes', 'is_heldout', 'stage')
+    for path in paths:
+        receipt = read_full_replicate_receipt(path)
+        with np.load(path, allow_pickle=False) as archive:
+            metadata = {key: archive[key] for key in axes}
+            stream = archive['replicate'].item()
+            mode = archive['mode'].item()
+        if len(metadata['targets']) != receipt['targets']:
+            raise ValueError(f'replicate target count differs from receipt: {path}')
+        if stream != receipt['replicate'] or mode != receipt['mode'] or stream in streams:
+            raise ValueError(f'duplicate or mismatched replicate stream or readout: {path}')
+        if entries:
+            first = entries[0][1]
+            if any(receipt[k] != first[k] for k in ('weights_sha256', 'mode', 'cache_manifest_sha256')):
+                raise ValueError('replicates differ in weights, readout or fold cache')
+            if any(not np.array_equal(metadata[k], first_axes[k]) for k in axes):
+                raise ValueError('replicates differ in target metadata or genes')
+        else:
+            first_axes = metadata
+        streams.add(stream)
+        entries.append((path, receipt))
+    if not entries:
+        raise ValueError('supply at least one replicate')
+    return entries
+
+
+def require_pilot_fit(receipt):
+    """The pilot-only scores and biology readouts compare to fold 0, seed 0."""
+    selected = json.loads((ROOT / 'analysis/default_empf_20261117/selected_model.json').read_text())
+    if receipt['weights_sha256'] != selected['weights_sha256'] or receipt['cache_manifest_sha256'] != sha(CACHE / 'manifest.json'):
+        raise ValueError('replicates do not match the selected pilot weights and fold cache')
 
 
 def write_json(path, value):

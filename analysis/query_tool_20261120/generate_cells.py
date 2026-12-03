@@ -18,6 +18,7 @@ import os
 os.environ.update(OMP_NUM_THREADS='3', OPENBLAS_NUM_THREADS='3', MKL_NUM_THREADS='3',
                   PYTHONDONTWRITEBYTECODE='1', CUBLAS_WORKSPACE_CONFIG=':4096:8')
 import argparse
+import fcntl
 import hashlib
 import json
 from pathlib import Path
@@ -26,6 +27,8 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import numpy as np  # noqa: E402
+import common as C  # noqa: E402
 import native_host  # noqa: E402
 
 ROOT = native_host.ROOT
@@ -40,16 +43,12 @@ TYPES = ['Micro-PVM_1', 'Micro-PVM_2', 'Micro-PVM_2_1-SEAAD', 'Micro-PVM_2_3-SEA
          'Micro-PVM_3-SEAAD', 'Micro-PVM_4-SEAAD']
 
 
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
 def check_fit(fit, selected):
     for name, digest in selected['weights_sha256'].items():
-        if sha(fit / name) != digest:
+        if C.sha(fit / name) != digest:
             raise ValueError(f'selected weight differs: {name}')
     for name, digest in selected['metadata_sha256'].items():
-        if sha(fit / name) != digest:
+        if C.sha(fit / name) != digest:
             raise ValueError(f'selected metadata differs: {name}')
     return selected['weights_sha256']
 
@@ -59,6 +58,39 @@ def classifier(torch, path, device):
     state = torch.load(path, map_location='cpu', weights_only=True)
     net.load_state_dict({k.removeprefix('net.'): v for k, v in state.items()}, strict=True)
     return net.to(device).eval()
+
+
+def compare_replay(actual, reference, *, label, limit=None):
+    """Compare each original array byte for byte, optionally to a prefix of the archive."""
+    matched = {}
+    for key in C.REPLAY_ARRAYS:
+        observed = np.ascontiguousarray(actual[key])
+        expected = np.ascontiguousarray(reference[key][:limit])
+        matched[key] = (observed.dtype == expected.dtype and observed.shape == expected.shape
+                        and np.array_equal(observed.view(np.uint8), expected.view(np.uint8)))
+    C.require_replay_match(matched, label)
+    return matched
+
+
+def replay_checks(actual, self_reference, archive):
+    # The original receipt uses archive_check for either check when requested alone.
+    # Keep that shape, adding self_check only when both references were requested.
+    self_check = None
+    if self_reference is not None:
+        self_check = compare_replay(actual, self_reference, label='self-check')
+        self_check['reference'] = 'frozen generate.generate_arrays, same process, models, plans and streams'
+    if archive is None:
+        return {'archive_check': self_check}
+
+    with Path(archive).open('rb') as stream:
+        with np.load(stream, allow_pickle=False) as reference:
+            archive_check = compare_replay(actual, reference, label='archive check', limit=len(actual['targets']))
+        stream.seek(0)
+        archive_check['archive_sha256'] = hashlib.file_digest(stream, 'sha256').hexdigest()
+    checks = {'archive_check': archive_check}
+    if self_check is not None:
+        checks['self_check'] = self_check
+    return checks
 
 
 def main(argv=None):
@@ -79,8 +111,16 @@ def main(argv=None):
     if a.replicate < 0 or not 0 < a.gpu_mem_fraction <= .08:
         p.error('invalid replicate or GPU fraction')
     out = a.out.resolve()
-    if out.exists():
-        raise FileExistsError(f'{out} exists')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # The archive, receipt, staging path and private host all belong to this output stem.
+    with out.with_name(f'.{out.stem}.replicate.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if out.exists():
+            raise FileExistsError(f'{out} exists')
+        return generate(a, out)
+
+
+def generate(a, out):
     if a.device == 'cpu':
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
     fit, cache = FIT, CACHE
@@ -92,13 +132,13 @@ def main(argv=None):
         selected = score['fit']
         fit = ROOT / selected['fit']
         cache = ROOT / f"runs/improve_20261109/caches/hvg2000/fold{score['fold']}"
-        if sha(cache / 'manifest.json') != selected['cache_anchor']['manifest_sha256']:
+        if C.sha(cache / 'manifest.json') != selected['cache_anchor']['manifest_sha256']:
             raise ValueError('confirmation cache manifest differs from scoring record')
         for name, digest in selected['cache_anchor']['payload_sha256'].items():
-            if sha(cache / name) != digest:
+            if C.sha(cache / name) != digest:
                 raise ValueError(f'confirmation cache differs: {name}')
     weights = check_fit(fit, selected)
-    cache_manifest = sha(cache / 'manifest.json')
+    cache_manifest = C.sha(cache / 'manifest.json')
     private = out.parent / f'.host_{out.stem}'
     T, G, provenance = native_host.activate(private)
     torch, np = T.torch, T.np
@@ -196,34 +236,32 @@ def main(argv=None):
                state_index=np.array([[used.index(s) for s in names] for _, names in plans], dtype=np.int8),
                state_names=np.array(used), replicate=np.array(a.replicate), mode=np.array(a.mode),
                conditions=np.stack([c for c, _ in plans]).astype(np.float32))
-    check = None
+    self_reference = None
     if a.self_check:
-        ref, _ = G.generate_arrays(ctx, models, plans, T=targets)
-        check = {k: bool(np.array_equal(arr[k], ref[k])) for k in ('mean_log', 'nonzero', 'lib', 'sq_log', 'pb_counts', 'pcs')}
-        check['reference'] = 'frozen generate.generate_arrays, same process, models, plans and streams'
-    if a.check_archive is not None:
-        with np.load(a.check_archive, allow_pickle=False) as ref:
-            check = {k: bool(np.array_equal(arr[k], ref[k][:n_t]))
-                     for k in ('mean_log', 'nonzero', 'lib', 'sq_log', 'pb_counts', 'pcs')}
-            check['archive_sha256'] = sha(a.check_archive)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_name('.' + out.stem + '.partial.npz')
-    np.savez_compressed(tmp, **arr)
-    tmp.replace(out)
-    if check_fit(fit, selected) != weights or sha(cache / 'manifest.json') != cache_manifest:
-        raise ValueError('fit or cache changed during generation')
+        self_reference, _ = G.generate_arrays(ctx, models, plans, T=targets)
+    checks = replay_checks(arr, self_reference, a.check_archive)
     receipt = dict(replicate=a.replicate, mode=a.mode, device=a.device, targets=n_t, M=M, K=K,
                    generation_streams=[20261114, 6, ctx.fold, 'development donor index', a.replicate],
-                   states_used=used, seconds=time.monotonic() - started, output_sha256=sha(out),
+                   states_used=used,
                    fit=str(fit), fold=ctx.fold, seed=config['seed'], weights_sha256=weights, cache_manifest_sha256=cache_manifest,
-                   classifier_sha256=sha(cache / 'type_classifier.pt'), host_snapshot=provenance,
-                   source_sha256=sha(__file__), loader_sha256=sha(native_host.__file__),
-                   archive_check=check, training_updates=0, weights_changed=False,
+                   classifier_sha256=C.sha(cache / 'type_classifier.pt'), host_snapshot=provenance,
+                   source_sha256=C.sha(__file__), loader_sha256=C.sha(native_host.__file__),
+                   **checks, training_updates=0, weights_changed=False,
                    subtype_assignment='frozen fold-specific TRAIN-only classifier on (z@W)/pc_sd; predictions, not observed labels')
-    out.with_suffix('.receipt.json').write_text(json.dumps(receipt, indent=2, default=str) + '\n')
-    print(json.dumps({k: receipt[k] for k in ('replicate', 'device', 'targets', 'seconds', 'archive_check')}), flush=True)
-    if check is not None and not all(v for k, v in check.items() if k not in ('archive_sha256', 'reference')):
-        raise SystemExit('archive check failed')
+    # Publish the archive last. A retry can replace staging and a receipt left behind
+    # by an interrupted write, and consumers can verify every visible archive.
+    tmp = out.with_name('.' + out.stem + '.partial.npz')
+    try:
+        np.savez_compressed(tmp, **arr)
+        if check_fit(fit, selected) != weights or C.sha(cache / 'manifest.json') != cache_manifest:
+            raise ValueError('fit or cache changed during generation')
+        receipt['seconds'] = time.monotonic() - started
+        receipt['output_sha256'] = C.sha(tmp)
+        C.write_json(out.with_suffix('.receipt.json'), receipt)
+        tmp.replace(out)
+    finally:
+        tmp.unlink(missing_ok=True)
+    print(json.dumps({k: receipt[k] for k in ('replicate', 'device', 'targets', 'seconds', *checks)}), flush=True)
     return 0
 
 

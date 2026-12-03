@@ -199,21 +199,91 @@ def test_bundle_verifies_recorded_npz_digest(tmp_path):
         Q.Bundle(path)
 
 
-def test_builder_rejects_duplicate_or_different_fits(tmp_path):
-    builder = load('query_bundle_builder', ROOT / 'analysis/query_tool_20261120/build_bundle.py')
+def test_readouts_reject_duplicate_or_mismatched_generation_streams(tmp_path):
+    study = ROOT / 'analysis/query_tool_20261120'
+    builder = load('query_bundle_builder', study / 'build_bundle.py')
+    scorer = load('query_mc_scorer', study / 'score_replicates.py')
+    biology = load('query_biology', study / 'recompute_biology.py')
 
-    def replicate(name, stream, weights):
+    def replicate(name, stream, weights='one', mode='r', stated_stream=None):
         path = tmp_path / (name + '.npz')
-        np.savez(path, replicate=stream, mode='r', targets=np.arange(37), genes=['g'],
-                 is_heldout=np.zeros(37, dtype=bool), stage=np.zeros(37, dtype=int))
-        receipt = dict(replicate=stream, mode='r', weights_sha256={'final.pt': weights},
-                       cache_manifest_sha256='cache', output_sha256=C.sha(path), targets=37)
+        np.savez(path, replicate=stream, mode=mode, targets=np.arange(37), genes=['g'],
+                 is_heldout=np.zeros(37, dtype=bool), stage=np.zeros(37, dtype=int),
+                 subtype_sums=[], subtype_n=[], subtype_conf=[])
+        receipt = dict(replicate=stream if stated_stream is None else stated_stream, mode=mode,
+                       weights_sha256={'final.pt': weights}, cache_manifest_sha256='cache',
+                       output_sha256=C.sha(path), targets=37)
         path.with_suffix('.receipt.json').write_text(json.dumps(receipt))
         return path
 
-    a = replicate('a', 0, 'one')
-    b = replicate('b', 1, 'two')
-    with pytest.raises(ValueError, match='duplicate'):
-        builder.load_reps([a, a])
-    with pytest.raises(ValueError, match='differ in weights'):
-        builder.load_reps([a, b])
+    a = replicate('a', 0)
+    results = tmp_path / 'scores.json'
+    def score(paths):
+        return scorer.main(['--replicates', *map(str, paths), '--out', str(results)])
+
+    for second, error in ((a, 'duplicate'), (replicate('b', 1, weights='two'), 'differ in weights'),
+                          (replicate('c', 1, mode='other'), 'readout'), (replicate('d', 1, stated_stream=2), 'mismatched')):
+        for read in (builder.load_reps, biology.load_replicates, score):
+            with pytest.raises(ValueError, match=error):
+                read([a, second])
+    assert not list(tmp_path.glob('*_score.json'))
+    assert not results.exists()
+    with pytest.raises(ValueError, match='at least two'):
+        score([a])
+    b = replicate('matching', 1)
+    assert len(builder.load_reps([a, b])) == len(biology.load_replicates([a, b])[0]) == 2
+
+
+def test_replay_checks_keep_both_references_and_require_bitwise_matches(tmp_path, monkeypatch):
+    import os
+    monkeypatch.setattr(os, 'environ', os.environ.copy())
+    gen = load('query_replay', ROOT / 'analysis/query_tool_20261120/generate_cells.py')
+    actual = {key: np.array([[0.0]], dtype=np.float32) for key in C.REPLAY_ARRAYS}
+    actual['targets'] = np.array(['first'])
+    reference = {key: np.array([[0.0], [1.0]], dtype=np.float32) for key in C.REPLAY_ARRAYS}
+    archive = tmp_path / 'reference.npz'
+    np.savez(archive, **reference)
+
+    assert gen.replay_checks(actual, None, None) == {'archive_check': None}
+    self_only = gen.replay_checks(actual, actual, None)['archive_check']
+    archive_only = gen.replay_checks(actual, None, archive)['archive_check']
+    assert self_only['reference'] and archive_only['archive_sha256'] == C.sha(archive)
+    assert gen.replay_checks(actual, actual, archive) == {'self_check': self_only, 'archive_check': archive_only}
+
+    # Equal floating-point values can have different bytes. A successful archive replay
+    # must not overrule a failed same-process check, and vice versa.
+    different = dict(actual, pcs=np.array([[-0.0]], dtype=np.float32))
+    with pytest.raises(ValueError, match='self-check.*pcs'):
+        gen.replay_checks(actual, different, archive)
+    np.savez(archive, **different)
+    with pytest.raises(ValueError, match='archive check.*pcs'):
+        gen.replay_checks(actual, actual, archive)
+
+
+@pytest.mark.parametrize('field', ['archive_check', 'self_check'])
+def test_failed_or_incomplete_replay_receipt_cannot_enter_query_bundle(tmp_path, field):
+    builder = load('query_replay_builder', ROOT / 'analysis/query_tool_20261120/build_bundle.py')
+    path = tmp_path / 'replicate.npz'
+    np.savez(path, replicate=0, mode='r', targets=np.arange(37), genes=['g'],
+             is_heldout=np.zeros(37, dtype=bool), stage=np.zeros(37, dtype=int))
+    passed = dict.fromkeys(C.REPLAY_ARRAYS, True)
+    receipt = dict(replicate=0, mode='r', weights_sha256={'final.pt': 'w'}, cache_manifest_sha256='c',
+                   output_sha256=C.sha(path), targets=37, archive_check=passed)
+    sidecar = path.with_suffix('.receipt.json')
+    for failed in (dict(passed, pcs=False), {'archive_sha256': 'digest-only'}):
+        sidecar.write_text(json.dumps(receipt | {field: failed}))
+        with pytest.raises(ValueError, match='replay mismatch.*pcs'):
+            builder.load_reps([path])
+    for check in (None, passed):
+        sidecar.write_text(json.dumps(receipt | {field: check}))
+        assert len(builder.load_reps([path])) == 1
+
+
+def test_partial_validation_run_is_ineligible_for_biology_readout(tmp_path):
+    biology = load('replay_biology', ROOT / 'analysis/query_tool_20261120/recompute_biology.py')
+    path = tmp_path / 'validation.npz'
+    np.savez(path, targets=np.arange(3))
+    receipt = dict(output_sha256=C.sha(path), targets=3, archive_check=dict.fromkeys(C.REPLAY_ARRAYS, True))
+    path.with_suffix('.receipt.json').write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match='validation-only'):
+        biology.load_replicates([path])

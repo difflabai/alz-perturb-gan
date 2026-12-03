@@ -99,12 +99,11 @@ def evaluate(root, replay_path=None):
                    peak_matches=sum(r['generated']['peak_stage'] == r['observed']['peak_stage'] for r in usable))
     out = dict(gene=GENE, stage_order=C.STAGES, readout=READOUT, summary=summary, fits=rows)
     if replay_path:
-        receipt = json.loads(replay_path.with_suffix('.receipt.json').read_text())
-        check_file(replay_path, receipt['output_sha256'])
+        receipt = C.read_full_replicate_receipt(replay_path)
         score = json.loads((source / 'fold0/seed1/score.json').read_text())
         if (receipt['weights_sha256'] != score['fit']['weights_sha256'] or receipt['mode'] != READOUT
-                or receipt['replicate'] != 0 or receipt['targets'] != 37
-                or receipt['archive_check']['archive_sha256'] != score['readouts']['A_cli']['sha256']):
+                or receipt['replicate'] != 0
+                or (receipt.get('archive_check') or {}).get('archive_sha256') != score['readouts']['A_cli']['sha256']):
             raise ValueError('unexpected second-seed replay provenance')
         with np.load(replay_path, allow_pickle=False) as z:
             j = z['genes'].tolist().index(GENE)

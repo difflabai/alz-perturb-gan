@@ -28,26 +28,9 @@ N_BOOT = 2000
 
 def load_reps(paths):
     reps = []
-    for p in paths:
-        receipt = json.loads(Path(p).with_suffix('.receipt.json').read_text())
-        if receipt['output_sha256'] != C.sha(p) or receipt['targets'] != 37:
-            raise ValueError(f'replicate receipt mismatch or validation-only archive: {p}')
-        with np.load(p, allow_pickle=False) as z:
-            if len(z['targets']) != receipt['targets']:
-                raise ValueError(f'replicate target count differs from receipt: {p}')
+    for path, receipt in C.read_replicate_series(paths):
+        with np.load(path, allow_pickle=False) as z:
             reps.append({k: z[k] for k in z.files if k != 'pcs'} | {'receipt': receipt})
-    first = reps[0]
-    streams = set()
-    for r in reps:
-        if any(not np.array_equal(r[k], first[k]) for k in ('targets', 'genes', 'is_heldout', 'stage')):
-            raise ValueError('replicates differ in target metadata or genes')
-        receipt = r['receipt']
-        if any(receipt[k] != first['receipt'][k] for k in ('weights_sha256', 'mode', 'cache_manifest_sha256')):
-            raise ValueError('replicates differ in weights, readout or fold cache')
-        if (int(r['replicate']) != receipt['replicate'] or str(r['mode']) != receipt['mode']
-                or receipt['replicate'] in streams):
-            raise ValueError('duplicate or mismatched replicate stream or readout')
-        streams.add(receipt['replicate'])
     return reps
 
 
@@ -136,8 +119,10 @@ def main(argv=None):
         cache = cache.parent / f'fold{fold}'
         c, e = score['split']['half0'], score['split']['half1']
         halves = [(c, e), (e, c)]
-    if C.sha(cache / 'manifest.json') != receipt0['cache_manifest_sha256']:
-        raise ValueError('replicate cache differs; supply its matching confirmation score')
+        if C.sha(cache / 'manifest.json') != receipt0['cache_manifest_sha256']:
+            raise ValueError('replicate cache differs; supply its matching confirmation score')
+    else:
+        C.require_pilot_fit(receipt0)
     obs = C.load_observed(cache)
     if not np.array_equal(obs['genes'], genes):
         raise ValueError('gene axes differ')

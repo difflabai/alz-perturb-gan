@@ -73,20 +73,11 @@ def run097():
 
 def load_replicates(paths):
     reps = []
-    for p in paths:
-        with np.load(p, allow_pickle=False) as z:
+    for path, receipt in C.read_replicate_series(paths):
+        with np.load(path, allow_pickle=False) as z:
             reps.append({k: z[k] for k in ('subtype_sums', 'subtype_n', 'stage', 'targets', 'genes', 'replicate',
-                                           'subtype_conf', 'is_heldout', 'mode')})
-        receipt = json.loads(Path(p).with_suffix('.receipt.json').read_text())
-        if receipt['output_sha256'] != C.sha(p):
-            raise ValueError(f'replicate receipt mismatch: {p}')
-    genes = reps[0]['genes'].astype(str)
-    if any(not np.array_equal(r['genes'].astype(str), genes) or not np.array_equal(r['targets'], reps[0]['targets'])
-           for r in reps):
-        raise ValueError('replicates differ in genes or targets')
-    if len({str(r['mode']) for r in reps}) != 1:
-        raise ValueError('replicates use different readouts')
-    return reps, genes
+                                           'subtype_conf', 'is_heldout', 'mode')} | {'receipt': receipt})
+    return reps, reps[0]['genes'].astype(str)
 
 
 def run_empf(reps, observed, donors33):
@@ -175,6 +166,7 @@ def main(argv=None):
         return 0
 
     reps, genes = load_replicates(a.replicates)
+    C.require_pilot_fit(reps[0]['receipt'])
     observed = C.load_observed(bags=False)
     if not np.array_equal(observed['genes'], genes):
         raise ValueError('observed and generated gene axes differ')
