@@ -18,6 +18,11 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / 'src') not in sys.path:
+    sys.path.insert(0, str(ROOT / 'src'))
+from alz_perturb_gan import microglia_fit  # noqa: E402
+from alz_perturb_gan.microglia_output import RECOVERABLE, output_state, receipt_path  # noqa: E402
+
 EXIT_CODES = """exit codes:
   0   done
   1   error (reason printed)
@@ -40,20 +45,17 @@ NATIVE_RELEASE = ROOT / 'artifacts/native-releases/particlegan-0.10.0/site-packa
 # Exit codes of scripts/microglia_runtime.py (train and generate) and of this CLI (see EXIT_CODES).
 EX_OK, EX_USAGE, ALREADY_DONE, EX_STRANDED, EX_BUSY = 0, 2, 3, 4, 75
 # Output states (microglia_runtime.Out) left by an interrupted run: the runtime recovers them without --force.
-RECOVERABLE_OUTPUT = ('STAGING', 'STAGED', 'PROMOTING')
-STABLE_OUTPUT = ('NONE', 'COMMITTED', 'INCONSISTENT', 'ORPHAN_RECEIPT', 'UNRECEIPTED_NPZ')
-OUTPUT_MACHINE, STATE_SCHEMA = 'microglia_output', 'durable_state/1'
+RECOVERABLE_OUTPUT = tuple(state.name for state in RECOVERABLE)
 TRAIN_ALREADY_DONE, TRAIN_DAMAGED, TRAIN_BUSY = ALREADY_DONE, EX_STRANDED, EX_BUSY
 
 
 def recorded_fit_state(fit):
     """The state recorded in <fit>/fit_state.json (read-only): None when absent, 'UNREADABLE' when damaged."""
     try:
-        return json.loads((Path(fit) / 'fit_state.json').read_text())['state']
-    except FileNotFoundError:
-        return None
-    except (OSError, ValueError, KeyError, TypeError):
+        snap = microglia_fit.read_fit_state(fit)
+    except (OSError, ValueError):
         return 'UNREADABLE'
+    return snap.state.name if snap is not None else None
 
 
 def load_config(path=CONFIG):
@@ -117,10 +119,6 @@ def generation_command(cfg, fit, cache, out, device, memory, seed=0, profile='de
     return cmd
 
 
-def receipt_path(out):
-    return Path(out).with_name(Path(out).stem + '.receipt.json')
-
-
 def output_matches_request(out, fit, mode, device):
     """A committed NPZ may have been produced for a different request at the same explicit path."""
     receipt = json.loads(receipt_path(out).read_text())
@@ -129,75 +127,6 @@ def output_matches_request(out, fit, mode, device):
     if 'fit_receipt_sha256' in receipt:
         return receipt['fit_receipt_sha256'] == hashlib.sha256((fit / 'fit_receipt.json').read_bytes()).hexdigest()
     return receipt.get('fit') == str(fit.resolve())
-
-
-def output_state(out):
-    """Read-only state of a generation output (see microglia_runtime.Out): never writes or locks.
-
-    Mirrors what microglia_runtime would act on. STAGING, STAGED and PROMOTING (an interrupted run) are
-    returned as recorded. A stable recorded state reads as the state of the files, where a consistent pair
-    the machine did not commit (recorded state other than COMMITTED, or COMMITTED with other shas) is
-    INCONSISTENT. Without a state file (legacy outputs): the state the runtime would adopt, COMMITTED
-    (receipt generated_SHA256 == sha(npz)), INCONSISTENT, ORPHAN_RECEIPT, UNRECEIPTED_NPZ or NONE.
-    UNREADABLE: the state file is not a valid microglia_output state (bad JSON, schema, machine, version or
-    state), its journal is ahead of it or exists without it (microglia_runtime generate --readopt).
-    """
-    out = Path(out)
-    receipt = receipt_path(out)
-    state_path = out.with_name(out.stem + '.state.json')
-    journal = Path(str(state_path) + '.journal.jsonl')
-
-    def digest(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-
-    def from_files():
-        if out.exists() and receipt.exists():
-            try:
-                recorded = json.loads(receipt.read_text()).get('generated_SHA256')
-            except (OSError, ValueError, AttributeError):
-                recorded = None
-            return 'COMMITTED' if recorded == digest(out) else 'INCONSISTENT'
-        return 'ORPHAN_RECEIPT' if receipt.exists() else 'UNRECEIPTED_NPZ' if out.exists() else 'NONE'
-
-    def journal_seq():
-        try:
-            lines = journal.read_bytes().split(b'\n')
-        except FileNotFoundError:
-            return 0
-        if lines and lines[-1] != b'':
-            lines = lines[:-1]  # a torn final line is skipped, as durable_state does
-        seq = 0
-        for line in lines:
-            if line.strip():
-                entry = json.loads(line)
-                if not isinstance(entry, dict) or not isinstance(entry.get('seq'), int):
-                    raise ValueError('bad journal line')
-                seq = max(seq, entry['seq'])
-        return seq
-    try:
-        doc = json.loads(state_path.read_text())
-    except FileNotFoundError:
-        return 'UNREADABLE' if journal.exists() else from_files()
-    except (OSError, ValueError):
-        return 'UNREADABLE'
-    if not isinstance(doc, dict) or doc.get('schema') != STATE_SCHEMA or doc.get('machine') != OUTPUT_MACHINE:
-        return 'UNREADABLE'
-    state, version, data = doc.get('state'), doc.get('version'), doc.get('data', {})
-    if state not in STABLE_OUTPUT + RECOVERABLE_OUTPUT or not isinstance(data, dict) or \
-            not isinstance(version, int) or isinstance(version, bool) or version < 1:
-        return 'UNREADABLE'
-    try:
-        if journal_seq() > version:
-            return 'UNREADABLE'
-    except (OSError, ValueError):
-        return 'UNREADABLE'
-    if state in RECOVERABLE_OUTPUT:
-        return state
-    observed = from_files()
-    if observed == 'COMMITTED' and not (state == 'COMMITTED' and digest(out) == data.get('npz_sha')
-                                        and digest(receipt) == data.get('receipt_sha')):
-        return 'INCONSISTENT'
-    return observed
 
 
 def choose_fit(cfg, command, fold, seed, explicit=None, source='auto'):
@@ -264,25 +193,44 @@ def source_status():
             'first_missing_or_changed': bad[:5]}
 
 
-def preflight(cfg, cache, fit, fold, seed, out):
-    """Non-fatal readiness report for --dry-run."""
+def fit_readiness(cfg, fit, fold, seed):
     try:
-        check_fit(fit, cfg, fold, seed)
-        fit_state = 'complete'
+        check_usable_fit(fit, cfg, fold, seed)
     except FileNotFoundError:
-        fit_state = 'absent or incomplete'
+        return 'absent or incomplete'
     except (ValueError, KeyError, OSError) as exc:
-        fit_state = f'not usable: {exc}'
-    return {'cache': (cache / 'manifest.json').exists(), 'fit': fit_state, 'fit_state': recorded_fit_state(fit),
+        return f'not usable: {exc}'
+    return 'complete'
+
+
+def preflight(cache, fit, out, readiness):
+    """Non-fatal readiness report for --dry-run."""
+    return {'cache': (cache / 'manifest.json').exists(), 'fit': readiness, 'fit_state': recorded_fit_state(fit),
             'output_exists': [str(x) for x in (out, receipt_path(out)) if x.exists()],
             'output_state': output_state(out),
             'native_release': NATIVE_RELEASE.is_dir(), 'torch': importlib.util.find_spec('torch') is not None,
             'sources': source_status(), 'review_records': review_status()}
 
 
+def required_fit_record(path):
+    record = microglia_fit.read_record(path)
+    if record is None:
+        raise FileNotFoundError(path)
+    return record
+
+
+def check_usable_fit(fit, cfg, fold, seed):
+    """Read-only readiness check before the CLI skips runtime training or generation."""
+    microglia_fit.require_audited(fit)
+    check_fit(fit, cfg, fold, seed)
+    weights = microglia_fit.check_weights(fit, required_fit_record(Path(fit) / 'fit_receipt.json'))
+    microglia_fit.check_selected_fit(fit, ROOT / cfg['runtime']['selected_fit'],
+                                    SOURCE_MANIFEST.with_name('selected_model.json'), weights)
+
+
 def check_fit(fit, cfg, fold, seed):
     fit = Path(fit)
-    saved = json.loads((fit / 'config.json').read_text())
+    saved = required_fit_record(fit / 'config.json')
     expected = {'arm': cfg['training']['arm'], 'panel': cfg['training']['panel'],
                 'updates': cfg['training']['updates'], 'fold': fold, 'seed': seed,
                 'particlegan_version': '0.10.0', 'native_recipe': 'empf', 'batch': [32, 128],
@@ -292,8 +240,10 @@ def check_fit(fit, cfg, fold, seed):
     spec = json.loads(RECIPE.read_text())['native']
     if saved.get('recipe') != spec['recipe'] or saved.get('hyperparameters') != spec['hyperparameters']:
         raise ValueError('fit contains a different native EMPF recipe or hyperparameters')
-    receipt = json.loads((fit / 'fit_receipt.json').read_text())
-    audit = json.loads((fit / 'no_skip_audit.json').read_text())
+    receipt = required_fit_record(fit / 'fit_receipt.json')
+    audit = required_fit_record(fit / 'no_skip_audit.json')
+    if receipt.get('status') not in microglia_fit.TRAINER_RECEIPT_STATUSES:
+        raise ValueError('fit has no completed training receipt')
     if receipt.get('completed_updates') != 20000 or receipt.get('endpoint') != 20000 or receipt.get('snapshots_missing'):
         raise ValueError('fit has not completed the full20000-update endpoint')
     if any(audit.get(k) != 20000 for k in ('penalty_calls', 'observed_steps', 'completed_updates')) or audit.get('lazy_k') != 1:
@@ -343,6 +293,8 @@ def main(argv=None):
     except ValueError as exc:
         p.error(str(exc))
     out = args.out.resolve() if args.out else default_out(cfg, args.fold, args.seed, fit_source, fit)
+    if out.suffix != '.npz':
+        p.error('--out must end in .npz')
     if out.parent == fit or fit in out.parents:
         p.error('--out must be outside the fit directory')
     plan = {'config': str(CONFIG), 'recipe': cfg['name'], 'profile': args.profile,
@@ -356,16 +308,10 @@ def main(argv=None):
     if fit_source == 'selected' and (trained / 'final.pt').exists():
         plan['notice'] = f'using the retained selected fit; a trained fit also exists at {trained} (--fit-source trained)'
     commands = []
-    train_needed = args.command == 'train'
-    # Skip only a fit whose recorded state (if any) is AUDITED: a RECEIPTED fit with a passing
-    # no_skip_audit.json (the audit landed, its state write did not) goes to the runtime, which
-    # reconciles it to AUDITED and exits 3; generate would refuse it.
-    if train_needed and (fit / 'no_skip_audit.json').exists() and recorded_fit_state(fit) in (None, 'AUDITED'):
-        try:
-            check_fit(fit, cfg, args.fold, args.seed)
-            train_needed = False  # complete and audited: never re-audit it under different sources
-        except (ValueError, KeyError, OSError):
-            pass
+    # An audit can reach disk before its state transition. Only a fully verified fit
+    # may skip training. The runtime reconciles or diagnoses every other fit.
+    readiness = fit_readiness(cfg, fit, args.fold, args.seed) if args.command == 'train' or args.dry_run else None
+    train_needed = args.command == 'train' and readiness != 'complete'
     if train_needed:
         cmd = [sys.executable, '-B', str(RUNTIME), 'train', '--cache', str(cache), '--arm', t['arm'],
                '--seed', str(args.seed), '--updates', str(t['updates']), '--out-root',
@@ -380,7 +326,7 @@ def main(argv=None):
         plan['training'] = 'skipped: fit is complete and audited'
     plan['commands'] = commands
     if args.dry_run:
-        plan['preflight'] = preflight(cfg, cache, fit, args.fold, args.seed, out)
+        plan['preflight'] = preflight(cache, fit, out, readiness)
         print(json.dumps(plan, indent=2))
         return 0
     # The output check follows the fit check: a complete fit whose output is a COMMITTED pair is done (3);
@@ -388,9 +334,14 @@ def main(argv=None):
     # An output an interrupted run left STAGING/STAGED/PROMOTING goes to the runtime without --force, which
     # rolls it back (and generates) or forward (exit 3); --force would discard a complete roll-forward.
     state = output_state(out)
-    if state != 'NONE' and state not in RECOVERABLE_OUTPUT and not args.force:
+    # A previous output may survive a damaged fit, or an audit whose final state write
+    # was interrupted. Let train diagnose or reconcile it before generate checks the pair.
+    reconcile_fit = (train_needed and state == 'COMMITTED' and
+                     recorded_fit_state(fit) in ('RECEIPTED', 'AUDITED', 'DAMAGED', 'STRANDED', 'UNREADABLE'))
+    if state != 'NONE' and state not in RECOVERABLE_OUTPUT and not args.force and not reconcile_fit:
         if state == 'COMMITTED' and not train_needed:
-            check_fit(fit, cfg, args.fold, args.seed)
+            if args.command == 'generate':
+                check_usable_fit(fit, cfg, args.fold, args.seed)
             if not output_matches_request(out, fit, cfg['generation']['mode'], args.device):
                 p.error(f'{out} is COMMITTED for a different or unidentified fit, mode or device; '
                         'choose another --out or use --force to regenerate')

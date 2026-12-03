@@ -20,8 +20,10 @@ Each test is a repro from the review (break-sm-runtime-output-epoch/b1..b7), now
 CPU only; no data, GPU or torch.
 """
 import errno
+import errno
 import importlib.util
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import random
@@ -168,13 +170,14 @@ def test_non_object_receipt_is_inconsistent_and_force_replaces_it(work, body):
 
 
 @pytest.mark.parametrize('mutate', ['list', 'data_list', 'bogus_state', 'wrong_machine', 'bad_schema', 'bad_version',
-                                    'truncated'])
+                                    'bad_owner', 'bad_timestamp', 'truncated'])
 def test_invalid_state_file_is_never_committed(work, mutate):
     assert R.main(H.gen_argv(work.path)) == 0
     doc = state_doc(work.out)
     changed = {'list': [doc], 'data_list': {**doc, 'data': []}, 'bogus_state': {**doc, 'state': 'BOGUS'},
                'wrong_machine': {**doc, 'machine': 'microglia_fit'}, 'bad_schema': {**doc, 'schema': 'x/0'},
-               'bad_version': {**doc, 'version': 0}, 'truncated': None}[mutate]
+               'bad_version': {**doc, 'version': 0}, 'bad_owner': {**doc, 'owner': []},
+               'bad_timestamp': {**doc, 'updated_at': False}, 'truncated': None}[mutate]
     if changed is None:
         R.output_state_path(work.out).write_text(R.output_state_path(work.out).read_text()[:40])
     else:
@@ -401,6 +404,26 @@ def test_existing_lease_in_an_unwritable_dir_is_held_read_only(read_only_dir):
         lease.release()
 
 
+def test_read_only_legacy_epoch_without_a_gate_uses_its_existing_lease(tmp_path, monkeypatch):
+    epoch = tmp_path/'epoch'
+    (epoch/'holders').mkdir(parents=True)
+    (epoch/'lease.lock').touch()
+    original = ds.FileLock.acquire
+
+    def read_only_gate(lock):
+        if lock.path == str(epoch/'gate'):
+            raise OSError(errno.EROFS, 'read-only mount')
+        return original(lock)
+
+    monkeypatch.setattr(ds.FileLock, 'acquire', read_only_gate)
+    monkeypatch.setattr(os, 'access', lambda path, mode: False)
+    lease = R.EpochLease(['probe'], directory=epoch).acquire()
+    try:
+        assert lease.degraded == 'read-only' and lease.held
+    finally:
+        lease.release()
+
+
 # --------------------------------------------------------------------------------------------------
 # (8) damaged output state files and --readopt
 
@@ -414,13 +437,21 @@ def damage(out, how):
         last = json.loads(lines[-1])
         last['seq'] += 1
         journal.write_text('\n'.join(lines + [json.dumps(last)]) + '\n')
+    elif how == 'empty_orphan':
+        state.unlink()
+        journal.write_text('')
+    elif how == 'bad_earlier_entry':
+        lines = journal.read_text().splitlines(keepends=True)
+        lines[0] = '{"seq": true}\n'
+        journal.write_text(''.join(lines))
     elif how == 'wrong_machine':
         put_state(out, {**state_doc(out), 'machine': 'microglia_fit'})
     elif how == 'bogus_state':
         put_state(out, {**state_doc(out), 'state': 'BOGUS'})
 
 
-@pytest.mark.parametrize('how', ['state_deleted', 'journal_ahead', 'wrong_machine', 'bogus_state'])
+@pytest.mark.parametrize('how', ['state_deleted', 'empty_orphan', 'bad_earlier_entry', 'journal_ahead',
+                                  'wrong_machine', 'bogus_state'])
 def test_damaged_state_exits_4_and_readopt_recovers(work, how, capsys):
     assert R.main(H.gen_argv(work.path)) == 0
     damage(work.out, how)
@@ -464,6 +495,25 @@ def test_promoting_without_a_valid_pending_entry_is_lost(work, pending):
     assert cli(H.gen_argv(work.path, '--force')) == 0 and R.is_committed(work.out)
 
 
+@pytest.mark.parametrize('missing', ['npz', 'receipt'])
+def test_incomplete_promotion_preserves_previous_pair_and_reports_failure(work, monkeypatch, missing):
+    assert cli(H.gen_argv(work.path)) == 0
+    finals = (work.out, R.receipt_path(work.out))
+    before = [path.read_bytes() for path in finals]
+    work.stub.payload += 1
+
+    def lose_pending(point):
+        if point == 'out_after_begin_promote':
+            pending = state_doc(work.out)['data']['pending']
+            (work.out.parent / pending[missing]).unlink()
+
+    monkeypatch.setattr(ds, '_fault', lose_pending)
+    assert cli(H.gen_argv(work.path, '--force')) == 1
+    assert [path.read_bytes() for path in finals] == before
+    assert H.journal_events(work.path)[-1] == 'lost'
+    assert M.output_state(work.out) == 'INCONSISTENT'
+
+
 # --------------------------------------------------------------------------------------------------
 # (9) pending paths are confined to this run's own staging names
 
@@ -493,7 +543,9 @@ def test_dead_writer_temps_beside_the_output_are_swept(work):
              f'.out.state.json.lock.owner.abcdefgh.{pid}.tmp',
              f'..out.r20260101T000000-1-deadbeef.pending.receipt.json.abcdefgh.{pid}.tmp']
     keep = [f'.out.state.json.abcdefgh.{os.getppid()}.tmp',  # a live writer
-            f'.other.state.json.abcdefgh.{pid}.tmp']        # another output's temp
+            f'.other.state.json.abcdefgh.{pid}.tmp',        # another output's temp
+            '.out.r20260101T000000-1-deadbeef.pending.npz.backup',
+            f'..out.r20260101T000000-1-deadbeef.pending.notes.abcdefgh.{pid}.tmp']
     for name in names + keep:
         (work.out.parent/name).write_text('x')
     assert cli(H.gen_argv(work.path)) == R.ALREADY_DONE
@@ -513,6 +565,76 @@ def test_dead_holder_records_are_pruned_on_acquire(tmp_path):
         assert 'dead.json' not in names and 'garbled.json' in names and lease.record.name in names
     finally:
         lease.release()
+
+
+def test_overlapping_library_consumers_each_hold_the_epoch(tmp_path):
+    epoch = Path(os.environ[R.EPOCH_DIR_ENV])
+    second_holds = threading.Event()
+    first_finished = threading.Event()
+
+    def second():
+        with R.source_epoch_lease(['scorer two']):
+            second_holds.set()
+            assert first_finished.wait(10)
+
+    worker = threading.Thread(target=second)
+    try:
+        with R.source_epoch_lease(['scorer one']):
+            worker.start()
+            assert second_holds.wait(10)
+        with pytest.raises(F.EpochBusy):
+            F.exclusive_epoch(epoch)
+    finally:
+        first_finished.set()
+        worker.join(10)
+    assert not worker.is_alive()
+    F.exclusive_epoch(epoch).release()
+
+
+def test_forked_consumer_holds_its_own_lease_through_parent_release(tmp_path):
+    epoch = Path(os.environ[R.EPOCH_DIR_ENV])
+    ctx = multiprocessing.get_context('fork')
+    ready, finish = ctx.Event(), ctx.Event()
+
+    def child(inherited):
+        with R.source_epoch_lease(['forked scorer']) as lease:
+            assert lease is not inherited
+            inherited.release()  # inherited cleanup must preserve the parent record
+            ready.set()
+            assert finish.wait(15)
+
+    with R.source_epoch_lease(['parent scorer']) as parent:
+        proc = ctx.Process(target=child, args=(parent,))
+        proc.start()
+        try:
+            assert ready.wait(10)
+            assert {h['pid'] for h in F.live_holders(epoch)} == {os.getpid(), proc.pid}
+        except BaseException:
+            finish.set()
+            proc.join(10)
+            raise
+    try:
+        with pytest.raises(F.EpochBusy):
+            F.exclusive_epoch(epoch)
+    finally:
+        finish.set()
+        proc.join(10)
+    assert proc.exitcode == 0
+    F.exclusive_epoch(epoch).release()
+
+
+def test_failed_holder_registration_releases_the_kernel_lease(tmp_path, monkeypatch):
+    epoch = tmp_path/'epoch'
+    lease = R.EpochLease(['probe'], directory=epoch)
+
+    def failed_write(*args, **kwargs):
+        raise OSError('holder record unavailable')
+
+    monkeypatch.setattr(ds, 'atomic_write_json', failed_write)
+    with pytest.raises(OSError, match='holder record unavailable'):
+        lease.acquire()
+    assert not lease.held
+    F.exclusive_epoch(epoch).release()
 
 
 # --------------------------------------------------------------------------------------------------

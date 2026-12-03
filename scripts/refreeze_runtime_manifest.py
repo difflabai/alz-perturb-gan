@@ -80,8 +80,7 @@ def live_holders(directory):
             info = json.loads(path.read_text())
         except (OSError, ValueError):
             continue
-        if isinstance(info, dict) and info.get('pid') is not None and \
-                ds.pid_starttime(info['pid']) == info.get('pid_starttime'):
+        if isinstance(info, dict) and ds.owner_status(info) == 'alive':
             live.append({**info, 'record': path.name})
     return live
 
@@ -109,8 +108,12 @@ def exclusive_epoch(directory, wait=False):
             raise EpochBusy(directory, live_holders(directory)) from None
     finally:
         gate.release()  # new runtimes now block on the lease itself until this refreeze releases it
-    for path in (directory / 'holders').glob('*.json'):
-        path.unlink(missing_ok=True)
+    try:
+        for path in (directory / 'holders').glob('*.json'):
+            path.unlink(missing_ok=True)
+    except BaseException:
+        lock.release()
+        raise
     return lock
 
 

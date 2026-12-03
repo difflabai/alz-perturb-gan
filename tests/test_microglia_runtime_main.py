@@ -317,7 +317,7 @@ def test_complete_audited_fit_is_not_retrained_or_reaudited(tmp_path, monkeypatc
     fit.mkdir()
     (fit/'no_skip_audit.json').write_text('{}')
     monkeypatch.setattr(M, 'choose_fit', lambda *a, **kw: (fit, 'trained'))
-    monkeypatch.setattr(M, 'check_fit', lambda *a, **kw: None)
+    monkeypatch.setattr(M, 'check_usable_fit', lambda *a, **kw: None)
     p = plan('train', '--fold', '3', '--seed', '1', '--out', str(tmp_path/'g.npz'), capsys=capsys)
     assert len(p['commands']) == 1 and p['commands'][0][3] == 'generate'
     assert p['training'].startswith('skipped')

@@ -275,6 +275,8 @@ def test_review_records_flag_the_stale_application_sources():
     by_path = {r['path']: r for r in rows}
     assert by_path['configs/microglia_default.json']['status'] == 'STALE'  # the later quarter-readout option
     assert by_path['analysis/default_empf_20261117/selected_model.json']['status'] == 'OK'
+    for scorer in ('architecture_score.py', 'interval_metrics.py'):
+        assert by_path[f'analysis/improve_20261109/r5/{scorer}']['status'] == 'OK'
     assert {p: p.read_bytes() for p in records} == before  # never mutated
     summary = C.summary(rows)
     assert not summary['ok'] and 'scripts/microglia.py' in summary['stale']
@@ -295,12 +297,28 @@ def test_review_records_report_only_what_changed(tmp_path):
             (root/name).write_text(f'stand-in for {name}\n')
             review['reviewed_application_source_sha256'][name] = C._sha(root/name)
     review['runtime_source_manifest_sha256'] = C._sha(root/C.MANIFEST)
+    review['runtime_parity']['source_manifest_sha256'] = review['runtime_source_manifest_sha256']
+    review['runtime_parity']['config_sha256'] = C._sha(root/'configs/microglia_default.json')
     (root/C.RECORDS[0]).write_text(json.dumps(review))
-    rows = [r for r in C.check(root, records=C.RECORDS[:1]) if r['status'] != 'ABSENT']
-    assert rows and [r['path'] for r in rows if r['status'] == 'STALE'] == []
+    summary = C.summary(C.check(root, records=C.RECORDS[:1]))
+    assert summary['ok'] and summary['absent'] and not summary['missing']
     (root/'scripts/microglia.py').write_text('edited after the review\n')
     stale = {r['path'] for r in C.check(root, records=C.RECORDS[:1]) if r['status'] == 'STALE'}
     assert 'scripts/microglia.py' in stale
+    (root/'scripts/microglia.py').unlink()
+    summary = C.summary(C.check(root, records=C.RECORDS[:1]))
+    assert not summary['ok'] and summary['missing'] == ['scripts/microglia.py']
+
+
+@pytest.mark.parametrize('record, error', [
+    ({'reviewed_application_source_sha256': {'scripts/microglia.py': 'bad'}}, 'invalid SHA256'),
+    ({'generation_receipt': {'path': 'receipt.json', 'sha256': None}}, 'invalid SHA256'),
+    ({'status': 'passed'}, 'no file digests'),
+])
+def test_damaged_review_record_cannot_report_success(tmp_path, record, error):
+    (tmp_path/'review.json').write_text(json.dumps(record))
+    with pytest.raises(ValueError, match=f'review.json: {error}'):
+        C.check(tmp_path, records=['review.json'])
 
 
 def test_dry_run_preflight_reports_review_records(capsys):

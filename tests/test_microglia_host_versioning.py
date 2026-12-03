@@ -171,6 +171,20 @@ def test_missing_marker_is_corrupt_and_rederived(checkout):
     assert (directory/'derivation.json').exists() and not (directory/'.trainer.py.deadbeef.999999999.tmp').exists()
 
 
+@pytest.mark.parametrize('marker', [[], {'commit': 'changed'}])
+def test_single_attempt_can_repair_and_load_a_bad_marker(checkout, marker):
+    directory = Path(activate_all(checkout, 1)[0]['directory'])
+    path = directory / 'derivation.json'
+    original = json.loads(path.read_bytes())
+    path.write_text(json.dumps({**original, **marker} if isinstance(marker, dict) else marker))
+    actual = run_in(checkout, 'r, _ = V.derivation_record()\n'
+                    'print(V.inspect(V.runtime_dir("native"), r)[0].name)\n'
+                    'print(V.activate(loader=lambda d: (d,), attempts=1)[0])')
+    assert actual.splitlines()[0] == 'CORRUPT'
+    assert Path(actual.splitlines()[-1]) == directory
+    assert json.loads(path.read_bytes()) == original
+
+
 def test_rederive_refuses_a_directory_of_another_derivation(checkout):
     directory = Path(activate_all(checkout, 1)[0]['directory'])
     marker = json.loads((directory/'derivation.json').read_text())

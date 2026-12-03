@@ -169,6 +169,21 @@ def test_slot_claims_prefer_idle_cpus_and_do_not_repeat(tmp_path, monkeypatch):
     R._CPU_SLOT.close(); held.close()
 
 
+def test_different_affinity_masks_respect_overlapping_live_claims(tmp_path, monkeypatch):
+    import fcntl
+    monkeypatch.setattr(R, '_CPU_SLOT', None)
+    # A worker allowed CPUs 0..5 claimed its first block. Our first block
+    # starts at 1, so it has a different filename but shares two of those CPUs.
+    with (tmp_path/'cpus-0-1-2.lock').open('a+') as first:
+        fcntl.flock(first, fcntl.LOCK_EX)
+        picked, _ = R.choose_cpus(range(1, 7), env={}, lock_dir=tmp_path, load=lambda _: {})
+        assert picked == [4, 5, 6]
+    # An unlocked file from the first worker no longer reserves its CPUs.
+    picked, _ = R.choose_cpus(range(1, 7), env={}, lock_dir=tmp_path, load=lambda _: {})
+    assert picked == [1, 2, 3]
+    R._CPU_SLOT.close()
+
+
 def test_all_slots_claimed_falls_back_to_least_loaded(tmp_path, monkeypatch):
     import fcntl
     handles = []

@@ -1,12 +1,12 @@
 # Project status
 
-Updated 2026-12-03. This is the single current index of where the project
-stands. Older handoff files (`CONTINUATION.txt`, `analysis/*CONTINUATION*.txt`,
-`analysis/empf_comparison_20261117/TAKEOVER.txt`,
-`analysis/particlegan_upgrade_20261117/README.txt` and `TAKEOVER.txt`) are
-historical. Each now starts with a SUPERSEDED line pointing here; their content
-is unchanged. If this page disagrees with a committed result record (a JSON
-receipt or completion file), the record is right and this page needs fixing.
+Updated 2026-12-03. This page is the current project index. A dated
+handoff or `CAL_GPU0_V1_*` observation describes the run when it was
+written. Some older `TAKEOVER.txt` files still describe work as live.
+Use the study's completion or result receipt for its outcome. If a
+summary here disagrees with that receipt, the receipt takes precedence.
+The [current default](#current-default) identifies the selected CLI
+configuration and the evidence for that choice.
 
 ## Treatment research
 

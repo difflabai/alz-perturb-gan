@@ -123,6 +123,7 @@ def test_auto_requires_a_choice_when_selected_and_trained_both_exist(capsys, fak
 # microglia.py exit codes
 
 def test_complete_fit_with_committed_output_exits_3_without_a_subprocess(capsys, fake_root, monkeypatch):
+    monkeypatch.setattr(M, 'check_usable_fit', lambda *a, **kw: None)
     no_subprocess(monkeypatch)
     out = fake_root/'g.npz'
     fit = fake_root/'fit'
@@ -215,6 +216,7 @@ def test_runtime_train_busy_and_done_codes(tmp_path, monkeypatch):
     assert R.cli(argv) == R.ALREADY_DONE
 
 def test_committed_output_for_other_mode_is_preserved(fake_root, monkeypatch):
+    monkeypatch.setattr(M, 'check_usable_fit', lambda *a, **kw: None)
     no_subprocess(monkeypatch)
     fit = fake_root/'fit'
     out = fake_root/'g.npz'

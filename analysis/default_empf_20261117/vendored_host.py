@@ -180,6 +180,12 @@ FIT_LIFECYCLE_PATCHES = {
     'trainer.py': (
         ("    tmp = p.with_name('.' + p.name + '.tmp')", "    tmp = p.with_name(f'.{p.name}.{os.getpid()}.tmp')"),
         (SAVE_BEFORE, SAVE_AFTER),
+        # Runtime training defers generation. A legacy generated.npz can sit beside
+        # final.pt when its receipt needs reconstructing. Preserve the native
+        # overwrite refusal for standalone training and for an already receipted fit.
+        ("    if (out / 'final.pt').exists() and (out / 'generated.npz').exists():",
+         "    if (out / 'final.pt').exists() and (out / 'generated.npz').exists() and "
+         "(FIT_EVENTS is None or (out / 'fit_receipt.json').exists()):"),
         ("        tmp = out / f'.snap_{step}.partial.pt'", "        tmp = out / f'.snap_{step}.partial.{os.getpid()}.pt'"),
         ("        dump(out / 'config.json', config)\n",
          "        dump(out / 'config.json', config)\n        _fit_event('configure', out)\n"),
@@ -320,6 +326,15 @@ def provenance(record, directory):
                 files=files)
 
 
+def _marker_record(marker):
+    """An invalid marker cannot commit a derived directory."""
+    try:
+        record = json.loads(marker.read_bytes())
+    except (FileNotFoundError, ValueError):
+        return None
+    return record if isinstance(record, dict) else None
+
+
 def inspect(directory, record):
     """(HostState, reason) of a derived directory, read without a lock.
 
@@ -333,12 +348,13 @@ def inspect(directory, record):
         if not present:
             return HostState.ABSENT, 'no derived files'
         return HostState.CORRUPT, f'commit marker {MARKER} missing beside {present}'
-    try:
-        recorded = json.loads(marker.read_text())
-    except ValueError as exc:
-        return HostState.CORRUPT, f'unreadable commit marker: {exc}'
+    recorded = _marker_record(marker)
+    if recorded is None:
+        return HostState.CORRUPT, 'unreadable commit marker'
     if recorded.get('derivation_sha256') != record['derivation_sha256']:
         return HostState.CORRUPT, f'marker records derivation {recorded.get("derivation_sha256")}'
+    if recorded != provenance(record, directory):
+        return HostState.CORRUPT, 'marker provenance differs from this derivation'
     for name in DERIVED_FILES:
         path = directory/name
         if not path.exists():
@@ -383,10 +399,7 @@ def ensure_host(lane='native'):
         if state is HostState.CORRUPT:
             marker = directory/MARKER
             if marker.exists():
-                try:
-                    recorded = json.loads(marker.read_text()).get('derivation_sha256')
-                except ValueError:
-                    recorded = None
+                recorded = (_marker_record(marker) or {}).get('derivation_sha256')
                 if recorded not in (None, record['derivation_sha256']):
                     raise RuntimeError(f'refusing to rederive {directory}: it holds derivation {recorded}, '
                                        f'not {record["derivation_sha256"]}')
@@ -444,11 +457,13 @@ def activate(lane='native', loader=None, attempts=3):
                 prov['legacy_directory'] = True
                 return (*loader(legacy), prov)
     directory = runtime_dir(lane, record['derivation_sha256'])
-    for _ in range(attempts):
+    # Each repair attempt gets a shared-lock verification, including the last one.
+    for attempt in range(attempts + 1):
         if (directory/MARKER).exists():
             with ds.FileLock(directory, exclusive=False):
                 state, reason = inspect(directory, record)
                 if state is HostState.DERIVED:
                     return (*loader(directory), provenance(record, directory))
-        ensure_host(lane)
+        if attempt < attempts:
+            ensure_host(lane)
     raise RuntimeError(f'derived EMPF host {directory} did not reach DERIVED after {attempts} attempts')
