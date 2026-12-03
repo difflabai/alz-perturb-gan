@@ -19,6 +19,10 @@ Six of the 19 lacked a matched retest. The released retests were selected by the
 
 The twelve repeated library entries, ordered by the second Aβ42 reading, were **tioxolone, cetrimonium bromide, meticrane, dichlorophene, tulobuterol, metitepine maleate, betamipron, bromopride, thiabendazole, primaquine diphosphate, dopamine hydrochloride, and camylofine dihydrochloride**. This list covers the library across markets and formulations. It includes compounds with poor prospects for treating the brain. [All mapped parents and outcomes](parent_results.csv)
 
+## What transferred across experiments
+
+Fluvastatin had passed the earlier tau and ATP rule twice and then passed its two follow-up measurements. In a separate human cell screen, its Aβ40 readings were 28% and 37% of control and the second viability reading was 96%. In the new familial-Alzheimer’s screen, its Aβ42 was 87.7% and its surviving-cell count was 95.0%, so it missed the 80% Aβ42 rule. It is a good experimental control for how the same treatment can affect two different amyloid peptides. None of these observations measures preserved synapses or memory. [Independent measurements](../amyloid_check/matched.csv) · [Amyloid data](parent_results.csv) · [Repeated tau and ATP data](../market/measured_hits.csv)
+
 ## Two examples that change a decision
 
 **Primaquine.** Aβ42 was 78.0% of vehicle at 2 µM with 91.9% surviving cells and 87.4% at 1 µM in the retest. Another human-neuron screen flagged cytotoxicity at 5 µM. The FDA label reports a mean first-day peak parent concentration of 50.7 ng/mL in plasma, about 0.20 µM total or 0.051 µM unbound using molecular weight 259.35 and the reported 74% protein binding. Neither value measures free brain exposure, and the free fraction in these assay wells is unknown. The label also identifies red-cell breakdown in people with G6PD deficiency. Finding a protective concentration in independent donor neurons below a measured, tolerable free brain exposure would change the assessment. [Assay and morphology match](market_results.csv) · [FDA pharmacokinetics and warnings](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/008316s026lbl.pdf)
@@ -32,6 +36,10 @@ The original oral-market structural filter matched 336 measured parents out of 1
 ## What this tests about the earlier network
 
 Nineteen of the 401 drugs scored by the earlier tau network had a measured amyloid result under the frozen exact-parent mapping. **None of the 19 passed the new primary gate.** With zero eligible positives the top-five and top-ten comparisons cannot tell whether the model can recover a true hit. None of the original five highest-ranked chemically unfamiliar drugs had a matched measurement here. The correlation between the older score and lower Aβ42 was −0.395 in the 19. The absence of observations for those five leaves their predictions open. [All overlapping predictions](transfer.csv) · [Original five and coverage](original_five.csv)
+
+## Did the new model’s picks repeat?
+
+The new five-neighbor model recovered seven actual primary hits among 50 drugs whose chemical families were held out of fitting. On joining these frozen selections to the separate lower-concentration experiment, four also passed the amyloid retest (metitepine, betamipron, dopamine and cetrimonium bromide), one missed (nialamide), and two lacked retest data. The five-neighbor list built without the surviving-cell criterion had four primary hits, of which one repeated and three lacked a retest. Because the original lab selected drugs for retesting, these counts describe what we can verify among the picks. [Every selected primary hit and retest](held_out_followup.csv) · [All four methods and denominators](held_out_followup.json) · [Model and validation](../amyloid_model/README.md)
 
 ## Reproduce the analysis
 
