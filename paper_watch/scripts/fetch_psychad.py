@@ -2,11 +2,15 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-import cellxgene_census as census_api
 import numpy as np
 from scipy.sparse import csr_matrix
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from alztest.data import psychad_publication_lock
 
 DATASET = "37a17b78-4864-4a42-b67b-31c00962795a"
 RELEASE = "2025-11-17"
@@ -23,7 +27,11 @@ query = (
     f"dataset_id == '{DATASET}' and cell_type_ontology_term_id == 'CL:0000129' "
     f"and disease in {list(GROUPS)!r}"
 )
+
+
 def fetch(out: Path):
+    import cellxgene_census as census_api
+
     out.mkdir(parents=True, exist_ok=True)
     with census_api.open_soma(census_version=RELEASE) as census:
         dataset = census["census_info"]["datasets"].read(
@@ -59,22 +67,39 @@ def fetch(out: Path):
     if matrix.n_obs != len(selected) or not matrix.var_names.is_unique:
         raise ValueError("the downloaded expression axes differ from the query")
     by_group = matrix.obs.groupby("diagnosis", observed=True)["donor_id"].agg(["size", "nunique"])
-    path = out / "psychad-mssm-microglia.h5ad"
-    partial = out / "psychad-mssm-microglia.partial.h5ad"
-    matrix.write_h5ad(partial, compression="gzip", compression_opts=1)
-    partial.replace(path)
-    with path.open("rb") as f:
-        sha = hashlib.file_digest(f, "sha256").hexdigest()
     receipt = {
         "source": str(dataset["citation"]), "census_release": RELEASE,
         "dataset_id": DATASET, "dataset_version_id": str(dataset["dataset_version_id"]),
         "query": query, "source_to_analysis_labels": GROUPS,
         "cap_per_donor": LIMIT, "sampling_seed": 0,
-        "shape": list(matrix.shape), "sha256": sha,
+        "shape": list(matrix.shape),
         "diagnosis_counts": by_group.rename(columns={"size": "nuclei", "nunique": "donors"}).to_dict(orient="index"),
     }
-    (out / "psychad-mssm-microglia.receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps(receipt, indent=2))
+    print(json.dumps(publish(out, matrix, receipt), indent=2))
+
+
+def publish(out: Path, matrix, metadata: dict) -> dict:
+    """Publish a complete H5AD, then its matching receipt as the commit marker.
+
+    A failed staging write leaves the previous pair readable. If publication
+    stops mid-commit, the pending receipt tells readers to wait for a retry.
+    """
+    path = out / "psychad-mssm-microglia.h5ad"
+    receipt_path = path.with_suffix(".receipt.json")
+    with TemporaryDirectory(dir=out, prefix=f".{path.stem}-") as staging:
+        staged_data = Path(staging) / path.name
+        staged_receipt = Path(staging) / receipt_path.name
+        matrix.write_h5ad(staged_data, compression="gzip", compression_opts=1)
+        with staged_data.open("rb") as f:
+            receipt = dict(metadata, sha256=hashlib.file_digest(f, "sha256").hexdigest())
+        staged_receipt.write_text(json.dumps(receipt, indent=2) + "\n")
+        with psychad_publication_lock(out, shared=False):
+            pending = receipt_path.with_suffix(".pending")
+            staged_receipt.replace(pending)
+            receipt_path.unlink(missing_ok=True)
+            staged_data.replace(path)
+            pending.replace(receipt_path)
+    return receipt
 
 
 def main():

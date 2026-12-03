@@ -1,8 +1,9 @@
 """Data-free checks for the HypoAD readout pipeline (synthetic fixtures only)."""
 from __future__ import annotations
 
+import fcntl
 import importlib.util
-import os
+import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -183,6 +184,34 @@ def test_extractor_writes_only_microglia_rows(tmp_path, source):
     assert sum(info["condition_cells"]) == len(want)
 
 
+def test_extractor_keeps_previous_output_on_failed_write(tmp_path, monkeypatch):
+    ad = pytest.importorskip("anndata")
+    ext = _script("extract_hypoad_microglia")
+    src, dst = tmp_path / "src.h5ad", tmp_path / "out.h5ad"
+    _write_source(src)
+    ext.extract(src, dst)
+    complete = dst.read_bytes()
+
+    def interrupted_write(self, path):
+        path.write_bytes(b"partial")
+        raise OSError("interrupted write")
+
+    monkeypatch.setattr(ad.AnnData, "write_h5ad", interrupted_write)
+    with pytest.raises(OSError, match="interrupted write"):
+        ext.extract(src, dst)
+    assert dst.read_bytes() == complete
+
+    Path(f"{src}.plan").write_text("{}")
+    with pytest.raises(ValueError, match="unfinished download"):
+        ext.extract(src, dst)
+    assert dst.read_bytes() == complete
+    from paper_watch.alztest.data import load_hypoad_microglia
+
+    monkeypatch.setenv("HYPOAD_H5AD", str(src))
+    with pytest.raises(ValueError, match="unfinished download"):
+        load_hypoad_microglia()
+
+
 def test_microglia_label_guard():
     ext = _script("extract_hypoad_microglia")
     labels = pd.Series(["Microglia", "Micro_2", "MG", "Micro-PVM", "Microglia/Macrophage",
@@ -245,6 +274,15 @@ class _Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/wrongstart"):
             lo = lo + 1  # a shifted range: right length class, wrong offset
         body = PAYLOAD[lo:hi + 1]
+        if self.path.startswith("/wrongend"):
+            hi = lo  # more bytes follow than the declared range contains
+        if self.path.startswith("/intermittent"):
+            if lo not in self.server.stalled_offsets:
+                self.server.stalled_offsets.add(lo)
+                self.send_error(503)
+                return
+            body = body[:1]
+            hi = lo
         self.send_response(206)
         self.send_header("Content-Range", f"bytes {lo}-{hi}/{len(PAYLOAD)}")
         self.send_header("Content-Length", str(len(body)))
@@ -267,6 +305,7 @@ def server(monkeypatch):
     monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
     monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
     srv = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+    srv.stalled_offsets = set()
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{srv.server_address[1]}"
     srv.shutdown()
@@ -294,7 +333,7 @@ def test_parallel_download_refuses_http_error_body(tmp_path, server):
     assert not list(tmp_path.glob("f.bin.part*"))
 
 
-@pytest.mark.parametrize("path", ["ignorerange", "wrongstart"])
+@pytest.mark.parametrize("path", ["ignorerange", "wrongstart", "wrongend"])
 def test_parallel_download_refuses_responses_that_ignore_the_range(tmp_path, server, path):
     dl = _script("parallel_download")
     out = tmp_path / "f.bin"
@@ -312,6 +351,48 @@ def test_parallel_download_resumes_a_truncated_part(tmp_path, server):
     assert rc == 0 and out.read_bytes() == PAYLOAD
     assert len(_TRUNCATED) == 3  # each part was cut once and then resumed
     assert not list(tmp_path.glob("f.bin.*"))
+
+
+def test_download_stall_budget_resets_when_progress_resumes(tmp_path, server):
+    dl = _script("parallel_download")
+    out = str(tmp_path / "out")
+    assert dl.fetch(f"{server}/intermittent", out, (0, 8, 12), attempts=2,
+                    curl=CURL_FAST, total=len(PAYLOAD)) == (0, True)
+    assert Path(f"{out}.part00").read_bytes() == PAYLOAD[8:13]
+
+
+@pytest.mark.parametrize("assembled", [7, 8, 10, 16])
+def test_resume_assembly_with_the_saved_plan_and_no_refetch(tmp_path, monkeypatch, assembled):
+    dl = _script("parallel_download")
+    url, out, total = "recorded-url", tmp_path / "f.bin", 16
+    jobs = dl.plan(4, total, 3)
+    plan = Path(f"{out}.plan")
+    plan.write_text(json.dumps({"url": url, "total": total, "jobs": jobs}))
+    out.write_bytes(PAYLOAD[:assembled])
+    for k, lo, hi in jobs:
+        if hi >= assembled:
+            Path(f"{out}.part{k:02d}").write_bytes(PAYLOAD[lo:hi + 1])
+
+    monkeypatch.setattr(dl.subprocess, "run", lambda *a, **kw: pytest.fail("unexpected refetch"))
+    args = [url, str(out), str(total), "3"]
+    assert dl.main(args) == 0
+    assert out.read_bytes() == PAYLOAD[:total]
+    assert not list(tmp_path.glob("f.bin.*"))
+    assert dl.main(args) == 0  # A completed download is terminal.
+
+
+def test_download_refuses_another_writer_or_parts_without_a_plan(tmp_path):
+    dl = _script("parallel_download")
+    out = tmp_path / "f.bin"
+    args = ["recorded-url", str(out), "8", "2"]
+    with (tmp_path / ".f.bin.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert dl.main(args) == 1
+    part = Path(f"{out}.part01")
+    part.write_bytes(b"abcd")
+    assert dl.main(args) == 1
+    assert part.read_bytes() == b"abcd"
+    assert not out.exists() and not Path(f"{out}.plan").exists()
 
 
 def test_parallel_download_refuses_a_changed_layout(tmp_path, server):

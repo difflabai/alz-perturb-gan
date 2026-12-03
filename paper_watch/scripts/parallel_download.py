@@ -16,14 +16,17 @@ There is no wall-clock limit. curl aborts a stalled transfer (below
 so slow but steady connections finish. A part gives up after `attempts`
 consecutive requests that add no bytes. Rerunning resumes: finished and
 partial parts are kept, OUT's existing prefix is kept. <OUT>.plan records
-the part layout; a rerun with a different layout stops instead of mixing
-parts from two layouts.
+the original part layout through both fetching and assembly. Assembly syncs
+each appended part before removing it. A rerun skips assembled ranges
+and rewrites a partially appended range from its part. With no plan, an
+OUT of TOTAL_BYTES is already complete by the same size check as assembly.
 
 For GSE342635_HypoAD.h5ad, TOTAL_BYTES is 51,107,823,722; write OUT to a
 gitignored directory with more than 60 GB free (parts plus the assembled file).
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
@@ -31,6 +34,7 @@ import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 CURL = ["curl", "--fail", "--silent", "--show-error", "--location",
         "--retry", "5", "--retry-delay", "5", "--retry-connrefused",
@@ -38,8 +42,8 @@ CURL = ["curl", "--fail", "--silent", "--show-error", "--location",
 
 
 def plan(have: int, total: int, nparts: int) -> list[tuple[int, int, int]]:
-    if have >= total:
-        raise ValueError(f"nothing to fetch: have {have} of {total} bytes")
+    if nparts <= 0 or not 0 <= have < total:
+        raise ValueError(f"invalid part layout: {have} of {total} bytes, {nparts} parts")
     part = (total - have + nparts - 1) // nparts
     jobs = []
     for k in range(nparts):
@@ -77,13 +81,15 @@ def final_response(header_file: str) -> tuple[int | None, str | None]:
     return status, crange
 
 
-def range_ok(status, crange, start: int, total: int | None) -> bool:
+def range_ok(status, crange, start: int, last: int, received: int, total: int | None) -> bool:
     if status != 206 or not crange:
         return False
     m = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+|\*)", crange)
     if not m or int(m.group(1)) != start:
         return False
-    return total is None or m.group(3) == str(total)
+    end = int(m.group(2))
+    return start <= end <= last and 0 < received <= end - start + 1 and (
+        total is None or m.group(3) == str(total))
 
 
 def fetch(url: str, out: str, job, attempts: int = 3, curl=CURL,
@@ -111,12 +117,12 @@ def fetch(url: str, out: str, job, attempts: int = 3, curl=CURL,
              "-r", f"{start}-{hi}", "-o", chunk, url], check=False).returncode
         status, crange = final_response(hdr)
         got = _size(chunk)
-        if range_ok(status, crange, start, total) and 0 < got <= hi - start + 1:
+        if range_ok(status, crange, start, hi, got, total):
             with open(p, "ab") as fout, open(chunk, "rb") as fin:
                 shutil.copyfileobj(fin, fout, 8 * 1024 * 1024)
+            stalls = 0
         else:
             got = 0
-        if got == 0:
             stalls += 1
         if have + got != want:
             print(f"part {k:02d}: curl rc={rc} status={status} range={crange!r} "
@@ -124,37 +130,58 @@ def fetch(url: str, out: str, job, attempts: int = 3, curl=CURL,
 
 
 def assemble(out: str, jobs) -> None:
+    """The output length marks the assembled prefix in the original layout."""
     with open(out, "ab") as fout:
-        for k, _, _ in jobs:
-            p = f"{out}.part{k:02d}"
-            with open(p, "rb") as fin:
-                while True:
-                    b = fin.read(8 * 1024 * 1024)
-                    if not b:
-                        break
-                    fout.write(b)
-            os.remove(p)
+        for k, lo, hi in jobs:
+            part = f"{out}.part{k:02d}"
+            if fout.tell() <= hi:
+                # A crash mid-copy can leave any prefix of this part in OUT.
+                # The complete part is kept until its replacement is durable.
+                fout.truncate(lo)
+                fout.seek(lo)
+                with open(part, "rb") as fin:
+                    shutil.copyfileobj(fin, fout, 8 * 1024 * 1024)
+                fout.flush()
+                os.fsync(fout.fileno())
+            _remove(part)
 
 
-def main(argv=None, curl=CURL, workers: int = 8) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    url, out, total = argv[0], argv[1], int(argv[2])
-    nparts = int(argv[3]) if len(argv) > 3 else 16
-    have = os.path.getsize(out) if os.path.exists(out) else 0
-    jobs = plan(have, total, nparts)
-    layout = {"url": url, "total": total, "jobs": [list(j) for j in jobs]}
-    plan_file = f"{out}.plan"
-    if os.path.exists(plan_file):
-        with open(plan_file) as fh:
-            if json.load(fh) != layout:
-                print(f"{plan_file} records a different part layout; remove it and "
-                      f"{out}.part* to start over", file=sys.stderr, flush=True)
-                return 1
+def download(url: str, out: str, total: int, nparts: int, curl, workers: int) -> int:
+    have = _size(out)
+    plan_file = Path(f"{out}.plan")
+    if total <= 0 or nparts <= 0 or have > total:
+        raise ValueError(f"invalid size or part count: {have} of {total} bytes, {nparts} parts")
+
+    if plan_file.exists():
+        layout = json.loads(plan_file.read_text())
+        # Old plans store the original OUT length as the first range's start.
+        ranges = layout.get("jobs") if isinstance(layout, dict) else None
+        if (not isinstance(ranges, list) or not ranges or not isinstance(ranges[0], list)
+                or len(ranges[0]) != 3 or type(ranges[0][1]) is not int):
+            raise ValueError(f"{plan_file} has no valid part layout")
+        start = ranges[0][1]
+        jobs = plan(start, total, nparts)
+        if layout != {"url": url, "total": total, "jobs": [list(j) for j in jobs]}:
+            raise ValueError(f"{plan_file} records a different part layout")
+        if have < start:
+            raise ValueError(f"{out} is missing the original {start}-byte prefix")
     else:
-        with open(plan_file, "w") as fh:
-            json.dump(layout, fh)
+        target = Path(out)
+        part_name = re.compile(re.escape(target.name) + r"\.part\d+(?:\.(?:chunk|hdr))?")
+        if any(part_name.fullmatch(p.name) for p in target.parent.iterdir()):
+            raise ValueError(f"cannot resume part files without their {plan_file}")
+        if have == total:
+            print("assembled size:", have, "expected:", total, flush=True)
+            return 0
+        jobs = plan(have, total, nparts)
+        layout = {"url": url, "total": total, "jobs": [list(j) for j in jobs]}
+        pending_plan = Path(f"{plan_file}.tmp")
+        pending_plan.write_text(json.dumps(layout))
+        pending_plan.replace(plan_file)
+
+    remaining = [job for job in jobs if job[2] >= have]
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        results = list(ex.map(lambda j: fetch(url, out, j, curl=curl, total=total), jobs))
+        results = list(ex.map(lambda j: fetch(url, out, j, curl=curl, total=total), remaining))
     print("results:", results, flush=True)
     if not all(ok for _, ok in results):
         print("INCOMPLETE", flush=True)
@@ -166,6 +193,29 @@ def main(argv=None, curl=CURL, workers: int = 8) -> int:
         return 1
     _remove(plan_file)
     return 0
+
+
+def main(argv=None, curl=CURL, workers: int = 8) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) not in (3, 4):
+        print("usage: parallel_download.py URL OUT TOTAL_BYTES [NPARTS]", file=sys.stderr)
+        return 2
+    url, out = argv[:2]
+    target = Path(out)
+    try:
+        total = int(argv[2])
+        nparts = int(argv[3]) if len(argv) == 4 else 16
+        # All part names and the plan belong to this output. Keep the lock's
+        # inode across retries so another invocation cannot race assembly.
+        with target.with_name(f".{target.name}.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return download(url, out, total, nparts, curl, workers)
+    except BlockingIOError:
+        print(f"another download holds {out}", file=sys.stderr)
+        return 1
+    except (ValueError, OSError) as exc:
+        print(f"download failed: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

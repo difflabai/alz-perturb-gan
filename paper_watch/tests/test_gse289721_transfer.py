@@ -60,3 +60,37 @@ def test_both_libraries_of_an_experiment_are_excluded_from_fitting():
         held = fold["held_out_library"]
         assert len(fold["training_libraries"]) == 2
         assert all(lib[:2] != held[:2] for lib in fold["training_libraries"])
+
+
+def test_loader_retries_an_interrupted_cache_build(tmp_path, monkeypatch):
+    import gzip
+
+    ad = pytest.importorskip("anndata")
+    from scipy.io import mmwrite
+    from alztest import data
+
+    monkeypatch.setattr(data, "DATA_DIR", tmp_path)
+    raw = tmp_path / "gse289721"
+    raw.mkdir()
+    with gzip.open(tmp_path / "feature_ref4.csv.gz", "wt") as file:
+        file.write("id,target_gene_name\nguide,target\n")
+    for lib in ["AS001", "AS002", "SS001", "SS002"]:
+        with gzip.open(raw / f"test_{lib}_features.tsv.gz", "wt") as file:
+            file.write("gene\tgene\tGene Expression\nguide\tguide\tCRISPR Guide Capture\n")
+        with gzip.open(raw / f"test_{lib}_barcodes.tsv.gz", "wt") as file:
+            file.write("cell1\n")
+        with gzip.open(raw / f"test_{lib}_matrix.mtx.gz", "wb") as file:
+            mmwrite(file, csr_matrix([[6], [4]]))
+
+    def interrupted(self, path):
+        path.write_bytes(b"partial")
+        raise OSError("interrupted")
+
+    cache = tmp_path / "gse289721_perturbseq.h5ad"
+    with monkeypatch.context() as patch:
+        patch.setattr(ad.AnnData, "write_h5ad", interrupted)
+        with pytest.raises(OSError, match="interrupted"):
+            data.load_gse289721()
+    assert not cache.exists()
+    assert data.load_gse289721().shape == (4, 1)
+    assert cache.is_file() and data.load_gse289721().shape == (4, 1)
