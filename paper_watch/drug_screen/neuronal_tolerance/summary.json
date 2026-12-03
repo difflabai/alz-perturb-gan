@@ -1,0 +1,164 @@
+{
+  "source_curves": 706,
+  "normalized_observations": 25694,
+  "substances": 292,
+  "parent_resolution": {
+    "included": 254,
+    "missing structure or reference key": 19,
+    "no single organic parent": 10,
+    "reference key mismatch or unparseable structure": 9
+  },
+  "distinct_verified_parents": 252,
+  "systems": {
+    "GABAergic cortical": {
+      "samples": 27,
+      "substance_ids": 27,
+      "paired_with_calls": 27,
+      "patterns": {
+        "both": 9,
+        "neurite only": 2,
+        "cell health only": 4,
+        "neither": 12,
+        "unknown": 0
+      },
+      "both_active_ratio_available": 9,
+      "neurite_acc_at_least_3x_earlier": 0,
+      "neurite_acc_at_least_10x_earlier": 0,
+      "neurite_acc_at_least_3x_earlier_both_accs_in_range": 0
+    },
+    "glutamatergic cortical": {
+      "samples": 255,
+      "substance_ids": 235,
+      "paired_with_calls": 255,
+      "patterns": {
+        "both": 50,
+        "neurite only": 28,
+        "cell health only": 11,
+        "neither": 166,
+        "unknown": 0
+      },
+      "both_active_ratio_available": 50,
+      "neurite_acc_at_least_3x_earlier": 12,
+      "neurite_acc_at_least_10x_earlier": 7,
+      "neurite_acc_at_least_3x_earlier_both_accs_in_range": 12
+    },
+    "peripheral": {
+      "samples": 71,
+      "substance_ids": 71,
+      "paired_with_calls": 71,
+      "patterns": {
+        "both": 21,
+        "neurite only": 8,
+        "cell health only": 5,
+        "neither": 37,
+        "unknown": 0
+      },
+      "both_active_ratio_available": 21,
+      "neurite_acc_at_least_3x_earlier": 4,
+      "neurite_acc_at_least_10x_earlier": 0,
+      "neurite_acc_at_least_3x_earlier_both_accs_in_range": 4
+    }
+  },
+  "registry_coverage": {
+    "all oral": {
+      "eligible_parents": 826,
+      "paired_parents": 26,
+      "without_exact_paired_record": 800,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 15,
+        "GABAergic cortical": 0,
+        "peripheral": 14
+      }
+    },
+    "additional, nonoral-only parents": {
+      "eligible_parents": 376,
+      "paired_parents": 10,
+      "without_exact_paired_record": 366,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 6,
+        "GABAergic cortical": 1,
+        "peripheral": 6
+      }
+    },
+    "all previously unseen oral": {
+      "eligible_parents": 401,
+      "paired_parents": 4,
+      "without_exact_paired_record": 397,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 2,
+        "GABAergic cortical": 0,
+        "peripheral": 2
+      }
+    },
+    "primary five unseen oral": {
+      "eligible_parents": 5,
+      "paired_parents": 0,
+      "without_exact_paired_record": 5,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 0,
+        "GABAergic cortical": 0,
+        "peripheral": 0
+      }
+    },
+    "measured tau and ATP hits": {
+      "eligible_parents": 4,
+      "paired_parents": 1,
+      "without_exact_paired_record": 3,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 1,
+        "GABAergic cortical": 0,
+        "peripheral": 0
+      }
+    },
+    "repeated tau and ATP hits": {
+      "eligible_parents": 2,
+      "paired_parents": 1,
+      "without_exact_paired_record": 1,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 1,
+        "GABAergic cortical": 0,
+        "peripheral": 0
+      }
+    },
+    "oral amyloid primary hits": {
+      "eligible_parents": 2,
+      "paired_parents": 0,
+      "without_exact_paired_record": 2,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 0,
+        "GABAergic cortical": 0,
+        "peripheral": 0
+      }
+    },
+    "additional-route amyloid primary hits": {
+      "eligible_parents": 1,
+      "paired_parents": 0,
+      "without_exact_paired_record": 1,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 0,
+        "GABAergic cortical": 0,
+        "peripheral": 0
+      }
+    },
+    "three-endpoint injury passes": {
+      "eligible_parents": 5,
+      "paired_parents": 0,
+      "without_exact_paired_record": 5,
+      "paired_parents_by_system": {
+        "glutamatergic cortical": 0,
+        "GABAergic cortical": 0,
+        "peripheral": 0
+      }
+    }
+  },
+  "cohort_input_sha256": {
+    "market/identity_audit.csv": "cd4549adc802e20aee81ac559298180c6da226e542b3cc40f7290ebc279c4d71",
+    "amyloid/additional_identity_audit.csv": "bd1ac96e51792ecb907070cf4dfdcf612fcf679e99750163d12d3f9b90e0a238",
+    "market/predictions.csv": "f23d5c213724fc77f1b7bb5d3ac06f1da1eba80ffb1d958e4f8f1aab89581de0",
+    "market/measured_hits.csv": "be91a77234fffa0492ccfd938ca8e2b70e8da05243c5e7cfb5edb2bdcbe5c7b3",
+    "amyloid/market_results.csv": "bc26dbafa847a91a4eedf40469b79b5f7da523ff2bbd67d062fae334ad58dec5",
+    "amyloid/additional_market_results.csv": "e49c3042b8ac56458bcfb5348e59fc32c2d3ef28e86b75aec449fbbf74d38e7c",
+    "injury_screen/shortlist.csv": "d77ad40ed746bf06627732953beee98d0cddb402d16ea32e633ed210bbb7ff3f",
+    "injury_screen/identity.csv": "4b5cceeb70294861854adf187957adb5ac19148ea05fbadf46c84ad5a47996ca"
+  }
+}
