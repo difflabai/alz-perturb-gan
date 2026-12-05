@@ -12,6 +12,10 @@ Use a marketed formulation with a known brain-exposure profile as a clinical ref
 
 On five held-out trials, primary v17 missed the observed cognitive effect by 0.464 ADAS-Cog points on average, compared with 0.453 for the pooled median. IDEAL found the same 1.6-point advantage over placebo for rivastigmine patch and capsules, with less nausea on the patch. [Two external comparisons, harms and replay](research/patient_outcomes/README.md)
 
+### Functional measurements in held-out compounds
+
+Ridge regression had lower average error on the four held-out drugs. Saracatinib’s first observed joint dendrite and synapse rescue occurred at about 18 times the highest measured human CSF trough. Its randomized trial found no cognitive or functional benefit. [Experiments, treatment comparisons and replay](research/functional_transfer/README.md)
+
 ## Candidate leaderboard
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)

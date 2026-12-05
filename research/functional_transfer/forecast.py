@@ -12,6 +12,7 @@ import pandas as pd
 import torch
 
 ROOT = Path(__file__).resolve().parent
+original_path = sys.path.copy()
 sys.path.insert(0, str(ROOT.parent / "patient_outcomes"))
 from fit import (
     ConditionalPGAN,
@@ -21,6 +22,7 @@ from fit import (
     rates,
     seeded_cpu_rng,
 )
+sys.path[:] = original_path
 
 
 def pooled_forecast(model, classes, seed, queries):
