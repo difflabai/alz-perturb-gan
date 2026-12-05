@@ -1,0 +1,43 @@
+{
+  "drug": "Donanemab",
+  "training_programs": [
+    "Aducanumab",
+    "Gantenerumab",
+    "Lecanemab"
+  ],
+  "training_trials": [
+    "ENGAGE",
+    "GRADUATE I",
+    "Study 201"
+  ],
+  "recipe": "unified_v17",
+  "variant": "primary",
+  "seed": 251,
+  "release": "0.16.2",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "epsilon": 0.35,
+  "rho": 6.0,
+  "center": 0.1911283282409428,
+  "scale": 0.17391144695611113,
+  "anchor": 0.3694736842105263,
+  "anchor_se": 0.2487244897959183,
+  "anchor_file_sha256": "49fe9480446f4d6948be7de755a59d21bf9c507a91f02fc60078ad7bb129735b",
+  "initial_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "development_mae": {
+    "300": 0.0011947341184787529,
+    "1000": 0.000628888880618734,
+    "3000": 0.00014544630966828917
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "forecast": 0.26602927623825867
+}
