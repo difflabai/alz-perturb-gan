@@ -11,3 +11,5 @@ Report what was actually measured. Distinguish RNA shifts, biomarkers, survival,
 Start with the [current evidence and open decisions](STATUS.md#treatment-research). The dated records under `analysis/` describe individual studies, including their historical objectives, budgets and stopping rules.
 
 Use [RESEARCH.md](RESEARCH.md) for the cross-project treatment report. Follow the [shared research format](research/PROTOCOL.md) when adding candidates or comparing a new ranking rule.
+
+For new patient-outcome attempts, use `research/patient_outcomes/reproduce.py` and its [pinned ALZ Unified v17 configuration](research/patient_outcomes/formulation.json). The [clinical report](research/patient_outcomes/README.md) documents the fitting, scoring and replay paths.

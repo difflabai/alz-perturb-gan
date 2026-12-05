@@ -8,6 +8,22 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Treatment decisions across all six studies
+
+In the 24-week IDEAL comparison, the rivastigmine patch group had approximately 159 fewer reports of nausea per 1,000 people than the capsule group. The prespecified clinical response occurred in 17.4% and 19.0%, respectively. [Clinical comparisons, model results and reproducible analysis](research/treatment_decisions/README.md)
+
+### Randomized treatment outcomes
+
+On five held-out trials, primary v17 missed the observed cognitive effect by 0.464 ADAS-Cog points on average, compared with 0.453 for the pooled median. IDEAL found the same 1.6-point advantage over placebo for rivastigmine patch and capsules, with less nausea on the patch. [Two external comparisons, harms and replay](research/patient_outcomes/README.md)
+
+### Marketed candidates and clinical evidence
+
+The top three candidates had no paired dendrite-rescue input. Bromocriptine, a separately measured compound, reached an eight-person randomized PSEN1 trial. At 20 weeks SIB-J fell in 1/5 treated participants and 2/3 on placebo. [Candidate identities, comparative outcomes and replay](research/candidate_translation/README.md)
+
+### Functional measurements in held-out compounds
+
+Ridge regression had lower average error on the four held-out drugs. Saracatinib’s first observed joint dendrite and synapse rescue occurred at about 18 times the highest measured human CSF trough. Its randomized trial found no cognitive or functional benefit. [Experiments, treatment comparisons and replay](research/functional_transfer/README.md)
+
 ## Candidate leaderboard
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)

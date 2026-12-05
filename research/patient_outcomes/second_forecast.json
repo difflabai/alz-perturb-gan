@@ -1,0 +1,33 @@
+{
+  "target": {
+    "trial": "GAL-JPN-5 / NCT00814801",
+    "active_condition": "galantamine",
+    "comparator_condition": null,
+    "endpoint": "24-week Japanese ADAS-Cog change for 24 mg/day versus placebo. Use the primary published or registry contrast, with arm means as a sensitivity if both are available."
+  },
+  "development_by_condition": {
+    "donepezil": {
+      "studies": 4,
+      "estimate": -2.5844998340519045,
+      "tau_squared": 0.0
+    },
+    "galantamine": {
+      "studies": 3,
+      "estimate": -2.7951886064892455,
+      "tau_squared": 1.0005505677173445
+    },
+    "rivastigmine": {
+      "studies": 2,
+      "estimate": -3.024143065389421,
+      "tau_squared": 0.7954888588088297
+    }
+  },
+  "predictions": {
+    "null": 0.0,
+    "pooled": -2.685,
+    "shrinkage": -2.685,
+    "primary": -2.7700062932547302,
+    "challenger": -2.761232708910553,
+    "random_effects": -2.7951886064892455
+  }
+}
