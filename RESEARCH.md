@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Treatment decisions across all six studies
+
+In the 24-week IDEAL comparison, the rivastigmine patch group had approximately 159 fewer reports of nausea per 1,000 people than the capsule group. The prespecified clinical response occurred in 17.4% and 19.0%, respectively. [Clinical comparisons, model results and reproducible analysis](research/treatment_decisions/README.md)
+
 ### Randomized treatment outcomes
 
 On five held-out trials, primary v17 missed the observed cognitive effect by 0.464 ADAS-Cog points on average, compared with 0.453 for the pooled median. IDEAL found the same 1.6-point advantage over placebo for rivastigmine patch and capsules, with less nausea on the patch. [Two external comparisons, harms and replay](research/patient_outcomes/README.md)

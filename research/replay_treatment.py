@@ -1,0 +1,91 @@
+"""Replay the six treatment studies and the benefit–harm table in a temporary copy."""
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from importlib.metadata import version
+from pathlib import Path
+
+RESEARCH = Path(__file__).resolve().parent
+FORMULATION_SHA256 = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
+# Each entry specifies the replay commands and the result files they must recreate.
+STUDIES = {
+    "patient_outcomes": (
+        [["reproduce.py"]],
+        ["forecasts.csv", "reserved_predictions.csv", "scores.json"],
+    ),
+    "functional_transfer": (
+        [["reproduce.py"]],
+        ["forecasts.csv", "scored_forecasts.csv", "scores.json"],
+    ),
+    "trial_replication": (
+        [["reproduce.py"]],
+        ["forecasts.csv", "scored_trials.csv", "clinical_effects.csv", "scores.json"],
+    ),
+    "participant_outcomes": ([["check.py"], ["reproduce.py"]], ["scores.json"]),
+    "candidate_translation": ([["audit.py"]], ["audit.json"]),
+    "treatment_withdrawal": (
+        [["models.py"], ["compare.py", "freeze"], ["compare.py", "score"]],
+        ["locked.json", "scored.csv", "mean_errors.csv"],
+    ),
+    "treatment_decisions": ([["effects.py"]], ["effects.csv"]),
+}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def copy_inputs(workspace):
+    for study in STUDIES:
+        shutil.copytree(
+            RESEARCH / study,
+            workspace / "research" / study,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        )
+    panel = json.loads((RESEARCH / "candidate_translation/panel.json").read_text())
+    for relative in [panel["catalog"], "paper_watch/alztest/harness.py"]:
+        target = workspace / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(RESEARCH.parent / relative, target)
+
+
+def main():
+    formulation = RESEARCH / "patient_outcomes/formulation.json"
+    if digest(formulation) != FORMULATION_SHA256:
+        raise ValueError("study formulation differs from the ALZ Unified v17 reference")
+    expected_version = json.loads(formulation.read_text())["release"]
+    if version("particlegan") != expected_version:
+        raise ValueError(f"install ParticleGAN {expected_version} for this study")
+    # Single-threaded BLAS matches the environment used to freeze the numeric outputs.
+    env = dict(
+        os.environ, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_NUM_THREADS="1"
+    )
+    with tempfile.TemporaryDirectory(prefix="difflab-treatment-replay-") as folder:
+        workspace = Path(folder)
+        copy_inputs(workspace)
+        for study, (commands, outputs) in STUDIES.items():
+            path = workspace / "research" / study
+            for output in outputs:
+                (path / output).unlink()
+            for script, *args in commands:
+                subprocess.run(
+                    [sys.executable, "-B", str(path / script), *args],
+                    cwd=workspace,
+                    env=env,
+                    check=True,
+                )
+            for output in outputs:
+                if digest(path / output) != digest(RESEARCH / study / output):
+                    raise ValueError(
+                        f"replay differs from the recorded result in {study}/{output}"
+                    )
+            print(f"Verified {study} ({len(outputs)} result files)", flush=True)
+
+
+if __name__ == "__main__":
+    main()
