@@ -1,9 +1,10 @@
 # Environment recipes
 
-Three separate environments are used in this repository. They are not interchangeable.
+Choose the environment for the experiment you want to reproduce.
 
 | Recipe | Used for | ParticleGAN |
 | --- | --- | --- |
+| [Current patient outcomes](../requirements.txt) | Trial-level treatment contrasts and the two external clinical comparisons | 0.16.2 from PyPI, ALZ Unified v17 |
 | [`microglia-research-py311.txt`](microglia-research-py311.txt) | Human-microglia native EMPF default: `scripts/microglia.py`, `analysis/*_2026111*` | 0.10.0 at commit `952c3b6`, installed into `artifacts/native-releases/particlegan-0.10.0/site-packages`, not into the environment |
 | [`legacy-pg080.txt`](legacy-pg080.txt) | Older synthetic smoke study in `src/alz_perturb_gan` (tests marked `legacy_pg080`) | 0.8.0 from PyPI, as pinned in `pyproject.toml` |
 | [`paper-watch.txt`](paper-watch.txt) | `paper_watch/` tests and readouts | 0.10.0 at commit `952c3b6`, installed into the environment from git |

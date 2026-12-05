@@ -1,8 +1,8 @@
 # Project status
 
-[Current treatment report and leaderboards](RESEARCH.md)
+[Current treatment report and leaderboards](RESEARCH.md) · [Randomized treatment outcomes and v17 comparison](research/patient_outcomes/README.md)
 
-Updated 2026-12-03. This page is the current project index. A dated
+Updated 2026-12-05. This page is the current project index. A dated
 handoff or `CAL_GPU0_V1_*` observation describes the run when it was
 written. Some older `TAKEOVER.txt` files still describe work as live.
 Use the study's completion or result receipt for its outcome. If a
