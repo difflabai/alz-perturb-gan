@@ -1,4 +1,4 @@
-"""Replay the six treatment studies and the benefit–harm table in a temporary copy."""
+"""Replay treatment studies, benefit–harm comparisons and subgroup forecasts in a temporary copy."""
 
 import hashlib
 import json
@@ -32,6 +32,7 @@ STUDIES = {
         [["models.py"], ["compare.py", "freeze"], ["compare.py", "score"]],
         ["locked.json", "scored.csv", "mean_errors.csv"],
     ),
+    "subgroup_transfer": ([["score.py"]], ["predictions.csv", "errors.csv"]),
     "treatment_decisions": ([["effects.py"]], ["effects.csv"]),
 }
 

@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Antibody safety and APOE ε4
+
+A model trained on lecanemab underestimated the excess MRI-detected ARIA-E risk on the original donanemab regimen. A randomized trial of modified donanemab titration supplies regimen-specific safety evidence. [External subgroup comparison](research/subgroup_transfer/README.md)
+
 ### Treatment decisions across all six studies
 
 In the 24-week IDEAL comparison, the rivastigmine patch group had approximately 159 fewer reports of nausea per 1,000 people than the capsule group. The prespecified clinical response occurred in 17.4% and 19.0%, respectively. [Clinical comparisons, model results and reproducible analysis](research/treatment_decisions/README.md)

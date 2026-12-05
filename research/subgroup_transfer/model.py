@@ -13,14 +13,20 @@ import torch
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "patient_outcomes"))
-from fit import (  # noqa: E402
-    ConditionalPGAN, FORMULATION, NormalNoiseManipulator, TrainingSettings,
-    rates, seeded_cpu_rng,
+from fit import (
+    FORMULATION,
+    ConditionalPGAN,
+    NormalNoiseManipulator,
+    TrainingSettings,
+    rates,
+    seeded_cpu_rng,
 )
 
 
 def forecast(model, n_conditions, seed):
-    (noise,) = [m for m in model.prior.modules() if isinstance(m, NormalNoiseManipulator)]
+    (noise,) = [
+        m for m in model.prior.modules() if isinstance(m, NormalNoiseManipulator)
+    ]
     original = noise.sigma
     if original != FORMULATION["variants"]["primary"]["prior_sigma"]:
         raise ValueError("Unexpected training jitter")
@@ -44,7 +50,12 @@ def run(variant, seed, replay):
     totals = np.array([int(row["total"]) for row in rows])
     events = np.array([int(row["events"]) for row in rows])
     keys = [(row["subgroup"], row["arm"]) for row in rows]
-    if len(set(keys)) != len(keys) or (events < 0).any() or (events > totals).any() or (totals < 2).any():
+    if (
+        len(set(keys)) != len(keys)
+        or (events < 0).any()
+        or (events > totals).any()
+        or (totals < 2).any()
+    ):
         raise ValueError("Invalid source counts or duplicate condition")
     config = FORMULATION["variants"][variant].copy()
     lr = config.pop("lr")
@@ -52,19 +63,38 @@ def run(variant, seed, replay):
     folder = ROOT / "fits"
     stem = folder / f"{variant}-{seed}"
     with seeded_cpu_rng(seed):
-        model = ConditionalPGAN(1, len(keys), seed, recipe_name=FORMULATION["recipe"],
-                                learning_rate=lr, settings=settings)
+        model = ConditionalPGAN(
+            1,
+            len(keys),
+            seed,
+            recipe_name=FORMULATION["recipe"],
+            learning_rate=lr,
+            settings=settings,
+        )
         modules = {"generator": model.G, "critic": model.D, "prior": model.prior}
-        context = dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                       formulation_sha256=hashlib.sha256((ROOT.parent / "patient_outcomes" / "formulation.json").read_bytes()).hexdigest(),
-                       variant=variant, seed=seed, conditions=[list(k) for k in keys],
-                       release=version("particlegan"), torch=str(torch.__version__),
-                       numpy=np.__version__, initial_rates=rates(model))
+        context = {
+            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "formulation_sha256": hashlib.sha256(
+                (ROOT.parent / "patient_outcomes" / "formulation.json").read_bytes()
+            ).hexdigest(),
+            "variant": variant,
+            "seed": seed,
+            "conditions": [list(k) for k in keys],
+            "release": version("particlegan"),
+            "torch": str(torch.__version__),
+            "numpy": np.__version__,
+            "initial_rates": rates(model),
+        }
         if replay:
             metadata = json.loads(stem.with_suffix(".json").read_text())
-            if metadata["context"] != context or metadata["updates"] != FORMULATION["updates"]:
+            if (
+                metadata["context"] != context
+                or metadata["updates"] != FORMULATION["updates"]
+            ):
                 raise ValueError("Saved model differs from the training specification")
-            state = torch.load(stem.with_suffix(".pt"), map_location="cpu", weights_only=True)
+            state = torch.load(
+                stem.with_suffix(".pt"), map_location="cpu", weights_only=True
+            )
             for name, module in modules.items():
                 module.load_state_dict(state[name])
             predictions = forecast(model, len(keys), seed)
@@ -79,17 +109,34 @@ def run(variant, seed, replay):
             def measure(step):
                 if step in (300, 1000, FORMULATION["updates"]):
                     result = forecast(model, len(keys), seed)
-                    curve[step] = float(np.abs(np.array(result) - events / totals).mean())
+                    curve[step] = float(
+                        np.abs(np.array(result) - events / totals).mean()
+                    )
 
-            model.fit(observed, labels, FORMULATION["updates"], min_condition_rows=2, after_step=measure)
+            model.fit(
+                observed,
+                labels,
+                FORMULATION["updates"],
+                min_condition_rows=2,
+                after_step=measure,
+            )
             predictions = forecast(model, len(keys), seed)
             if model.trainer.completed_steps != FORMULATION["updates"]:
                 raise ValueError("Incomplete fit")
             folder.mkdir(exist_ok=True)
-            torch.save({k: m.state_dict() for k, m in modules.items()}, stem.with_suffix(".pt"))
-            metadata = dict(context=context, updates=model.trainer.completed_steps, final_rates=rates(model),
-                            training_probability_mae=curve, forecast=predictions)
-            stem.with_suffix(".json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
+            torch.save(
+                {k: m.state_dict() for k, m in modules.items()}, stem.with_suffix(".pt")
+            )
+            metadata = {
+                "context": context,
+                "updates": model.trainer.completed_steps,
+                "final_rates": rates(model),
+                "training_probability_mae": curve,
+                "forecast": predictions,
+            }
+            stem.with_suffix(".json").write_text(
+                json.dumps(metadata, indent=2, allow_nan=False) + "\n"
+            )
     return dict(zip(keys, predictions, strict=True))
 
 
