@@ -41,3 +41,7 @@ python research/patient_outcomes/reproduce.py --refit
 The release wheel SHA-256 is `5d5fe74b8c7f3c01897544f8018885e0a91a8e243bfc1c5ea2a017c58cef20a2`. Figure 1 JPEG SHA-256 `e56987ae389714d0f8fb21dc65d1d536bb79b254fd3d672685b08b9725a887b0`. Each fit records its training-table hash, effective rates, three training-error checkpoints and per-condition forecasts. The fixed study split and trial tables allow independent rescoring. The external checks use published studies. None was a prospective clinical test. [Prespecified comparisons](PROTOCOL.md) · [Trial split](split.json) · [Fits and learning curves](fits) · [Second forecast](second_forecast.json)
 
 The project also includes a patient-level analysis of home exercise and daily function. [Participant-level results](../participant_outcomes/README.md)
+
+## When an established treatment is withdrawn
+
+The continuation study tests whether the initiation-trial forecasts carry over after patients have already received treatment. [Galantamine and donepezil withdrawal outcomes](../treatment_withdrawal/README.md)
