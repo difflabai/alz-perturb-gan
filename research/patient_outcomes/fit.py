@@ -63,11 +63,11 @@ def forecasts(model, classes, center, scale, seed):
     return {k: float(np.median(v)) for k, v in draws.items()}
 
 
-def run(variant, seed, replay):
+def run(variant, seed, replay, study_dir=ROOT):
     if version("particlegan") != FORMULATION["release"]:
         raise RuntimeError("requires pinned ParticleGAN 0.16.2")
     torch.set_num_threads(1)
-    training_file = ROOT / "development.csv"
+    training_file = study_dir / "development.csv"
     data = pd.read_csv(training_file)
     grouped = data.groupby(["study", "condition"], as_index=False).effect.mean()
     studies = grouped.groupby("study").effect.mean()
@@ -80,7 +80,7 @@ def run(variant, seed, replay):
     config = FORMULATION["variants"][variant].copy()
     learning_rate = config.pop("lr")
     settings = TrainingSettings(**FORMULATION["settings"], **config)
-    directory = ROOT / "fits"
+    directory = study_dir / "fits"
     directory.mkdir(exist_ok=True)
     stem = directory / f"{variant}-{seed}"
     with seeded_cpu_rng(seed):
