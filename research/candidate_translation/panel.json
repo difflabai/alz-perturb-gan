@@ -1,0 +1,29 @@
+{
+  "catalog": "paper_watch/drug_screen/amyloid_model/identity_checked_market.csv",
+  "catalog_sha256": "181fc325587462e7717fec8c516fa12be982b5380e98700a92767c3b50080ce3",
+  "name_column": "ingredient",
+  "rank_column": "reviewed_rank",
+  "alz_formulation_sha256": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a",
+  "assay_tables": [
+    "development.csv",
+    "scored_forecasts.csv"
+  ],
+  "panel": [
+    {
+      "name": "BALSALAZIDE DISODIUM",
+      "role": "screen candidate"
+    },
+    {
+      "name": "BENZNIDAZOLE",
+      "role": "screen candidate"
+    },
+    {
+      "name": "ISOCARBOXAZID",
+      "role": "screen candidate"
+    },
+    {
+      "name": "BROMOCRIPTINE MESYLATE",
+      "role": "reference"
+    }
+  ]
+}

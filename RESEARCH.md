@@ -12,6 +12,10 @@ Use a marketed formulation with a known brain-exposure profile as a clinical ref
 
 On five held-out trials, primary v17 missed the observed cognitive effect by 0.464 ADAS-Cog points on average, compared with 0.453 for the pooled median. IDEAL found the same 1.6-point advantage over placebo for rivastigmine patch and capsules, with less nausea on the patch. [Two external comparisons, harms and replay](research/patient_outcomes/README.md)
 
+### Marketed candidates and clinical evidence
+
+The top three candidates had no paired dendrite-rescue input. Bromocriptine, a separately measured compound, reached an eight-person randomized PSEN1 trial. At 20 weeks SIB-J fell in 1/5 treated participants and 2/3 on placebo. [Candidate identities, comparative outcomes and replay](research/candidate_translation/README.md)
+
 ### Functional measurements in held-out compounds
 
 Ridge regression had lower average error on the four held-out drugs. Saracatinib’s first observed joint dendrite and synapse rescue occurred at about 18 times the highest measured human CSF trough. Its randomized trial found no cognitive or functional benefit. [Experiments, treatment comparisons and replay](research/functional_transfer/README.md)
