@@ -2,6 +2,8 @@
 
 The simple training-trial median predicted cognitive benefit slightly better than either ParticleGAN setting. For a practical choice between rivastigmine formulations, the direct IDEAL trial found a similar average cognitive effect with substantially less nausea and vomiting on the patch. The model learned from oral trials and cannot infer the effect of changing the route.
 
+A separate same-drug replication study examines replication across four anti-amyloid antibody programs. [Replication results](../trial_replication/README.md)
+
 ## Trial-level validation
 
 The dataset contains 19 placebo-controlled dose or formulation contrasts from 14 studies of three cholinesterase inhibitors over 12–26 weeks. Lower ADAS-Cog change favors active treatment. All arms of the same study stayed together. Nine studies supplied the training data. Five held-out studies supplied eight contrasts, covering donepezil and galantamine. All three drugs had at least two training studies. The split gives no internal estimate of how well rivastigmine transfers. We checked it separately in IDEAL. [Hansen et al., Figure 1 and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2546466/) · [Source figure](https://pmc-oa-opendata.s3.amazonaws.com/PMC2546466.1/cia0302-211-01.jpg) · [Transcribed doses and confidence limits](trials.csv)
