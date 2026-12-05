@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 URL = "https://clinicaltrials.gov/api/v2/studies"
 FIELDS = (
     "NCTId,BriefTitle,Condition,InterventionName,OverallStatus,"
-    "PrimaryOutcomeMeasure,SecondaryOutcomeMeasure,HasResults"
+    "PrimaryOutcomeMeasure,HasResults"
 )
 
 
