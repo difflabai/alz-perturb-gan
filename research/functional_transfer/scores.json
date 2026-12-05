@@ -1,0 +1,131 @@
+{
+  "held_out_compounds": 4,
+  "held_out_points": 22,
+  "observed_positive_points": 15,
+  "observed_positive_compounds": 4,
+  "best_reference": "ridge",
+  "criterion": {
+    "threshold": 30,
+    "favorable": "higher",
+    "unit": "percentage points of synapse rescue"
+  },
+  "methods": {
+    "identity": {
+      "mae": 13.460191071428573,
+      "points": {
+        "tp": 9,
+        "tn": 5,
+        "fp": 2,
+        "fn": 6
+      },
+      "compounds": {
+        "tp": 4,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "compound_rank": {
+        "GNE-495": 3.0,
+        "JNK-IN-8": 4.0,
+        "PF06260933": 1.0,
+        "VX-680": 2.0
+      }
+    },
+    "median": {
+      "mae": 19.573141666666668,
+      "points": {
+        "tp": 15,
+        "tn": 0,
+        "fp": 7,
+        "fn": 0
+      },
+      "compounds": {
+        "tp": 4,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "compound_rank": {
+        "GNE-495": 1.0,
+        "JNK-IN-8": 1.0,
+        "PF06260933": 1.0,
+        "VX-680": 1.0
+      }
+    },
+    "ridge": {
+      "mae": 12.40690749939881,
+      "points": {
+        "tp": 15,
+        "tn": 2,
+        "fp": 5,
+        "fn": 0
+      },
+      "compounds": {
+        "tp": 4,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "compound_rank": {
+        "GNE-495": 3.0,
+        "JNK-IN-8": 4.0,
+        "PF06260933": 1.0,
+        "VX-680": 2.0
+      }
+    },
+    "primary": {
+      "mae": 12.93769640902381,
+      "points": {
+        "tp": 10,
+        "tn": 5,
+        "fp": 2,
+        "fn": 5
+      },
+      "compounds": {
+        "tp": 4,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "compound_rank": {
+        "GNE-495": 3.0,
+        "JNK-IN-8": 4.0,
+        "PF06260933": 1.0,
+        "VX-680": 2.0
+      },
+      "difference": 0.5307889096249989,
+      "interval": [
+        -2.359036733125002,
+        3.319475362
+      ],
+      "passes": false
+    },
+    "challenger": {
+      "mae": 12.93769640902381,
+      "points": {
+        "tp": 10,
+        "tn": 5,
+        "fp": 2,
+        "fn": 5
+      },
+      "compounds": {
+        "tp": 4,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "compound_rank": {
+        "GNE-495": 3.0,
+        "JNK-IN-8": 4.0,
+        "PF06260933": 1.0,
+        "VX-680": 2.0
+      },
+      "difference": 0.5307889096249989,
+      "interval": [
+        -2.359036733125002,
+        3.319475362
+      ],
+      "passes": false
+    }
+  }
+}
