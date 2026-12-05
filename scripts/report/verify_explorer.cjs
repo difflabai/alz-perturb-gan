@@ -5,7 +5,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {JSDOM} = require('jsdom');
 const docs = path.resolve(__dirname, '../../docs');
-const dom = new JSDOM(fs.readFileSync(path.join(docs, 'index.html'), 'utf8'), {runScripts: 'outside-only'});
+const dom = new JSDOM(fs.readFileSync(path.join(docs, 'microglia.html'), 'utf8'), {runScripts: 'outside-only'});
 const {window} = dom;
 window.eval(fs.readFileSync(path.join(docs, 'report.js'), 'utf8'));
 const $ = id => window.document.getElementById(id);

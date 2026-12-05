@@ -1,0 +1,67 @@
+# Alzheimer’s treatment research
+
+Can a drug screen pick compounds that preserve human neurons and, eventually, memory and daily independence? Accounting for cell survival found seven amyloid-screen hits in 50 picks. The next test is whether the picks protect neuronal connections.
+
+## Research approach
+
+Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
+
+Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
+
+## Candidate leaderboard
+
+The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)
+
+| Model rank | Marketed candidate | What determines the next decision |
+| --- | --- | --- |
+| 1 | Balsalazide disodium | Its neighbor betamipron passed the lower-concentration amyloid retest. The marketed prodrug is cleaved in the colon. Verify the active species and free brain exposure. |
+| 2 | Benznidazole | Its only positive neighbor, nialamide, missed the amyloid retest. Test the candidate directly for neuronal protection. |
+| 3 | Isocarboxazid | Shares the same nialamide evidence. Treat the two predictions as dependent when planning scarce assay slots. |
+
+### Clinical references and other candidate classes
+
+- **Available drug — memantine.** In a randomized add-on trial in moderate-to-severe Alzheimer’s, daily-function scores declined by 2.0 points with memantine and 3.4 with placebo over 24 weeks. It also preserved axon length in an amyloid-challenge culture. Use it as a functional comparator. For a repurposing hypothesis, efavirenz needs paired parent/metabolite measurements because its metabolite can injure neuronal connections. [Memantine trial](https://pubmed.ncbi.nlm.nih.gov/14734594/) · [Culture evidence and harms](paper_watch/functional_rescue/README.md) · [Efavirenz decision](paper_watch/functional_rescue/EFAVIRENZ.md)
+- **Custom peptide reference — PRI-002.** This investigational oral D-peptide targets amyloid oligomers. The sponsor’s phase 2 topline report says the study met its safety endpoint and missed its primary efficacy endpoint, change in CDR-SB at 48 weeks. Use this known material to evaluate whether an oligomer assay tracks function. Any new analogue needs its own identity, exposure and neuronal-function measurements. [Phase 1b study](https://www.nature.com/articles/s41467-025-59295-z) · [Phase 2 topline](https://priavoid.com/2026/11/17/priavoid-announces-topline-phase-2-data-for-oral-all-d-peptide-pri-002-in-alzheimers-disease-at-ctad-2026/)
+- **Supplement — alpha-tocopherol.** In TEAM-AD, people with mild-to-moderate disease on a cholinesterase inhibitor assigned vitamin E lost 3.15 fewer daily-function points than placebo on average (95% CI 0.92–5.39). Record the studied formulation and concomitant medicines when assessing transfer and harms. DHA supplementation provides a negative trial comparator for cognitive decline. [TEAM-AD](https://pubmed.ncbi.nlm.nih.gov/24381967/) · [DHA trial](https://pubmed.ncbi.nlm.nih.gov/21045096/)
+
+## Benchmark leaderboard
+
+Each row replays the original ten selections per held-out fold. A hit required Aβ42 at most 80% of vehicle, an Aβ42/Aβ40 ratio no higher than vehicle, and surviving-cell count at least 90% of vehicle. The 50 slots span five folds. The tissue came from one person. [Original selections and outcomes](paper_watch/drug_screen/amyloid_model/held_out.csv)
+
+<!-- begin scored round -->
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Neighbors, amyloid and count | 7 / 50 | 0 |
+| Neighbors, amyloid only | 4 / 50 | 0 |
+| Ridge, amyloid and count | 3 / 50 | 0 |
+| Ridge, amyloid only | 0 / 50 | 0 |
+
+<!-- end scored round -->
+
+At this budget random selection averaged 0.77 hits. The family-resampled 95% interval for the leading rule’s precision was 3.0%–24.6%, conditional on the fitted predictions. Resolving one mixture and rebuilding folds yielded 4/50, below the original five-hit threshold. Excluding registry-identified heterogeneous materials more broadly yielded 6/50 after refitting. Four of the original seven passed the lower-concentration amyloid retest, which lacked a second survival measurement. [Model comparison](paper_watch/drug_screen/amyloid_model/README.md) · [Identity sensitivity](paper_watch/drug_screen/amyloid_model/IDENTITIES.md) · [Retest results](paper_watch/drug_screen/amyloid/held_out_followup.csv)
+
+<!-- begin follow-ups -->
+
+### Lower-concentration retest
+
+Pass the original joint screen and the 1 µM amyloid retest. The same frozen selections face a second concentration. The original investigators retested selected compounds and used a second clone from the same person. Survival was measured only in the first screen. Unresolved slots are primary hits without retest outcomes. [Source](paper_watch/drug_screen/amyloid/held_out_followup.csv) · [Registered lists](research/rounds/2026-12-05-amyloid-retest/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Neighbors, amyloid and count | 4 / 50 | 2 |
+| Ridge, amyloid and count | 2 / 50 | 1 |
+| Neighbors, amyloid only | 1 / 50 | 3 |
+| Ridge, amyloid only | 0 / 50 | 0 |
+
+<!-- end follow-ups -->
+
+## Next experiment
+
+Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
+
+## Evidence and reproduction
+
+Run `python3 -B research/build.py --check` from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. [Machine-readable leaderboard](docs/leaderboard.json) · [Round adapter](research/round.py) · [How to score the next round](research/PROTOCOL.md#replay-or-open-a-round)
+
+[Evidence and open decisions](STATUS.md#treatment-research) · [SEA-AD gene explorer](docs/microglia.html) · [NeuroKO benchmark](docs/neuroko-40k/index.html)

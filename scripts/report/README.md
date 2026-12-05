@@ -13,7 +13,7 @@ python3 scripts/report/build_report.py --check
 python3 -m http.server 8765 --directory docs
 ```
 
-Open `http://localhost:8765`. Modify `report.template.html` rather than the generated `docs/index.html`. Styles and explorer behavior live in `docs/report.css` and `docs/report.js`.
+Open `http://localhost:8765/microglia.html`. Modify `report.template.html` rather than the generated `docs/microglia.html`. Styles and explorer behavior live in `docs/report.css` and `docs/report.js`.
 
 The builder reads nine committed analysis JSON files and `docs/evidence/stage-profiles.json`. It exports all 2,000 gene results to CSV/JSON, embeds the same data in the page, and renders five scientific figures to SVG and PNG with Matplotlib. It checks every gene's four-stage profile against its independently aggregated endpoint contrast, screen counts, hashes, duplicate HTML IDs, internal anchors, local asset paths, and public exports for machine paths/known donor-ID prefixes. Exact figure bytes may vary with plotting dependencies/fonts; the manifest records the artifacts produced by the current build.
 
