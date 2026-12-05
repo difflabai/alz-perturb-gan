@@ -28,6 +28,15 @@ def freeze():
 
 def score():
     locked = json.loads((HERE / "locked.json").read_text())
+    design = json.loads((HERE / "design.json").read_text())
+    current = hashlib.sha256((MODEL_DIR / "development.csv").read_bytes()).hexdigest()
+    if (
+        locked["development_sha256"] != current
+        or locked["trials"] != design["withdrawal_trials"]
+        or locked["condition"] != design["condition"]
+        or set(locked["forecast"]) != set(METHODS)
+    ):
+        raise ValueError("frozen predictions and study design disagree")
     observed = pd.read_csv(HERE / "withdrawal.csv")
     if observed.trial.tolist() != locked["trials"] or observed.trial.duplicated().any():
         raise ValueError("withdrawal panel differs from design")
