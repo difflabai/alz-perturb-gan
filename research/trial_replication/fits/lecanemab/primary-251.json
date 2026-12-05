@@ -1,0 +1,43 @@
+{
+  "drug": "Lecanemab",
+  "training_programs": [
+    "Aducanumab",
+    "Donanemab",
+    "Gantenerumab"
+  ],
+  "training_trials": [
+    "ENGAGE",
+    "TRAILBLAZER-ALZ",
+    "GRADUATE I"
+  ],
+  "recipe": "unified_v17",
+  "variant": "primary",
+  "seed": 251,
+  "release": "0.16.2",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "epsilon": 0.35,
+  "rho": 6.0,
+  "center": 0.18264065335753174,
+  "scale": 0.16410226715615547,
+  "anchor": 0.3949367088607595,
+  "anchor_se": 0.2547341772151899,
+  "anchor_file_sha256": "49fe9480446f4d6948be7de755a59d21bf9c507a91f02fc60078ad7bb129735b",
+  "initial_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "development_mae": {
+    "300": 0.00042922025528493074,
+    "1000": 0.0003008538735290676,
+    "3000": 0.0001609905296750073
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "forecast": 0.25854166293729614
+}
