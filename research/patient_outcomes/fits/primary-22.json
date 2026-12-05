@@ -1,0 +1,43 @@
+{
+  "recipe": "unified_v17",
+  "release": "0.16.2",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "seed": 22,
+  "epsilon": 0.35,
+  "rho": 6.0,
+  "center": -2.685,
+  "scale": 0.6913879402698728,
+  "conditions": [
+    "donepezil",
+    "galantamine",
+    "rivastigmine"
+  ],
+  "fit_studies_by_condition": {
+    "donepezil": 4,
+    "galantamine": 3,
+    "rivastigmine": 2
+  },
+  "development_sha256": "64ac4776cc7e337a8a2d074da00cffe2423e6c90f1788368411c438c1d8cc216",
+  "initial_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "training_curve": {
+    "300": 0.5286748696829068,
+    "1000": 0.5182818963938356,
+    "3000": 0.5263539617662321
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "forecast": {
+    "donepezil": -2.6076084265753146,
+    "galantamine": -2.707814344103911,
+    "rivastigmine": -2.6968112302896783
+  }
+}
