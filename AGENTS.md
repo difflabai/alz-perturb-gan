@@ -9,3 +9,5 @@ The first program milestone is a blinded test of whether a shortlist identifies 
 Report what was actually measured. Distinguish RNA shifts, biomarkers, survival, function in cells, and benefit in people. For a compound, record the relevant active exposure and evidence of harm alongside benefit. Treat “unknown” as an open measurement. Clinical benefit requires evidence on cognition or daily function in people.
 
 Start with the [current evidence and open decisions](STATUS.md#treatment-research). The dated records under `analysis/` describe individual studies, including their historical objectives, budgets and stopping rules.
+
+Use [RESEARCH.md](RESEARCH.md) for the cross-project treatment report. Follow the [shared research format](research/PROTOCOL.md) when adding candidates or comparing a new ranking rule.

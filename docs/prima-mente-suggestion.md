@@ -1,6 +1,6 @@
 # A model-grounded suggestion for Prima Mente
 
-This replaces the earlier literature-only draft. The [full evidence report](https://difflabai.github.io/alz-perturb-gan/) examines the trained model, all 2,000 genes, donor sensitivity, external cohort support, and model errors. The [original draft](archive/early-literature-suggestions.md) remains available as historical work.
+This replaces the earlier literature-only draft. The [full evidence report](https://difflabai.github.io/alz-perturb-gan/microglia.html) examines the trained model, all 2,000 genes, donor sensitivity, external cohort support, and model errors. The [original draft](archive/early-literature-suggestions.md) remains available as historical work.
 
 This analysis uses public **SEA-AD** data, not Prima Mente’s forthcoming challenge atlas. It is preparation for the challenge, not a result on its training set.
 

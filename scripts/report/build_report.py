@@ -105,7 +105,7 @@ def manifest():
  sources['docs/evidence/pparg-fit-audit.json']=sha(EVIDENCE/'pparg-fit-audit.json')
  sources['scripts/report/audit_gene_fit.py']=sha(ROOT/'scripts/report/audit_gene_fit.py')
  sources['docs/brand/manifest.json']=sha(DOCS/'brand/manifest.json')
- paths=[EVIDENCE/'pparg-fit-audit.json',EVIDENCE/'report-data.json',EVIDENCE/'genes.csv',DOCS/'index.html',DOCS/'report.css',DOCS/'report.js',*ASSETS.glob('*.svg'),*ASSETS.glob('*.png'),*sorted((DOCS/'brand').glob('*'))]
+ paths=[EVIDENCE/'pparg-fit-audit.json',EVIDENCE/'report-data.json',EVIDENCE/'genes.csv',DOCS/'microglia.html',DOCS/'report.css',DOCS/'report.js',*ASSETS.glob('*.svg'),*ASSETS.glob('*.png'),*sorted((DOCS/'brand').glob('*'))]
  output=dict(schema=1,study_snapshot='2026-11-08',source_research_commit='89fa5ea',aggregate_input_SHA256=sources,generated_output_SHA256={str(p.relative_to(ROOT)):sha(p) for p in sorted(paths)},builder_SHA256=sha(Path(__file__)),description='Public aggregate exports and figures; no raw cells or model weights. All gene contrasts are exploratory observational associations.')
  (EVIDENCE/'manifest.json').write_text(json.dumps(output,indent=2)+'\n')
 
@@ -118,13 +118,13 @@ def html_export(data):
   asset=DOCS/parsed.path
   return prefix+parsed.path+'?v='+sha(asset)[:12]+suffix if asset.is_file() else match.group(0)
  out=re.sub(r'((?:src|href)=")([^"]+)(")',version_asset,out)
- (DOCS/'index.html').write_text(out)
+ (DOCS/'microglia.html').write_text(out)
 
 def check():
  data=read(EVIDENCE/'report-data.json');m=read(EVIDENCE/'manifest.json');assert len(data['rows'])==len(set(x['gene'] for x in data['rows']))==2000
  assert sha(Path(__file__))==m['builder_SHA256'],'builder changed since export'
  for name,pin in (m['aggregate_input_SHA256']|m['generated_output_SHA256']).items():assert sha(ROOT/name)==pin,name
- for p in [EVIDENCE/'report-data.json',EVIDENCE/'genes.csv',EVIDENCE/'stage-profiles.json',DOCS/'index.html']:
+ for p in [EVIDENCE/'report-data.json',EVIDENCE/'genes.csv',EVIDENCE/'stage-profiles.json',DOCS/'microglia.html']:
   text=p.read_text()
   assert not any(v in text for v in ['/ml2/','/home/mikkel/','lease_token','H20.33.','H21.33.']),str(p)
  from html.parser import HTMLParser
@@ -136,7 +136,7 @@ def check():
    if tag in ['a','img','script','link']:
     for key in ['href','src']:
      if key in a:self.links.append(a[key])
- parser=Links();parser.feed((DOCS/'index.html').read_text())
+ parser=Links();parser.feed((DOCS/'microglia.html').read_text())
  for link in parser.links:
   if link.startswith('#'):assert link[1:] in parser.ids,link
   elif not link.startswith(('https:','http:','mailto:','data:')):assert (DOCS/urlsplit(link).path).is_file(),link

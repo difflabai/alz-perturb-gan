@@ -1,4 +1,4 @@
-> **Historical archive.** This is the earlier synthetic experiment / literature draft, preserved from the original public repository. It does not describe the current trained human-microglia model. See the [current report](https://difflabai.github.io/alz-perturb-gan/) and [repository README](../../README.md).
+> **Historical archive.** This is the earlier synthetic experiment / literature draft, preserved from the original public repository. It does not describe the current trained human-microglia model. See the [current report](https://difflabai.github.io/alz-perturb-gan/microglia.html) and [repository README](../../README.md).
 
 # Suggestion for the Prima Mente registration form
 

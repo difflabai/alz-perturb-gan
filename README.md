@@ -1,5 +1,9 @@
 # ALZ treatment research
 
+**Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
+
+[Research overview](RESEARCH.md) · [Candidate leaderboard](RESEARCH.md#candidate-leaderboard) · [Benchmark leaderboard](RESEARCH.md#benchmark-leaderboard) · [Branded report](https://difflabai.github.io/alz-perturb-gan/)
+
 Our goal is to find treatments that help people at risk of or living with Alzheimer’s preserve memory and everyday independence, with harms they can tolerate. Preventing or slowing decline is the primary aim. Restoring function after damage has occurred is a stretch goal.
 
 This repository connects human brain data, measured knockout responses and drug screens to decisions about what to test next. The first milestone is a blinded test of drugs for protection of human neurons at achievable brain exposures. The microglia models below provide evidence about disease stage. [Program goal](AGENTS.md) · [Evidence and open decisions](STATUS.md#treatment-research)
@@ -10,7 +14,7 @@ The treatment-harm review follows all 50 frozen network picks and all 13 repeat 
 
 The first drug-ranking study trained on a published human-neuron screen. First-pass lab measurements helped prioritize repeat assays. Molecular structure alone did not reliably select drugs that both lowered tau and cleared the viability cutoff. [Discovery update and trained models](paper_watch/drug_screen/README.md)
 
-[**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/)
+[**SEA-AD microglia evidence report →**](https://difflabai.github.io/alz-perturb-gan/microglia.html)
 
 [**NeuroKO benchmark and model downloads →**](https://difflabai.github.io/alz-perturb-gan/neuroko-40k/) — ParticleGAN v12 compared with v11 and EMPF over 40,000 updates on human neuronal gene-knockout data.
 
@@ -108,7 +112,7 @@ Reproducible code/results: [PC error decomposition](analysis/PPARG_PCA_blindspot
 
 ## Inspect the evidence
 
-- [Interactive report and all-gene explorer](https://difflabai.github.io/alz-perturb-gan/): four-stage curves, five-seed effects, external cohort checks, donor sensitivity, and a concrete experiment proposal.
+- [Interactive report and all-gene explorer](https://difflabai.github.io/alz-perturb-gan/microglia.html): four-stage curves, five-seed effects, external cohort checks, donor sensitivity, and a concrete experiment proposal.
 - [All 2,000 gene results, CSV](docs/evidence/genes.csv), [portable aggregate data](docs/evidence/report-data.json), and [SHA256 provenance manifest](docs/evidence/manifest.json).
 - [Frozen inference plan](analysis/primamente_inference_hypothesis_plan_20261108.json), [model quality review](analysis/primamente_model_capability_review_20261108.json), [donor sensitivity](analysis/primamente_donor_covariate_sensitivity_20261108.json), and [selected CLEC5A numerical audit](analysis/primamente_selected_CLEC5A_numerical_audit_20261108.json).
 - [Registration suggestion and its evidential basis](docs/prima-mente-suggestion.md).
