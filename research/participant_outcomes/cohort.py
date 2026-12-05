@@ -9,9 +9,12 @@ FILENAME = "ad_s1.sav"
 FEATURES = ["baseline_adl", "baseline_mmse"]
 
 
+ACTIVITIES = {"ADCS2": "walking", "ADCS3": "toileting", "ADCS4": "bathing"}
+
+
 def read_participants(path):
     cols = ["Patientennummer", "Gruppe", "Messzeitpunkt_Nummer", "ADCS_ges", "MMST_ges"]
-    df, _ = pyreadstat.read_sav(path, usecols=cols)
+    df, _ = pyreadstat.read_sav(path, usecols=cols + list(ACTIVITIES))
     if df.groupby("Patientennummer").Gruppe.nunique().ne(1).any() or set(df.Gruppe) != {
         1,
         2,
@@ -21,7 +24,7 @@ def read_participants(path):
         index="Patientennummer", columns="Messzeitpunkt_Nummer", values="ADCS_ges"
     )
     baseline = df[df.Messzeitpunkt_Nummer.eq(1)].set_index("Patientennummer")
-    return pd.DataFrame(
+    patients = pd.DataFrame(
         dict(
             arm=baseline.Gruppe.eq(1).astype(int),
             baseline_adl=visits[1],
@@ -30,6 +33,13 @@ def read_participants(path):
             later_adl=visits[3],
         )
     )
+    # Item-level changes are descriptive follow-up outcomes and never enter the features.
+    for source, activity in ACTIVITIES.items():
+        item = df.pivot(
+            index="Patientennummer", columns="Messzeitpunkt_Nummer", values=source
+        )
+        patients[activity] = item[2] - item[1]
+    return patients
 
 
 def training_outcome(frame):
