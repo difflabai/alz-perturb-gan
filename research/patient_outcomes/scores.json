@@ -1,0 +1,89 @@
+{
+  "internal": {
+    "fitting_trials": 9,
+    "reserved_trials": 5,
+    "scored_trials": 5,
+    "scored_arms": 8,
+    "reserved_arms": 8,
+    "unsupported_reserved_conditions": [],
+    "mae_on_common_trials": {
+      "null": 2.69,
+      "pooled": 0.453,
+      "shrinkage": 0.453,
+      "primary": 0.46351992323371827,
+      "challenger": 0.46629183208020775
+    },
+    "direction_on_common_trials": {
+      "null": 0.0,
+      "pooled": 1.0,
+      "shrinkage": 1.0,
+      "primary": 1.0,
+      "challenger": 1.0
+    },
+    "empirical_mae_on_all_reserved": {
+      "null": 2.69,
+      "pooled": 0.453,
+      "shrinkage": 0.453
+    },
+    "comparison": {
+      "primary": {
+        "relative_gain_vs_best": -0.02322278859540461,
+        "delta_vs_shrinkage": 0.01051992323371822,
+        "paired_95_percentile_interval": [
+          -0.040483852719119896,
+          0.055042363769328514
+        ],
+        "clears_gate": false
+      },
+      "challenger": {
+        "relative_gain_vs_best": -0.029341792671540246,
+        "delta_vs_shrinkage": 0.013291832080207743,
+        "paired_95_percentile_interval": [
+          -0.032447793266124056,
+          0.05707674772463669
+        ],
+        "clears_gate": false
+      }
+    }
+  },
+  "external": {
+    "trial": "IDEAL / NCT00099242",
+    "scale": "ADAS-Cog mean difference (lower is better)",
+    "observed": -1.6,
+    "predictions": {
+      "null": 0.0,
+      "pooled": -2.685,
+      "shrinkage": -2.685,
+      "primary": -2.743962723379987,
+      "challenger": -2.762425211032156
+    },
+    "absolute_errors": {
+      "null": 1.6,
+      "pooled": 1.085,
+      "shrinkage": 1.085,
+      "primary": 1.1439627233799867,
+      "challenger": 1.162425211032156
+    }
+  },
+  "second_external": {
+    "trial": "GAL-JPN-5 / NCT00814801",
+    "scale": "ADAS-J Cog points",
+    "observed": -2.59,
+    "predictions": {
+      "null": 0.0,
+      "pooled": -2.685,
+      "shrinkage": -2.685,
+      "primary": -2.7700062932547302,
+      "challenger": -2.761232708910553,
+      "random_effects": -2.7951886064892455
+    },
+    "absolute_errors": {
+      "null": 2.59,
+      "pooled": 0.0950000000000002,
+      "shrinkage": 0.0950000000000002,
+      "primary": 0.1800062932547304,
+      "challenger": 0.1712327089105532,
+      "random_effects": 0.20518860648924564
+    }
+  }
+}

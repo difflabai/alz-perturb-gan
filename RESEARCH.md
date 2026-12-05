@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Randomized treatment outcomes
+
+On five held-out trials, primary v17 missed the observed cognitive effect by 0.464 ADAS-Cog points on average, compared with 0.453 for the pooled median. IDEAL found the same 1.6-point advantage over placebo for rivastigmine patch and capsules, with less nausea on the patch. [Two external comparisons, harms and replay](research/patient_outcomes/README.md)
+
 ## Candidate leaderboard
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)
