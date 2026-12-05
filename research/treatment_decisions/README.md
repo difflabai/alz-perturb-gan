@@ -14,6 +14,10 @@ Two other comparisons bear on treatment selection. A Gaussian empirical-Bayes fo
 
 For the top three marketed predictions, the missing measurement is same-drug neuronal protection at a reachable free brain exposure. The functional model already missed five of 15 held-out doses that met the synapse-rescue threshold. Bromocriptine, a separately tested screen compound, has a small randomized PSEN1 pilot and a registered follow-up. Its patient results apply to that genetic subgroup. The project’s [next experiment](../../RESEARCH.md#next-experiment) gives the controls and functional endpoint for a new candidate. [Marketed candidates and exposure](../candidate_translation/README.md) · [Synapse forecasts and measured rescue](../functional_transfer/README.md)
 
+## Antibody safety and APOE ε4
+
+A model trained on lecanemab underestimated the excess MRI-detected ARIA-E risk on the original donanemab regimen. A randomized trial of modified donanemab titration supplies regimen-specific safety evidence. [Subgroup forecasts and independent trial outcomes](../subgroup_transfer/README.md)
+
 ## How the comparisons can be checked
 
 Differences are simple subtractions of the reported arm percentages, scaled to 1,000 people. The source provides rounded percentages for these measures. The responder analysis used last observation carried forward and included 251 patch, 256 capsule and 282 placebo participants. Safety denominators were 291, 294 and 302. Combining marginals from those two analysis populations would not identify responders who also tolerated treatment. One row counts people with the stated outcome during the trial horizon. [Inputs and primary sources](arms.csv) · [Calculated differences](effects.csv) · [Calculation](effects.py)
