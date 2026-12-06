@@ -12,13 +12,13 @@ from scipy.stats import binomtest
 ROOT = Path(__file__).resolve().parent
 
 
-def read(name):
-    with (ROOT / name).open() as f:
+def read(name, *, study=ROOT):
+    with (study / name).open() as f:
         return list(csv.DictReader(f))
 
 
-def write(name, rows):
-    with (ROOT / name).open("w") as f:
+def write(name, rows, *, study=ROOT):
+    with (study / name).open("w") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -28,26 +28,26 @@ def risk_over_time(risk, duration_ratio):
     return 1 - (1 - risk) ** duration_ratio
 
 
-def design():
-    spec = json.loads((ROOT / "design.json").read_text())
+def design(*, study=ROOT):
+    spec = json.loads((study / "design.json").read_text())
     arms = [spec["active"], spec["comparator"]]
-    rows = read("source.csv")
+    rows = read("source.csv", study=study)
     if [row["arm"] for row in rows] != arms:
         raise ValueError("Source arms differ from the specified comparison")
     counts = {r["arm"]: (int(r["events"]), int(r["total"])) for r in rows}
     return spec, arms, counts
 
 
-def freeze():
+def freeze(*, study=ROOT):
     from train import FORMULATION, model_risks
 
-    spec, arms, counts = design()
+    spec, arms, counts = design(study=study)
     seeds = []
     estimates = {}
     for variant in FORMULATION["variants"]:
         repeated = []
         for seed in FORMULATION["seeds"]:
-            fitted = model_risks(variant, seed, True)
+            fitted = model_risks(variant, seed, True, study=study)
             repeated.append(fitted)
             for arm in arms:
                 seeds.append(
@@ -86,19 +86,19 @@ def freeze():
                         cumulative_probability=early + (1 - early) * forecast,
                     )
                 )
-    write("seed_risks.csv", seeds)
-    write("frozen.csv", rows)
+    write("seed_risks.csv", seeds, study=study)
+    write("frozen.csv", rows, study=study)
 
 
-def evaluate():
+def evaluate(*, study=ROOT):
     sys.path.insert(0, str(ROOT.parent / "arm_transport"))
     from score import brier, paired_bounds
 
     sys.path.insert(0, str(ROOT.parent / "local_risk"))
     from calibrate import observed_effect
 
-    spec, arms, source = design()
-    target_rows = read("evaluation.csv")
+    spec, arms, source = design(study=study)
+    target_rows = read("evaluation.csv", study=study)
     target = {
         (r["setting"], r["arm"]): (int(r["events"]), int(r["total"]))
         for r in target_rows
@@ -106,7 +106,7 @@ def evaluate():
     expected = {(s["setting"], arm) for s in spec["evaluations"] for arm in arms}
     if set(target) != expected or len(target) != len(target_rows):
         raise ValueError("Target must have exactly one row per evaluation arm")
-    frozen = read("frozen.csv")
+    frozen = read("frozen.csv", study=study)
     metrics, comparisons, effects = [], [], []
     for setting in spec["evaluations"]:
         key = setting["setting"]
@@ -190,10 +190,10 @@ def evaluate():
     }
     if set(passed) != {"empirical", "carry_forward"}:
         raise ValueError("Missing comparison")
-    write("metrics.csv", metrics)
-    write("comparisons.csv", comparisons)
-    write("effects.csv", effects)
-    (ROOT / "decision.json").write_text(
+    write("metrics.csv", metrics, study=study)
+    write("comparisons.csv", comparisons, study=study)
+    write("effects.csv", effects, study=study)
+    (study / "decision.json").write_text(
         json.dumps(
             dict(
                 primary_setting=primary,
