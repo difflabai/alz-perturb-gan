@@ -23,7 +23,7 @@ from fit import (
 )
 
 
-def forecast(model, n_conditions, seed):
+def forecast(model, n_conditions, seed, *, observe_draws=None):
     (noise,) = [
         m for m in model.prior.modules() if isinstance(m, NormalNoiseManipulator)
     ]
@@ -37,10 +37,13 @@ def forecast(model, n_conditions, seed):
         noise.sigma = original
     if not all(np.isfinite(d).all() for d in draws):
         raise ValueError("Nonfinite generated outcome")
-    return [float((d > 0).mean()) for d in draws]
+    fractions = [float((d > 0).mean()) for d in draws]
+    if observe_draws is not None:
+        observe_draws(draws)
+    return fractions
 
 
-def run(variant, seed, replay, *, source=None, folder=None):
+def run(variant, seed, replay, *, source=None, folder=None, observe_replay_draws=None):
     if version("particlegan") != FORMULATION["release"]:
         raise RuntimeError("ParticleGAN differs from the shared release")
     torch.set_num_threads(1)
@@ -97,7 +100,9 @@ def run(variant, seed, replay, *, source=None, folder=None):
             )
             for name, module in modules.items():
                 module.load_state_dict(state[name])
-            predictions = forecast(model, len(keys), seed)
+            predictions = forecast(
+                model, len(keys), seed, observe_draws=observe_replay_draws
+            )
             if predictions != metadata["forecast"]:
                 raise ValueError("Forecast differs from the saved model")
         else:

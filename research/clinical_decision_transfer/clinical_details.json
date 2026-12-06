@@ -1,0 +1,44 @@
+{
+  "observed_threshold_ranges": [
+    {
+      "subgroup": "all",
+      "action": "placebo",
+      "optimal_at_some_nonnegative_burden": true,
+      "lower": 0.03284142414577196,
+      "upper": null
+    },
+    {
+      "subgroup": "all",
+      "action": "donepezil",
+      "optimal_at_some_nonnegative_burden": true,
+      "lower": 0.0,
+      "upper": 0.03284142414577196
+    },
+    {
+      "subgroup": "all",
+      "action": "vitamin_e",
+      "optimal_at_some_nonnegative_burden": false,
+      "lower": null,
+      "upper": null
+    }
+  ],
+  "new_documented_diagnoses_after_month12": {
+    "placebo": [
+      35,
+      259
+    ],
+    "donepezil": [
+      47,
+      253
+    ],
+    "vitamin_e": [
+      43,
+      257
+    ]
+  },
+  "later_donepezil_minus_placebo_per_1000": [
+    50.63561585300716,
+    -13.13486200142419,
+    114.48165472622378
+  ]
+}
