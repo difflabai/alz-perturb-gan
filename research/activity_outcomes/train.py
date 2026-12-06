@@ -68,18 +68,49 @@ def freeze(train, held):
     return pd.concat(rows, ignore_index=True)
 
 
+def prepare(folder, data):
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, rows in [("reference", development(data)), ("validation", query(data))]:
+        rows.to_csv(folder / (name + ".csv"), index=False, float_format="%.17g")
+
+
+def read_inputs(folder):
+    frames = []
+    for name, columns in [
+        ("reference", ["key", "fold", *FEATURES, "event"]),
+        ("validation", ["key", "fold", *FEATURES]),
+    ]:
+        rows = pd.read_csv(folder / (name + ".csv"), float_precision="round_trip")
+        if list(rows) != columns or rows.key.duplicated().any() or rows.empty:
+            raise ValueError("Unexpected columns or participants in modeling input")
+        frames.append(rows)
+    train, held = frames
+    if (
+        set(train.key) & set(held.key)
+        or not train.fold.eq(0).all()
+        or not held.fold.eq(1).all()
+        or not train.event.isin([0, 1]).all()
+    ):
+        raise ValueError("Development and validation records overlap or are invalid")
+    return train, held
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=["fit", "freeze"])
+    cli.add_argument("action", choices=["prepare", "fit", "freeze"])
     cli.add_argument("variant", choices=FORMULATION["variants"], nargs="?")
     cli.add_argument("seed", type=int, choices=FORMULATION["seeds"], nargs="?")
+    cli.add_argument("--inputs", type=Path, default=ROOT / ".model-inputs")
     args = cli.parse_args()
-    data = participants()
-    train = development(data)
-    held = query(data)
-    if args.action == "fit":
-        pgan(train, held, args.variant, args.seed, False)
+    if args.action == "prepare":
+        prepare(args.inputs, participants())
     else:
-        freeze(train, held).to_csv(
-            ROOT / "forecasts.csv", index=False, float_format="%.16g"
-        )
+        train, held = read_inputs(args.inputs)
+        if args.action == "fit":
+            if not args.variant or args.seed is None:
+                cli.error("fit requires a variant and seed")
+            pgan(train, held, args.variant, args.seed, False)
+        else:
+            freeze(train, held).to_csv(
+                ROOT / "forecasts.csv", index=False, float_format="%.16g"
+            )
