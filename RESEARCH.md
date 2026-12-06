@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does daily function persist after a 12-week home exercise program?
+
+At week 24, 8 of 15 people assigned home exercise and 1 of 15 assigned usual care had a documented daily-function score at least as high as at baseline. Four final assessments were missing. Seven exercise participants and one usual-care participant preserved daily function at both the end of training and the later visit. [Participant outcomes and forecasts](research/functional_followup/README.md)
+
 ### Can placebo-controlled trials rank galantamine and donepezil?
 
 Two randomized comparisons favored different drugs on the same cognitive scale. ParticleGAN predicted a 0.03-point difference. Its average error tied every reference at 1.90 ADAS-Cog points. The trials offer little basis for choosing between these regimens on everyday function. [Head-to-head trials and forecasts](research/head_to_head/README.md)

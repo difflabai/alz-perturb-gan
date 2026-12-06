@@ -43,7 +43,7 @@ def rates(model):
     return result
 
 
-def forecasts(model, classes, center, scale, seed):
+def forecasts(model, classes, center, scale, seed, observe_draws=None):
     (noise,) = [
         m for m in model.prior.modules() if isinstance(m, NormalNoiseManipulator)
     ]
@@ -60,10 +60,20 @@ def forecasts(model, classes, center, scale, seed):
         noise.sigma = training_jitter
     if not all(np.isfinite(v).all() for v in draws.values()):
         raise ValueError("non-finite forecast")
+    if observe_draws is not None:
+        observe_draws(draws)
     return {k: float(np.median(v)) for k, v in draws.items()}
 
 
-def run(variant, seed, replay, study_dir=ROOT):
+def run(
+    variant,
+    seed,
+    replay,
+    study_dir=ROOT,
+    *,
+    fit_directory=None,
+    observe_replay_draws=None,
+):
     if version("particlegan") != FORMULATION["release"]:
         raise RuntimeError("requires pinned ParticleGAN 0.16.2")
     torch.set_num_threads(1)
@@ -80,8 +90,8 @@ def run(variant, seed, replay, study_dir=ROOT):
     config = FORMULATION["variants"][variant].copy()
     learning_rate = config.pop("lr")
     settings = TrainingSettings(**FORMULATION["settings"], **config)
-    directory = study_dir / "fits"
-    directory.mkdir(exist_ok=True)
+    directory = study_dir / "fits" if fit_directory is None else fit_directory
+    directory.mkdir(exist_ok=True, parents=True)
     stem = directory / f"{variant}-{seed}"
     with seeded_cpu_rng(seed):
         model = ConditionalPGAN(
@@ -132,7 +142,10 @@ def run(variant, seed, replay, study_dir=ROOT):
             ):
                 if prior_run[key] != metadata[key]:
                     raise ValueError(f"checkpoint metadata differs for {key}")
-            if forecasts(model, classes, center, scale, seed) != prior_run["forecast"]:
+            if (
+                forecasts(model, classes, center, scale, seed, observe_replay_draws)
+                != prior_run["forecast"]
+            ):
                 raise ValueError("checkpoint forecasts changed")
             return
 

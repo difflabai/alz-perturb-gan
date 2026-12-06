@@ -18,6 +18,21 @@ STUDIES = {
         [["reproduce.py"]],
         ["forecasts.csv", "reserved_predictions.csv", "scores.json"],
     ),
+    "functional_followup": (
+        [["evaluate.py"], ["clinical.py"]],
+        [
+            "forecast_receipts.csv",
+            "missing_score_bounds.csv",
+            "fold_scores.csv",
+            "review_folds.csv",
+            "overall.csv",
+            "decision.json",
+            "arm_outcomes.csv",
+            "clinical_differences.csv",
+            "clinical.json",
+            "transitions.csv",
+        ],
+    ),
     "head_to_head": (
         [
             ["source.py"],
