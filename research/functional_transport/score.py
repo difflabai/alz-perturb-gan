@@ -111,6 +111,8 @@ def main():
     clinical_effect = clinical(target)
     selected, metrics, paired = [], [], []
     errors = {}
+    paired_target = target.dropna(subset=["earlier", "later"])
+    ix = stratified_samples(paired_target)
     for method, frame in combined.groupby("method"):
         paired_frame = frame.dropna(subset=["earlier", "later"]).sort_values("key")
         for name, group in [("full", frame), ("paired", paired_frame)]:
@@ -121,7 +123,10 @@ def main():
         if not np.isfinite(err).all():
             raise ValueError("Missing forecast for a scoreable patient")
         errors[method] = abs(err)
-        ix = stratified_samples(paired_frame)
+        if not np.array_equal(paired_target.key, paired_frame.key):
+            raise ValueError(
+                "Bootstrap requires the same held-out participants for every model"
+            )
         low, high = np.quantile(np.abs(err)[ix].mean(axis=1), [0.025, 0.975])
         metrics.append(
             {
