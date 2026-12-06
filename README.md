@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[What does stopping donepezil cost in moderate-to-severe Alzheimer’s disease?](research/withdrawal_margins/README.md)
+
 [Can week-12 function identify who can skip a week-24 Alzheimer’s assessment?](research/followup_screen/README.md)
 
 [How much does methylphenidate relieve apathy in Alzheimer’s disease?](research/baseline_risk_transfer/README.md)

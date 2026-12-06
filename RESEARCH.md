@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### What does stopping donepezil cost in moderate-to-severe Alzheimer’s disease?
+
+Continuing donepezil gave community-dwelling patients a mean 1.9-point cognitive advantage over 52 weeks (95% CI 1.3 to 2.5). First-year nursing-home placements were documented in 46/149 people assigned to stop versus 26/146 assigned to continue. [Randomized outcomes and model comparison](research/withdrawal_margins/README.md)
+
 ### Can week-12 function identify who can skip a week-24 Alzheimer’s assessment?
 
 Of 14 participants who had lost at least four points on the Alzheimer’s Disease Cooperative Study activities of daily living scale (ADCS-ADL) by week 24, eight had not yet crossed that threshold at week 12. Four of the 30 randomized participants lacked week-24 outcomes. The result supports retaining the caregiver assessment in studies of home exercise. [Screening results and treatment evidence](research/followup_screen/README.md)
