@@ -18,6 +18,18 @@ STUDIES = {
         [["train.py", "freeze"], ["score.py"]],
         ["distributions.csv", "scores.csv", "summary.csv", "decision.csv"],
     ),
+    "absolute_benefit": (
+        [["forecast.py"], ["score.py"], ["utility.py"], ["missing.py"]],
+        [
+            "forecasts.csv",
+            "scores.csv",
+            "thresholds.csv",
+            "clinical_effects.csv",
+            "preferences.csv",
+            "overlap.csv",
+            "missing.csv",
+        ],
+    ),
     "activity_outcomes": (
         [
             ["train.py", "prepare"],
