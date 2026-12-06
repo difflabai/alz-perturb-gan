@@ -2,6 +2,8 @@
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
+[How much daily function does adding memantine preserve?](research/treatment_setting/README.md)
+
 [Does telmisartan preserve cognition?](research/telmisartan/README.md)
 
 [Does bexarotene merit a neuronal function retest?](research/assay_exposure/README.md)

@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How much daily function does adding memantine preserve?
+
+Adding memantine produced a 2.6-point cognitive difference at 24 weeks in the extended-release trial, with a 0.7-point daily-function difference (95% CI −0.3 to 1.8). The earlier trial and v17 both overestimated that functional effect. [Study and reproduction](research/treatment_setting/README.md)
+
 ### Does telmisartan preserve cognition?
 
 In the randomized post-stroke PRoFESS trial, scheduled assessment found dementia in 408 of 8,624 evaluable telmisartan recipients and 409 of 8,646 placebo recipients. Serious-event coding found only three and six. A smaller positive trial in people with both hypertension and diagnosed Alzheimer’s addresses a narrower question. [Telmisartan study](research/telmisartan/README.md)
