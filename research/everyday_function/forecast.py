@@ -20,8 +20,10 @@ def eligible(data):
 
 
 def predict(data, fold, variant, seed, replay):
+    records = eligible(data)[["key", "fold", "baseline", "outcome"]].copy()
+    records.loc[records.fold == fold, "outcome"] = float("nan")
     return run(
-        eligible(data),
+        records,
         fold,
         variant,
         seed,
