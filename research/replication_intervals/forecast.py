@@ -29,7 +29,9 @@ def pilot():
     unit = factor * np.sqrt(np.sum(variances))
     if not np.isfinite(unit) or unit <= 0:
         raise ValueError("The pilot standard error must be positive")
-    return a, pd.DataFrame([dict(key=a["key"], panel="clinical", x=effect/unit, unit=unit)])
+    return a, pd.DataFrame(
+        [dict(key=a["key"], panel="clinical", x=effect / unit, unit=unit)]
+    )
 
 
 def main():
@@ -49,25 +51,45 @@ def main():
     calibration = predictions.loc[predictions.panel.eq("holdout")].merge(
         history, on="key", validate="many_to_one"
     )
-    if (len(history) != 4 or set(calibration.key) != set(history.key)
-            or calibration.duplicated(["key", "method"]).any()
-            or not calibration.groupby("method").size().eq(4).all()):
+    if (
+        len(history) != 4
+        or set(calibration.key) != set(history.key)
+        or calibration.duplicated(["key", "method"]).any()
+        or not calibration.groupby("method").size().eq(4).all()
+    ):
         raise ValueError("Expected four independent calibration programs per method")
-    calibration["absolute_residual"] = (calibration.observed - calibration.audit_prediction).abs()
-    calibration[["key", "method", "observed", "audit_prediction", "absolute_residual"]].to_csv(
-        ROOT / "calibration.csv", index=False, float_format="%.12f"
-    )
+    calibration["absolute_residual"] = (
+        calibration.observed - calibration.audit_prediction
+    ).abs()
+    calibration[
+        ["key", "method", "observed", "audit_prediction", "absolute_residual"]
+    ].to_csv(ROOT / "calibration.csv", index=False, float_format="%.12f")
     # ceil((4+1)*0.8) = 4. Four calibration programs cannot give a finite 90% rank.
-    radii = calibration.groupby("method").absolute_residual.max().rename("radius_standardized")
-    forecast = predictions.loc[predictions.panel.eq("clinical")].join(radii, on="method")
+    radii = (
+        calibration.groupby("method")
+        .absolute_residual.max()
+        .rename("radius_standardized")
+    )
+    forecast = predictions.loc[predictions.panel.eq("clinical")].join(
+        radii, on="method"
+    )
     forecast["estimate"] = forecast.audit_prediction * forecast.unit
     radius = forecast.radius_standardized * forecast.unit
     forecast["lower80"] = (forecast.estimate - radius).clip(lower=-a["scale_range"])
     forecast["upper80"] = (forecast.estimate + radius).clip(upper=a["scale_range"])
-    forecast[["key", "method", "x", "unit", "eligible", "radius_standardized",
-              "estimate", "lower80", "upper80"]].to_csv(
-        ROOT / "forecasts.csv", index=False, float_format="%.12f"
-    )
+    forecast[
+        [
+            "key",
+            "method",
+            "x",
+            "unit",
+            "eligible",
+            "radius_standardized",
+            "estimate",
+            "lower80",
+            "upper80",
+        ]
+    ].to_csv(ROOT / "forecasts.csv", index=False, float_format="%.12f")
 
 
 if __name__ == "__main__":

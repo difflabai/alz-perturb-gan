@@ -733,6 +733,11 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "replication_intervals": (
+        [["forecast.py"], ["evaluate.py"], ["sensitivity.py"]],
+        ["calibration.csv", "forecasts.csv", "clinical.csv", "scores.csv",
+         "external_checks.csv", "external_summary.csv", "decisions.csv", "sensitivity.csv"],
+    ),
     "symptom_assessment": (
         [["prepare.py"], ["train.py", "freeze"], ["score.py"], ["clinical.py"]],
         ["forecast_hashes.csv", "scores.csv", "arms.csv", "linked.csv"],

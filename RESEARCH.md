@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does sertraline relieve depression in people with Alzheimer’s disease?
+
+In HTA-SADD, the 13-week mood score favored usual care plus placebo by 1.17 Cornell points. The interval excluded a two-point average benefit from adding sertraline. By week 39, **46/107** people assigned sertraline and **29/111** assigned placebo had an adverse reaction. [Trial evidence and model comparison](research/replication_intervals/README.md)
+
 ### Does an absence of agitation rule out pain in a dementia care home?
 
 At nine months, **68 of 261 residents with no recorded agitation or aggression** had an Abbey Pain Scale score indicating at least mild pain. Across both arms, assessing pain only when agitation was present would have missed 68 of 176 pain-positive assessments. [Trial results and model comparison](research/symptom_assessment/README.md)

@@ -1,0 +1,52 @@
+{
+  "trial": "HTA-SADD",
+  "primary": "13-week adjusted Cornell score",
+  "contrasts": [
+    {
+      "endpoint": "13-week adjusted Cornell score",
+      "estimate_and_limits": [
+        -1.17,
+        -2.58,
+        0.23
+      ],
+      "scale": "points",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21764118/"
+    },
+    {
+      "endpoint": "Adverse reaction by week 39",
+      "events": [
+        46,
+        107,
+        29,
+        111
+      ],
+      "scale": "percentage_points",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21764118/"
+    },
+    {
+      "endpoint": "Death by week 39",
+      "events": [
+        5,
+        107,
+        5,
+        111
+      ],
+      "scale": "percentage_points",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21764118/"
+    }
+  ],
+  "observed_week13": {
+    "sertraline": {
+      "mean": 8.6,
+      "observed": 78,
+      "n": 107
+    },
+    "placebo": {
+      "mean": 7.8,
+      "observed": 95,
+      "n": 111
+    },
+    "source": "https://discovery.ucl.ac.uk/id/eprint/1321798/1/HTA-SADD%20clean%20accepted%20lancet.pdf",
+    "location": "Table 3"
+  }
+}
