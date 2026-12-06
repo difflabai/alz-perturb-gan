@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does Fortasyn Connect delay a dementia diagnosis?](research/nutrition_outcomes/README.md)
+
 [Can home therapy help someone with dementia do more for themselves?](research/home_program/README.md)
 
 [Do repeat peptide hits retain the first neuronal cell-health signal?](research/assay_confirmation/README.md)
