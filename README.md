@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[What does escalating donepezil from 10 to 23 mg change?](research/outcome_overlap/README.md)
+
 [Can home exercise preserve daily function without adding to caregiver distress?](research/arm_specific_response/README.md)
 
 [Did home exercise preserve daily function at both follow-ups?](research/paired_response/README.md)

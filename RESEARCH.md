@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### What does escalating donepezil from 10 to 23 mg change?
+
+Escalation improved the mean cognitive score by 2.2 points. Daily function declined equally, and adverse-event withdrawals increased by 10.5 percentage points (95% CI 6.9 to 13.8). [Treatment evidence and held-out test](research/outcome_overlap/README.md)
+
 ### Can home exercise preserve daily function without adding to caregiver distress?
 
 At week 24, 4/15 exercise dyads and 0/15 usual-care dyads had both preserved daily function and no worsening of symptom-related caregiver distress. [Treatment evidence and arm-specific forecasts](research/arm_specific_response/README.md)
