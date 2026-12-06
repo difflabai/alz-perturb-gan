@@ -7,7 +7,6 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
 
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
