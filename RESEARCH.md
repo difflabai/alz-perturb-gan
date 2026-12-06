@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does telmisartan preserve cognition?
+
+In the randomized post-stroke PRoFESS trial, scheduled assessment found dementia in 408 of 8,624 evaluable telmisartan recipients and 409 of 8,646 placebo recipients. Serious-event coding found only three and six. A smaller positive trial in people with both hypertension and diagnosed Alzheimer’s addresses a narrower question. [Telmisartan study](research/telmisartan/README.md)
+
 ### Does bexarotene merit a neuronal function retest?
 
 Bexarotene shared its zero joint amyloid-and-survival score with 432 other entries. The nominal screen concentration was 100 times the approximate quantifiable human CSF peak. With errors calibrated by compound, the v17 model deferred every dose in the synapse assay panel. [Assay and exposure comparison](research/assay_exposure/README.md)
