@@ -33,6 +33,10 @@ STUDIES = {
         ["locked.json", "scored.csv", "mean_errors.csv"],
     ),
     "subgroup_transfer": ([["score.py"]], ["predictions.csv", "errors.csv"]),
+    "functional_response": (
+        [["audit.py"], ["outcomes.py"], ["compare.py"]],
+        ["outcomes.json", "rules.csv", "scores.csv"],
+    ),
     "treatment_decisions": ([["effects.py"]], ["effects.csv"]),
 }
 
