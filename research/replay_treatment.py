@@ -733,6 +733,10 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "followup_screen": (
+        [["project.py", "inputs"], ["train.py", "freeze"], ["project.py", "outcomes"], ["evaluate.py"], ["clinical.py"]],
+        ["forecast_hashes.csv", "policies.csv", "arm_counts.csv", "scores.csv", "decision.json", "transitions.csv", "clinical_screens.csv"],
+    ),
     "baseline_risk_transfer": (
         [["forecast.py"], ["without_local.py"], ["evaluate.py"], ["quadrature.py"]],
         ["forecasts.csv", "count_probabilities.csv", "support.json", "source_only_counts.csv",

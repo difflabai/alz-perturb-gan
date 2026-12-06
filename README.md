@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Can week-12 function identify who can skip a week-24 Alzheimer’s assessment?](research/followup_screen/README.md)
+
 [How much does methylphenidate relieve apathy in Alzheimer’s disease?](research/baseline_risk_transfer/README.md)
 
 [Does home leg exercise preserve cognition or everyday function in Alzheimer’s disease?](research/prognostic_adjustment/README.md)
