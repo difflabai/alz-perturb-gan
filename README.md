@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Which Alzheimer’s treatments slowed decline, and which would the model have missed?](research/replication_priorities/README.md)
+
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
 [Research overview](RESEARCH.md) · [Candidate leaderboard](RESEARCH.md#candidate-leaderboard) · [Benchmark leaderboard](RESEARCH.md#benchmark-leaderboard) · [Branded report](https://difflabai.github.io/alz-perturb-gan/)
