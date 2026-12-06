@@ -64,15 +64,16 @@ def forecast(d, distributions):
                 "primary",
                 "challenger",
             ):
-                log_ratios = direction * (
-                    index + scale * distributions[method].to_numpy()
-                )
+                # Interpolate on the frozen discrepancy scale before transforming.
+                # This preserves the unchanged model's exact zero median.
+                discrepancy = np.interp([0.1, 0.5, 0.9], q, distributions[method])
+                log_ratios = direction * (index + scale * discrepancy)
                 reference[method] = baseline * np.exp(log_ratios)
             for method, frequencies in reference.items():
                 treated = np.clip(frequencies, 0, upper)
                 benefit = d["scale"] * direction * (treated - baseline)
                 if np.ndim(benefit):
-                    low, mid, high = np.interp([0.1, 0.5, 0.9], q, np.sort(benefit))
+                    low, mid, high = np.sort(benefit)
                 else:
                     low, mid, high = np.nan, float(benefit), np.nan
                 rows.append(
