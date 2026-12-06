@@ -31,7 +31,7 @@ Neither primary readout passed the rule requiring lower Brier error than every s
 
 ## Reproduce
 
-Use the [treatment replay environment](../functional_transport/README.md) with scikit-learn and statsmodels. From the repository root run `python -B research/replay_treatment.py` for the complete audit. To reproduce this analysis alone with the checked-in development pairs and target inputs, run the following commands. The score step retrieves and checks the public clinical data by SHA-256.
+From a Python 3.11 environment, install the pinned study dependencies with `python -m pip install -r research/meaningful_change/requirements.txt`. Run `python -B research/replay_treatment.py` for the complete audit. To reproduce this analysis alone with the checked-in development pairs and target inputs, run the following commands. The score step retrieves and checks the public clinical data by SHA-256.
 
 ```sh
 python -B research/meaningful_change/forecast.py
