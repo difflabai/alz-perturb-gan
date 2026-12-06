@@ -123,7 +123,7 @@ def run(variant, seed, replay, *, source=None, folder=None):
             predictions = forecast(model, len(keys), seed)
             if model.trainer.completed_steps != FORMULATION["updates"]:
                 raise ValueError("Incomplete fit")
-            folder.mkdir(exist_ok=True)
+            folder.mkdir(parents=True, exist_ok=True)
             torch.save(
                 {k: m.state_dict() for k, m in modules.items()}, stem.with_suffix(".pt")
             )

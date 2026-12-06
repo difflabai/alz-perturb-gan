@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Selecting home exercise by baseline daily function
+
+None of the learned rules showed a reliable improvement over both uniform treatment choices in both halves of the trial. The test used 30 randomized participants and also assessed week-24 ADCS-ADL change from baseline. [Selecting home exercise by baseline daily function](research/treatment_policy/README.md)
+
 ### Quality of life in dementia care homes
 
 At nine months 161 of 259 assessed residents receiving WHELD maintained or improved their proxy-rated quality of life, compared with 189 of 312 receiving usual care. Deaths and incomplete follow-up limit the precision of a resident-level maintenance estimate. [Randomized functional outcomes and model comparison](research/functional_response/README.md)
