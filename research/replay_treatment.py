@@ -14,6 +14,24 @@ from verify_formulation import verify
 RESEARCH = Path(__file__).resolve().parent
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
+    "regimen_delivery": (
+        [
+            ["train.py", "prepare"],
+            ["analyze.py", "freeze"],
+            ["analyze.py", "score"],
+            ["labels.py"],
+        ],
+        [
+            "training/primary.csv",
+            "training/secondary.csv",
+            "priors.csv",
+            "draws.csv",
+            "clinical.csv",
+            "curves.csv",
+            "comparisons.csv",
+            "label_checks.csv",
+        ],
+    ),
     "severe_outcomes": (
         [
             ["train.py", "prepare"],
