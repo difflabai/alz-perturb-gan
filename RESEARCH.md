@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can a local placement rate predict the effect of caregiver counseling?
+
+Structured counseling reduced depressive symptoms in spouse caregivers. In a three-country follow-up, 35/79 intervention patients versus 36/76 controls entered a nursing home. Knowing the local control rate improved the pooled point estimate but left substantial uncertainty across sites. [Local control risks and clinical outcomes](research/local_risk/README.md)
+
 ### Can family caregiver counseling delay residential placement?
 
 In the Minnesota adult-child caregiver trial, counseling was associated with 290 fewer residential placements per 1,000 families. The nursing-home-only estimate was 60 fewer, with an interval spanning benefit and harm. [Independent trials and forecasts](research/arm_transport/README.md)

@@ -51,6 +51,18 @@ STUDIES = {
             "clinical_effects.csv",
         ],
     ),
+    "local_risk": (
+        [["calibrate.py", "freeze"], ["calibrate.py", "score"], ["clinical.py"]],
+        [
+            "forecasts.csv",
+            "empirical_intervals.csv",
+            "external_scores.csv",
+            "paired_brier.csv",
+            "observed_effects.csv",
+            "decision.json",
+            "clinical_bounds.csv",
+        ],
+    ),
     "clinical_decision_transfer": (
         [
             ["policy.py", "freeze"],
