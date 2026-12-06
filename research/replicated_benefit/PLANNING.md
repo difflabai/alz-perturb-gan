@@ -1,0 +1,5 @@
+# Planning without the later trial’s precision
+
+The main probability calculation conditions on the standard error actually achieved in each confirmation. After inspecting those results we added a planning sensitivity using only the first trial’s standard error. Freeze one curve per drug and probability model, without opening the confirmation design or outcome file. Use planned standard errors equal to one half, one and two times the anchor standard error, zero additional between-trial variance and all protocol margins. A half-sized standard error corresponds to four times the statistical information under the model. It need not correspond to four times as many participants.
+
+For the primary zero margin, score the equal-precision forecast against what each actual trial reported. Give drugs equal weight. Compare the difference in scores with the achieved-precision calculation and describe whether any advantage persists. This sensitivity was specified after the original results and uses the same public trials.
