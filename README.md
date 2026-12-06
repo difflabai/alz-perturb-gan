@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[How often did a large loss of daily function follow home exercise in Alzheimer’s disease?](research/meaningful_change/README.md)
+
 [Can an earlier daily-function score identify who needs a follow-up after home exercise?](research/functional_transport/README.md)
 
 [How long does continuing risperidone delay relapse in Alzheimer’s responders?](research/event_free_time/README.md)
