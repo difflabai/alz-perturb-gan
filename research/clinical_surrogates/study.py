@@ -39,6 +39,11 @@ def baselines(train, queries):
     center = np.average(y, weights=w)
     ridge = (w * z * (y - center)).sum() / (1 + (w * z * z).sum())
     queries = np.asarray(queries)
+    nearest = []
+    for query in queries:
+        distances = np.abs(x - query)
+        tied = np.isclose(distances, distances.min())
+        nearest.append(np.average(y[tied], weights=w[tied]))
     return pd.DataFrame(
         {
             "zero": np.zeros(len(queries)),
@@ -47,13 +52,7 @@ def baselines(train, queries):
             ),
             "anchored": queries * ((w * x * y).sum() / (w * x * x).sum()),
             "ridge": center + ridge * (queries - mean) / scale,
-            "nearest": [
-                np.average(
-                    y[np.isclose(abs(x - q), min(abs(x - q)))],
-                    weights=w[np.isclose(abs(x - q), min(abs(x - q)))],
-                )
-                for q in queries
-            ],
+            "nearest": nearest,
         }
     )
 
