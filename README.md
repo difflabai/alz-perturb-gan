@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does atorvastatin preserve cognition in established Alzheimer’s disease?](research/statin_repurposing/README.md)
+
 [Does suvorexant improve sleep maintenance in people with Alzheimer’s dementia?](research/symptom_relief/README.md)
 
 [Does Fortasyn Connect delay a dementia diagnosis?](research/nutrition_outcomes/README.md)
