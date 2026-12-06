@@ -72,7 +72,7 @@ def predict(model, queries, classes, seed):
     return out
 
 
-def run(variant, seed, replay):
+def run(variant, seed, replay, external=None):
     train, test = datasets()
     x, labels = records(train)
     q, qc = records(test)
@@ -170,11 +170,19 @@ def run(variant, seed, replay):
             stem.with_suffix(".json").write_text(
                 json.dumps(receipt, indent=2, allow_nan=False) + "\n"
             )
+        if external is not None:
+            query, condition = records(external)
+            standardized = (query - center[:2]) / scale[:2]
+            return predict(model, standardized, condition, seed) * scale[2] + center[2]
     return preds
 
 
-def freeze():
+def forecast_table(external=None):
     train, test = datasets()
+    if external is not None:
+        if set(external.columns) != set(test.columns) or not external.point.is_unique:
+            raise ValueError("Expected one four-anchor row per external parent")
+        test = external
     cohorts = []
     log_dose = np.log(DOSES)
     pchip = PchipInterpolator(
@@ -204,9 +212,13 @@ def freeze():
     result = pd.concat(cohorts, ignore_index=True)
     for variant in FORMULATION["variants"]:
         result[variant] = np.mean(
-            [run(variant, s, True) for s in FORMULATION["seeds"]], axis=0
+            [run(variant, s, True, external) for s in FORMULATION["seeds"]], axis=0
         )
-    write(result, ROOT / "forecasts.csv")
+    return result
+
+
+def freeze():
+    write(forecast_table(), ROOT / "forecasts.csv")
 
 
 if __name__ == "__main__":
