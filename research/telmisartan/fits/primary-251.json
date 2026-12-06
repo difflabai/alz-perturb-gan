@@ -1,0 +1,76 @@
+{
+  "variant": "primary",
+  "seed": 251,
+  "release": "0.16.2",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "classes": [
+    "Blood and lymphatic system disorders",
+    "Cardiac disorders",
+    "Ear and labyrinth disorders",
+    "Eye disorders",
+    "Gastrointestinal disorders",
+    "General disorders",
+    "Hepatobiliary disorders",
+    "Infections and infestations",
+    "Injury, poisoning and procedural complications",
+    "Investigations",
+    "Metabolism and nutrition disorders",
+    "Musculoskeletal and connective tissue disorders",
+    "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+    "Renal and urinary disorders",
+    "Reproductive system and breast disorders",
+    "Respiratory, thoracic and mediastinal disorders",
+    "Skin and subcutaneous tissue disorders",
+    "Social circumstances",
+    "Surgical and medical procedures",
+    "Vascular disorders"
+  ],
+  "center": [
+    0.051239530816246125,
+    0.016381921818841114
+  ],
+  "scale": [
+    0.45001895511204376,
+    0.637344705602612
+  ],
+  "sha256": {
+    "development.csv": "4bfce85967191cd7654c86fde64e98919e84b2eb54c9f809cd236a994aeed45a",
+    "reserved_inputs.csv": "eb96d94468155f98e890ef0567fc73813199f7a53e03091d43f20733ad0cb71f",
+    "formulation.json": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
+  },
+  "initial_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "development_mae": {
+    "300": 0.4891886745196592,
+    "1000": 0.4667627681059242,
+    "3000": 0.4714886864981155
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "predictions": {
+    "Cerebral haemorrhage": 0.028264180853785136,
+    "Cerebral infarction": 0.11469152806624748,
+    "Cerebrovascular accident": 0.12000839394670848,
+    "Confusional state": 0.12264043186000116,
+    "Convulsion": 0.14751191229556004,
+    "Dementia": -0.08189969150173276,
+    "Depression": -0.029186251346464714,
+    "Dizziness": -0.24720268728146316,
+    "Encephalopathy": -0.09232364963487659,
+    "Epilepsy": 0.05817125405104861,
+    "Headache": 0.21423853089717626,
+    "Mental status changes": 0.11819392044609607,
+    "Presyncope": 0.11788069407803418,
+    "Syncope": 0.11788069407803418,
+    "Transient ischaemic attack": 0.13968671397032434,
+    "Vertebrobasilar insufficiency": 0.11235356546522104
+  }
+}
