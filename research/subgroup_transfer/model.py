@@ -40,11 +40,11 @@ def forecast(model, n_conditions, seed):
     return [float((d > 0).mean()) for d in draws]
 
 
-def run(variant, seed, replay):
+def run(variant, seed, replay, *, source=None, folder=None):
     if version("particlegan") != FORMULATION["release"]:
         raise RuntimeError("ParticleGAN differs from the shared release")
     torch.set_num_threads(1)
-    source = ROOT / "development.csv"
+    source = ROOT / "development.csv" if source is None else source
     with source.open() as stream:
         rows = list(csv.DictReader(stream))
     totals = np.array([int(row["total"]) for row in rows])
@@ -60,7 +60,7 @@ def run(variant, seed, replay):
     config = FORMULATION["variants"][variant].copy()
     lr = config.pop("lr")
     settings = TrainingSettings(**FORMULATION["settings"], **config)
-    folder = ROOT / "fits"
+    folder = ROOT / "fits" if folder is None else folder
     stem = folder / f"{variant}-{seed}"
     with seeded_cpu_rng(seed):
         model = ConditionalPGAN(
@@ -123,7 +123,7 @@ def run(variant, seed, replay):
             predictions = forecast(model, len(keys), seed)
             if model.trainer.completed_steps != FORMULATION["updates"]:
                 raise ValueError("Incomplete fit")
-            folder.mkdir(exist_ok=True)
+            folder.mkdir(parents=True, exist_ok=True)
             torch.save(
                 {k: m.state_dict() for k, m in modules.items()}, stem.with_suffix(".pt")
             )
