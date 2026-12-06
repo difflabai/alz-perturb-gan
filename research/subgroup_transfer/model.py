@@ -43,7 +43,16 @@ def forecast(model, n_conditions, seed, *, observe_draws=None):
     return fractions
 
 
-def run(variant, seed, replay, *, source=None, folder=None, observe_replay_draws=None):
+def run(
+    variant,
+    seed,
+    replay,
+    *,
+    source=None,
+    folder=None,
+    observe_replay_draws=None,
+    on_replay=None,
+):
     if version("particlegan") != FORMULATION["release"]:
         raise RuntimeError("ParticleGAN differs from the shared release")
     torch.set_num_threads(1)
@@ -105,6 +114,8 @@ def run(variant, seed, replay, *, source=None, folder=None, observe_replay_draws
             )
             if predictions != metadata["forecast"]:
                 raise ValueError("Forecast differs from the saved model")
+            if on_replay is not None:
+                on_replay(model)
         else:
             counts = np.column_stack((totals - events, events)).ravel()
             observed = np.repeat(np.tile([-1.0, 1.0], len(keys)), counts)[:, None]

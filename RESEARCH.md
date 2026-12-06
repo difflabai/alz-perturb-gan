@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### What do the donanemab trials say about a patient’s chance of benefit?
+
+With the original regimen, 47% of low/medium-tau participants had no CDR-SB decline at one year versus 29% on placebo. A separate trial found less MRI edema with gradual titration. Calibrating the model’s event cutoff recovered only 0.20 of the observed 9.99 percentage-point source safety difference. [Treatment benefit and model readout](research/event_readout/README.md)
+
 ### How does gradual donanemab titration affect the risk of brain edema?
 
 In TRAILBLAZER-ALZ 6, gradual donanemab titration produced 86 fewer cases of MRI-detected edema or effusion per 1,000 through week 76 (95% interval 9 to 162 fewer). Only five additional participants across both groups had a first event recorded after week 24. The trial did not assess changes in cognition or daily function. [Treatment timing study](research/treatment_timing/README.md)
