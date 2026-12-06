@@ -2,7 +2,7 @@
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import linear_sum_assignment
+from scipy.optimize import linear_sum_assignment, linprog
 from scipy.spatial import Delaunay, distance
 from scipy.stats import t
 
@@ -76,14 +76,40 @@ def match(data, active, comparator):
     differences = (left.after - left.before).to_numpy() - (
         right.after - right.before
     ).to_numpy()
+    # Multiple pairings can minimize baseline distance. Bound the outcome
+    # contrast on that entire minimum-cost face of the assignment problem.
+    change_a = (a.after - a.before).to_numpy()[inside]
+    change_c = (c.after - c.before).to_numpy()
+    gain = change_a[:, None] - change_c[None, :]
+    if cost.shape[0] > cost.shape[1]:
+        cost, gain = cost.T, gain.T
+    n, m = cost.shape
+    optimum = float(np.sum((aa[inside][i] - ca[j]) ** 2))
+    equalities = np.vstack([np.kron(np.eye(n), np.ones((1, m))), cost.ravel()])
+    constraints = dict(
+        A_eq=equalities,
+        b_eq=[*np.ones(n), optimum],
+        A_ub=np.tile(np.eye(m), (1, n)),
+        b_ub=np.ones(m),
+        bounds=(0, 1),
+    )
+    limits = []
+    for sign in [1, -1]:
+        solution = linprog(sign * gain.ravel(), **constraints, method="highs")
+        if not solution.success:
+            raise RuntimeError("Could not bound equivalent baseline matches")
+        limits.append(sign * solution.fun / n)
     return dict(
         active=active,
         comparator=comparator,
+        minimum_total_squared_distance=optimum,
+        tied_change_min=limits[0],
+        tied_change_max=limits[1],
         total_active=len(a),
         controls=len(c),
         inside=int(inside.sum()),
         pairs=len(i),
-        mean_distance=np.sqrt(cost[i, j]).mean(),
+        mean_distance=np.linalg.norm(aa[inside][i] - ca[j], axis=1).mean(),
         matched_change_difference=differences.mean(),
     )
 

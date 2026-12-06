@@ -11,3 +11,5 @@ Also contrast multilevel against partial intervention to isolate the added train
 The participant event counts in events.csv are exploratory checks specified after the continuous contrasts were computed. Each 95% interval is a marginal Newcombe interval. See design.json for the event definitions.
 
 Before scoring the held-out model predictions, add carrying the baseline score forward plus the other fold’s mean control change as a comparator. This accounts for a common practice or rehabilitation effect with one fitted parameter.
+
+During verification, equally good baseline pairings produced different mean distances and could select different controls. As a sensitivity analysis, minimize and maximize the matched outcome difference over all assignments that attain the minimum total squared baseline distance. No outcome enters the original matching objective.
