@@ -27,7 +27,7 @@ We supplied the comparison trial’s observed placebo frequency and withheld its
 | ParticleGAN primary | 8.14 | 0.58 |
 | ParticleGAN challenger | 9.56 | 2.01 |
 
-The primary ParticleGAN did not improve on all four simple comparators. One intervention pair cannot establish a general ranking. The patient-outcome weights use the same Alzheimer’s Unified v17 formulation and ParticleGAN 0.16.2. No model was refit or tuned on these outcomes. The public trial data were available during the retrospective design. [Case-level scores](scores.csv) · [Frozen forecasts and sensitivity to placebo frequency and precision](forecasts.csv) · [Decisions at three illustrative benefit thresholds](thresholds.csv) · [Protocol](PROTOCOL.md)
+The primary ParticleGAN missed the observed benefit by 0.583 responses per 100 and half the log relative effect missed it by 0.578. These forecasts were effectively tied at the precision of this trial. The primary ParticleGAN did not improve on all four simple comparators. One intervention pair cannot establish a general ranking. The patient-outcome weights use the same Alzheimer’s Unified v17 formulation and ParticleGAN 0.16.2. No model was refit or tuned on these outcomes. The public trial data were available during the retrospective design. [Case-level scores](scores.csv) · [Frozen forecasts and sensitivity to placebo frequency and precision](forecasts.csv) · [Decisions at three illustrative benefit thresholds](thresholds.csv) · [Protocol](PROTOCOL.md)
 
 ## Reproduction
 
