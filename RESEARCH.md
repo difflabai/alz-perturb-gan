@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can community exercise trials predict falls during dementia rehabilitation?
+
+The twice-weekly FINALEX program slowed measured functional decline in a spousal-caregiver setting. PrAISED found no clear daily-function benefit. Both fall forecasts were extrapolations and ridge regression predicted the reserved rates more accurately. [Study and reproduction](research/falls/README.md)
+
 ### How much daily function does adding memantine preserve?
 
 Adding memantine produced a 2.6-point cognitive difference at 24 weeks in the extended-release trial, with a 0.7-point daily-function difference (95% CI −0.3 to 1.8). The earlier trial and v17 both overestimated that functional effect. [Study and reproduction](research/treatment_setting/README.md)

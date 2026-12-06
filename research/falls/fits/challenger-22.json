@@ -1,0 +1,63 @@
+{
+  "variant": "challenger",
+  "seed": 22,
+  "release": "0.16.2",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "classes": [
+    "campbell-1997",
+    "delbaere-2021",
+    "fitzharris-2010",
+    "logghe-2009",
+    "robertson-2001",
+    "rosado-2021",
+    "sherrington-2014",
+    "siegrist-2016",
+    "stathi-2022",
+    "tomita-2016",
+    "voukelatos-2007"
+  ],
+  "center": [
+    0.11164014622902622,
+    -0.13656591094918016
+  ],
+  "scale": [
+    0.39080423375649087,
+    0.31593895607714706
+  ],
+  "sha256": {
+    "development.csv": "dc2a752c4f7c3b923e810ddc73c343697a94a2a5ce11a146bfd2069b3ead8c43",
+    "reserved_inputs.csv": "daf560ce21ecf562c8608e1b83c70b5bbc352f81768af9481dd117c9bf8ab2f6",
+    "formulation.json": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
+  },
+  "initial_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "development_mae": {
+    "300": 0.2007571757873,
+    "1000": 0.06820807313254389,
+    "3000": 0.058139772056128546
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "predictions": {
+    "uusi-rasi-2015": 0.0488184465296064,
+    "oliveira-2019": -0.4914961510351189,
+    "bruce-2021": -0.37417850302068345,
+    "rikkonen-2023": -0.4914961510351189,
+    "luukinen-2007": -0.4474973640122165,
+    "merom-2016": -0.4914961510351189,
+    "el-khoury-2015": -0.3749052172910663,
+    "lipsitz-2019": -0.1894183697585992,
+    "barnett-2003": -0.3749052172910663,
+    "suikkanen-2021": 0.27007259030508823,
+    "finalex-npi": 0.27007259030508823,
+    "praised": 0.27007259030508823
+  }
+}
