@@ -1,11 +1,16 @@
-"""Check active treatment checkpoint receipts against the ALZ reference."""
+"""Check complete treatment fits, their ALZ architecture, saved prior and training receipts."""
 
 import argparse
 import hashlib
 import json
 from importlib.metadata import version
+from importlib.util import find_spec
+from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
+from zipfile import ZipFile
+
+import torch
 
 RESEARCH = Path(__file__).resolve().parent
 FORMULATION_SHA256 = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
@@ -54,6 +59,77 @@ def check_receipt(weight, spec):
             raise ValueError(f"optimizer-rate mismatch in {weight}")
 
 
+def check_state(weight, spec):
+    state = torch.load(weight, map_location="cpu", weights_only=True)
+    generator, critic, prior = (
+        state[name] for name in ("generator", "critic", "prior")
+    )
+    if set(state) != {"generator", "critic", "prior"}:
+        raise ValueError(f"Unexpected checkpoint modules in {weight}")
+    labels = generator["cond"].numel()
+    outputs = generator["net.4.bias"].numel()
+    latent = spec["settings"]["z_dim"]
+    if min(labels, outputs) < 1:
+        raise ValueError(f"Missing condition or outcome dimension in {weight}")
+    for network, inputs, targets in [
+        (generator, labels + latent, outputs),
+        (critic, labels + outputs, 1),
+    ]:
+        shapes = {
+            "cond": (labels,),
+            "net.0.weight": (96, inputs),
+            "net.0.bias": (96,),
+            "net.2.weight": (96, 96),
+            "net.2.bias": (96,),
+            "net.4.weight": (targets, 96),
+            "net.4.bias": (targets,),
+        }
+        if set(network) != set(shapes) or any(
+            tuple(network[key].shape) != dim for key, dim in shapes.items()
+        ):
+            raise ValueError(f"Network differs from the ALZ architecture in {weight}")
+    if tuple(prior["base.z"].shape) != (spec["settings"]["num_particles"], latent):
+        raise ValueError(f"Particle bank differs from the ALZ dimensions in {weight}")
+    variant = weight.stem.rsplit("-", 1)[0]
+    extra = prior["manipulators.0._extra_state"]
+    if (
+        extra["class"] != "particlegan.priors.NormalNoiseManipulator"
+        or extra["config"]["sigma"] != spec["variants"][variant]["prior_sigma"]
+    ):
+        raise ValueError(f"Unexpected training prior in {weight}")
+    for module in state.values():
+        if any(
+            not torch.isfinite(value).all()
+            for value in module.values()
+            if isinstance(value, torch.Tensor)
+        ):
+            raise ValueError(f"Nonfinite checkpoint tensor in {weight}")
+
+
+def checkpoint_inventory(research, spec):
+    groups = (research / "fit_groups.txt").read_text().splitlines()
+    if not groups or len(groups) != len(set(groups)):
+        raise ValueError("Expected a nonempty list of distinct treatment fit groups")
+    expected = {
+        research / group / f"{variant}-{seed}.pt"
+        for group in groups
+        for variant in spec["variants"]
+        for seed in spec["seeds"]
+    }
+    weights = set(research.glob("**/fits/**/*.pt"))
+    receipts = {
+        f.with_suffix(".pt")
+        for f in research.glob("**/fits/**/*.json")
+        if f.stem.startswith(tuple(arm + "-" for arm in spec["variants"]))
+    }
+    for kind, present in [("weights", weights), ("receipts", receipts)]:
+        if present != expected:
+            raise ValueError(
+                f"Treatment {kind} differ from the registered fit groups: {sorted(expected ^ present)}"
+            )
+    return sorted(expected)
+
+
 def verify(*, check_pypi=False):
     config = (RESEARCH / "patient_outcomes/formulation.json").read_bytes()
     if hashlib.sha256(config).hexdigest() != FORMULATION_SHA256:
@@ -66,23 +142,49 @@ def verify(*, check_pypi=False):
             package = json.load(response)
         if package["info"]["version"] != spec["release"]:
             raise ValueError(f"PyPI now lists ParticleGAN {package['info']['version']}")
-        if not any(
-            f["packagetype"] == "bdist_wheel"
-            and f["digests"]["sha256"] == spec["wheel_sha256"]
-            for f in package["urls"]
-        ):
-            raise ValueError("reference wheel hash differs from the published release")
-    # A missing weight should not silently remove its metadata from the audit.
-    weights = set(RESEARCH.glob("**/fits/**/*.pt"))
-    receipts = {
-        f.with_suffix(".pt")
-        for f in RESEARCH.glob("**/fits/**/*.json")
-        if f.stem.startswith(tuple(arm + "-" for arm in spec["variants"]))
-    }
-    if not weights or weights != receipts:
-        raise ValueError(f"weights and receipts differ: {sorted(weights ^ receipts)}")
-    for weight in sorted(weights):
+        wheel = next(
+            (
+                file
+                for file in package["urls"]
+                if file["packagetype"] == "bdist_wheel"
+                and file["digests"]["sha256"] == spec["wheel_sha256"]
+            ),
+            None,
+        )
+        if wheel is None:
+            raise ValueError("Reference wheel hash differs from the published release")
+        with urlopen(wheel["url"], timeout=30) as response:
+            payload = response.read()
+        if hashlib.sha256(payload).hexdigest() != spec["wheel_sha256"]:
+            raise ValueError(
+                "Downloaded ParticleGAN wheel differs from the ALZ reference"
+            )
+        package_root = Path(find_spec("particlegan").origin).parent
+        with ZipFile(BytesIO(payload)) as archive:
+            published = {
+                name
+                for name in archive.namelist()
+                if name.startswith("particlegan/") and name.endswith(".py")
+            }
+            local = {
+                f"particlegan/{file.relative_to(package_root).as_posix()}"
+                for file in package_root.rglob("*.py")
+            }
+            if not published or published != local:
+                raise ValueError(
+                    "Installed ParticleGAN source inventory differs from the wheel"
+                )
+            for name in sorted(published):
+                if (
+                    package_root / name.removeprefix("particlegan/")
+                ).read_bytes() != archive.read(name):
+                    raise ValueError(
+                        f"Installed ParticleGAN differs from the published wheel at {name}"
+                    )
+    weights = checkpoint_inventory(RESEARCH, spec)
+    for weight in weights:
         check_receipt(weight, spec)
+        check_state(weight, spec)
     return len(weights)
 
 
@@ -91,7 +193,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--check-pypi",
         action="store_true",
-        help="also check the current PyPI release and wheel hash",
+        help="verify the current PyPI release, wheel hash and installed package sources",
     )
     print(
         f"Verified {verify(check_pypi=parser.parse_args().check_pypi)} treatment checkpoints"

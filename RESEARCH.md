@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Did home exercise preserve daily function at both follow-ups?
+
+Daily function was maintained at both 12 and 24 weeks in 7/15 people assigned home exercise and 1/15 assigned usual care. The documented difference was +40.0 percentage points (95% CI +8.2 to +63.9). [Linked outcomes and held-out model results](research/paired_response/README.md)
+
 ### Which concentrations reveal neuronal injury after a tau-screen hit?
 
 Atorvastatin calcium reduced cortical neurite growth by at least 30% at consecutive doses beginning at 0.03 µM. In LEADe, adding atorvastatin to donepezil did not improve cognition or global function. Adverse-event discontinuations were 8.3 percentage points more frequent than with placebo. [Study and reproduction](research/dose_window/README.md)

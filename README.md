@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Did home exercise preserve daily function at both follow-ups?](research/paired_response/README.md)
+
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
 [Which concentrations reveal neuronal injury after a tau-screen hit?](research/dose_window/README.md)
