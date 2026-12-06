@@ -10,7 +10,7 @@ Use a marketed formulation with a known brain-exposure profile as a clinical ref
 
 ### Which neuronal injury measurements can a four-dose screen omit?
 
-At 0.03 µM atorvastatin, ParticleGAN predicted a 13.7% decline in neurite growth. The measured decline was 31.7%, just past the 30% loss threshold. A calibrated rule using the smaller adjacent response retained this measurement and would have skipped 308 of 360 intermediate concentrations without a threshold error in this retrospective screen. [Dose decisions and independent functional measurements](research/assay_clearance/README.md)
+On a second cortical neuron type, the smaller-adjacent-response rule would have omitted 72 of 81 intermediate measurements for 27 compounds. None of the 81 measurements crossed the 30% neurite-loss threshold, so this test cannot estimate how often the rule overlooks injury. In the original neuronal screen the unadjusted model overlooked three losses, including atorvastatin at 0.03 µM. [Dose decisions and independent functional measurements](research/assay_clearance/README.md)
 
 ### Does escitalopram improve agitation enough to offset falls?
 
