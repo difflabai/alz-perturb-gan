@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How much does methylphenidate relieve apathy in Alzheimer’s disease?
+
+In ADMET 2, clinicians rated apathy as improved in 39/89 people taking methylphenidate and 32/91 taking placebo at six months. The 8.7-per-100 difference was uncertain (95% CI −5.5 to 22.4). A separate symptom measure showed a modest average benefit. [Trial evidence and forecast comparison](research/baseline_risk_transfer/README.md)
+
 ### Does home leg exercise preserve cognition or everyday function in Alzheimer’s disease?
 
 Home leg exercise and usual care both saw worse average cognitive scores over 12 weeks. Seven of 15 people assigned exercise maintained both cognition and daily function, compared with two of 15 assigned usual care. This exploratory result comes from one small trial. [Trial evidence and model comparison](research/prognostic_adjustment/README.md)

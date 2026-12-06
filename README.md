@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[How much does methylphenidate relieve apathy in Alzheimer’s disease?](research/baseline_risk_transfer/README.md)
+
 [Does home leg exercise preserve cognition or everyday function in Alzheimer’s disease?](research/prognostic_adjustment/README.md)
 
 [Does sertraline relieve depression in people with Alzheimer’s disease?](research/replication_intervals/README.md)

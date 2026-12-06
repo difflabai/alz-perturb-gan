@@ -733,6 +733,11 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "baseline_risk_transfer": (
+        [["forecast.py"], ["without_local.py"], ["evaluate.py"], ["quadrature.py"]],
+        ["forecasts.csv", "count_probabilities.csv", "support.json", "source_only_counts.csv",
+         "scores.csv", "decision.json", "clinical.csv", "thresholds.csv", "quadrature.csv"],
+    ),
     "prognostic_adjustment": (
         [["project.py"], ["train.py", "freeze"], ["evaluate.py"], ["clinical.py"], ["linked.py"]],
         ["forecast_hashes.csv", "flow.csv", "contrasts.csv", "planning.csv", "folds.csv",
