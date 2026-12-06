@@ -1,4 +1,4 @@
-# How often do cognition and daily function improve together on rivastigmine?
+# How often does cognition improve while daily function is preserved on rivastigmine?
 
 The randomized IDEAL trial provides a treatment comparison for people with mild-to-moderate Alzheimer’s dementia. At 24 weeks, the 9.5 mg/24 h patch produced about seven additional responders per 100 compared with placebo on two different definitions. The published three-domain definition required at least four points of ADAS-cog improvement and no worsening on either clinician-rated global status or activities of daily living. The open-label Korean study recorded daily function and specific skin symptoms for the same people, which lets us examine what those measures mean in combination. [IDEAL randomized trial](https://doi.org/10.1002/gps.1788) · [EMA, Tables 2 and 3](https://www.ema.europa.eu/en/documents/product-information/exelon-epar-product-information_en.pdf#page=42) · [Park cohort](https://doi.org/10.1371/journal.pone.0182123)
 
@@ -12,7 +12,7 @@ The patch–placebo difference for the cognitive criterion was 7.5 percentage po
 
 ## Daily function and skin symptoms in the same person
 
-In Korea, 47/198 assessed patch recipients gained at least four ADAS-cog points. Of those, 30 also maintained or improved ADCS-ADL and 24 had neither itch nor rash recorded. That last outcome occurred in 19/136 with minimal white matter hyperintensities and 5/62 with moderate changes. It records two specific symptoms, and earlier values could be carried forward in the efficacy analysis. The 102 excluded enrollees widen the possible proportion meeting all three criteria to 8%–42% of the original 300. The Korean study had no untreated arm and used a different third criterion from IDEAL. Clinical benefit for an individual and treatment selection by MRI severity remain undetermined. [Within-person outcomes](recovery.csv) · [Park study and safety data](https://doi.org/10.1371/journal.pone.0182123)
+In Korea, 47/198 assessed patch recipients gained at least four ADAS-cog points. Of those, 30 also maintained or improved ADCS-ADL and 24 had neither itch nor rash recorded. That last outcome occurred in 19/136 with minimal white matter hyperintensities and 5/62 with moderate changes. It records two specific symptoms, and earlier values could be carried forward in the efficacy analysis. The 102 excluded enrollees widen the possible proportion meeting all three criteria to 8%–42% of the original 300. A patient can miss a four-point improvement and still decline more slowly than they would without treatment. The Korean study had no untreated arm and used a different third criterion from IDEAL. Clinical benefit for an individual and treatment selection by MRI severity remain undetermined. [Within-person outcomes](recovery.csv) · [Park study and safety data](https://doi.org/10.1371/journal.pone.0182123)
 
 ## Does the previous risk score help with follow-up?
 
