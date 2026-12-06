@@ -705,6 +705,28 @@ STUDIES = {
             "count_results.csv",
         ],
     ),
+    "functional_transport": (
+        [
+            ["prepare.py", "inputs"],
+            ["forecast.py"],
+            ["prepare.py", "outcomes"],
+            ["score.py"],
+            ["variants.py"],
+        ],
+        [
+            "development.csv",
+            "target_inputs.csv",
+            "forecasts.csv",
+            "target_outcomes.csv",
+            "arms.csv",
+            "metrics.csv",
+            "decision.json",
+            "allocation.csv",
+            "paired_errors.csv",
+            "coverage.json",
+            "secondary.csv",
+        ],
+    ),
     "event_free_time": (
         [
             ["model.py", "prepare"],

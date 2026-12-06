@@ -8,8 +8,6 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
 
-import pandas as pd
-
 from study import read_source, read_target
 
 ROOT = Path(__file__).resolve().parent
@@ -17,11 +15,19 @@ DESIGN = json.loads((ROOT / "design.json").read_text())
 
 
 def fetch(info):
-    directory = Path(os.environ.get("PARTICIPANT_SOURCE_CACHE", Path.home() / ".cache/difflab-participant-outcomes"))
+    directory = Path(
+        os.environ.get(
+            "PARTICIPANT_SOURCE_CACHE",
+            Path.home() / ".cache/difflab-participant-outcomes",
+        )
+    )
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / info["filename"]
     if not path.is_file():
-        with urlopen(Request(info["url"], headers={"User-Agent": "difflab-trial-replay"}), timeout=60) as response:
+        with urlopen(
+            Request(info["url"], headers={"User-Agent": "difflab-trial-replay"}),
+            timeout=60,
+        ) as response:
             content = response.read()
         if hashlib.sha256(content).hexdigest() != info["sha256"]:
             raise ValueError("Unexpected source checksum")
@@ -34,10 +40,17 @@ def fetch(info):
 
 
 def keyed(data, label):
-    if data.index.has_duplicates or data.index.hasnans or len(data) != DESIGN[label]["rows"]:
+    if (
+        data.index.has_duplicates
+        or data.index.hasnans
+        or len(data) != DESIGN[label]["rows"]
+    ):
         raise ValueError("Unexpected participant identifiers or population")
     data = data.copy()
-    data.index = [hashlib.sha256(f"functional-transport/{label}/{i}".encode()).hexdigest()[:20] for i in data.index]
+    data.index = [
+        hashlib.sha256(f"functional-transport/{label}/{i}".encode()).hexdigest()[:20]
+        for i in data.index
+    ]
     data.index.name = "key"
     return data.sort_index()
 
@@ -48,10 +61,15 @@ def main():
     args = cli.parse_args()
     if args.mode == "inputs":
         source = keyed(read_source(fetch(DESIGN["source"])), "source")
-        source[["earlier","later"]].to_csv(ROOT / "development.csv", float_format="%.8f")
+        source[["earlier", "later"]].to_csv(
+            ROOT / "development.csv", float_format="%.8f"
+        )
     outcomes = args.mode == "outcomes"
     target = keyed(read_target(fetch(DESIGN["target"]), outcomes), "target")
-    target.to_csv(ROOT / ("target_outcomes.csv" if outcomes else "target_inputs.csv"), float_format="%.8f")
+    target.to_csv(
+        ROOT / ("target_outcomes.csv" if outcomes else "target_inputs.csv"),
+        float_format="%.8f",
+    )
 
 
 if __name__ == "__main__":
