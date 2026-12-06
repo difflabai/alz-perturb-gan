@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does home leg exercise preserve cognition or everyday function in Alzheimer’s disease?](research/prognostic_adjustment/README.md)
+
 [Does sertraline relieve depression in people with Alzheimer’s disease?](research/replication_intervals/README.md)
 
 [Does an absence of agitation rule out pain in a dementia care home?](research/symptom_assessment/README.md)

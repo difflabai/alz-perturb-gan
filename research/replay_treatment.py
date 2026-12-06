@@ -733,6 +733,12 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "prognostic_adjustment": (
+        [["project.py"], ["train.py", "freeze"], ["evaluate.py"], ["clinical.py"], ["linked.py"]],
+        ["forecast_hashes.csv", "flow.csv", "contrasts.csv", "planning.csv", "folds.csv",
+         "prediction_error.csv", "decision.json", "clinical.csv", "reference_planning.csv",
+         "responder_contrasts.csv"],
+    ),
     "replication_intervals": (
         [["forecast.py"], ["evaluate.py"], ["sensitivity.py"]],
         ["calibration.csv", "forecasts.csv", "clinical.csv", "scores.csv",
