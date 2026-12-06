@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Who maintains cognition and daily function while taking the rivastigmine patch?
+
+Of 198 assessed patch recipients, 82 maintained both cognition and daily function. Another 102 enrollees lacked usable paired results. A simple logistic model identified 25 of the 61 held-out deteriorations at 33 follow-up slots, compared with 24 for ParticleGAN. Everyone received the patch, so these scores cannot establish who benefits from taking it. [Participant analysis and sources](research/activity_outcomes/README.md)
+
 ### How many people might do better on a rivastigmine patch?
 
 In the Japanese study, 59 of 270 people on the rivastigmine patch and 41 of 267 on placebo were rated improved at 24 weeks. Those rates tell us how often improvement was recorded in each group. They leave considerable uncertainty about whose global status would change with treatment. [Ordered outcomes and external validation](research/ordinal_benefit/README.md)
