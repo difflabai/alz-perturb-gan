@@ -18,7 +18,7 @@ Telmisartan’s 5 µM signal in the earlier neuronal screen came from Sanfilippo
 
 ### What the model predicted
 
-In PRoFESS only three telmisartan and six placebo recipients had a serious adverse event coded exactly “Dementia”. That difference was −0.30 per 1,000 (−1.03 to +0.37). The primary model forecast 0.57 treated events per 1,000 and the safety table recorded 0.30. Across 16 held-out neurological and psychiatric terms its mean absolute error was 0.38 per 1,000, compared with 0.50 for ridge and 0.52 for assuming equal risk. The model beat the equal-risk forecast in both antiplatelet strata. A safety-code forecast cannot replace the much more complete scheduled assessment above. [External event forecasts](scored.csv) · [All comparators](comparison.csv) · [Stratum sensitivity](sensitivity.csv)
+In PRoFESS only three telmisartan and six placebo recipients had a serious adverse event coded exactly “Dementia”. That difference was −0.30 per 1,000 (−1.03 to +0.37). The primary model forecast 0.57 treated events per 1,000 and the safety table recorded 0.30. Across 16 held-out neurological and psychiatric terms its mean absolute error was 0.38 per 1,000, compared with 0.50 for ridge and 0.52 for assuming equal risk. The model beat the equal-risk forecast in both antiplatelet strata. Using each raw placebo rate without a half-count correction gave errors of 0.389 for the model and 0.527 for equal risks per 1,000. A safety-code forecast cannot replace the much more complete scheduled assessment above. [External event forecasts](scored.csv) · [All comparators](comparison.csv) · [Stratum sensitivity](sensitivity.csv)
 
 ### Forecast design and safety
 
@@ -31,7 +31,7 @@ Serious hypotension in PRoFESS occurred in 45 of 10,013 telmisartan recipients a
 From the repository root, install the reference environment and verify the release. The study replays the fitted weights locally and scores the public counts. To retrain, run `model.py prepare`, then `model.py fit VARIANT SEED` for each primary or challenger setting and seeds 22 and 251 before replaying. To refresh the count tables into a separate directory, run `python research/telmisartan/registry.py OUTPUT_DIRECTORY`. The export selects the randomized arms by exact title and retains separate denominators for every term.
 
 ```sh
-python -m pip install -r research/patient_outcomes/requirements.txt
+python -m pip install -r research/patient_outcomes/requirements.txt scipy==1.16.0
 python research/verify_formulation.py --check-pypi
 python research/telmisartan/model.py freeze
 python research/telmisartan/score.py
