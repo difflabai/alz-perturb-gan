@@ -12,12 +12,12 @@ from forecast import evaluate, freeze, read, write
 from train import FORMULATION, model_risks
 
 
-def weighted_scores():
+def weighted_scores(*, forecasts="frozen.csv", output="weighted_scores.csv"):
     outcomes = {r["setting"]: r for r in read("effects.csv", study=ROOT)}
     design = json.loads((ROOT / "design.json").read_text())
     arms = {design["active"]: "active", design["comparator"]: "control"}
     results = {}
-    for row in read("frozen.csv", study=ROOT):
+    for row in read(forecasts, study=ROOT):
         key = row["setting"], row["model"]
         counts = outcomes[key[0]]
         prefix = arms[row["arm"]]
@@ -39,7 +39,7 @@ def weighted_scores():
         }
         for (setting, model), (size, squared, logarithmic) in results.items()
     ]
-    write("weighted_scores.csv", rows, study=ROOT)
+    write(output, rows, study=ROOT)
 
 
 if __name__ == "__main__":
