@@ -8,6 +8,10 @@ In CLARITY AD, people with early symptomatic Alzheimer’s disease and confirmed
 
 TRAILBLAZER-ALZ 2 enrolled people with early symptomatic disease and amyloid and tau pathology. At 76 weeks, the low/medium tau group assigned donanemab had 0.67 fewer CDR-SB points of decline (0.40 to 0.95) and a 1.83-point advantage in instrumental daily activities (0.91 to 2.75). An exploratory analysis counted progression to a higher global CDR stage at two consecutive visits. Its hazard ratio was 0.61 (0.47 to 0.80) in the low/medium tau group and 0.63 (0.51 to 0.77) in the combined population. ARIA-E occurred in 24.0% versus 1.9% in the full safety population. The measured benefit was slower progression. The next research decision is whether individual-level data can reliably identify people with a greater absolute chance of retaining function at an acceptable risk of symptomatic ARIA. [TRAILBLAZER-ALZ 2, Figure 3 and Table 3](https://jamanetwork.com/journals/jama/fullarticle/2807533)
 
+## Did the observed benefit differ by sex?
+
+Sex-specific differences pointed in opposite directions in the two antibody trials. The whole-program model gave women and men the same forecast within each drug. [Subgroup estimates and uncertainty](subgroups/README.md)
+
 ## What fits in two review slots
 
 The table counts programs with at least one separate trial whose lower 95% benefit limit cleared zero. Each drug counts once. Each column selects two of four drugs using only the anchor data. Expected counts average ties uniformly. A program with several trials has more opportunities to qualify. [Trial-by-trial counts and all-trials criterion](programs.csv)
