@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Prospective TRAILBLAZER-ALZ 7 forecast for donanemab and one-year cognitive decline](prospective/README.md)
+
 [Forecasts of placebo decline and antibody benefit](background_risk/README.md)
 
 [Lecanemab edema predictions at a second memory clinic](care_setting/README.md) · [Source-only calibration and later trial results](risk_readout/README.md)
