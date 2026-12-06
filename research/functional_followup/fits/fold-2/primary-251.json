@@ -1,0 +1,40 @@
+{
+  "recipe": "unified_v17",
+  "release": "0.16.2",
+  "torch": "2.14.1+cu130",
+  "numpy": "1.26.4",
+  "seed": 251,
+  "epsilon": 0.35,
+  "rho": 6.0,
+  "center": -2.0,
+  "scale": 3.68575298772248,
+  "conditions": [
+    "home exercise",
+    "usual care"
+  ],
+  "fit_studies_by_condition": {
+    "home exercise": 7,
+    "usual care": 10
+  },
+  "development_sha256": "2224a81b3fcb186d8087e8b906ea6f7edee47bf784b4cfe50f079872aa1e0322",
+  "initial_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "training_curve": {
+    "300": 2.8705053205486335,
+    "1000": 2.823292279605655,
+    "3000": 2.880933945330715
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "forecast": {
+    "home exercise": -1.6177233320085391,
+    "usual care": -3.320923130693193
+  }
+}
