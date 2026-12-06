@@ -609,7 +609,13 @@ STUDIES = {
     ),
     "treatment_decisions": ([["effects.py"]], ["effects.csv"]),
     "assay_clearance": (
-        [["prefix.py", "partition"], ["prefix.py", "freeze"], ["score.py"]],
+        [
+            ["prefix.py", "partition"],
+            ["prefix.py", "freeze"],
+            ["score.py"],
+            ["test_prefix.py"],
+            ["figures.py"],
+        ],
         [
             "calibration_0.csv",
             "calibration_1.csv",
@@ -618,6 +624,7 @@ STUDIES = {
             "prefixes.csv",
             "evaluated.csv",
             "performance.csv",
+            "functional_measurements.csv",
         ],
     ),
 }

@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Which neuronal injury measurements can a four-dose screen omit?
+
+At 0.03 µM atorvastatin, ParticleGAN predicted a 13.7% decline in neurite growth. The measured decline was 31.7%, just past the 30% loss threshold. A calibrated rule using the smaller adjacent response retained this measurement and would have skipped 308 of 360 intermediate concentrations without a threshold error in this retrospective screen. [Dose decisions and independent functional measurements](research/assay_clearance/README.md)
+
 ### Does escitalopram improve agitation enough to offset falls?
 
 Among 173 randomized participants, escitalopram produced 7.6 additional recorded agitation responses per 100 (95% CI −6.1 to 20.9) and 18.7 more people with a fall (6.0 to 30.9). The same-trial fall analysis changes how much weight to give the uncertain response. [Clinical evidence and forecast results](research/absolute_benefit/README.md)
