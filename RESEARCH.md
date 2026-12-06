@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does daily vitamin D prevent a dementia diagnosis in older adults?
+
+In the Finnish Vitamin D Trial (FIND), **27 of 1,663** participants assigned vitamin D and **18 of 829** assigned placebo received a dementia diagnosis during a mean 4.2 years. The pooled hazard ratio was 0.75 (95% CI 0.41–1.36). That interval is compatible with a sizeable benefit and with harm. [Independent trials and model comparison](research/vitamin_d_transfer/README.md)
+
 ### How often did a large loss of daily function follow home exercise in Alzheimer’s disease?
 
 A seven-point decline in daily function occurred in **1/12** assessed home-exercise participants and **7/14** usual-care participants at week 24. Among the eight people with this decline, five also lost ability in walking, toileting or bathing and three reported worse quality of life. [Clinical outcomes and model comparison](research/meaningful_change/README.md)

@@ -1,0 +1,19 @@
+# Predicting a treatment effect in an independent study
+
+The decision is whether earlier supplementation evidence predicts prevention of probable or diagnosed all-cause dementia. Use the overall population for the primary analysis. For an earlier ratio R with 95% bounds L and U, take benefit as −log(R) and its standard error as (log(U) − log(L)) / 3.92. A ratio below one favors supplementation. Record the clinical effects, event counts where available, safety and applicability separately from forecasting performance.
+
+Fit the joint distribution of two trial results using the shared ALZ Unified v17 training adapter and ParticleGAN 0.16.2. One row represents one drug program. The predictor is the anchor effect in units of its own standard error. The outcome is the independent confirmation effect in units of the same anchor error, giving both coordinates a common scale. For programs with several confirmations use their inverse-variance-weighted mean. This is a prediction benchmark across published programs. Differences in endpoints, drugs, schedules, baseline status and follow-up can change the effect. The selected drug programs are an enriched convenience sample.
+
+Use only the eight programs in the two other disease repositories for training. The four programs in this disease form a whole-disease holdout. All their confirmation outcomes and the independent supplement outcomes are excluded from fitting, scaling and forecasting. Precision from the supplement confirmation is used only when scoring. Earlier and target studies were public and some results were known when this retrospective protocol was written. The frozen file documents computation order.
+
+Average model predictions across seeds 22 and 251 for each setting. Compare against zero effect, the anchor effect, half the anchor effect, ordinary least squares and a Gaussian kernel on the observed pairs with the same 0.6-SD bandwidth. Flag whether the supplement predictor is outside the min–max range of the eight training anchors. Measure average absolute error across the four local drug program summaries in anchor-standard-error units. For the supplement, measure absolute log-ratio error against the independent estimate, and distinguish estimates consistent with a 10% reduction or increase using the target’s published interval. These margins are illustrative. Advance a model for more validation only if its primary supplement anchor falls inside training support and it beats every comparator on both error measures. Four local drug programs and one primary supplement comparison do not validate clinical use.
+
+Keep supplemented doses and later registry follow-up as secondary observations from the same participants. WHIMS included calcium with vitamin D.
+
+For each published comparison, calculate the target-to-anchor ratio of ratios with an approximate interval from independent log estimates. Within a study, overlapping follow-ups and subgroups remain separate. Report the amount of information required for 80% power at two-sided 0.05 to detect ratios of 0.80, 0.90 or 1.10. Scale the target study count by the square of its achieved log-ratio standard error divided by the required one. Planning numbers assume the same design, allocation, follow-up, ascertainment, dispersion, event rate and missingness. They have no force as treatment thresholds.
+
+Display the same pooled all-cause dementia forecast against extended follow-up for illustration. The same people contribute to both horizons.
+
+## Exploratory clinical comparison after scoring
+
+Compare the higher and lower randomized FIND doses directly using the crude fractions with a recorded diagnosis and Newcombe intervals. Count recorded AD separately. Use all randomized analysis participants as the denominators. The published primary hazard ratios account for follow-up time.
