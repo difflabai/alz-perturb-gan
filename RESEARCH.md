@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Brexpiprazole for persistent agitation in Alzheimer’s dementia
+
+Study 213 found 168 additional agitation responders per 1,000 at 12 weeks. The separate Japanese dose comparison found more adverse-event discontinuations at 2 mg than at 1 mg. The simple empirical forecast was closest to the confirmation trial. [Trial evidence and forecasts](research/benefit_harm_transfer/README.md)
+
 ### Selecting home exercise by baseline daily function
 
 None of the learned rules showed a reliable improvement over both uniform treatment choices in both halves of the trial. The test used 30 randomized participants and also assessed week-24 ADCS-ADL change from baseline. [Selecting home exercise by baseline daily function](research/treatment_policy/README.md)
