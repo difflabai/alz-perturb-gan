@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does the rivastigmine patch preserve global clinical status across two 24-week trials?
+
+In IDEAL, 12.6 more people per 100 maintained or improved their global rating on the patch than on placebo. The Japanese estimate was 5.3 per 100 with a confidence interval spanning zero. Large global improvements were uncommon. [Clinical evidence and replication test](research/clinical_response_replication/README.md)
+
 ### What does escalating donepezil from 10 to 23 mg change?
 
 Escalation improved the mean cognitive score by 2.2 points. Daily function declined equally, and adverse-event withdrawals increased by 10.5 percentage points (95% CI 6.9 to 13.8). [Treatment evidence and held-out test](research/outcome_overlap/README.md)
