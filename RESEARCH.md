@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can cancer-cell abundance predict the neuronal count used to select amyloid hits?
+
+Across 830 compounds measured in both screens, a broad cancer-cell suppression rule caught 27 of 504 low neuronal counts and would have discarded one joint amyloid hit. The held-out ALZ v17 forecast did not improve on the development median. [Study and reproduction](research/molecular_counterscreen/README.md)
+
 ### What is the relapse risk when risperidone responders stop treatment?
 
 Among risperidone responders with Alzheimer’s disease, withdrawal produced 27 more documented relapses per 100 over 16 weeks. The model narrowly beat the updated baselines in one trial. Keeping its original forecast fixed was more accurate. [Study and reproduction](research/medication_reduction/README.md)
