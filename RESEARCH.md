@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Quality of life in dementia care homes
+
+At nine months 161 of 259 assessed residents receiving WHELD maintained or improved their proxy-rated quality of life, compared with 189 of 312 receiving usual care. Deaths and incomplete follow-up limit the precision of a resident-level maintenance estimate. [Randomized functional outcomes and model comparison](research/functional_response/README.md)
+
 ### Antibody safety and APOE ε4
 
 A model trained on lecanemab underestimated the excess MRI-detected ARIA-E risk on the original donanemab regimen. A randomized trial of modified donanemab titration supplies regimen-specific safety evidence. [External subgroup comparison](research/subgroup_transfer/README.md)
