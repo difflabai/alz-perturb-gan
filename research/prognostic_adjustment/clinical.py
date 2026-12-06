@@ -67,17 +67,19 @@ def main():
     rows = clinical(fetch(STUDY))
     pd.DataFrame(rows).to_csv(ROOT / "clinical.csv", index=False, float_format="%.9f")
     scenario = json.loads((ROOT / "reference_design.json").read_text())
-    from scipy.stats import norm
+    from sizing import normal_count, t_count
 
     rows = []
     for target in sorted({PLAN["planning_effect"], scenario["effect"]}):
-        n = 2 * ((norm.ppf(0.975) + norm.ppf(0.8)) * scenario["sd"] / target) ** 2
+        variance = 2 * scenario["sd"] ** 2
+        n = normal_count(variance, target)
         rows.append(
             dict(
                 reference=scenario["study"],
                 sd=scenario["sd"],
                 effect=target,
                 analyzable_per_arm=int(np.ceil(n)),
+                t_per_arm=t_count(variance, target),
             )
         )
     pd.DataFrame(rows).to_csv(ROOT / "reference_planning.csv", index=False)

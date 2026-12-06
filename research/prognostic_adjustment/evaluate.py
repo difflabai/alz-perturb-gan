@@ -6,13 +6,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import norm, t
+from scipy.stats import t
+
+from sizing import normal_count, t_count
 
 ROOT = Path(__file__).resolve().parent
 INPUTS = ROOT / ".inputs"
 PLAN = json.loads((ROOT / "design.json").read_text())
 ARMS = [PLAN["active"], PLAN["control"]]
-ZSUM = norm.ppf(0.975) + norm.ppf(0.8)
 
 
 def write(rows, name):
@@ -68,7 +69,10 @@ def main():
     d = records.join(labels)
     d = d.rename(columns={"baseline": "starting_score"})
     pred = pd.read_csv(
-        INPUTS / "predictions.csv", float_precision="round_trip"
+        INPUTS / "predictions.csv",
+        float_precision="round_trip",
+        # The frozen baseline and zero forecasts inherit the source baseline dtype.
+        dtype={method: d.starting_score.dtype for method in ("baseline", "unadjusted")},
     ).set_index("key", verify_integrity=True)
     hashes = pd.read_csv(ROOT / "forecast_hashes.csv").set_index(
         "method", verify_integrity=True
@@ -117,11 +121,10 @@ def main():
         a, c = [residual[i] for i in indices]
         effects.append(estimate(method, *welch(a, c)))
         variance = np.var(a, ddof=1) + np.var(c, ddof=1)
-        n = ZSUM**2 * variance / PLAN["planning_effect"] ** 2
-        simulated = (
-            ZSUM**2
-            * sum(residual[b].var(axis=1, ddof=1) for b in resamples)
-            / PLAN["planning_effect"] ** 2
+        target = PLAN["planning_effect"]
+        n = normal_count(variance, target)
+        simulated = normal_count(
+            sum(residual[b].var(axis=1, ddof=1) for b in resamples), target
         )
         lo, hi = np.quantile(np.ceil(simulated), [0.025, 0.975], method="nearest")
         planning.append(
@@ -129,6 +132,7 @@ def main():
                 method=method,
                 pooled_arm_sd=np.sqrt(variance / 2),
                 analyzable_per_arm=int(np.ceil(n)),
+                t_per_arm=t_count(variance, target),
                 conditional_lower=int(lo),
                 conditional_upper=int(hi),
             )

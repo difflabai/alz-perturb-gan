@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does home leg exercise preserve cognition or everyday function in Alzheimer’s disease?
+
+Home leg exercise and usual care both saw worse average cognitive scores over 12 weeks. Seven of 15 people assigned exercise maintained both cognition and daily function, compared with two of 15 assigned usual care. This exploratory result comes from one small trial. [Trial evidence and model comparison](research/prognostic_adjustment/README.md)
+
 ### Does sertraline relieve depression in people with Alzheimer’s disease?
 
 In HTA-SADD, the 13-week mood score favored usual care plus placebo by 1.17 Cornell points. The interval excluded a two-point average benefit from adding sertraline. By week 39, **46/107** people assigned sertraline and **29/111** assigned placebo had an adverse reaction. [Trial evidence and model comparison](research/replication_intervals/README.md)
