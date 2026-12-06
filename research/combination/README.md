@@ -38,6 +38,8 @@ The closest empirical forecast used **additive** (error 1.73 percentage points).
 
 The estimated benefit of adding the second agent was +8.2 events prevented per 100 (95% CI −6.8 to +22.7). The decision analysis shows which rules would choose the combination if it had to prevent more than 0, 1, 2 or 5 events per 100. The thresholds illustrate how the decision changes with the value placed on an extra treatment. [Threshold-specific choices and observed shortfall](thresholds.csv)
 
+Using the same additive rule, observed arm frequencies missed the held-out event rate by 1.73 percentage points and ParticleGAN missed by 3.16. The additive model predicted 5.1 fewer placements or deaths per 100 when memantine was added. The directly randomized interval ranged from 6.8 more to 22.7 fewer, so the trial leaves a five-event benefit unresolved. [Model draws](draws.csv) · [Decision thresholds](thresholds.csv)
+
 ## Reproduce
 
 Use the [shared study environment](../clinical_response_replication/README.md) and run from the repository root.
