@@ -74,6 +74,7 @@ def main():
     p = pd.read_csv(CACHE / "forecasts.csv", float_precision="round_trip").set_index(
         "key", verify_integrity=True
     )
+    p = p.astype(float)
     digests = pd.read_csv(ROOT / "forecast_hashes.csv").set_index(
         "method", verify_integrity=True
     )
