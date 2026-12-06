@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does adding memantine to continued donepezil preserve community living?
+
+Continuing donepezil was associated with fewer first-year placements than withdrawing it. Both continued-donepezil arms had 13 placements among 73 assigned. Adding memantine gave an uncertain change in placement or prior death. [Four-arm trial and held-out predictions](research/combination/README.md)
+
 ### Does the starter rivastigmine patch preserve the same global benefit as the higher dose?
 
 At week 24, 166/269 people on 4.6 mg and 168/270 on 9.5 mg per day maintained or improved their global rating. The higher dose’s benefit over placebo was too uncertain to estimate a meaningful retained percentage. [Trial evidence and held-out dose forecasts](research/dose_retention/README.md)
