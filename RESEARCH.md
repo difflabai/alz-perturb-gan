@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How does gradual donanemab titration affect the risk of brain edema?
+
+In TRAILBLAZER-ALZ 6, gradual donanemab titration produced 86 fewer cases of MRI-detected edema or effusion per 1,000 through week 76 (95% interval 9 to 162 fewer). Only five additional participants across both groups had a first event recorded after week 24. The trial did not assess changes in cognition or daily function. [Treatment timing study](research/treatment_timing/README.md)
+
 ### Can a local placement rate predict the effect of caregiver counseling?
 
 Structured counseling reduced depressive symptoms in spouse caregivers. In a three-country follow-up, 35/79 intervention patients versus 36/76 controls entered a nursing home. Knowing the local control rate improved the pooled point estimate but left substantial uncertainty across sites. [Local control risks and clinical outcomes](research/local_risk/README.md)

@@ -63,6 +63,18 @@ STUDIES = {
             "clinical_bounds.csv",
         ],
     ),
+    "treatment_timing": (
+        [["forecast.py", "freeze"], ["forecast.py", "score"], ["clinical.py"]],
+        [
+            "seed_risks.csv",
+            "frozen.csv",
+            "metrics.csv",
+            "comparisons.csv",
+            "effects.csv",
+            "decision.json",
+            "clinical.json",
+        ],
+    ),
     "clinical_decision_transfer": (
         [
             ["policy.py", "freeze"],
