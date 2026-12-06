@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does atorvastatin preserve cognition in established Alzheimer’s disease?
+
+The small atorvastatin pilot reported about 3.5 points of cognitive benefit at one year. In the larger LEADe trial the corresponding score differed by about half a point, and more people stopped atorvastatin for adverse events. [Trial results, harms and forecast performance](research/statin_repurposing/README.md)
+
 ### Does suvorexant improve sleep maintenance in people with Alzheimer’s dementia?
 
 Suvorexant added 28 minutes of sleep at four weeks in probable AD dementia with insomnia. Three treated participants and no controls fell. The trial leaves longer-term daily function unresolved. [Trial contrasts, functional outcomes and forecast checks](research/symptom_relief/README.md)
