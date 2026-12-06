@@ -25,7 +25,7 @@ from fit import (
 ARMS = ("comparator", "active")
 
 
-def joint_probabilities(net, seed, variant):
+def joint_readout(net, seed, variant):
     (noise,) = [
         layer
         for layer in net.prior.modules()
@@ -43,7 +43,12 @@ def joint_probabilities(net, seed, variant):
         noise.sigma = training_sigma
     if draws.shape != (2, 4096, 2) or not np.isfinite(draws).all():
         raise ValueError("Invalid generated pair")
-    return (draws > 0).all(axis=2).mean(axis=1)
+    classified = (draws > 0).all(axis=2)
+    return classified.mean(axis=1), {
+        "draw_pairs": draws.shape[1],
+        "joint_class_changed": int(np.count_nonzero(classified[0] != classified[1])),
+        "max_absolute_component_change": float(np.abs(draws[0] - draws[1]).max()),
+    }
 
 
 def run(half, variant, seed, *, replay=False):
@@ -98,7 +103,7 @@ def run(half, variant, seed, *, replay=False):
         }
 
         def predict():
-            return joint_probabilities(model, seed, variant)
+            return joint_readout(model, seed, variant)
 
         if replay:
             receipt = json.loads(stem.with_suffix(".json").read_text())
@@ -113,16 +118,16 @@ def run(half, variant, seed, *, replay=False):
             )
             for name, module in modules.items():
                 module.load_state_dict(state[name])
-            forecast = predict()
+            forecast, diagnostic = predict()
             if forecast.tolist() != receipt["forecast"]:
                 raise ValueError("Joint forecast changed")
-            return forecast
+            return forecast, diagnostic
 
         curve = {}
 
         def measure(step):
             if step in (300, 1000, FORMULATION["updates"]):
-                curve[step] = float(np.abs(predict() - observed).mean())
+                curve[step] = float(np.abs(predict()[0] - observed).mean())
 
         model.fit(
             data,
@@ -133,7 +138,7 @@ def run(half, variant, seed, *, replay=False):
         )
         if model.trainer.completed_steps != FORMULATION["updates"]:
             raise ValueError("Incomplete training")
-        forecast = predict()
+        forecast, _ = predict()
         stem.parent.mkdir(parents=True, exist_ok=True)
         torch.save(
             {key: module.state_dict() for key, module in modules.items()},

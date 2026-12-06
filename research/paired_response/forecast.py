@@ -16,13 +16,18 @@ def freeze(half):
     train = pd.read_csv(ROOT / f"development{half}.csv")
     both = train[train["first"].eq("yes") & train["second"].eq("yes")]
     pooled = smooth(both.people.sum(), train.people.sum())
-    seeds = {
-        variant: np.mean(
-            [run(half, variant, seed, replay=True) for seed in FORMULATION["seeds"]],
-            axis=0,
-        )
-        for variant in FORMULATION["variants"]
-    }
+    seeds = {}
+    diagnostics = []
+    for variant in FORMULATION["variants"]:
+        predictions = []
+        for seed in FORMULATION["seeds"]:
+            forecast, contrast = run(half, variant, seed, replay=True)
+            predictions.append(forecast)
+            diagnostics.append({"variant": variant, "seed": seed, **contrast})
+        seeds[variant] = np.mean(predictions, axis=0)
+    pd.DataFrame(diagnostics).to_csv(
+        ROOT / f"conditioning{half}.csv", index=False, float_format="%.12f"
+    )
     values = []
     for i, arm in enumerate(ARMS):
         rows = train.loc[train.arm.eq(arm)]

@@ -27,7 +27,9 @@ We fit each model on half the participants, predicted response separately for th
 | ALZ Unified v17 primary | 0.2252 | 0.1742 | 0.2014 |
 | ALZ Unified v17 challenger | 0.2252 | 0.1742 | 0.2014 |
 
-Neither ParticleGAN variant beat all three simple forecasts in both halves. The arm-level forecasts did not meet the rule for further validation. The arm-level frequencies characterize this small trial. They cannot identify which individual benefits from treatment.
+Neither ParticleGAN variant beat all three simple forecasts in both halves. The arm-level forecasts did not meet the rule for further validation. In a follow-up diagnostic, we held the 4,096 latent draws fixed per seed and switched the treatment label. Raw component values moved, but zero joint classifications changed in any fit. Both variants therefore issued identical arm-specific joint probabilities. The treatment contrast they implied was zero in both held-out halves. [First training half](conditioning0.csv) · [Second training half](conditioning1.csv)
+
+The arm-level frequencies characterize this small trial. They cannot identify which individual benefits from treatment.
 
 ## Reproduce
 

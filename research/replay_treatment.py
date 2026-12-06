@@ -22,6 +22,8 @@ STUDIES = {
             "observed.csv",
             "forecast0.csv",
             "forecast1.csv",
+            "conditioning0.csv",
+            "conditioning1.csv",
             "scores.csv",
             "decision.json",
         ],
