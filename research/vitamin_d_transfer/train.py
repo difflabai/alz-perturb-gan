@@ -68,7 +68,7 @@ def inputs():
     return source, query, hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def predict(variant, seed, replay):
+def predict(variant, seed, replay, *, observe_draws=None):
     source, query, sha = inputs()
     records = pd.concat(
         [source.assign(fold=0), query.assign(fold=1)], ignore_index=True
@@ -83,6 +83,7 @@ def predict(variant, seed, replay):
         outcome_fn=lambda frame: frame.y.to_numpy(),
         study_root=ROOT,
         source_sha256=sha,
+        observe_draws=observe_draws,
     )
 
 

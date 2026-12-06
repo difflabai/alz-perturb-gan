@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does donepezil preserve cognition and daily function in severe Alzheimer’s disease?](research/forecast_support/README.md)
+
 [Does daily vitamin D prevent a dementia diagnosis in older adults?](research/vitamin_d_transfer/README.md)
 
 [How often did a large loss of daily function follow home exercise in Alzheimer’s disease?](research/meaningful_change/README.md)
