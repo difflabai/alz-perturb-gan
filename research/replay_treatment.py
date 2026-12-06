@@ -734,8 +734,9 @@ STUDIES = {
         ],
     ),
     "baseline_prognosis": (
-        [["clinical.py"], ["patient_events.py"], ["evaluate.py"]],
+        [["clinical.py"], ["patient_events.py"], ["evaluate.py"], ["compare_fits.py"]],
         [
+            "fit_comparison.csv",
             "arms.csv",
             "effects.csv",
             "overlap.csv",
