@@ -7,11 +7,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from importlib.metadata import version
 from pathlib import Path
 
+from verify_formulation import verify
+
 RESEARCH = Path(__file__).resolve().parent
-FORMULATION_SHA256 = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
     "patient_outcomes": (
@@ -232,12 +232,7 @@ def copy_inputs(workspace):
 
 
 def main():
-    formulation = RESEARCH / "patient_outcomes/formulation.json"
-    if digest(formulation) != FORMULATION_SHA256:
-        raise ValueError("study formulation differs from the ALZ Unified v17 reference")
-    expected_version = json.loads(formulation.read_text())["release"]
-    if version("particlegan") != expected_version:
-        raise ValueError(f"install ParticleGAN {expected_version} for this study")
+    print(f"Verified formulation for {verify()} treatment checkpoints", flush=True)
     # Single-threaded BLAS matches the environment used to freeze the numeric outputs.
     env = dict(
         os.environ, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_NUM_THREADS="1"

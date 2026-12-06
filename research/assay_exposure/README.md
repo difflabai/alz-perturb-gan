@@ -18,6 +18,7 @@ From the repository root, the following commands regenerate model forecasts from
 
 ```sh
 python -m pip install -r research/patient_outcomes/requirements.txt
+python research/verify_formulation.py --check-pypi
 python research/functional_transfer/reproduce.py
 python research/assay_exposure/calibrate.py
 python research/assay_exposure/exposure.py
