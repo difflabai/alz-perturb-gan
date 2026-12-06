@@ -1,0 +1,36 @@
+{
+  "context": {
+    "source_sha256": "f689475eb21272f8dacdd109e761ca9297bb20f03b99b79c8ea963a9bdd8c659",
+    "formulation_sha256": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a",
+    "variant": "challenger",
+    "seed": 22,
+    "conditions": [
+      [
+        "LipiDiDiet",
+        "Fortasyn Connect"
+      ]
+    ],
+    "release": "0.16.2",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "initial_rates": {
+      "generator": 0.014,
+      "critic": 0.021,
+      "particles": 0.0406
+    }
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "training_probability_mae": {
+    "300": 0.006302976919934644,
+    "1000": 0.006302976919934644,
+    "3000": 0.006302976919934644
+  },
+  "forecast": [
+    0.39892578125
+  ]
+}
