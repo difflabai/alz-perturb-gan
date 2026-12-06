@@ -10,6 +10,8 @@ In the lower-recall group, the added-training contrast was +1.48 words in one te
 
 Among lower-recall participants, 12/21 receiving added training and 12/24 receiving the comparison program both recalled at least one more word and reported fewer everyday memory difficulties. The difference was +7 percentage points (95% CI −21 to +33). This leaves the everyday benefit uncertain. The study provides no estimate of dementia prevention or preserved independence. [Functional event counts](functional_events.csv) · [Parent clinical analysis](../baseline_prognosis/README.md)
 
+A larger trial provides an independent check on the broader hypothesis. In US POINTER, 2,111 older adults at risk of cognitive decline were randomized to structured or self-guided lifestyle programs. The prespecified subgroup analysis found a larger effect on global cognition among participants with lower baseline global cognition (interaction P = .02). US POINTER used a different intervention contrast and a composite cognitive outcome. Whether the 10-word recall cutoff predicts added memory or everyday benefit remains open. [US POINTER randomized trial](https://pubmed.ncbi.nlm.nih.gov/40720610/)
+
 ## Held-out predictions
 
 The model learned observed change in each treatment arm. The baseline cutoff and group means were calculated on training participants. Each participant was held out once. The first error measures agreement with held-out group differences. The second compares predicted and actual change under the treatment each participant received. Both are mean absolute errors in words, weighted by the number of held-out participants. Lower values indicate closer agreement. [Results by fold](scores.csv)
