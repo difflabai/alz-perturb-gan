@@ -61,6 +61,16 @@ def trace(mask, times, design, segment):
     return survival
 
 
+def color_masks(path):
+    r, g, b = np.asarray(Image.open(path).convert("RGB"), dtype=int).transpose(2, 0, 1)
+    return {
+        "green": (g > r + 45) & (g > b + 18),
+        "blue": (b > r + 50) & (b > g + 22),
+        "teal": (b > r + 45) & (g > r + 32),
+        "orange": (r > g + 40) & (g > b + 30),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
@@ -69,15 +79,7 @@ def main():
     design = json.loads((ROOT / "design.json").read_text())
     if hashlib.sha256(args.image.read_bytes()).hexdigest() != design["image_sha256"]:
         raise ValueError("Source image differs from the calibrated figure")
-    r, g, b = np.asarray(Image.open(args.image).convert("RGB"), dtype=int).transpose(
-        2, 0, 1
-    )
-    masks = {
-        "green": (g > r + 45) & (g > b + 18),
-        "blue": (b > r + 50) & (b > g + 22),
-        "teal": (b > r + 45) & (g > r + 32),
-        "orange": (r > g + 40) & (g > b + 30),
-    }
+    masks = color_masks(args.image)
     grid = np.linspace(0, design["horizon"], 65)
     times = grid[:33] if args.segment == "early" else grid[33:]
     frame = pd.DataFrame({"time": times})
