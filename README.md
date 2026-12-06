@@ -2,6 +2,8 @@
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
+[Which concentrations reveal neuronal injury after a tau-screen hit?](research/dose_window/README.md)
+
 [Can cancer-cell abundance predict the neuronal count used to select amyloid hits?](research/molecular_counterscreen/README.md)
 
 [What is the relapse risk when risperidone responders stop treatment?](research/medication_reduction/README.md)

@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Which concentrations reveal neuronal injury after a tau-screen hit?
+
+Atorvastatin calcium reduced cortical neurite growth by at least 30% at consecutive doses beginning at 0.03 µM. In LEADe, adding atorvastatin to donepezil did not improve cognition or global function. Adverse-event discontinuations were 8.3 percentage points more frequent than with placebo. [Study and reproduction](research/dose_window/README.md)
+
 ### Can cancer-cell abundance predict the neuronal count used to select amyloid hits?
 
 Across 830 compounds measured in both screens, a broad cancer-cell suppression rule caught 27 of 504 low neuronal counts and would have discarded one joint amyloid hit. The held-out ALZ v17 forecast did not improve on the development median. [Study and reproduction](research/molecular_counterscreen/README.md)
