@@ -63,6 +63,7 @@ def evaluate():
                 "n": len(test),
                 "groups": len(sizes),
                 "mae": err[method].mean(),
+                "group_balanced_mae": (totals[:, i] / sizes).mean(),
                 "primary_minus_method": err.primary.mean() - err[method].mean(),
                 "paired_lo": lo,
                 "paired_hi": hi,

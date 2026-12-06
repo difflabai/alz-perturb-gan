@@ -2,6 +2,8 @@
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
+[Can cancer-cell abundance predict the neuronal count used to select amyloid hits?](research/molecular_counterscreen/README.md)
+
 [What is the relapse risk when risperidone responders stop treatment?](research/medication_reduction/README.md)
 
 [Can community exercise trials predict falls during dementia rehabilitation?](research/falls/README.md)
