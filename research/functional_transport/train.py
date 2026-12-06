@@ -24,7 +24,11 @@ def data(reverse):
         source = pd.read_csv(train_file)
         target = pd.read_csv(ROOT / "target_inputs.csv")
         fingerprint = train_file.read_bytes()
-    return source.dropna(subset=["earlier", "later"]), target.dropna(subset=["earlier"]), hashlib.sha256(fingerprint).hexdigest()
+    return (
+        source.dropna(subset=["earlier", "later"]),
+        target.dropna(subset=["earlier"]),
+        hashlib.sha256(fingerprint).hexdigest(),
+    )
 
 
 def predict(variant, seed, replay, *, reverse=False, observe_draws=None):
