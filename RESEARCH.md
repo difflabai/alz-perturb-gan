@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does the starter rivastigmine patch preserve the same global benefit as the higher dose?
+
+At week 24, 166/269 people on 4.6 mg and 168/270 on 9.5 mg per day maintained or improved their global rating. The higher dose’s benefit over placebo was too uncertain to estimate a meaningful retained percentage. [Trial evidence and held-out dose forecasts](research/dose_retention/README.md)
+
 ### Does seated home exercise improve the quality of life people with Alzheimer’s report?
 
 At week 24, the estimated difference in patient-rated quality of life was +1.5 points after baseline adjustment, with a 95% interval from −1.4 to +4.4. The small trial leaves a benefit uncertain. [Patient records and model comparison](research/everyday_function/README.md)

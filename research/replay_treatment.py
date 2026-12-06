@@ -14,6 +14,32 @@ from verify_formulation import verify
 RESEARCH = Path(__file__).resolve().parent
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
+    "dose_retention": (
+        [
+            ["anchor.py", "prepare"],
+            ["anchor.py", "freeze"],
+            ["evaluate.py"],
+            ["sensitivity.py"],
+            ["external.py", "freeze"],
+            ["external.py", "score"],
+        ],
+        [
+            "additional_contrasts.csv",
+            "loss_differences.csv",
+            "ratio_limits.json",
+            "external_frozen.csv",
+            "external_scores.csv",
+            "train-comparator.csv",
+            "train-higher.csv",
+            "draws.csv",
+            "rates.csv",
+            "frozen.csv",
+            "contrasts.csv",
+            "retention.json",
+            "scores.csv",
+            "decision.json",
+        ],
+    ),
     "everyday_function": (
         [["clinical.py"], ["score.py"]],
         [
