@@ -1,6 +1,6 @@
 # Does early donepezil treatment prevent sustained progression from amnestic MCI?
 
-In the ADCS trial, donepezil reduced the number of documented Alzheimer’s diagnoses in the first year. By three years the difference had narrowed. The trial’s primary time-to-event analysis found a hazard ratio of 0.80 for donepezil versus placebo (95% CI 0.57 to 1.13) and 1.02 for vitamin E (0.74 to 1.41). These data give little basis for using either treatment to prevent sustained progression in people with amnestic mild cognitive impairment (MCI). [Petersen et al.](https://doi.org/10.1056/NEJMoa050151)
+The ADCS trial compared daily donepezil (target 10 mg), vitamin E (2,000 IU) and placebo for three years. Donepezil reduced the number of documented Alzheimer’s diagnoses in the first year. By three years the difference had narrowed. The trial’s primary time-to-event analysis found a hazard ratio of 0.80 for donepezil versus placebo (95% CI 0.57 to 1.13) and 1.02 for vitamin E (0.74 to 1.41). These data give little basis for using either treatment to prevent sustained progression in people with amnestic mild cognitive impairment (MCI). [Petersen et al.](https://doi.org/10.1056/NEJMoa050151)
 
 | Documented outcome | Placebo (259 randomized) | Donepezil (253) | Vitamin E (257) |
 |---|---:|---:|---:|
