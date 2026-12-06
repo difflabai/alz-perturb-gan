@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Did solanezumab preserve cognition or daily function in mild Alzheimer’s disease?
+
+In EXPEDITION 3, solanezumab missed the primary cognitive endpoint. ParticleGAN forecast 0.18 fewer points of worsening on the secondary CDR-SB scale over 80 weeks. The measured difference was 0.34 points. Using the four historical effects directly gave the same forecast to two decimal places. [External drug-program test](research/external_program/README.md)
+
 ### Does daily function persist after a 12-week home exercise program?
 
 At week 24, 8 of 15 people assigned home exercise and 1 of 15 assigned usual care had a documented daily-function score at least as high as at baseline. Four final assessments were missing. Seven exercise participants and one usual-care participant preserved daily function at both the end of training and the later visit. [Participant outcomes and forecasts](research/functional_followup/README.md)
