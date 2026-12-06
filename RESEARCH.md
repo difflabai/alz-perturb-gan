@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does suvorexant improve sleep maintenance in people with Alzheimer’s dementia?
+
+Suvorexant added 28 minutes of sleep at four weeks in probable AD dementia with insomnia. Three treated participants and no controls fell. The trial leaves longer-term daily function unresolved. [Trial contrasts, functional outcomes and forecast checks](research/symptom_relief/README.md)
+
 ### Does Fortasyn Connect delay a dementia diagnosis?
 
 LipiDiDiet recorded dementia in 66 of 153 participants assigned the drink and 70 of 158 assigned control over three years. A cognitive and functional signal in the extension needs follow-up because only 81 people contributed eligible observations at the final visit. In S-Connect, adding the drink to standard AD medication produced a 24-week daily-function difference of −0.08 points (95% CI −1.73 to +1.57). [Trial evidence and forecasts](research/nutrition_outcomes/README.md)

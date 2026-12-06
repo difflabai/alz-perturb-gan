@@ -13,11 +13,11 @@ sys.path.insert(0, str(ROOT.parents[1]))
 from research.confirmation_drift.score import crps
 
 
-def run():
-    design = json.loads((ROOT / "design.json").read_text())
-    index = pd.read_csv(ROOT / "index.csv").iloc[0]
-    precision = pd.read_csv(ROOT / "precision.csv").iloc[0]
-    observed = pd.read_csv(ROOT / "target.csv").iloc[0]
+def run(*, study=ROOT):
+    design = json.loads((study / "design.json").read_text())
+    index = pd.read_csv(study / "index.csv").iloc[0]
+    precision = pd.read_csv(study / "precision.csv").iloc[0]
+    observed = pd.read_csv(study / "target.csv").iloc[0]
     if observed.trial != design["target"] or not np.isclose(
         observed.upper - observed.lower, precision.ci_width
     ):
@@ -26,7 +26,7 @@ def run():
         )
     if not observed.lower < observed.estimate < observed.upper:
         raise ValueError("Invalid target interval")
-    out = pd.read_csv(ROOT / "forecasts.csv").set_index("quantile")
+    out = pd.read_csv(study / "forecasts.csv").set_index("quantile")
     scores = []
     for name, distribution in out.items():
         draws = distribution.to_numpy()
@@ -53,7 +53,7 @@ def run():
     # Independent trials. Original interval widths may be rounded.
     halfwidth = np.hypot(index.upper - index.lower, observed.upper - observed.lower) / 2
     difference = observed.estimate - index.estimate
-    table.to_csv(ROOT / "scores.csv", float_format="%.12g")
+    table.to_csv(study / "scores.csv", float_format="%.12g")
     summary = {
         "index_benefit": index.estimate,
         "observed_benefit": observed.estimate,
@@ -64,7 +64,7 @@ def run():
         "primary_passes_external_case": passage,
     }
     pd.DataFrame([summary]).to_csv(
-        ROOT / "results.csv", index=False, float_format="%.12g"
+        study / "results.csv", index=False, float_format="%.12g"
     )
 
 
