@@ -1,8 +1,8 @@
 """Absolute observed event differences per 1,000 participants in each trial."""
 
 from pathlib import Path
+
 import numpy as np
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 # Positive differences favor the randomized intervention.

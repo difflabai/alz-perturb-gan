@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does a community blood-pressure program reduce dementia diagnoses?
+
+Community blood-pressure care for uncontrolled hypertension produced 8.1 fewer all-cause dementia diagnoses per 1,000 assessed at four years. The historical median forecast 7.8 fewer, as did ParticleGAN. The trial did not measure Alzheimer-specific disease or recovery of lost memory. [Trial counts and model comparisons](research/prevention_offers/README.md)
+
 ### Did solanezumab preserve cognition or daily function in mild Alzheimer’s disease?
 
 In EXPEDITION 3, solanezumab missed the primary cognitive endpoint. ParticleGAN forecast 0.18 fewer points of worsening on the secondary CDR-SB scale over 80 weeks. The measured difference was 0.34 points. Using the four historical effects directly gave the same forecast to two decimal places. [External drug-program test](research/external_program/README.md)
