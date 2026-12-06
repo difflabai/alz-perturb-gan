@@ -733,6 +733,11 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "withdrawal_margins": (
+        [["project.py"], ["evaluate.py"], ["clinical.py"], ["sensitivity.py"]],
+        ["forecasts.csv", "borrowing.csv", "operating.csv", "errors.csv", "decision.json",
+         "absolute.csv", "clinical_margins.csv", "sensitivity.csv"],
+    ),
     "followup_screen": (
         [["project.py", "inputs"], ["train.py", "freeze"], ["project.py", "outcomes"], ["evaluate.py"], ["clinical.py"]],
         ["forecast_hashes.csv", "policies.csv", "arm_counts.csv", "scores.csv", "decision.json", "transitions.csv", "clinical_screens.csv"],
