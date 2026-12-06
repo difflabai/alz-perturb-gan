@@ -1,0 +1,65 @@
+{
+  "exclude_calibration": [],
+  "programs": [
+    {
+      "key": "vitamin D",
+      "study": "WHIMS",
+      "endpoint": "probable or diagnosed all-cause dementia",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3521077/",
+      "units": "−log(HR)",
+      "ratio": 1.11,
+      "ci": [
+        0.71,
+        1.74
+      ]
+    },
+    {
+      "key": "sertraline",
+      "study": "DIADS",
+      "endpoint": "Cornell Scale for Depression in Dementia at 12 weeks, published intention-to-treat means with last observation carried forward",
+      "source": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/207604",
+      "units": "Cornell points",
+      "means": [
+        {
+          "n": 24,
+          "mean": 10.3,
+          "sd": 7.7
+        },
+        {
+          "n": 20,
+          "mean": 14.9,
+          "sd": 5.5
+        }
+      ],
+      "direction": -1
+    },
+    {
+      "key": "methylphenidate",
+      "study": "ADMET",
+      "endpoint": "Any clinician-rated improvement in apathy, six weeks",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3902018/",
+      "units": "per 100",
+      "events": [
+        16,
+        28,
+        8,
+        29
+      ],
+      "direction": 1
+    },
+    {
+      "key": "galantamine",
+      "study": "GAL-INT-11",
+      "endpoint": "Documented conversion from mild cognitive impairment to dementia over 24 months",
+      "source": "https://yoda.yale.edu/wp-content/uploads/2023/02/nct00236574.pdf",
+      "units": "per 100",
+      "events": [
+        59,
+        442,
+        83,
+        452
+      ],
+      "direction": -1
+    }
+  ]
+}
