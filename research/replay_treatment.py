@@ -694,6 +694,17 @@ STUDIES = {
             "setting_effects.csv",
         ],
     ),
+    "symptom_relief": (
+        [["analyze.py", "freeze"], ["analyze.py", "score"], ["counts.py"]],
+        [
+            "index.csv",
+            "forecasts.csv",
+            "scores.csv",
+            "results.csv",
+            "thresholds.csv",
+            "count_results.csv",
+        ],
+    ),
 }
 
 

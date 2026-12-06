@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does suvorexant improve sleep maintenance in people with Alzheimer’s dementia?](research/symptom_relief/README.md)
+
 [Does Fortasyn Connect delay a dementia diagnosis?](research/nutrition_outcomes/README.md)
 
 [Can home therapy help someone with dementia do more for themselves?](research/home_program/README.md)
