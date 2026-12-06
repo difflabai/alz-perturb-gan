@@ -33,6 +33,10 @@ STUDIES = {
             "wmh_comparison.csv",
         ],
     ),
+    "recovery_targets": (
+        [["evaluate.py"]],
+        ["recovery.csv", "priority.csv", "priority_overlap.csv", "randomized.csv"],
+    ),
     "ordinal_benefit": (
         [["forecast.py"], ["analyze.py"], ["secondary.py"]],
         [
