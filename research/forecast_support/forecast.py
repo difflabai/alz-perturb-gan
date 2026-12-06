@@ -26,9 +26,9 @@ def clinical_query():
     return {"key": anchor.key, "x": effect / unit, "unit": unit, "panel": "clinical"}
 
 
-def main():
+def predict_queries(clinical):
     source, previous, _ = train.inputs()
-    query = pd.concat([previous, pd.DataFrame([clinical_query()])], ignore_index=True)
+    query = pd.concat([previous, clinical], ignore_index=True)
     x, y, q = (s.to_numpy() for s in (source.x, source.y, query.x))
     z, zq = train.model.standardize(x[:, None], q[:, None])
     slope, intercept = np.polyfit(x, y, 1)
@@ -67,7 +67,12 @@ def main():
                 returned_prediction=np.where(eligible, raw, np.nan),
             )
         )
-    pd.concat(tables).to_csv(ROOT / "forecasts.csv", index=False, float_format="%.12f")
+    return pd.concat(tables, ignore_index=True)
+
+
+def main():
+    table = predict_queries(pd.DataFrame([clinical_query()]))
+    table.to_csv(ROOT / "forecasts.csv", index=False, float_format="%.12f")
 
 
 if __name__ == "__main__":

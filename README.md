@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does sertraline relieve depression in people with Alzheimer’s disease?](research/replication_intervals/README.md)
+
 [Does an absence of agitation rule out pain in a dementia care home?](research/symptom_assessment/README.md)
 
 [Does donepezil preserve cognition and daily function in severe Alzheimer’s disease?](research/forecast_support/README.md)
