@@ -1,0 +1,41 @@
+{
+  "context": {
+    "source_sha256": "8d52964de88f46bb8bdbc84d74ff541a96073c8215f2b94a858db02daad9bb95",
+    "formulation_sha256": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a",
+    "variant": "primary",
+    "seed": 251,
+    "conditions": [
+      [
+        "NYU spouse-caregiver trial",
+        "active"
+      ],
+      [
+        "NYU spouse-caregiver trial",
+        "control"
+      ]
+    ],
+    "release": "0.16.2",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "initial_rates": {
+      "generator": 0.014,
+      "critic": 0.021,
+      "particles": 0.0406
+    }
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "training_probability_mae": {
+    "300": 0.027093596059113295,
+    "1000": 0.027093596059113295,
+    "3000": 0.027093596059113295
+  },
+  "forecast": [
+    0.5302734375,
+    0.5302734375
+  ]
+}

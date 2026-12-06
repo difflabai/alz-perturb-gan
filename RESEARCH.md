@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can family caregiver counseling delay residential placement?
+
+In the Minnesota adult-child caregiver trial, counseling was associated with 290 fewer residential placements per 1,000 families. The nursing-home-only estimate was 60 fewer, with an interval spanning benefit and harm. [Independent trials and forecasts](research/arm_transport/README.md)
+
 ### Does early donepezil treatment prevent sustained progression from amnestic MCI?
 
 During the first year there were 83 fewer documented diagnoses per 1,000 on donepezil versus placebo. At three years the difference was 33 fewer per 1,000, with uncertainty spanning increased risk. Neither daily regimen demonstrated sustained prevention. [Randomized treatment decisions](research/clinical_decision_transfer/README.md)

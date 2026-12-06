@@ -33,6 +33,24 @@ STUDIES = {
         ["locked.json", "scored.csv", "mean_errors.csv"],
     ),
     "subgroup_transfer": ([["score.py"]], ["predictions.csv", "errors.csv"]),
+    "arm_transport": (
+        [
+            ["split_arms.py"],
+            ["score.py", "freeze"],
+            ["score.py", "score"],
+            ["clinical.py"],
+        ],
+        [
+            "active.csv",
+            "control.csv",
+            "seed_forecasts.csv",
+            "forecasts.csv",
+            "external_scores.csv",
+            "comparisons.csv",
+            "decision.json",
+            "clinical_effects.csv",
+        ],
+    ),
     "clinical_decision_transfer": (
         [
             ["policy.py", "freeze"],
