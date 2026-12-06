@@ -1,6 +1,7 @@
 """Check complete treatment fits, their ALZ architecture, saved prior and training receipts."""
 
 import argparse
+import ast
 import hashlib
 import json
 from importlib.metadata import version
@@ -14,6 +15,28 @@ import torch
 
 RESEARCH = Path(__file__).resolve().parent
 FORMULATION_SHA256 = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
+
+
+# Shared training code from difflabai/alz-perturb-gan, excluding unrelated score helpers.
+ALZ_TRAINING_SHA256 = "3fe0d9ae7bc14cd5562267a3402f0580bef63e5e8e6f50407b95a863bf38be8d"
+TRAINING_ADAPTER = RESEARCH.parent / "paper_watch/alztest/harness.py"
+
+
+def verify_training_adapter(path):
+    source = path.read_text()
+    (model,) = [
+        node
+        for node in ast.parse(source).body
+        if isinstance(node, ast.ClassDef) and node.name == "ConditionalPGAN"
+    ]
+    # Include the architecture constants, both networks, settings, RNG and trainer.
+    lines = source.splitlines(keepends=True)[: model.end_lineno]
+    start = next(i for i, line in enumerate(lines) if line.startswith("HIDDEN ="))
+    core = "".join(lines[start:]).encode()
+    if hashlib.sha256(core).hexdigest() != ALZ_TRAINING_SHA256:
+        raise ValueError(
+            "training adapter differs from the reference ALZ implementation"
+        )
 
 
 def check_receipt(weight, spec):
@@ -131,6 +154,7 @@ def checkpoint_inventory(research, spec):
 
 
 def verify(*, check_pypi=False):
+    verify_training_adapter(TRAINING_ADAPTER)
     config = (RESEARCH / "patient_outcomes/formulation.json").read_bytes()
     if hashlib.sha256(config).hexdigest() != FORMULATION_SHA256:
         raise ValueError("study formulation differs from the ALZ Unified v17 reference")
