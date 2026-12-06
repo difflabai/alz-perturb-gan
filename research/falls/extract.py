@@ -8,6 +8,12 @@ from pathlib import Path
 
 import pdfplumber
 
+
+def events(cell):
+    match = re.fullmatch(r"(NR|\d+)(?: \(([\d.]+)\))?", cell)
+    return ("" if match[1] == "NR" else match[1], match[2] or "")
+
+
 source = Path(sys.argv[1])
 if (
     hashlib.sha256(source.read_bytes()).hexdigest()
@@ -38,10 +44,6 @@ with pdfplumber.open(source) as report:
                 trial = match[1].replace(" ", "-").lower() + "-" + match[2]
             if row[1]:
                 months = int(row[1])
-
-            def events(cell):
-                match = re.fullmatch(r"(NR|\d+)(?: \(([\d.]+)\))?", cell)
-                return ("" if match[1] == "NR" else match[1], match[2] or "")
 
             active, control = events(row[4]), events(row[7])
             writer.writerow(

@@ -41,17 +41,17 @@ def main():
                 else "unresolved"
             )
             rows.append(
-                dict(
-                    point=point,
-                    method=method,
-                    control=control,
-                    forecast=forecast,
-                    low=low,
-                    high=high,
-                    radius_log=radius[method],
-                    within_training_range=inside,
-                    direction=direction,
-                )
+                {
+                    "point": point,
+                    "method": method,
+                    "control": control,
+                    "forecast": forecast,
+                    "low": low,
+                    "high": high,
+                    "radius_log": radius[method],
+                    "within_training_range": inside,
+                    "direction": direction,
+                }
             )
     pd.DataFrame(rows).to_csv(ROOT / "bands.csv", index=False, float_format="%.12g")
 
