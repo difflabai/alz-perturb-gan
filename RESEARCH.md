@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can placebo-controlled trials rank galantamine and donepezil?
+
+Two randomized comparisons favored different drugs on the same cognitive scale. ParticleGAN predicted a 0.03-point difference. Its average error tied every reference at 1.90 ADAS-Cog points. The trials offer little basis for choosing between these regimens on everyday function. [Head-to-head trials and forecasts](research/head_to_head/README.md)
+
 ### What do the donanemab trials say about a patient’s chance of benefit?
 
 With the original regimen, 47% of low/medium-tau participants had no CDR-SB decline at one year versus 29% on placebo. A separate trial found less MRI edema with gradual titration. Calibrating the model’s event cutoff recovered only 0.20 of the observed 9.99 percentage-point source safety difference. [Treatment benefit and model readout](research/event_readout/README.md)

@@ -18,6 +18,27 @@ STUDIES = {
         [["reproduce.py"]],
         ["forecasts.csv", "reserved_predictions.csv", "scores.json"],
     ),
+    "head_to_head": (
+        [
+            ["source.py"],
+            ["compare.py", "freeze"],
+            ["clinical.py"],
+            ["compare.py", "score"],
+        ],
+        [
+            "development.csv",
+            "source_cv.csv",
+            "seed_effects.csv",
+            "source_effects.csv",
+            "frozen.csv",
+            "model_selection.json",
+            "direct.csv",
+            "clinical.json",
+            "scores.csv",
+            "comparison.csv",
+            "decision.json",
+        ],
+    ),
     "functional_transfer": (
         [["reproduce.py"]],
         ["forecasts.csv", "scored_forecasts.csv", "scores.json"],
