@@ -8,7 +8,7 @@ Using all 17,407 and 16,588 people enrolled gives 5.87 fewer **documented** diag
 
 ## How well did the forecasts transfer?
 
-Five earlier trials supplied one contrast each. They enrolled different populations, including older hypertensive adults and stroke survivors, and followed them for roughly two to five years. The historical median was closest for the prespecified assessed cohort. The historical mean was closest using either alternative denominator. The trial supports organized blood-pressure care in a comparable setting. It provides no individual eligibility rule derived from ML.
+Five earlier trials supplied one contrast each. They enrolled different populations, including older hypertensive adults and stroke survivors, and followed them for roughly two to five years. The historical median was closest for the prespecified assessed cohort. The historical mean was closest using all enrolled participants. The challenger was closest using the denominator from Supplementary Table 7. The trial supports organized blood-pressure care in a comparable setting. It provides no individual eligibility rule derived from ML.
 
 | Forecast method | Benefit forecast per 1,000 | Absolute error per 1,000 |
 | --- | ---: | ---: |
