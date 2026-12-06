@@ -5,7 +5,6 @@ import json
 
 import numpy as np
 import pandas as pd
-
 from prepare import ANCHORS, DESIGN, DOSES, MISSING, RESPONSES, ROOT, write
 
 METHODS = [
