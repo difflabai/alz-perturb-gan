@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How much cognitive benefit carries across structured lifestyle programs?
+
+Structured multidomain programs produced small gains on cognitive tests in US POINTER and FINGER. The observed US advantage was 0.029 SD per year, close to the Finnish estimate of 0.022. A 2026 Latin American trial found a larger gain, and a German primary-care trial found little difference. The trial results supported an unchanged-effect forecast over ParticleGAN. [Trials and forecast comparison](research/confirmation_drift/README.md)
+
 ### How often does cognition improve while daily function is preserved on rivastigmine?
 
 In a Korean patch cohort, 47/198 had a four-point cognitive gain, 30 also maintained daily function, and 24 of those had neither itch nor rash recorded. In randomized IDEAL data, 17.4% on the patch versus 10.5% on placebo met a separate three-domain response criterion. The frozen ParticleGAN score found one more shortfall than logistic regression in 33 follow-up slots. [Clinical analysis and model comparison](research/recovery_targets/README.md)

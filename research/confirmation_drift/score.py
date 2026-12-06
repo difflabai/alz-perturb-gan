@@ -56,16 +56,16 @@ def observed_pairs():
         x, s = clinical_effect(a)
         y, t = clinical_effect(b)
         observed.append(
-            dict(
-                panel=row.panel,
-                study=row.study,
-                index_trial=row.index_trial,
-                comparison_trial=row.comparison_trial,
-                index_benefit=x,
-                comparison_benefit=y,
-                index_se=s,
-                comparison_se=t,
-            )
+            {
+                "panel": row.panel,
+                "study": row.study,
+                "index_trial": row.index_trial,
+                "comparison_trial": row.comparison_trial,
+                "index_benefit": x,
+                "comparison_benefit": y,
+                "index_se": s,
+                "comparison_se": t,
+            }
         )
     return observed
 
@@ -97,23 +97,23 @@ def scores():
                 [0.1, 0.5, 0.9], (np.arange(len(draws)) + 0.5) / len(draws), draws
             )
             result.append(
-                dict(
-                    panel=p["panel"],
-                    study=p["study"],
-                    index_trial=p["index_trial"],
-                    comparison_trial=p["comparison_trial"],
-                    method=method,
-                    observed_drift=drift,
-                    crps=crps(draws, drift),
-                    absolute_median_error=abs(mid - drift),
-                    within80=(lo <= drift <= hi),
-                    index_benefit=a,
-                    comparison_benefit=b,
-                    conditional_precision=scale,
-                    predicted_benefit=a + scale * mid,
-                    predicted_lo80=a + scale * lo,
-                    predicted_hi80=a + scale * hi,
-                )
+                {
+                    "panel": p["panel"],
+                    "study": p["study"],
+                    "index_trial": p["index_trial"],
+                    "comparison_trial": p["comparison_trial"],
+                    "method": method,
+                    "observed_drift": drift,
+                    "crps": crps(draws, drift),
+                    "absolute_median_error": abs(mid - drift),
+                    "within80": (lo <= drift <= hi),
+                    "index_benefit": a,
+                    "comparison_benefit": b,
+                    "conditional_precision": scale,
+                    "predicted_benefit": a + scale * mid,
+                    "predicted_lo80": a + scale * lo,
+                    "predicted_hi80": a + scale * hi,
+                }
             )
     return pd.DataFrame(result)
 
@@ -145,12 +145,12 @@ def decision(rows):
     )
     gate = pd.DataFrame(
         [
-            dict(
-                beats_baselines_historical=better["historical"],
-                beats_baselines_clinical=better["clinical"],
-                median_no_worse_than_unchanged=no_worse,
-                advance=all(better.values()) and no_worse,
-            )
+            {
+                "beats_baselines_historical": better["historical"],
+                "beats_baselines_clinical": better["clinical"],
+                "median_no_worse_than_unchanged": no_worse,
+                "advance": all(better.values()) and no_worse,
+            }
         ]
     )
     return table, gate

@@ -52,9 +52,9 @@ def freeze(values):
                 seed,
                 True,
                 ROOT,
-                observe_replay_draws=lambda draws: samples.append(draws["discrepancy"]),
+                observe_replay_draws=samples.append,
             )
-        pooled = np.concatenate(samples)
+        pooled = np.concatenate([draws["discrepancy"] for draws in samples])
         if len(pooled) != 1024 or not np.isfinite(pooled).all():
             raise ValueError("Incomplete generated draws")
         result[variant] = np.quantile(pooled, q, method="inverted_cdf")
