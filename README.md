@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does adding exercise and cognitive training preserve delayed recall in people with memory concerns?](research/baseline_prognosis/README.md)
+
 [Does galantamine delay progression from mild cognitive impairment to dementia?](research/program_transfer/README.md)
 
 [What does stopping donepezil cost in moderate-to-severe Alzheimer’s disease?](research/withdrawal_margins/README.md)

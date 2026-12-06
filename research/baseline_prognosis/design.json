@@ -1,0 +1,85 @@
+{
+  "filename": "Emuni_zenodo_def.xlsx",
+  "sha256": "a5a8deaaed26863261b3c2b811f330ee8261bc8dc57f8ae1af6e00e6fefa1eb0",
+  "download": "https://zenodo.org/records/15315692/files/Emuni_zenodo_def.xlsx?download=1",
+  "source": "https://doi.org/10.5281/zenodo.15315692",
+  "id": "COD",
+  "arms": {
+    "1": "multilevel",
+    "2": "partial",
+    "3": "control"
+  },
+  "columns": {
+    "arm": "Intervention",
+    "before": "pareyd",
+    "after": "pareyd_T12",
+    "covariate": "MMSE",
+    "secondary_before": "EMQ",
+    "secondary_after": "EMQ_T12",
+    "other_before": "AttentionExeBas",
+    "other_after": "AttentionExe12"
+  },
+  "reverse": false,
+  "endpoint": "Delayed verbal recall at 12 months",
+  "covariate": "baseline MMSE",
+  "secondary": [
+    {
+      "outcome": "Fewer self-reported memory difficulties, EMQ points",
+      "start": "secondary_before",
+      "end": "secondary_after",
+      "direction": -1
+    },
+    {
+      "outcome": "Attention/executive composite change",
+      "start": "other_before",
+      "end": "other_after",
+      "direction": 1
+    }
+  ],
+  "randomized": {
+    "control": 40,
+    "multilevel": 44,
+    "partial": 44
+  },
+  "events": [
+    {
+      "outcome": "Recalled at least one more word",
+      "all": [
+        {
+          "column": "after",
+          "op": "ge",
+          "threshold": 1,
+          "subtract": "before"
+        }
+      ]
+    },
+    {
+      "outcome": "Reported fewer memory difficulties",
+      "all": [
+        {
+          "column": "secondary_before",
+          "op": "gt",
+          "threshold": 0,
+          "subtract": "secondary_after"
+        }
+      ]
+    },
+    {
+      "outcome": "Both recall gain and fewer difficulties",
+      "all": [
+        {
+          "column": "after",
+          "op": "ge",
+          "threshold": 1,
+          "subtract": "before"
+        },
+        {
+          "column": "secondary_before",
+          "op": "gt",
+          "threshold": 0,
+          "subtract": "secondary_after"
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does adding exercise and cognitive training preserve delayed recall in people with memory concerns?
+
+In E.Mu.N.I., 128 older adults with subjective cognitive decline were randomized and 114 had one-year results. Adding exercise and cognitive training to diet advice and tramiprosate yielded an adjusted 0.73 additional words recalled (95% CI −0.16 to 1.62). The trial leaves the added memory benefit uncertain. [Participant outcomes and forecast comparison](research/baseline_prognosis/README.md)
+
 ### Does galantamine delay progression from mild cognitive impairment to dementia?
 
 Neither two-year trial established that galantamine delayed progression from mild cognitive impairment to dementia. In the second trial, 86 of 498 participants receiving galantamine and 107 of 511 receiving placebo had a documented conversion. The time-to-conversion analysis accounted for follow-up and found no significant difference (P = .619). [Randomized outcomes and model comparison](research/program_transfer/README.md)

@@ -733,6 +733,21 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "baseline_prognosis": (
+        [["clinical.py"], ["patient_events.py"], ["evaluate.py"], ["compare_fits.py"]],
+        [
+            "fit_comparison.csv",
+            "arms.csv",
+            "effects.csv",
+            "overlap.csv",
+            "secondary.csv",
+            "events.csv",
+            "attrition.csv",
+            "scores.csv",
+            "residuals.csv",
+            "decision.json",
+        ],
+    ),
     "program_transfer": (
         [["project.py"], ["evaluate.py"], ["clinical.py"]],
         [
