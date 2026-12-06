@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does an absence of agitation rule out pain in a dementia care home?](research/symptom_assessment/README.md)
+
 [Does donepezil preserve cognition and daily function in severe Alzheimer’s disease?](research/forecast_support/README.md)
 
 [Does daily vitamin D prevent a dementia diagnosis in older adults?](research/vitamin_d_transfer/README.md)
