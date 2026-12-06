@@ -30,13 +30,13 @@ def weighted_scores():
         size, squared, logarithmic = results.get(key, (0, 0, 0))
         results[key] = size + n, squared + brier, logarithmic + loss
     rows = [
-        dict(
-            setting=setting,
-            model=model,
-            denominator=size,
-            brier=squared / size,
-            log_loss=logarithmic / size,
-        )
+        {
+            "setting": setting,
+            "model": model,
+            "denominator": size,
+            "brier": squared / size,
+            "log_loss": logarithmic / size,
+        }
         for (setting, model), (size, squared, logarithmic) in results.items()
     ]
     write("weighted_scores.csv", rows, study=ROOT)
