@@ -18,6 +18,10 @@ STUDIES = {
         [["reproduce.py"]],
         ["forecasts.csv", "reserved_predictions.csv", "scores.json"],
     ),
+    "external_program": (
+        [["freeze.py"], ["score.py"]],
+        ["checkpoint_receipts.csv", "frozen.csv", "scored.csv", "comparison.csv"],
+    ),
     "functional_followup": (
         [["evaluate.py"], ["clinical.py"]],
         [
