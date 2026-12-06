@@ -13,3 +13,5 @@ Start with the [current evidence and open decisions](STATUS.md#treatment-researc
 Use [RESEARCH.md](RESEARCH.md) for the cross-project treatment report. Follow the [shared research format](research/PROTOCOL.md) when adding candidates or comparing a new ranking rule.
 
 For new patient-outcome attempts, use `research/patient_outcomes/reproduce.py` and its [pinned ALZ Unified v17 configuration](research/patient_outcomes/formulation.json). The [clinical report](research/patient_outcomes/README.md) documents the fitting, scoring and replay paths.
+
+Register new treatment fit groups in `research/fit_groups.txt` and run `python -B research/verify_formulation.py --check-pypi` to verify the current release, installed sources and saved fits against the ALZ formulation.
