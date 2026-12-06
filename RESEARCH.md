@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How many people might do better on a rivastigmine patch?
+
+In the Japanese study, 59 of 270 people on the rivastigmine patch and 41 of 267 on placebo were rated improved at 24 weeks. Those rates tell us how often improvement was recorded in each group. They leave considerable uncertainty about whose global status would change with treatment. [Ordered outcomes and external validation](research/ordinal_benefit/README.md)
+
 ### Which antibodies showed repeat evidence of slower cognitive and functional decline?
 
 CLARITY AD and TRAILBLAZER-ALZ 2 each measured slower decline on the CDR Sum of Boxes. The earlier trials of the same drugs left more uncertainty. None of the four antibodies met this analysis’s requirement for two trials to support a benefit on that particular scale after adjustment across drugs. [Replication evidence and forecast accuracy](research/replicated_benefit/README.md)
