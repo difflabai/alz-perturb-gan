@@ -158,6 +158,7 @@ def run(drug, arm, seed, replay):
         if replay:
             if meta["forecast"] != prior["forecast"]:
                 raise ValueError("checkpoint prediction changed")
+            return draws
         else:
             torch.save(
                 {key: mod.state_dict() for key, mod in modules.items()},
