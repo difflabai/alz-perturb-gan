@@ -8,6 +8,10 @@ WHIMS randomized postmenopausal women in its calcium and vitamin D trial. The co
 
 In FIND, 18/829 placebo recipients, 14/832 taking 1,600 IU/day and 13/831 taking 3,200 IU/day developed registry-recorded dementia during the supplementation period. Combining the two active arms was a secondary analysis in the original paper. Across doses, the observed rates were 3.83 versus 5.22 diagnoses per 1,000 person-years. The dose-specific HRs were 0.77 (0.38–1.55) and 0.72 (0.35–1.48). Only 29 of the 45 diagnoses were Alzheimer’s disease. For AD specifically, the pooled HR was 0.68 (0.32–1.43). Extended follow-up in the same cohort captured 131 dementia diagnoses over a mean 7.7 years, pooled HR 0.87 (0.59–1.28). The 550-person laboratory subset already averaged 74.8 nmol/L of 25-hydroxyvitamin D at baseline. The trial excluded people with conditions including hypercalcemia, kidney stones and renal failure. Evidence in profound deficiency or established dementia remains limited. [FIND, Table 2 and extended follow-up](https://doi.org/10.1093/gerona/glaf077) · [Observed event rates](absolute_rates.csv)
 
+## Does increasing the daily dose improve prevention?
+
+The direct comparison of randomized doses yielded 13 recorded diagnoses among 831 people assigned 3,200 IU/day versus 14 among 832 assigned 1,600 IU/day. The crude difference was **1.2 fewer diagnoses per 1,000 assigned** (Newcombe 95% CI 14.1 fewer to 11.7 more). There were eight versus nine recorded AD diagnoses. These comparisons retain the assigned denominators and do not adjust for censoring. In the parent FIND trial, the placebo, 1,600-IU and 3,200-IU groups reported zero, one and one hypercalcemia cases and seven, three and six urinary tract stone cases, respectively. That small number of diagnoses provides little basis for escalating the dose for dementia prevention. [Exploratory dose comparison](clinical_contrast.csv) · [Parent trial safety data](https://ajcn.nutrition.org/article/S0002-9165%2822%2900253-2/fulltext)
+
 ## What could change prevention research
 
 The independent VITAL cognitive studies tested 2,000 IU daily. Among 3,424 telephone and 794 in-person participants, the pooled difference in annual change in global cognitive score was 0.01 standard units (95% CI −0.01 to 0.02). Those measured scores complement FIND’s infrequent diagnoses. The trials give little reason to prioritize broad supplementation of vitamin-D-replete adults for preserving cognition. They leave the value of correcting deficiency for other clinical indications open. [VITAL cognitive studies](https://doi.org/10.1038/s41598-021-02485-8)
@@ -42,6 +46,7 @@ python -B research/vitamin_d_transfer/snapshots.py
 python -B research/vitamin_d_transfer/forecast.py
 python -B research/vitamin_d_transfer/score.py
 python -B research/vitamin_d_transfer/rates.py
+python -B research/vitamin_d_transfer/clinical_contrast.py
 python -B research/verify_formulation.py --check-pypi
 ```
 

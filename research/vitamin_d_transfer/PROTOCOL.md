@@ -13,3 +13,7 @@ Keep supplemented doses and later registry follow-up as secondary observations f
 For each published comparison, calculate the target-to-anchor ratio of ratios with an approximate interval from independent log estimates. Within a study, overlapping follow-ups and subgroups remain separate. Report the amount of information required for 80% power at two-sided 0.05 to detect ratios of 0.80, 0.90 or 1.10. Scale the target study count by the square of its achieved log-ratio standard error divided by the required one. Planning numbers assume the same design, allocation, follow-up, ascertainment, dispersion, event rate and missingness. They have no force as treatment thresholds.
 
 Display the same pooled all-cause dementia forecast against extended follow-up for illustration. The same people contribute to both horizons.
+
+## Exploratory clinical comparison after scoring
+
+Compare the higher and lower randomized FIND doses directly using the crude fractions with a recorded diagnosis and Newcombe intervals. Count recorded AD separately. Use all randomized analysis participants as the denominators. The published primary hazard ratios account for follow-up time.
