@@ -9,11 +9,22 @@ from prefix import HIDDEN, ROOT, SOURCE, fill_curve, prefix_end, write
 
 def score():
     design = json.loads((SOURCE / "design.json").read_text())
-    floor = design["threshold"]
     anchors = pd.read_csv(SOURCE / "reserved_inputs.csv").set_index("point")
     observed = pd.read_csv(SOURCE / "reserved_outcomes.csv").set_index("point")
     names = pd.read_csv(SOURCE / "split.csv").set_index("point")
     predictions = pd.read_csv(ROOT / "prefixes.csv", float_precision="round_trip")
+    result = evaluate(predictions, anchors, observed, names, design)
+    write(result, ROOT / "evaluated.csv")
+    write(summarize(result), ROOT / "performance.csv")
+
+
+def evaluate(predictions, anchors, observed, names, design):
+    floor = design["threshold"]
+    if (
+        not anchors.index.equals(observed.index)
+        or not np.isfinite(observed).all().all()
+    ):
+        raise ValueError("Mismatched or nonfinite evaluation measurements")
     records = []
     for row in predictions.itertuples(index=False):
         actual = observed.loc[row.point, [f"r{i}" for i in HIDDEN]].to_numpy()
@@ -48,8 +59,10 @@ def score():
                 "covered": bool(np.all(bounds <= actual)),
             }
         )
-    result = pd.DataFrame(records)
-    write(result, ROOT / "evaluated.csv")
+    return pd.DataFrame(records)
+
+
+def summarize(result):
     summaries = []
     for (method, policy), group in result.groupby(["method", "policy"], sort=True):
         scaffold = group.groupby("scaffold")
@@ -68,7 +81,7 @@ def score():
                 "largest_scaffold": scaffold.size().max(),
             }
         )
-    write(pd.DataFrame(summaries), ROOT / "performance.csv")
+    return pd.DataFrame(summaries)
 
 
 if __name__ == "__main__":

@@ -139,6 +139,12 @@ def freeze_fold(fold, anchors, forecasts, calibration, floor):
         }
         for m, q in margins.items()
     ]
+    return pd.DataFrame(offsets), decisions_for(
+        anchors, forecasts.loc[~fitting], margins, floor, fold
+    )
+
+
+def decisions_for(anchors, forecasts, margins, floor, fold):
     decisions = []
 
     def record(point, method, policy, bounds):
@@ -155,13 +161,13 @@ def freeze_fold(fold, anchors, forecasts, calibration, floor):
             )
         )
 
-    for point, group in forecasts.loc[~fitting].groupby("point", sort=True):
+    for point, group in forecasts.groupby("point", sort=True):
         group = group.set_index("index").loc[list(HIDDEN)]
         record(point, "measure", "measured_only", [-math.inf] * 3)
         for method in METHODS:
             for policy, penalty in [("point", 0.0), ("adjusted", margins[method])]:
                 record(point, method, policy, group[method].to_numpy() - penalty)
-    return pd.DataFrame(offsets), pd.DataFrame(decisions)
+    return pd.DataFrame(decisions)
 
 
 def run(action):

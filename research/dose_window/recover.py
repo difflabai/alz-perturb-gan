@@ -15,7 +15,7 @@ from extract import identity
 SOURCE = ROOT.parents[1] / "paper_watch/drug_screen/neuronal_tolerance"
 
 
-def extract(out):
+def extract(out, endpoints=(3069, 3070)):
     hashes = json.loads((ROOT / "source_hashes.json").read_text())
     for name, digest in hashes.items():
         if hashlib.sha256((SOURCE / name).read_bytes()).hexdigest() != digest:
@@ -31,13 +31,13 @@ def extract(out):
     ids = ids.dropna(subset=["point"])
     raw = pd.read_csv(SOURCE / "curve_snapshot.csv.gz", dtype={"sample": str})
     records = []
-    for row in raw[raw.aeid.isin([3069, 3070])].itertuples():
+    for row in raw[raw.aeid.isin(endpoints)].itertuples():
         doses = [float(v) for v in row.concentrations_uM.split("|")]
         readings = [float(v) for v in row.normalized_responses_pct.split("|")]
         if len(doses) != len(readings):
             raise ValueError("unpaired raw concentrations")
         v = pd.Series(readings, index=doses).groupby(level=0).median().reindex(DOSES)
-        prefix = "r" if row.aeid == 3069 else "c"
+        prefix = "r" if row.aeid == endpoints[0] else "c"
         records.append(
             {
                 "sample": row.sample,
