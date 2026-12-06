@@ -82,6 +82,7 @@ def run(
     outcome_fn=training_outcome,
     study_root=ROOT,
     source_sha256=SHA256,
+    observe_draws=None,
 ):
     if version("particlegan") != FORMULATION["release"]:
         raise ValueError("installed ParticleGAN differs from the pinned formulation")
@@ -154,6 +155,8 @@ def run(
                 raise ValueError("incomplete fit")
             meta["final_rates"] = rates(model)
         draws = generated(model, seed, 4096)
+        if observe_draws is not None:
+            observe_draws(draws.copy())
         pred = smooth(draws[:, :-1], draws[:, -1], xt) * y.std() + y.mean()
         if not np.isfinite(pred).all():
             raise ValueError("non-finite held-out forecast")

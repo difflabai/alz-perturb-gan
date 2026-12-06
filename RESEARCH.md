@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can an earlier daily-function score identify who needs a follow-up after home exercise?
+
+When 15 of 30 exercise or usual-care participants could be reassessed, the original ParticleGAN forecast found **8 of 17 documented shortfalls**. Prioritizing worse earlier function found 9. The most accurate simple score forecast had a mean absolute error of 5.7 ADCS-ADL points, compared with 7.5 for ParticleGAN. [External validation and treatment outcomes](research/functional_transport/README.md)
+
 ### How long does continuing risperidone delay relapse in Alzheimer’s responders?
 
 People whose psychosis or agitation improved during 16 weeks of open-label risperidone entered ADAD. Over the next 16 weeks, continuing risperidone yielded an estimated **16.1 additional days free of a trial-defined relapse** compared with switching to placebo. Most of that difference accrued in weeks 9–16. This informs the short-term risk of withdrawing a treatment that has already relieved distress. [Trial curves and forecast results](research/event_free_time/README.md)
