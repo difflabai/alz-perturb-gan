@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How often does lecanemab-associated brain edema cause symptoms?
+
+In Clarity AD, 25 of 898 people taking lecanemab and 0 of 897 on placebo experienced symptomatic brain edema or effusion over 18 months. Among treated people with two APOE ε4 copies, 13 of 141 (9.2%) had symptoms. [Trial outcomes and external forecasts](research/severe_outcomes/README.md)
+
 ### How well can a phase 2 trial predict lecanemab-related brain edema?
 
 In Clarity AD, lecanemab produced 10.9 more cases of MRI-detected brain edema or effusion per 100 people treated over 18 months. The excess was greater in people with two APOE ε4 copies. Average cognitive and functional decline were slower with treatment. [Randomized outcomes and rare-event forecasts](research/event_enrichment/README.md)
