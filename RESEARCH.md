@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can week-12 function identify who can skip a week-24 Alzheimer’s assessment?
+
+Of 14 participants who had lost at least four points on the Alzheimer’s Disease Cooperative Study activities of daily living scale (ADCS-ADL) by week 24, eight had not yet crossed that threshold at week 12. Four of the 30 randomized participants lacked week-24 outcomes. The result supports retaining the caregiver assessment in studies of home exercise. [Screening results and treatment evidence](research/followup_screen/README.md)
+
 ### How much does methylphenidate relieve apathy in Alzheimer’s disease?
 
 In ADMET 2, clinicians rated apathy as improved in 39/89 people taking methylphenidate and 32/91 taking placebo at six months. The 8.7-per-100 difference was uncertain (95% CI −5.5 to 22.4). A separate symptom measure showed a modest average benefit. [Trial evidence and forecast comparison](research/baseline_risk_transfer/README.md)
