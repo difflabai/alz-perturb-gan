@@ -12,7 +12,7 @@ import train
 
 
 def clinical_query():
-    anchor = pd.read_csv(ROOT / "anchor.csv").iloc[0]
+    (anchor,) = pd.read_csv(ROOT / "anchor.csv").itertuples()
     values = np.array([anchor.estimate, anchor.lower, anchor.upper])
     if anchor.scale == "points":
         effect, lower, upper = values
@@ -45,17 +45,28 @@ def main():
             samples = []
             original = train.predict(variant, seed, True, observe_draws=samples.append)
             (draws,) = samples
-            pred = train.model.smooth(draws[:, :-1], draws[:, -1], zq) * y.std() + y.mean()
-            np.testing.assert_allclose(pred[: len(original)], original, atol=1e-10, rtol=0)
+            pred = (
+                train.model.smooth(draws[:, :-1], draws[:, -1], zq) * y.std() + y.mean()
+            )
+            np.testing.assert_allclose(
+                pred[: len(original)], original, atol=1e-10, rtol=0
+            )
             predictions.append(pred)
         methods[variant] = np.mean(predictions, axis=0)
 
     eligible = (x.min() <= q) & (q <= x.max())
     tables = []
     for method, raw in methods.items():
-        tables.append(query.assign(method=method, train_min=x.min(), train_max=x.max(),
-                                   eligible=eligible, audit_prediction=raw,
-                                   returned_prediction=np.where(eligible, raw, np.nan)))
+        tables.append(
+            query.assign(
+                method=method,
+                train_min=x.min(),
+                train_max=x.max(),
+                eligible=eligible,
+                audit_prediction=raw,
+                returned_prediction=np.where(eligible, raw, np.nan),
+            )
+        )
     pd.concat(tables).to_csv(ROOT / "forecasts.csv", index=False, float_format="%.12f")
 
 
