@@ -40,12 +40,12 @@ def standardize(train, test):
     return (train - center) / scale, (test - center) / scale
 
 
-def fold_data(data, fold):
+def fold_data(data, fold, *, features=FEATURES, outcome_fn=training_outcome):
     train, test = data[data.fold != fold], data[data.fold == fold]
-    y = training_outcome(train)
+    y = outcome_fn(train)
     observed = np.isfinite(y)
     train, y = train.loc[observed], y[observed]
-    x, xt = standardize(train[FEATURES].to_numpy(), test[FEATURES].to_numpy())
+    x, xt = standardize(train[features].to_numpy(), test[features].to_numpy())
     return x, y, xt, train, test
 
 
@@ -71,18 +71,29 @@ def generated(model, seed, n):
         noise.sigma = original
 
 
-def run(data, fold, variant, seed, replay):
+def run(
+    data,
+    fold,
+    variant,
+    seed,
+    replay,
+    *,
+    features=FEATURES,
+    outcome_fn=training_outcome,
+    study_root=ROOT,
+    source_sha256=SHA256,
+):
     if version("particlegan") != FORMULATION["release"]:
         raise ValueError("installed ParticleGAN differs from the pinned formulation")
     torch.set_num_threads(1)
-    x, y, xt, train, _ = fold_data(data, fold)
+    x, y, xt, train, _ = fold_data(data, fold, features=features, outcome_fn=outcome_fn)
     if y.std() <= 0:
         raise ValueError("constant training outcome")
     joint = np.column_stack((x, (y - y.mean()) / y.std()))
     params = FORMULATION["variants"][variant].copy()
     lr = params.pop("lr")
     settings = TrainingSettings(**FORMULATION["settings"], **params)
-    folder = ROOT / "fits" / f"fold-{fold}"
+    folder = study_root / "fits" / f"fold-{fold}"
     folder.mkdir(parents=True, exist_ok=True)
     stem = folder / f"{variant}-{seed}"
     with seeded_cpu_rng(seed):
@@ -96,7 +107,7 @@ def run(data, fold, variant, seed, replay):
         )
         modules = {"generator": model.G, "critic": model.D, "prior": model.prior}
         meta = dict(
-            source_sha256=SHA256,
+            source_sha256=source_sha256,
             fold=fold,
             variant=variant,
             seed=seed,

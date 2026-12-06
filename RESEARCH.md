@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does seated home exercise improve the quality of life people with Alzheimer’s report?
+
+At week 24, the estimated difference in patient-rated quality of life was +1.5 points after baseline adjustment, with a 95% interval from −1.4 to +4.4. The small trial leaves a benefit uncertain. [Patient records and model comparison](research/everyday_function/README.md)
+
 ### Does the rivastigmine patch preserve global clinical status across two 24-week trials?
 
 In IDEAL, 12.6 more people per 100 maintained or improved their global rating on the patch than on placebo. The Japanese estimate was 5.3 per 100 with a confidence interval spanning zero. Large global improvements were uncommon. The two ParticleGAN settings produced identical fitted tensors at each seed, and a simple method predicted the treated rate more accurately in each direction. [Clinical evidence and replication test](research/clinical_response_replication/README.md)
