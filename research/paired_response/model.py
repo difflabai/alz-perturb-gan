@@ -44,7 +44,11 @@ def joint_readout(net, seed, variant, n_arms):
     classified = (draws > 0).all(axis=2)
     probabilities = classified.mean(axis=1)
     if n_arms == 1:
-        return probabilities, {}
+        # Order matches the binary training table: neither, second, first, both.
+        labels = 2 * (draws[0, :, 0] > 0).astype(int) + (draws[0, :, 1] > 0)
+        return probabilities, {
+            "pattern_counts": np.bincount(labels, minlength=4).tolist()
+        }
     return probabilities, {
         "draw_pairs": draws.shape[1],
         "joint_class_changed": int(np.count_nonzero(classified[0] != classified[1])),

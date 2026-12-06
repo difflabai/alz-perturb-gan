@@ -49,6 +49,28 @@ STUDIES = {
             "clinical.json",
         ],
     ),
+    "outcome_overlap": (
+        [
+            ["estimate.py", "margins", "0"],
+            ["estimate.py", "margins", "1"],
+            ["estimate.py", "forecast", "0"],
+            ["estimate.py", "forecast", "1"],
+            ["score.py"],
+            ["treatment.py"],
+        ],
+        [
+            "margins0.csv",
+            "margins1.csv",
+            "draws0.csv",
+            "draws1.csv",
+            "forecast0.csv",
+            "forecast1.csv",
+            "scores.csv",
+            "comparison.csv",
+            "decision.json",
+            "treatment.json",
+        ],
+    ),
     "patient_outcomes": (
         [["reproduce.py"]],
         ["forecasts.csv", "reserved_predictions.csv", "scores.json"],
