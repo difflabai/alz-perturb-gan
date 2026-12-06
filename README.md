@@ -2,6 +2,8 @@
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
+[What is the relapse risk when risperidone responders stop treatment?](research/medication_reduction/README.md)
+
 [Can community exercise trials predict falls during dementia rehabilitation?](research/falls/README.md)
 
 [How much daily function does adding memantine preserve?](research/treatment_setting/README.md)

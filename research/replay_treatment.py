@@ -81,6 +81,19 @@ STUDIES = {
         ["forecasts.csv", "scored_trials.csv", "clinical_effects.csv", "scores.json"],
     ),
     "participant_outcomes": ([["check.py"], ["reproduce.py"]], ["scores.json"]),
+    "medication_reduction": (
+        [["forecast.py", "freeze"], ["score.py"], ["clinical.py"], ["additional.py"]],
+        [
+            "priors.csv",
+            "seed_risks.csv",
+            "validation.csv",
+            "updating.csv",
+            "decision.json",
+            "clinical.csv",
+            "margins.csv",
+            "secondary.csv",
+        ],
+    ),
     "falls": (
         [["prepare.py"], ["model.py", "freeze"], ["bands.py"], ["score.py"]],
         [
