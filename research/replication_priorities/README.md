@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Source-only calibration and later trial results](risk_readout/README.md)
+
 Two review slots allocated by ParticleGAN’s confirmation probabilities would have omitted both lecanemab and donanemab. The size of the earlier trial effect for each drug would have selected both. Each subsequently showed slower decline in an independently randomized population.
 
 ## What the randomized trials measured

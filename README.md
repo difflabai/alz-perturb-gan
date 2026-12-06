@@ -2,7 +2,7 @@
 
 [Which Alzheimer’s treatments slowed decline, and which would the model have missed?](research/replication_priorities/README.md)
 
-[Fit the current patient-outcome model with the shared ALZ Unified v17 formulation](research/replication_priorities/risk_readout/PROTOCOL.md)
+[Fit the current patient-outcome model with the shared ALZ Unified v17 formulation](research/replication_priorities/risk_readout/README.md)
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
