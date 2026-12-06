@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Which antibodies showed repeat evidence of slower cognitive and functional decline?
+
+CLARITY AD and TRAILBLAZER-ALZ 2 each measured slower decline on the CDR Sum of Boxes. The earlier trials of the same drugs left more uncertainty. None of the four antibodies met this analysis’s requirement for two trials to support a benefit on that particular scale after adjustment across drugs. [Replication evidence and forecast accuracy](research/replicated_benefit/README.md)
+
 ### Do more people finish a rivastigmine trial on the patch?
 
 In the 24-week Chinese trial, 51/248 rivastigmine patch recipients and 60/253 capsule recipients left the study early. The difference was −3.15 per 100 people (95% CI −10.38 to +4.14). The patch helped more people reach their target dose. Its effect on trial completion remains uncertain. [Trial completion and model predictions](research/trial_completion/README.md)
