@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Do more people finish a rivastigmine trial on the patch?
+
+In the 24-week Chinese trial, 51/248 rivastigmine patch recipients and 60/253 capsule recipients left the study early. The difference was −3.15 per 100 people (95% CI −10.38 to +4.14). The patch helped more people reach their target dose. Its effect on trial completion remains uncertain. [Trial completion and model predictions](research/trial_completion/README.md)
+
 ### Does a rivastigmine patch ease treatment for people who have trouble with capsules?
 
 In IDEAL, using the patch reduced nausea by 15.9 cases per 100 people over 24 weeks. The independent Chinese trial estimated 4.7 fewer per 100, with a 95% interval from 10.1 fewer to 0.8 more. More patch recipients reached their target dose. The Chinese trial left uncertainty about whether the patch preserved the prespecified amount of cognitive benefit. [Randomized outcomes and model forecasts](research/regimen_delivery/README.md)
