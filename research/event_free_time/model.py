@@ -3,6 +3,7 @@
 import argparse
 import math
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import pandas as pd
@@ -19,7 +20,7 @@ def prepare():
     for arm in ("active", "control"):
         # The risk set starts before any time-zero event.
         survival = [1.0, *early[arm].iloc[4::4]]
-        for i, (start, end) in enumerate(zip(survival, survival[1:]), 1):
+        for i, (start, end) in enumerate(pairwise(survival), 1):
             if not 0 < end <= start <= 1:
                 raise ValueError(f"Invalid survival curve at interval {i}")
             rows.append((f"interval-{i:02}", arm, -math.log(end / start)))

@@ -69,7 +69,9 @@ def main():
     design = json.loads((ROOT / "design.json").read_text())
     if hashlib.sha256(args.image.read_bytes()).hexdigest() != design["image_sha256"]:
         raise ValueError("Source image differs from the calibrated figure")
-    r, g, b = np.asarray(Image.open(args.image).convert("RGB"), dtype=int).transpose(2, 0, 1)
+    r, g, b = np.asarray(Image.open(args.image).convert("RGB"), dtype=int).transpose(
+        2, 0, 1
+    )
     masks = {
         "green": (g > r + 45) & (g > b + 18),
         "blue": (b > r + 50) & (b > g + 22),
