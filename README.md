@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[How long does continuing risperidone delay relapse in Alzheimer’s responders?](research/event_free_time/README.md)
+
 [Does atorvastatin preserve cognition in established Alzheimer’s disease?](research/statin_repurposing/README.md)
 
 [Does suvorexant improve sleep maintenance in people with Alzheimer’s dementia?](research/symptom_relief/README.md)

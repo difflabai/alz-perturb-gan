@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### How long does continuing risperidone delay relapse in Alzheimer’s responders?
+
+People whose psychosis or agitation improved during 16 weeks of open-label risperidone entered ADAD. Over the next 16 weeks, continuing risperidone yielded an estimated **16.1 additional days free of a trial-defined relapse** compared with switching to placebo. Most of that difference accrued in weeks 9–16. This informs the short-term risk of withdrawing a treatment that has already relieved distress. [Trial curves and forecast results](research/event_free_time/README.md)
+
 ### Does atorvastatin preserve cognition in established Alzheimer’s disease?
 
 The small atorvastatin pilot reported about 3.5 points of cognitive benefit at one year. In the larger LEADe trial the corresponding score differed by about half a point, and more people stopped atorvastatin for adverse events. [Trial results, harms and forecast performance](research/statin_repurposing/README.md)
