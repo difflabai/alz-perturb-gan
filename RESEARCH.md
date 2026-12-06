@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does amyloid removal predict cognitive and functional benefit for a new antibody?
+
+In GRADUATE I and II, gantenerumab reduced plaques but neither trial established a significant slowing of cognitive and functional decline. ParticleGAN predicted 0.39 and 0.45 fewer CDR-SB points of worsening. The trials measured 0.31 and 0.19. The historical drug median had smaller average error. [Held-out trial evidence](research/clinical_surrogates/README.md)
+
 ### Does a community blood-pressure program reduce dementia diagnoses?
 
 Community blood-pressure care for uncontrolled hypertension produced 8.1 fewer all-cause dementia diagnoses per 1,000 assessed at four years. The historical median forecast 7.8 fewer, as did ParticleGAN. The trial did not measure Alzheimer-specific disease or recovery of lost memory. [Trial counts and model comparisons](research/prevention_offers/README.md)
