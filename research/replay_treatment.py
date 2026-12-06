@@ -730,6 +730,7 @@ STUDIES = {
             "anchor_forecasts.csv",
             "anchor_scores.csv",
             "workload.csv",
+            "support.csv",
         ],
     ),
     "event_free_time": (

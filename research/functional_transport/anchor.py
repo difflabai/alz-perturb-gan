@@ -10,7 +10,22 @@ from score import status
 from train import ROOT, data, model, predict
 
 
-def forecasts(reverse):
+def support_row(reverse, population, values, target):
+    low, high = np.quantile(values, [0.05, 0.95])
+    return {
+        "direction": "reverse" if reverse else "forward",
+        "population": population,
+        "q05": low,
+        "median": np.median(values),
+        "q95": high,
+        "target_earlier_available": len(target),
+        "target_inside_middle_90_percent": int(
+            ((target >= low) & (target <= high)).sum()
+        ),
+    }
+
+
+def forecasts(reverse, support=None):
     train, target, _ = data(reverse)
     x, y, q = [col.to_numpy() for col in (train.earlier, train.later, target.earlier)]
     z, zt = model.standardize(x[:, None], q[:, None])
@@ -24,7 +39,10 @@ def forecasts(reverse):
         "mean_change": q + (y - x).mean(),
         "carry_forward": q,
     }
+    if support is not None:
+        support.append(support_row(reverse, "observed_source", x, q))
     for variant in ("primary", "challenger"):
+        generated_earlier = []
         direct, anchored = [], []
         for seed in (22, 251):
             stored = []
@@ -35,9 +53,14 @@ def forecasts(reverse):
                 raise ValueError("Returned patient order differs")
             (samples,) = stored
             x_generated = samples[:, 0] * x.std() + x.mean()
+            generated_earlier.append(x_generated)
             reconstructed = model.smooth(samples[:, :1], x_generated, zt)
             direct.append(values.to_numpy())
             anchored.append(q + values.to_numpy() - reconstructed)
+        if support is not None:
+            support.append(
+                support_row(reverse, variant, np.concatenate(generated_earlier), q)
+            )
         estimates[variant] = np.mean(direct, axis=0)
         estimates[variant + "_anchored"] = np.mean(anchored, axis=0)
     method_rows = []
@@ -129,8 +152,12 @@ if __name__ == "__main__":
     cli.add_argument("mode", choices=["freeze", "score"])
     args = cli.parse_args()
     if args.mode == "freeze":
-        pd.concat([forecasts(False), forecasts(True)]).to_csv(
+        support = []
+        pd.concat([forecasts(False, support), forecasts(True, support)]).to_csv(
             ROOT / "anchor_forecasts.csv", index=False, float_format="%.10f"
+        )
+        pd.DataFrame(support).to_csv(
+            ROOT / "support.csv", index=False, float_format="%.9f"
         )
     else:
         score()

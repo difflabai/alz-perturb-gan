@@ -41,6 +41,8 @@ After seeing the initial COPD error, we tested a correction in all three disease
 | Linear regression | 6.35 | 7.58 | 8/17 |
 | Earlier measurement plus mean change | 5.91 | 7.45 | 8/17 |
 
+The middle 90% of measured starting scores in the source cohort spanned 34.9–73.2. The corresponding generated interval was 33.9–72.5 after pooling equal draws from the two seeds. It contained 26 of 30 measured external starting scores, compared with 27 inside the source cohort’s interval. [Observed and generated starting-score distributions](support.csv)
+
 Each direction trains four fits on paired observations. At 300, 1,000 and 3,000 updates, the original fits’ average distances between the generated and training means in standardized units were 0.061, 0.066 and 0.086. Both transport settings gave the same primary-direction predictions to the recorded precision. Reversing the cohorts changes the population, intervention and follow-up setting. Numerical agreement across seeds and settings is a reproducibility check. Sampling intervals use actual participants. Neither direction estimates an individual treatment effect. [Both directions](anchor_scores.csv) · [Paired bootstrap error differences](paired_errors.csv) · [Source and target measurement ranges](coverage.json)
 
 ## Reproduction
