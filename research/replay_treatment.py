@@ -14,6 +14,17 @@ from verify_formulation import verify
 RESEARCH = Path(__file__).resolve().parent
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
+    "everyday_function": (
+        [["clinical.py"], ["score.py"]],
+        [
+            "arms.csv",
+            "clinical.json",
+            "scores.csv",
+            "residuals.csv",
+            "prediction_hashes.csv",
+            "decision.json",
+        ],
+    ),
     "paired_response": (
         [["prepare.py"], ["forecast.py", "0"], ["forecast.py", "1"], ["score.py"]],
         [
