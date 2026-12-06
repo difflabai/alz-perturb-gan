@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import numpy as np
 import pandas as pd
@@ -24,7 +24,14 @@ def source_path():
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / DESIGN["filename"]
     if not path.exists():
-        with urlopen(DESIGN["download"], timeout=45) as response:
+        request = Request(
+            DESIGN["download"],
+            headers={
+                "User-Agent": "DiffLab clinical trial replay/1.0",
+                "Accept": "*/*",
+            },
+        )
+        with urlopen(request, timeout=45) as response:
             data = response.read()
         if hashlib.sha256(data).hexdigest() != DESIGN["sha256"]:
             raise ValueError("Downloaded workbook differs from the registered source")
