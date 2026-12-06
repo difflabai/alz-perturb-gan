@@ -14,6 +14,24 @@ from verify_formulation import verify
 RESEARCH = Path(__file__).resolve().parent
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
+    "replicated_benefit": (
+        [
+            ["forecast.py"],
+            ["score.py"],
+            ["planning.py", "freeze"],
+            ["planning.py", "score"],
+        ],
+        [
+            "predictions.csv",
+            "planning_curves.csv",
+            "planning_scores.csv",
+            "validation.csv",
+            "performance.csv",
+            "benchmark.csv",
+            "evidence.csv",
+            "replication.csv",
+        ],
+    ),
     "trial_completion": (
         [["analyze.py", "freeze"], ["analyze.py", "score"], ["prior_readout.py"]],
         [

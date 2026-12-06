@@ -11,8 +11,8 @@ from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parent
 PREVIOUS = ROOT.parent / "trial_replication"
-sys.path.insert(0, str(PREVIOUS))
-from replicate import FORMULATION, load_design, run
+sys.path.append(str(ROOT.parent))
+from trial_replication.replicate import FORMULATION, load_design, run
 
 Z = norm.isf(0.025)
 
