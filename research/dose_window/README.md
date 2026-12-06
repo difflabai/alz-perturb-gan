@@ -14,6 +14,15 @@ Supply four alternating anchors on a seven-concentration grid. Define a crossing
 
 The four-anchor rule recovered the first measured crossing for every one of the 120 held-out compounds. It used 495 of 840 possible concentration measurements, saving 345 (41.1%) on this retrospective panel. If the question is only whether *any* crossing exists, the primary v17 forecast used 493 concentrations by choosing which informative dose to measure first. Log-dose linear interpolation used 492 under the same stopping rule. Savings count concentrations and assume comparable repeated assays. Turnaround, additional controls, wells and fixed plate costs were not measured. [Counts by policy](verification.csv) · [Every assay decision](assay_cost.csv)
 
+### Use the rule for a new curve
+
+Supply the four observed anchor responses as percent change, in ascending concentration order. This example uses rounded measured values for atorvastatin calcium. The first command returns the next required concentration, 0.03 µM. The second supplies that measurement and returns the first confirmed pair. For a new compound, repeat with each requested interior reading until the tool returns a decision. The tool covers this seven-dose grid and the study’s fixed threshold. [Decision tool](next_dose.py)
+
+```sh
+python research/dose_window/next_dose.py --anchors -16.64 -69.43 -93.35 -98.63
+python research/dose_window/next_dose.py --anchors -16.64 -69.43 -93.35 -98.63 --reading 0.03 -31.70
+```
+
 ## Forecasts on held-out scaffolds
 
 Training used 72 compounds. The 120 evaluation compounds came from 14 scaffolds, with 87 in the largest group. Every compound contributed three withheld observations and four observed anchors. The candidate compounds and every member of their scaffolds were reserved. Both ALZ variants used the same original formulation and produced identical predictions within this study. The primary model missed the promotion rule. Error is in percentage points of neurite-length change. [All comparisons, equal-scaffold errors and paired intervals](comparison.csv) · [Predicted and observed dose responses](scored.csv)

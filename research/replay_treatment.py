@@ -83,6 +83,7 @@ STUDIES = {
     "participant_outcomes": ([["check.py"], ["reproduce.py"]], ["scores.json"]),
     "dose_window": (
         [
+            ["next_dose.py", "--self-test"],
             ["prepare.py"],
             ["model.py", "freeze"],
             ["score.py"],
