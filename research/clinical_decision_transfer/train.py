@@ -9,9 +9,14 @@ sys.path.insert(0, str(ROOT.parent / "subgroup_transfer"))
 from model import FORMULATION, run
 
 
-def probabilities(variant, seed, replay):
+def probabilities(variant, seed, replay, *, observe_replay_draws=None):
     return run(
-        variant, seed, replay, source=ROOT / "development.csv", folder=ROOT / "fits"
+        variant,
+        seed,
+        replay,
+        source=ROOT / "development.csv",
+        folder=ROOT / "fits",
+        observe_replay_draws=observe_replay_draws,
     )
 
 

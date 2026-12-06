@@ -34,7 +34,12 @@ STUDIES = {
     ),
     "subgroup_transfer": ([["score.py"]], ["predictions.csv", "errors.csv"]),
     "clinical_decision_transfer": (
-        [["policy.py", "freeze"], ["policy.py", "score"], ["clinical.py"]],
+        [
+            ["policy.py", "freeze"],
+            ["policy.py", "score"],
+            ["clinical.py"],
+            ["readout.py"],
+        ],
         [
             "source_estimates.csv",
             "frozen_rules.csv",
@@ -43,6 +48,7 @@ STUDIES = {
             "clinical_details.json",
             "effect_transfer.csv",
             "uniform_comparisons.csv",
+            "readout.csv",
         ],
     ),
     "benefit_harm_transfer": (

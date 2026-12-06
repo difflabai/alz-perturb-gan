@@ -32,11 +32,13 @@ Benefit is a prevented documented diagnosis on the target endpoint. An exact zer
 
 The primary model assigned 10.2% to every source arm. The recorded 12-month risks were 14.7% on placebo, 6.3% on donepezil and 12.8% on vitamin E. [Source estimates](source_estimates.csv) · [Fit records](fits)
 
+**Exploratory readout check.** After seeing the frozen choices, we rescaled each continuous draw from the −1/+1 encoding to the event-probability scale, clipped to [0, 1] and averaged. The primary model then estimated an advantage of 2.4 fewer diagnoses per 1,000 for donepezil over placebo. The recorded first-year advantage was 83.5 per 1,000. Both variants still chose control at the stated threshold. [Readout results](readout.csv)
+
 ## Reproduce
 
 The two variants use released ParticleGAN 0.16.2, the shared ALZ Unified v17 formulation, seeds 22 and 251, 3,000 updates per fit and 4,096 draws per seed and condition. Each fit uses only the earlier or proxy event counts. A source arm’s binary outcomes are fully summarized by its events and denominator. The model receives no additional person-level predictors. This analysis was designed retrospectively with the published trial results available. [Protocol](PROTOCOL.md) · [Source counts](development.csv) · [Target counts](evaluation.csv) · [Model configuration](../patient_outcomes/formulation.json)
 
-From the repository root, the integrated replay loads the four trained checkpoints and regenerates seven decision and effect files. A fresh fit in a separate checkout uses `python -B research/clinical_decision_transfer/train.py fit primary 22` with single-threaded BLAS.
+From the repository root, the integrated replay loads the four trained checkpoints and regenerates eight result files. A fresh fit in a separate checkout uses `python -B research/clinical_decision_transfer/train.py fit primary 22` with single-threaded BLAS.
 
 ```sh
 python -m pip install -r research/participant_outcomes/requirements.txt
