@@ -1,5 +1,11 @@
 # ALZ treatment research
 
+[Would an earlier usual-care cohort give the right answer about exercise and Alzheimer’s daily function?](research/historical_controls/README.md)
+
+[Does a baseline daily-function forecast sharpen the exercise trial result?](research/active_rehabilitation/README.md)
+
+[Does baseline recall identify who gains from adding exercise and cognitive training?](research/conditioned_benefit/README.md)
+
 [Does adding exercise and cognitive training preserve delayed recall in people with memory concerns?](research/baseline_prognosis/README.md)
 
 [Does galantamine delay progression from mild cognitive impairment to dementia?](research/program_transfer/README.md)
