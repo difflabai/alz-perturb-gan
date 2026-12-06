@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does escitalopram improve agitation enough to offset falls?
+
+Among 173 randomized participants, escitalopram produced 7.6 additional recorded agitation responses per 100 (95% CI −6.1 to 20.9) and 18.7 more people with a fall (6.0 to 30.9). The same-trial fall analysis changes how much weight to give the uncertain response. [Clinical evidence and forecast results](research/absolute_benefit/README.md)
+
 ### How much cognitive benefit carries across structured lifestyle programs?
 
 Structured multidomain programs produced small gains on cognitive tests in US POINTER and FINGER. The observed US advantage was 0.029 SD per year, close to the Finnish estimate of 0.022. A 2026 Latin American trial found a larger gain, and a German primary-care trial found little difference. The trial results supported an unchanged-effect forecast over ParticleGAN. [Trials and forecast comparison](research/confirmation_drift/README.md)
