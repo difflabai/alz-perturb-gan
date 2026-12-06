@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Do repeat peptide hits retain the first neuronal cell-health signal?](research/assay_confirmation/README.md)
+
 [Does the rivastigmine patch preserve global clinical status across two 24-week trials?](research/clinical_response_replication/README.md)
 
 [What does escalating donepezil from 10 to 23 mg change?](research/outcome_overlap/README.md)
