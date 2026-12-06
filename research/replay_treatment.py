@@ -733,6 +733,9 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "active_rehabilitation": (
+        [["response.py"]], ["support.csv", "randomized_response.csv", "adjustment.csv"],
+    ),
     "conditioned_benefit": (
         [["evaluate.py"], ["routing.py"], ["interactions.py"], ["external.py"]],
         ["support.csv", "contrasts.csv", "scores.csv", "policies.csv", "decision.json",

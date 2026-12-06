@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does a baseline daily-function forecast sharpen the exercise trial result?
+
+The home-exercise pilot favored preserved daily function. Source-trained ParticleGAN narrowed the interval by 1.4% and predicted functional response less accurately than the source average. In EXERT, higher-intensity aerobic exercise had no clear cognitive or daily-function advantage over supported stretching in amnestic mild cognitive impairment. [Trial outcomes and forecast comparison](research/active_rehabilitation/README.md)
+
 ### Does baseline recall identify who gains from adding exercise and cognitive training?
 
 A simple rule identified a group worth testing. In 79 E.Mu.N.I. participants with one-year assessments, people who initially recalled 10 or fewer of 15 words had a larger estimated gain from the added training than those above 10. The difference between the two treatment effects was 1.38 words (95% CI −0.31 to 3.07). The interval includes no difference. This retrospective result needs a new cohort with the cutoff fixed in advance. In a separate 126-person randomized trial, intensive computer training plus aerobic exercise produced a delayed-recall contrast of −0.08 baseline SD versus educational videos plus stretching at 12 weeks. Every frozen E.Mu.N.I. model predicted a positive trial-average contrast for MAX. The short-term external results give no support for using the 10-word cutoff to select people for the program. [Held-out treatment choices and functional outcomes](research/conditioned_benefit/README.md)

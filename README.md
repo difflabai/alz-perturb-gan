@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does a baseline daily-function forecast sharpen the exercise trial result?](research/active_rehabilitation/README.md)
+
 [Does baseline recall identify who gains from adding exercise and cognitive training?](research/conditioned_benefit/README.md)
 
 [Does adding exercise and cognitive training preserve delayed recall in people with memory concerns?](research/baseline_prognosis/README.md)
