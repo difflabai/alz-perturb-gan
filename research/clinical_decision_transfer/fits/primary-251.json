@@ -1,0 +1,46 @@
+{
+  "context": {
+    "source_sha256": "06fb8e78f70ccc3ffc41d4f96f95f4ce9c5aa373a3d0b2ab2a177c19a4eafc1e",
+    "formulation_sha256": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a",
+    "variant": "primary",
+    "seed": 251,
+    "conditions": [
+      [
+        "all",
+        "placebo"
+      ],
+      [
+        "all",
+        "donepezil"
+      ],
+      [
+        "all",
+        "vitamin_e"
+      ]
+    ],
+    "release": "0.16.2",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "initial_rates": {
+      "generator": 0.014,
+      "critic": 0.021,
+      "particles": 0.0406
+    }
+  },
+  "updates": 3000,
+  "final_rates": {
+    "generator": 0.014,
+    "critic": 0.021,
+    "particles": 0.0406
+  },
+  "training_probability_mae": {
+    "300": 0.034657184336493174,
+    "1000": 0.034657184336493174,
+    "3000": 0.034657184336493174
+  },
+  "forecast": [
+    0.10791015625,
+    0.10791015625,
+    0.10791015625
+  ]
+}

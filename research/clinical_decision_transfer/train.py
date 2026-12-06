@@ -10,7 +10,9 @@ from model import FORMULATION, run
 
 
 def probabilities(variant, seed, replay):
-    return run(variant, seed, replay, source=ROOT / "development.csv", folder=ROOT / "fits")
+    return run(
+        variant, seed, replay, source=ROOT / "development.csv", folder=ROOT / "fits"
+    )
 
 
 if __name__ == "__main__":
