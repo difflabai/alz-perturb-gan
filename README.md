@@ -2,6 +2,8 @@
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
 
+[Does bexarotene merit a neuronal function retest?](research/assay_exposure/README.md)
+
 [Does amyloid removal predict cognitive and functional benefit for a new antibody?](research/clinical_surrogates/README.md)
 
 [Does a community blood-pressure program reduce dementia diagnoses?](research/prevention_offers/README.md)

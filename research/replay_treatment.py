@@ -81,6 +81,10 @@ STUDIES = {
         ["forecasts.csv", "scored_trials.csv", "clinical_effects.csv", "scores.json"],
     ),
     "participant_outcomes": ([["check.py"], ["reproduce.py"]], ["scores.json"]),
+    "assay_exposure": (
+        [["calibrate.py"], ["exposure.py"]],
+        ["radii.csv", "decisions.csv", "validation.csv", "case.json"],
+    ),
     "candidate_translation": ([["audit.py"]], ["audit.json"]),
     "treatment_withdrawal": (
         [["models.py"], ["compare.py", "freeze"], ["compare.py", "score"]],
