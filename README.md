@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Does daily vitamin D prevent a dementia diagnosis in older adults?](research/vitamin_d_transfer/README.md)
+
 [How often did a large loss of daily function follow home exercise in Alzheimer’s disease?](research/meaningful_change/README.md)
 
 [Can an earlier daily-function score identify who needs a follow-up after home exercise?](research/functional_transport/README.md)
