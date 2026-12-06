@@ -4,9 +4,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from train import ROOT, predict
-
-from model import smooth, standardize
+from train import ROOT, model, predict
 
 DESIGN = json.loads((ROOT / "design.json").read_text())
 
@@ -27,14 +25,14 @@ def main():
     x = train.earlier.to_numpy()
     y = train.later.to_numpy()
     query = known.earlier.to_numpy()
-    z, zt = standardize(x[:, None], query[:, None])
+    z, zt = model.standardize(x[:, None], query[:, None])
     slope, intercept = np.polyfit(x, y, 1)
     predictions = {
         "source_mean": np.repeat(y.mean(), len(known)),
         "carry_forward": query,
         "mean_change": query + (y - x).mean(),
         "linear": slope * query + intercept,
-        "source_kernel": smooth(z, y, zt),
+        "source_kernel": model.smooth(z, y, zt),
     }
     for variant in ("primary", "challenger"):
         seeds = pd.concat([predict(variant, seed, True) for seed in (22, 251)], axis=1)

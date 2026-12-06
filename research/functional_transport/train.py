@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "participant_outcomes"))
-from model import run
+import model
 
 
 def predict(variant, seed, replay):
@@ -19,7 +19,7 @@ def predict(variant, seed, replay):
     records = pd.concat(
         [source.assign(fold=0), target.assign(fold=1)], ignore_index=True
     )
-    estimates = run(
+    estimates = model.run(
         records,
         1,
         variant,
