@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can home therapy help someone with dementia do more for themselves?
+
+Ten home visits reduced the need for help compared with a Dutch waiting list. The German trial found no clear added benefit over one consultation. In the separate GREAT trial, home cognitive rehabilitation improved performance on tasks patients had chosen before randomization. [Trial comparisons and model forecasts](research/home_program/README.md)
+
 ### Does prioritizing a second peptide measurement preserve the cell-health signal?
 
 At nine retest slots, the local median identified eight peptide confirmations and ParticleGAN identified six. Matching the retest thresholds identified nine in a post hoc analysis, but eight of these compounds had initial cell counts below 90% of vehicle. Repeat viability and neuronal function remain unresolved. [Matched measurements and functional evidence](research/assay_confirmation/README.md)
