@@ -733,6 +733,20 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "program_transfer": (
+        [["project.py"], ["evaluate.py"], ["clinical.py"]],
+        [
+            "calibration.csv",
+            "weights.csv",
+            "forecasts.csv",
+            "errors.csv",
+            "scores.csv",
+            "decision.json",
+            "paired.csv",
+            "transport.csv",
+            "clinical.csv",
+        ],
+    ),
     "withdrawal_margins": (
         [["project.py"], ["evaluate.py"], ["clinical.py"], ["sensitivity.py"]],
         ["forecasts.csv", "borrowing.csv", "operating.csv", "errors.csv", "decision.json",

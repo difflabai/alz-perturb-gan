@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does galantamine delay progression from mild cognitive impairment to dementia?
+
+Neither two-year trial established that galantamine delayed progression from mild cognitive impairment to dementia. In the second trial, 86 of 498 participants receiving galantamine and 107 of 511 receiving placebo had a documented conversion. The time-to-conversion analysis accounted for follow-up and found no significant difference (P = .619). [Randomized outcomes and model comparison](research/program_transfer/README.md)
+
 ### What does stopping donepezil cost in moderate-to-severe Alzheimer’s disease?
 
 Continuing donepezil gave community-dwelling patients a mean 1.9-point cognitive advantage over 52 weeks (95% CI 1.3 to 2.5). First-year nursing-home placements were documented in 46/149 people assigned to stop versus 26/146 assigned to continue. [Randomized outcomes and model comparison](research/withdrawal_margins/README.md)
