@@ -40,7 +40,8 @@ def freeze():
     if observed is not None:
         predictions.append(("index observed fraction", c + observed * (h - c)))
     index = pd.read_csv(ROOT / "frozen.csv")
-    for row in index.loc[index.source != "observed"].itertuples():
+    # The comparator-only index rule duplicates the external comparator forecast.
+    for row in index.loc[index.assumption != "comparator"].itertuples():
         predictions.append(
             (
                 row.source + " " + row.assumption + " index increment",
