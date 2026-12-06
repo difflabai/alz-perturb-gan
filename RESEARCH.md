@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does baseline recall identify who gains from adding exercise and cognitive training?
+
+A simple rule identified a group worth testing. In 79 E.Mu.N.I. participants with one-year assessments, people who initially recalled 10 or fewer of 15 words had a larger estimated gain from the added training than those above 10. The difference between the two treatment effects was 1.38 words (95% CI −0.31 to 3.07). The interval includes no difference. This retrospective result needs a new cohort with the cutoff fixed in advance. [Held-out treatment choices and functional outcomes](research/conditioned_benefit/README.md)
+
 ### Does adding exercise and cognitive training preserve delayed recall in people with memory concerns?
 
 In E.Mu.N.I., 128 older adults with subjective cognitive decline were randomized and 114 had one-year results. Adding exercise and cognitive training to diet advice and tramiprosate yielded an adjusted 0.73 additional words recalled (95% CI −0.16 to 1.62). The trial leaves the added memory benefit uncertain. [Participant outcomes and forecast comparison](research/baseline_prognosis/README.md)

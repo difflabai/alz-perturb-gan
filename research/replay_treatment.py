@@ -733,6 +733,11 @@ STUDIES = {
             "support.csv",
         ],
     ),
+    "conditioned_benefit": (
+        [["evaluate.py"], ["routing.py"], ["interactions.py"]],
+        ["support.csv", "contrasts.csv", "scores.csv", "policies.csv", "decision.json",
+         "route_probe.csv", "paired_fits.csv", "interactions.csv", "functional_events.csv"],
+    ),
     "baseline_prognosis": (
         [["clinical.py"], ["patient_events.py"], ["evaluate.py"], ["compare_fits.py"]],
         [
