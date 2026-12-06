@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does a rivastigmine patch ease treatment for people who have trouble with capsules?
+
+In IDEAL, using the patch reduced nausea by 15.9 cases per 100 people over 24 weeks. The independent Chinese trial estimated 4.7 fewer per 100, with a 95% interval from 10.1 fewer to 0.8 more. More patch recipients reached their target dose. The Chinese trial left uncertainty about whether the patch preserved the prespecified amount of cognitive benefit. [Randomized outcomes and model forecasts](research/regimen_delivery/README.md)
+
 ### How often does lecanemab-associated brain edema cause symptoms?
 
 In Clarity AD, 25 of 898 people taking lecanemab and 0 of 897 on placebo experienced symptomatic brain edema or effusion over 18 months. Among treated people with two APOE ε4 copies, 13 of 141 (9.2%) had symptoms. [Trial outcomes and external forecasts](research/severe_outcomes/README.md)
