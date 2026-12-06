@@ -14,6 +14,33 @@ from verify_formulation import verify
 RESEARCH = Path(__file__).resolve().parent
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
+    "severe_outcomes": (
+        [
+            ["train.py", "prepare"],
+            ["analyze.py", "freeze"],
+            ["analyze.py", "update"],
+            ["analyze.py", "score"],
+            ["carrier.py", "update"],
+            ["carrier.py", "score"],
+        ],
+        [
+            "training/direct/active.csv",
+            "training/direct/control.csv",
+            "training/conditional/active.csv",
+            "training/conditional/control.csv",
+            "pooling.csv",
+            "draws.csv",
+            "fractions.csv",
+            "source_only.csv",
+            "updated.csv",
+            "clinical.csv",
+            "decomposition.csv",
+            "scores.csv",
+            "comparisons.csv",
+            "carrier_updated.csv",
+            "carrier_scores.csv",
+        ],
+    ),
     "event_enrichment": (
         [
             ["train.py", "prepare"],
