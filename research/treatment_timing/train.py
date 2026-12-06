@@ -9,9 +9,9 @@ sys.path.insert(0, str(ROOT.parent / "subgroup_transfer"))
 from model import FORMULATION, run
 
 
-def model_risks(variant, seed, replay):
+def model_risks(variant, seed, replay, *, study=ROOT):
     estimates = run(
-        variant, seed, replay, source=ROOT / "source.csv", folder=ROOT / "fits"
+        variant, seed, replay, source=study / "source.csv", folder=study / "fits"
     )
     return {arm: risk for (_, arm), risk in estimates.items()}
 
