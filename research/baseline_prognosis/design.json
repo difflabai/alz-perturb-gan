@@ -21,5 +21,65 @@
   },
   "reverse": false,
   "endpoint": "Delayed verbal recall at 12 months",
-  "covariate": "baseline MMSE"
+  "covariate": "baseline MMSE",
+  "secondary": [
+    {
+      "outcome": "Fewer self-reported memory difficulties, EMQ points",
+      "start": "secondary_before",
+      "end": "secondary_after",
+      "direction": -1
+    },
+    {
+      "outcome": "Attention/executive composite change",
+      "start": "other_before",
+      "end": "other_after",
+      "direction": 1
+    }
+  ],
+  "randomized": {
+    "control": 40,
+    "multilevel": 44,
+    "partial": 44
+  },
+  "events": [
+    {
+      "outcome": "Recalled at least one more word",
+      "all": [
+        {
+          "column": "after",
+          "op": "ge",
+          "threshold": 1,
+          "subtract": "before"
+        }
+      ]
+    },
+    {
+      "outcome": "Reported fewer memory difficulties",
+      "all": [
+        {
+          "column": "secondary_before",
+          "op": "gt",
+          "threshold": 0,
+          "subtract": "secondary_after"
+        }
+      ]
+    },
+    {
+      "outcome": "Both recall gain and fewer difficulties",
+      "all": [
+        {
+          "column": "after",
+          "op": "ge",
+          "threshold": 1,
+          "subtract": "before"
+        },
+        {
+          "column": "secondary_before",
+          "op": "gt",
+          "threshold": 0,
+          "subtract": "secondary_after"
+        }
+      ]
+    }
+  ]
 }

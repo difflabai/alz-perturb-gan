@@ -16,9 +16,17 @@ FEATURES = ["before", "covariate"]
 def predict(data, fold, variant, seed, replay):
     train, test = split(data, fold)
     records = pd.concat([train, test.assign(after=float("nan"))], ignore_index=True)
-    return model.run(records, fold, variant, seed, replay, features=FEATURES,
-                     outcome_fn=lambda frame: frame.after.to_numpy(dtype=float),
-                     study_root=ROOT, source_sha256=DESIGN["sha256"])
+    return model.run(
+        records,
+        fold,
+        variant,
+        seed,
+        replay,
+        features=FEATURES,
+        outcome_fn=lambda frame: frame.after.to_numpy(dtype=float),
+        study_root=ROOT,
+        source_sha256=DESIGN["sha256"],
+    )
 
 
 if __name__ == "__main__":

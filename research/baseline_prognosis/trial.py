@@ -15,7 +15,12 @@ DESIGN = json.loads((ROOT / "design.json").read_text())
 
 
 def source_path():
-    cache = Path(os.getenv("PARTICIPANT_SOURCE_CACHE", Path.home() / ".cache/difflab-participant-outcomes"))
+    cache = Path(
+        os.getenv(
+            "PARTICIPANT_SOURCE_CACHE",
+            Path.home() / ".cache/difflab-participant-outcomes",
+        )
+    )
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / DESIGN["filename"]
     if not path.exists():
@@ -35,8 +40,12 @@ def participants():
     path = source_path()
     if path.suffix == ".xls":
         import xlrd
+
         sheet = xlrd.open_workbook(path).sheet_by_index(0)
-        raw = pd.DataFrame([sheet.row_values(i) for i in range(1, sheet.nrows)], columns=sheet.row_values(0))
+        raw = pd.DataFrame(
+            [sheet.row_values(i) for i in range(1, sheet.nrows)],
+            columns=sheet.row_values(0),
+        )
     else:
         raw = pd.read_excel(path, sheet_name=0)
     fields = DESIGN["columns"]
@@ -45,10 +54,14 @@ def participants():
     ids = raw[DESIGN["id"]] if DESIGN["id"] else raw.index
     if len(set(ids)) != len(raw) or pd.isna(ids).any():
         raise ValueError("Participant identifiers must be complete and unique")
-    data["key"] = [hashlib.sha256(f"baseline-prognosis-v1/{i}".encode()).hexdigest() for i in ids]
+    data["key"] = [
+        hashlib.sha256(f"baseline-prognosis-v1/{i}".encode()).hexdigest() for i in ids
+    ]
     data["arm"] = data.arm.map({int(k): v for k, v in DESIGN["arms"].items()})
     if data[["arm", "before", "after", "covariate", "key"]].isna().any().any():
-        raise ValueError("Unexpected missing arm, measurement or key in the released table")
+        raise ValueError(
+            "Unexpected missing arm, measurement or key in the released table"
+        )
     data = data.sort_values("key").reset_index(drop=True)
     data["fold"] = data.groupby("arm").cumcount() % 2
     if DESIGN["reverse"]:
