@@ -13,15 +13,15 @@ Z = norm.ppf(0.975)
 TRANSFER = ("unchanged", "empirical", "predictive_t", "primary", "challenger")
 
 
-def run():
-    design = json.loads((ROOT / "design.json").read_text())
+def run(*, study=ROOT):
+    design = json.loads((study / "design.json").read_text())
     historical = ROOT.parent / "confirmation_drift/distributions.csv"
     formula = ROOT.parent / "patient_outcomes/formulation.json"
     for path, field in [(historical, "snapshot"), (formula, "formulation_sha256")]:
         if hashlib.sha256(path.read_bytes()).hexdigest() != design[field]:
             raise ValueError(f"Unexpected change to {path.name}")
-    earlier = pd.read_csv(ROOT / "index.csv").iloc[0]
-    target = pd.read_csv(ROOT / "precision.csv").iloc[0]
+    earlier = pd.read_csv(study / "index.csv").iloc[0]
+    target = pd.read_csv(study / "precision.csv").iloc[0]
     if earlier.trial != design["index"] or target.trial != design["target"]:
         raise ValueError("Trial identity mismatch")
     if not earlier.lower < earlier.estimate < earlier.upper or not target.ci_width > 0:
@@ -41,7 +41,7 @@ def run():
     ) * norm.ppf(q)
     if not np.isfinite(out).all().all() or (np.diff(out, axis=0) < 0).any():
         raise ValueError("Invalid predictive distribution")
-    out.to_csv(ROOT / "forecasts.csv", index=False, float_format="%.15g")
+    out.to_csv(study / "forecasts.csv", index=False, float_format="%.15g")
 
 
 if __name__ == "__main__":
