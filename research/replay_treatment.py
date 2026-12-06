@@ -634,6 +634,29 @@ STUDIES = {
             "external_performance.csv",
         ],
     ),
+    "assay_confirmation": (
+        [
+            ["prepare.py"],
+            ["model.py", "freeze"],
+            ["score.py"],
+            ["sensitivity.py"],
+            ["evidence.py"],
+        ],
+        [
+            "development.csv",
+            "reserved_inputs.csv",
+            "reserved_outcomes.csv",
+            "split.csv",
+            "forecasts.csv",
+            "scored.csv",
+            "performance.csv",
+            "paired_errors.csv",
+            "retest_picks.csv",
+            "sensitivity_forecasts.csv",
+            "sensitivity.csv",
+            "functional_context.csv",
+        ],
+    ),
 }
 
 

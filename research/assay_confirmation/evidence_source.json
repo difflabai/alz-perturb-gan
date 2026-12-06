@@ -1,0 +1,67 @@
+{
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11633364.1/ALZ-20-5940-g002.jpg",
+  "sha256": "4105ebe767ae190184df81603724f2dac80ef8644ae9ddedfc536e5aa57a6b40",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11633364/",
+  "panel": "Figure 3F",
+  "axis_y": [
+    903,
+    664
+  ],
+  "high_value": 100,
+  "endpoint": "burst amplitude (mV)",
+  "bar_top_y": {
+    "untreated": 776,
+    "scrambled": 780,
+    "amyloid": 895,
+    "mem_with": 777,
+    "rol_with": 787,
+    "sar_with": 786,
+    "don_with": 788,
+    "mem_alone": 760,
+    "rol_alone": 804,
+    "sar_alone": 777,
+    "don_alone": 810
+  },
+  "drugs": [
+    {
+      "name": "memantine",
+      "uM": 5,
+      "groups": [
+        "untreated",
+        "amyloid",
+        "mem_with",
+        "mem_alone"
+      ]
+    },
+    {
+      "name": "rolipram",
+      "uM": 1,
+      "groups": [
+        "untreated",
+        "amyloid",
+        "rol_with",
+        "rol_alone"
+      ]
+    },
+    {
+      "name": "saracatinib",
+      "uM": 0.01,
+      "groups": [
+        "untreated",
+        "amyloid",
+        "sar_with",
+        "sar_alone"
+      ]
+    },
+    {
+      "name": "donepezil",
+      "uM": 1,
+      "groups": [
+        "untreated",
+        "amyloid",
+        "don_with",
+        "don_alone"
+      ]
+    }
+  ]
+}

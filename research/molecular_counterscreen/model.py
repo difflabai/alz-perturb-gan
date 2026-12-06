@@ -16,9 +16,9 @@ joint = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(joint)
 
 
-def datasets():
-    train = pd.read_csv(ROOT / "development.csv")
-    test = pd.read_csv(ROOT / "reserved_inputs.csv")
+def datasets(study_dir=ROOT):
+    train = pd.read_csv(study_dir / "development.csv")
+    test = pd.read_csv(study_dir / "reserved_inputs.csv")
     for frame in (train, test):
         if not frame.point.is_unique:
             raise ValueError("duplicate standardized chemical parent")
@@ -27,8 +27,8 @@ def datasets():
     return train, test
 
 
-def freeze():
-    train, out = datasets()
+def freeze(study_dir=ROOT):
+    train, out = datasets(study_dir)
     x = train.proxy.to_numpy()
     y = train.target.to_numpy()
     q = out.proxy.to_numpy()
@@ -43,11 +43,13 @@ def freeze():
     for variant in joint.FORMULATION["variants"]:
         draws = []
         for seed in joint.FORMULATION["seeds"]:
-            joint.fit(variant, seed, True, study_dir=ROOT)
-            receipt = json.loads((ROOT / "fits" / f"{variant}-{seed}.json").read_text())
+            joint.fit(variant, seed, True, study_dir=study_dir)
+            receipt = json.loads(
+                (study_dir / "fits" / f"{variant}-{seed}.json").read_text()
+            )
             draws.append(out.point.map(receipt["predictions"]))
         out[variant] = np.mean(draws, axis=0)
-    out.to_csv(ROOT / "forecasts.csv", index=False, float_format="%.12g")
+    out.to_csv(study_dir / "forecasts.csv", index=False, float_format="%.12g")
 
 
 if __name__ == "__main__":
