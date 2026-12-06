@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Does adding high-dose vitamin E to memantine preserve everyday independence?
+
+In TEAM-AD, the combination changed the daily-function score by −0.22 points versus memantine alone (95% CI −2.44 to +2.01). The same number of assessed participants in each group had a documented increase in dependence. [Randomized outcomes and held-out forecasts](research/calibrated_combination/README.md)
+
 ### Does adding memantine to continued donepezil preserve community living?
 
 Continuing donepezil was associated with fewer first-year placements than withdrawing it. Both continued-donepezil arms had 13 placements among 73 assigned. Adding memantine gave an uncertain change in placement or prior death. [Four-arm trial and held-out predictions](research/combination/README.md)
