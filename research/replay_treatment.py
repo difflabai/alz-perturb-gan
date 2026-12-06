@@ -14,6 +14,34 @@ from verify_formulation import verify
 RESEARCH = Path(__file__).resolve().parent
 # Each entry specifies the replay commands and the result files they must recreate.
 STUDIES = {
+    "event_enrichment": (
+        [
+            ["train.py", "prepare"],
+            ["evaluate.py", "freeze"],
+            ["evaluate.py", "anchor"],
+            ["evaluate.py", "score"],
+            ["genotype.py", "freeze"],
+            ["genotype.py", "score"],
+        ],
+        [
+            "training/natural/joint.csv",
+            "training/natural/active.csv",
+            "training/natural/control.csv",
+            "training/enriched/joint.csv",
+            "training/enriched/active.csv",
+            "training/enriched/control.csv",
+            "draws.csv",
+            "source_fit.csv",
+            "frozen.csv",
+            "anchored.csv",
+            "scores.csv",
+            "comparisons.csv",
+            "anchored_scores.csv",
+            "clinical_effects.csv",
+            "genotype_contrasts.csv",
+            "standardized.csv",
+        ],
+    ),
     "calibrated_combination": (
         [
             ["calibrate.py"],
