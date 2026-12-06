@@ -60,6 +60,7 @@ STUDIES = {
             ["transfer.py", "score"],
             ["outcomes.py"],
             ["details.py"],
+            ["variant_audit.py"],
         ],
         [
             "train0-comparator.csv",
@@ -76,6 +77,7 @@ STUDIES = {
             "decision.json",
             "effects.json",
             "details.json",
+            "variant_audit.csv",
         ],
     ),
     "outcome_overlap": (

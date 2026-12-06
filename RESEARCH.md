@@ -10,7 +10,7 @@ Use a marketed formulation with a known brain-exposure profile as a clinical ref
 
 ### Does the rivastigmine patch preserve global clinical status across two 24-week trials?
 
-In IDEAL, 12.6 more people per 100 maintained or improved their global rating on the patch than on placebo. The Japanese estimate was 5.3 per 100 with a confidence interval spanning zero. Large global improvements were uncommon. [Clinical evidence and replication test](research/clinical_response_replication/README.md)
+In IDEAL, 12.6 more people per 100 maintained or improved their global rating on the patch than on placebo. The Japanese estimate was 5.3 per 100 with a confidence interval spanning zero. Large global improvements were uncommon. The two ParticleGAN settings produced identical fitted tensors at each seed, and a simple method predicted the treated rate more accurately in each direction. [Clinical evidence and replication test](research/clinical_response_replication/README.md)
 
 ### What does escalating donepezil from 10 to 23 mg change?
 

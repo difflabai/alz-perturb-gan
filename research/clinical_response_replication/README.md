@@ -28,6 +28,8 @@ Neither variant beat every simple method on both measures in both directions. Th
 
 Sixteen arm-specific fits used both ParticleGAN 0.16.2 transport settings and seeds 22 and 251. We counted 122 of 65,536 generated pairs with the event coded outside the analysis set. The transfer calculation conditions on generated inclusion. The mean in-training absolute error for the documented joint event rate at 300, 1,000 and 3,000 updates was 2.0, 2.1 and 2.4 percentage points, respectively. In IDEAL, the smoothed observed active-minus-placebo difference was +3.0 percentage points. The primary fitted difference was −2.2. The fit reversed the direction of the source comparison before transfer. The external comparisons above determine the model decision. [Checkpoint receipts and learning curves](fits) · [Source cohort 0 draws](draws0.csv) · [Source cohort 1 draws](draws1.csv)
 
+At each fixed seed, changing the transport settings produced identical saved generator, critic and prior tensors in all eight comparisons in this study. Changing the seed changed tensors in each of the four cohort–arm fits. The two settings therefore give one distinct forecast per seed here. Across the 43 registered fit groups at the time of this audit, 52 of 86 same-seed comparisons were identical. [Checkpoint comparison](variant_audit.csv) · [Audited fit groups](variant_groups.txt)
+
 ## Reproduce
 
 Use the Python 3.11 environment from the [arm-specific study](../arm_specific_response/README.md). The verifier checks the current PyPI release, published wheel, installed sources, training records and saved tensors. Run from the repository root.
@@ -42,6 +44,7 @@ done
 python -B research/clinical_response_replication/transfer.py score
 python -B research/clinical_response_replication/outcomes.py
 python -B research/clinical_response_replication/details.py
+python -B research/clinical_response_replication/variant_audit.py
 ```
 
 To repeat an individual fit, for example, run `python -B research/clinical_response_replication/replicate.py fit 0 comparator primary 22` in a separate checkout. The frozen prediction for target 1 uses cohort 0 weights and the target comparator table. The active target input is needed only for scoring.
