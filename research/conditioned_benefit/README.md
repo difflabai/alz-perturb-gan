@@ -26,6 +26,16 @@ The model learned observed change in each treatment arm. The baseline cutoff and
 
 At the middle trade-off of one additional word recalled, the primary model did not beat both uniform choices in both folds. The two folds come from one cohort. Independent data would be needed to validate a choice of treatment. [Decision rule](PROTOCOL.md) · [Checks by fold](decision.json)
 
+## Independent evidence from the MAX trial
+
+In a separate 126-person randomized trial, intensive computer training plus aerobic exercise produced a delayed-recall contrast of −0.08 baseline SD versus educational videos plus stretching at 12 weeks. Every frozen E.Mu.N.I. model predicted a positive trial-average contrast for MAX. The short-term external results give no support for using the 10-word cutoff to select people for the program.
+
+MAX enrolled inactive older adults with cognitive complaints and assigned them to four combinations of mental and physical activity. The two directly compared groups each had 32 participants. Standardized delayed-recall changes were −0.07 SD (95% CI −0.46 to +0.32) with both active components and +0.01 SD (−0.32 to +0.33) with both active controls. Both controls involved structured activity. E.Mu.N.I. assessed added training at one year on top of diet advice and tramiprosate. This comparison tests whether the earlier forecasts travel to a shorter program with different comparison care. MAX reported a four-group interaction P = .93 for delayed recall. [MAX trial, Tables 2 and 3](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/1673747)
+
+The approximate external contrast was −0.25 words using the reconstructed overall baseline SD, or −0.23 using each arm’s baseline SD. MAX did not report how many recalled 10 or fewer words. Assuming all 126 baseline scores contributed to the published summaries, the four rounded means and SDs and the count at or below five permit **73 to 126** at or below ten. These are limits on the unknown count. Averaging the two frozen fold models and applying all compatible subgroup shares gave ParticleGAN forecasts of +0.37 to +0.61 words. The simple subgroup means forecast +0.89 to +1.45. Zero difference was closer to the external point estimate throughout. The intervals for each arm are wide, and these forecast errors concern the group average. [Reported baseline and follow-up values](max_trial.json) · [Composition bounds and scale sensitivity](external_target.csv) · [All frozen forecasts](external_forecasts.csv)
+
+The published MAX subgroup used a cutoff of **five** words and tested change in a global cognitive composite. It included 34 people with low memory and reported an interaction P = .054 for mental training. Applying that same cutoff to E.Mu.N.I. leaves three participants per arm, with a descriptive difference of +2.0 words. Neither study reports an independent estimate of the one-year treatment effect among people at or below ten in the other study. Testing that threshold still requires baseline and follow-up recall linked to assignment in an independent cohort. [Source cohort at both cutoffs](source_cutoffs.csv) · [Published MAX subgroup](https://pmc.ncbi.nlm.nih.gov/articles/PMC5921904/)
+
 ## Why the two ParticleGAN settings previously produced identical weights
 
 The shared ALZ configuration uses ParticleGAN 0.16.2, Unified v17, and positive prior noise. In the prior prognosis study the generator produced three values together. On the checksum-matched training inputs the released trainer took its vector pullback update on all four traced steps of each fold. This bypassed the generator operation where the two configurations use different transport constants. The prior 3,000-step fits yielded bit-identical generator, critic and prior tensors at each matched seed.
@@ -42,6 +52,7 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -B research/conditioned_benefit/evaluate.py
 python -B research/conditioned_benefit/routing.py
 python -B research/conditioned_benefit/interactions.py
+python -B research/conditioned_benefit/external.py
 python -B research/verify_formulation.py --check-pypi
 ```
 

@@ -10,7 +10,7 @@ Use a marketed formulation with a known brain-exposure profile as a clinical ref
 
 ### Does baseline recall identify who gains from adding exercise and cognitive training?
 
-A simple rule identified a group worth testing. In 79 E.Mu.N.I. participants with one-year assessments, people who initially recalled 10 or fewer of 15 words had a larger estimated gain from the added training than those above 10. The difference between the two treatment effects was 1.38 words (95% CI −0.31 to 3.07). The interval includes no difference. This retrospective result needs a new cohort with the cutoff fixed in advance. [Held-out treatment choices and functional outcomes](research/conditioned_benefit/README.md)
+A simple rule identified a group worth testing. In 79 E.Mu.N.I. participants with one-year assessments, people who initially recalled 10 or fewer of 15 words had a larger estimated gain from the added training than those above 10. The difference between the two treatment effects was 1.38 words (95% CI −0.31 to 3.07). The interval includes no difference. This retrospective result needs a new cohort with the cutoff fixed in advance. In a separate 126-person randomized trial, intensive computer training plus aerobic exercise produced a delayed-recall contrast of −0.08 baseline SD versus educational videos plus stretching at 12 weeks. Every frozen E.Mu.N.I. model predicted a positive trial-average contrast for MAX. The short-term external results give no support for using the 10-word cutoff to select people for the program. [Held-out treatment choices and functional outcomes](research/conditioned_benefit/README.md)
 
 ### Does adding exercise and cognitive training preserve delayed recall in people with memory concerns?
 
