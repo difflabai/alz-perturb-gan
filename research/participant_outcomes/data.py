@@ -11,7 +11,7 @@ import numpy as np
 from cohort import FILENAME, SHA256, URL, read_participants
 
 
-def participants():
+def trial_file():
     cache = Path(
         os.environ.get(
             "PARTICIPANT_SOURCE_CACHE",
@@ -31,7 +31,11 @@ def participants():
         os.replace(temp.name, path)
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError("source checksum mismatch")
-    df = read_participants(path)
+    return path
+
+
+def participants():
+    df = read_participants(trial_file())
     if df.index.isna().any() or not df.index.is_unique:
         raise ValueError("requires one row per participant")
     hashes = [

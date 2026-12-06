@@ -2,6 +2,8 @@
 
 At week 24 require the ADCS-ADL total to equal or exceed baseline and total caregiver distress across the 12 Neuropsychiatric Inventory domains to equal or fall below baseline. Each distress item runs from 0 to 5. Sum all 12 recorded items, retaining a missing total if a rating is absent. This endpoint concerns symptom-related distress, not caregiving time. Compare all participants assigned to home exercise or usual care. Report documented response with a Newcombe 95% interval for the difference and worst-to-best missing-outcome bounds within these participants. A measured failure rules out joint response even if another component is missing. The interval addresses sampling variability for documented response. The bounds address incomplete records and have no sampling adjustment.
 
+For each possible number of successes among unresolved treatment recipients, count the minimum additional successes among unresolved controls that would put the control response rate at least as high. An unreachable threshold means that even all unresolved controls succeeding cannot erase that sample difference.
+
 ## Forecast comparison
 
 The earlier linked-outcome study found that switching arm labels changed zero thresholded joint classifications. Test a specific alternative on the same published endpoint and the same two participant halves. Fit one model exclusively to each randomized arm in each training half. Use the existing 2×2 documented pattern counts, two-dimensional binary outcomes, ALZ Unified v17 recipe, two variants, seeds 22 and 251, and 4,096 draws per model. Each arm gets its own 3,000 updates, doubling the total training budget per comparison. The study design follows inspection of the earlier shared-model result.

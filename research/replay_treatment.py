@@ -28,6 +28,27 @@ STUDIES = {
             "decision.json",
         ],
     ),
+    "arm_specific_response": (
+        [
+            ["forecast.py", "prepare"],
+            ["forecast.py", "freeze", "0"],
+            ["forecast.py", "freeze", "1"],
+            ["score.py"],
+            ["clinical_outcomes.py"],
+        ],
+        [
+            "half0-comparator.csv",
+            "half0-active.csv",
+            "half1-comparator.csv",
+            "half1-active.csv",
+            "separate0.csv",
+            "separate1.csv",
+            "heldout.csv",
+            "comparison.csv",
+            "decision.json",
+            "clinical.json",
+        ],
+    ),
     "patient_outcomes": (
         [["reproduce.py"]],
         ["forecasts.csv", "reserved_predictions.csv", "scores.json"],

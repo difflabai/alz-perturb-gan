@@ -1,5 +1,7 @@
 # ALZ treatment research
 
+[Can home exercise preserve daily function without adding to caregiver distress?](research/arm_specific_response/README.md)
+
 [Did home exercise preserve daily function at both follow-ups?](research/paired_response/README.md)
 
 **Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
