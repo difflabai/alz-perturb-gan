@@ -608,6 +608,18 @@ STUDIES = {
         ["outcomes.json", "rules.csv", "scores.csv"],
     ),
     "treatment_decisions": ([["effects.py"]], ["effects.csv"]),
+    "assay_clearance": (
+        [["prefix.py", "partition"], ["prefix.py", "freeze"], ["score.py"]],
+        [
+            "calibration_0.csv",
+            "calibration_1.csv",
+            "calibration_2.csv",
+            "margins.csv",
+            "prefixes.csv",
+            "evaluated.csv",
+            "performance.csv",
+        ],
+    ),
 }
 
 
