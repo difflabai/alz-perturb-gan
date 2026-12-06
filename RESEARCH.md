@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### What is the relapse risk when risperidone responders stop treatment?
+
+Among risperidone responders with Alzheimer’s disease, withdrawal produced 27 more documented relapses per 100 over 16 weeks. The model narrowly beat the updated baselines in one trial. Keeping its original forecast fixed was more accurate. [Study and reproduction](research/medication_reduction/README.md)
+
 ### Can community exercise trials predict falls during dementia rehabilitation?
 
 The twice-weekly FINALEX program slowed measured functional decline in a spousal-caregiver setting. PrAISED found no clear daily-function benefit. Both fall forecasts were extrapolations and ridge regression predicted the reserved rates more accurately. [Study and reproduction](research/falls/README.md)
