@@ -8,6 +8,10 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
+### Can home exercise preserve daily function without adding to caregiver distress?
+
+At week 24, 4/15 exercise dyads and 0/15 usual-care dyads had both preserved daily function and no worsening of symptom-related caregiver distress. [Treatment evidence and arm-specific forecasts](research/arm_specific_response/README.md)
+
 ### Did home exercise preserve daily function at both follow-ups?
 
 Daily function was maintained at both 12 and 24 weeks in 7/15 people assigned home exercise and 1/15 assigned usual care. The documented difference was +40.0 percentage points (95% CI +8.2 to +63.9). [Linked outcomes and held-out model results](research/paired_response/README.md)

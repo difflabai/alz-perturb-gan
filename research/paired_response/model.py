@@ -25,7 +25,7 @@ from fit import (
 ARMS = ("comparator", "active")
 
 
-def joint_readout(net, seed, variant):
+def joint_readout(net, seed, variant, n_arms):
     (noise,) = [
         layer
         for layer in net.prior.modules()
@@ -36,31 +36,32 @@ def joint_readout(net, seed, variant):
         raise ValueError("Unexpected prior jitter")
     noise.sigma = FORMULATION["draw_jitter"]
     try:
-        draws = np.stack(
-            [net.sample(i, 4096, seed=8003 + seed) for i in range(len(ARMS))]
-        )
+        draws = np.stack([net.sample(i, 4096, seed=8003 + seed) for i in range(n_arms)])
     finally:
         noise.sigma = training_sigma
-    if draws.shape != (2, 4096, 2) or not np.isfinite(draws).all():
+    if draws.shape != (n_arms, 4096, 2) or not np.isfinite(draws).all():
         raise ValueError("Invalid generated pair")
     classified = (draws > 0).all(axis=2)
-    return classified.mean(axis=1), {
+    probabilities = classified.mean(axis=1)
+    if n_arms == 1:
+        return probabilities, {}
+    return probabilities, {
         "draw_pairs": draws.shape[1],
         "joint_class_changed": int(np.count_nonzero(classified[0] != classified[1])),
         "max_absolute_component_change": float(np.abs(draws[0] - draws[1]).max()),
     }
 
 
-def run(half, variant, seed, *, replay=False):
+def run(half, variant, seed, *, replay=False, arms=ARMS, source=None, directory=None):
     if version("particlegan") != FORMULATION["release"]:
         raise ValueError(
             "Install the ParticleGAN release specified by the ALZ formulation"
         )
     torch.set_num_threads(1)
-    source = ROOT / f"development{half}.csv"
+    source = ROOT / f"development{half}.csv" if source is None else source
     rows = pd.read_csv(source)
     index = pd.MultiIndex.from_product(
-        [ARMS, ["no", "yes"], ["no", "yes"]], names=["arm", "first", "second"]
+        [arms, ["no", "yes"], ["no", "yes"]], names=["arm", "first", "second"]
     )
     counts = rows.set_index(index.names).people.reindex(index)
     if (
@@ -71,17 +72,20 @@ def run(half, variant, seed, *, replay=False):
         or counts.groupby("arm").sum().lt(2).any()
     ):
         raise ValueError("Incomplete or invalid development counts")
-    values = np.array([(a, b) for a in (-1.0, 1.0) for b in (-1.0, 1.0)] * 2)
+    values = np.array([(a, b) for a in (-1.0, 1.0) for b in (-1.0, 1.0)] * len(arms))
     data = np.repeat(values, counts.to_numpy(dtype=int), axis=0)
-    labels = np.repeat(np.repeat(np.arange(2), 4), counts.to_numpy(dtype=int))
-    observed = np.array([(data[labels == i] > 0).all(axis=1).mean() for i in range(2)])
+    labels = np.repeat(np.repeat(np.arange(len(arms)), 4), counts.to_numpy(dtype=int))
+    observed = np.array(
+        [(data[labels == i] > 0).all(axis=1).mean() for i in range(len(arms))]
+    )
     config = FORMULATION["variants"][variant].copy()
     lr = config.pop("lr")
-    stem = ROOT / "fits" / f"half{half}" / f"{variant}-{seed}"
+    directory = ROOT / "fits" / f"half{half}" if directory is None else directory
+    stem = directory / f"{variant}-{seed}"
     with seeded_cpu_rng(seed):
         model = ConditionalPGAN(
             2,
-            2,
+            len(arms),
             seed,
             recipe_name=FORMULATION["recipe"],
             learning_rate=lr,
@@ -103,7 +107,7 @@ def run(half, variant, seed, *, replay=False):
         }
 
         def predict():
-            return joint_readout(model, seed, variant)
+            return joint_readout(model, seed, variant, len(arms))
 
         if replay:
             receipt = json.loads(stem.with_suffix(".json").read_text())

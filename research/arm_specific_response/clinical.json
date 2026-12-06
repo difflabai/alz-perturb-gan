@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "exercise": {
+      "total": 15,
+      "documented": 4,
+      "measured_failure": 8,
+      "unknown": 3
+    },
+    "usual care": {
+      "total": 15,
+      "documented": 0,
+      "measured_failure": 14,
+      "unknown": 1
+    }
+  },
+  "contrasts_vs_control": {
+    "exercise": {
+      "missing_response_tipping_points": [
+        {
+          "additional_treated_responses": 0,
+          "minimum_additional_control_responses_to_match": null
+        },
+        {
+          "additional_treated_responses": 1,
+          "minimum_additional_control_responses_to_match": null
+        },
+        {
+          "additional_treated_responses": 2,
+          "minimum_additional_control_responses_to_match": null
+        },
+        {
+          "additional_treated_responses": 3,
+          "minimum_additional_control_responses_to_match": null
+        }
+      ],
+      "documented_difference_and_95ci": [
+        0.26666666666666666,
+        0.008916381738423296,
+        0.5195043405598057
+      ],
+      "two_sided_fisher_p_documented": 0.09961685823754791,
+      "sample_missingness_bounds": [
+        0.2,
+        0.4666666666666667
+      ]
+    }
+  },
+  "components": {
+    "exercise": {
+      "benefit": {
+        "yes": 8,
+        "no": 4,
+        "unknown": 3
+      },
+      "second": {
+        "yes": 5,
+        "no": 7,
+        "unknown": 3
+      },
+      "second_among_benefit": {
+        "yes": 4,
+        "no": 4,
+        "unknown": 0
+      }
+    },
+    "usual care": {
+      "benefit": {
+        "yes": 1,
+        "no": 13,
+        "unknown": 1
+      },
+      "second": {
+        "yes": 3,
+        "no": 11,
+        "unknown": 1
+      },
+      "second_among_benefit": {
+        "yes": 0,
+        "no": 1,
+        "unknown": 0
+      }
+    }
+  },
+  "distress_means": {
+    "exercise": {
+      "1": 5.933333333333334,
+      "2": 5.533333333333333,
+      "3": 5.916666666666667
+    },
+    "usual care": {
+      "1": 7.066666666666666,
+      "2": 11.8,
+      "3": 11.857142857142858
+    }
+  }
+}
