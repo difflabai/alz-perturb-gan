@@ -1,0 +1,54 @@
+[
+  {
+    "key": "vitamin D",
+    "study": "FIND during supplementation",
+    "endpoint": "age/sex-adjusted HR, all-cause dementia, pooled doses, mean 4.2 years",
+    "source": "https://doi.org/10.1093/gerona/glaf077",
+    "units": "−log(HR)",
+    "ratio": 0.75,
+    "ci": [
+      0.41,
+      1.36
+    ]
+  },
+  {
+    "key": "sertraline",
+    "study": "HTA-SADD",
+    "endpoint": "13-week adjusted Cornell score",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/21764118/",
+    "units": "Cornell points",
+    "benefit": -1.17,
+    "ci": [
+      -2.58,
+      0.23
+    ]
+  },
+  {
+    "key": "methylphenidate",
+    "study": "ADMET 2",
+    "endpoint": "Any clinician-rated improvement in apathy, six months",
+    "source": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2784538",
+    "units": "per 100",
+    "events": [
+      39,
+      89,
+      32,
+      91
+    ],
+    "direction": 1
+  },
+  {
+    "key": "galantamine",
+    "study": "GAL-INT-18",
+    "endpoint": "Documented conversion from mild cognitive impairment to dementia over 24 months",
+    "source": "https://yoda.yale.edu/wp-content/uploads/2023/02/nct00236431.pdf",
+    "units": "per 100",
+    "events": [
+      86,
+      498,
+      107,
+      511
+    ],
+    "direction": -1
+  }
+]
