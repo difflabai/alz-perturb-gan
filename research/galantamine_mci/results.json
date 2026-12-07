@@ -1,0 +1,242 @@
+{
+  "studies": [
+    {
+      "active_minus_placebo_pp": -5.014415568814321,
+      "newcombe_95_pp": [
+        -9.793273152322024,
+        -0.21399773430157004
+      ],
+      "published_24m_difference_pp": 0.29999999999999716,
+      "min_censored_before_final_event_if_same_risk_set": [
+        184,
+        84
+      ],
+      "additional_treated_events_to_erase_crude_benefit": 23,
+      "observed_count_thresholds": {
+        "0": true,
+        "2": true,
+        "5": true
+      },
+      "published_risk_thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    {
+      "active_minus_placebo_pp": -3.6702583327438894,
+      "newcombe_95_pp": [
+        -8.504845781259542,
+        1.1921312366703338
+      ],
+      "published_24m_difference_pp": -5.800000000000001,
+      "min_censored_before_final_event_if_same_risk_set": [
+        159,
+        168
+      ],
+      "additional_treated_events_to_erase_crude_benefit": 19,
+      "observed_count_thresholds": {
+        "0": true,
+        "2": true,
+        "5": false
+      },
+      "published_risk_thresholds": {
+        "0": true,
+        "2": true,
+        "5": true
+      }
+    }
+  ],
+  "count_meta": {
+    "odds_ratio": 0.7417946012710677,
+    "interval": [
+      0.5847175718646976,
+      0.9410684011429555
+    ]
+  },
+  "pooled_interval_tipping": {
+    "events": 8,
+    "allocations": [
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        0
+      ]
+    ]
+  },
+  "model_transfer": {
+    "empirical": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.15887927048427364,
+      "brier_excess_from_overall_risk": 0.0010497096557796682,
+      "brier_excess_from_contrast": 4.516146889766446e-05,
+      "predicted_active_minus_placebo_pp": -5.014415568814321,
+      "target_brier": 0.15544918858244516,
+      "absolute_difference_error_pp": 1.3441572360704312,
+      "thresholds": {
+        "0": true,
+        "2": true,
+        "5": true
+      }
+    },
+    "pooled": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.15883668903803133,
+      "brier_excess_from_overall_risk": 0.0010524706805104447,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.15574350214067917,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    "primary_750": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.1754150390625,
+      "brier_excess_from_overall_risk": 0.00025164918853010727,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.1549426806486988,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    "primary_1500": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.1754150390625,
+      "brier_excess_from_overall_risk": 0.00025164918853010727,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.1549426806486988,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    "primary_3000": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.1754150390625,
+      "brier_excess_from_overall_risk": 0.00025164918853010727,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.1549426806486988,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    "challenger_750": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.1370849609375,
+      "brier_excess_from_overall_risk": 0.002936938977886834,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.15762797043805551,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    "challenger_1500": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.1370849609375,
+      "brier_excess_from_overall_risk": 0.002936938977886834,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.15762797043805551,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    },
+    "challenger_3000": {
+      "mean_target_risk": 0.19127849355797819,
+      "mean_predicted_risk": 0.1370849609375,
+      "brier_excess_from_overall_risk": 0.002936938977886834,
+      "brier_excess_from_contrast": 0.00033671400240086895,
+      "predicted_active_minus_placebo_pp": 0.0,
+      "target_brier": 0.15762797043805551,
+      "absolute_difference_error_pp": 3.6702583327438894,
+      "thresholds": {
+        "0": false,
+        "2": false,
+        "5": false
+      }
+    }
+  },
+  "mortality": {
+    "initial": {
+      "active_minus_placebo_pp": 1.1692091720930942,
+      "newcombe_95_pp": [
+        0.4748526866007343,
+        2.061520328127788
+      ]
+    },
+    "through_30_days_after_stopping": {
+      "active_minus_placebo_pp": 1.070980342790004,
+      "newcombe_95_pp": [
+        0.28182470682017247,
+        2.0041204536011423
+      ]
+    },
+    "retrieved_24_months": {
+      "active_minus_placebo_pp": 1.3568929935188045,
+      "newcombe_95_pp": [
+        -0.04497280764737318,
+        2.810437507198913
+      ]
+    },
+    "retrieved_all": {
+      "active_minus_placebo_pp": 0.957111195034771,
+      "newcombe_95_pp": [
+        -0.945412464032451,
+        2.8743529645670307
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "arms": [
+    "galantamine",
+    "placebo"
+  ],
+  "mci": [
+    {
+      "study": 1,
+      "randomized": 995,
+      "safety": 990,
+      "efficacy": 898,
+      "documented": [
+        59,
+        83
+      ],
+      "analyzed": [
+        442,
+        452
+      ],
+      "published_percent": [
+        22.9,
+        22.6
+      ],
+      "logrank_p": 0.146,
+      "withdrawals_ae_percent": [
+        21,
+        9
+      ],
+      "nausea_percent": [
+        30,
+        13
+      ]
+    },
+    {
+      "study": 2,
+      "randomized": 1062,
+      "safety": 1058,
+      "efficacy": 1019,
+      "documented": [
+        86,
+        107
+      ],
+      "analyzed": [
+        498,
+        511
+      ],
+      "published_percent": [
+        25.4,
+        31.2
+      ],
+      "logrank_p": 0.619,
+      "withdrawals_ae_percent": [
+        23,
+        10
+      ],
+      "nausea_percent": [
+        29,
+        9
+      ]
+    }
+  ],
+  "mci_mortality": {
+    "n": [
+      1026,
+      1022
+    ],
+    "initial": [
+      13,
+      1
+    ],
+    "through_30_days_after_stopping": [
+      14,
+      3
+    ],
+    "retrieved_24_months": [
+      34,
+      20
+    ],
+    "retrieved_all": [
+      56,
+      46
+    ]
+  },
+  "established_dementia": {
+    "MMSE": {
+      "n": [
+        906,
+        906
+      ],
+      "value": [
+        -1.41,
+        -2.14
+      ],
+      "analysis": {
+        "groupIds": [
+          "OG000",
+          "OG001"
+        ],
+        "testedNonInferiority": false,
+        "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+        "pValue": "<0.001",
+        "statisticalMethod": "ANCOVA"
+      }
+    },
+    "DAD": {
+      "n": [
+        906,
+        906
+      ],
+      "value": [
+        -8.16,
+        -10.81
+      ],
+      "analysis": {
+        "groupIds": [
+          "OG000",
+          "OG001"
+        ],
+        "testedNonInferiority": false,
+        "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+        "pValue": "0.002",
+        "statisticalMethod": "ANCOVA"
+      }
+    },
+    "deaths": {
+      "n": [
+        1024,
+        1021
+      ],
+      "value": [
+        33.0,
+        56.0
+      ],
+      "analysis": {
+        "groupIds": [
+          "OG000",
+          "OG001"
+        ],
+        "testedNonInferiority": false,
+        "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+        "pValue": "0.011",
+        "statisticalMethod": "Regression, Cox",
+        "paramType": "Hazard Ratio (HR)",
+        "paramValue": "0.58",
+        "ciPctValue": "95",
+        "ciNumSides": "TWO_SIDED",
+        "ciLowerLimit": "0.37",
+        "ciUpperLimit": "0.89"
+      }
+    }
+  }
+}
