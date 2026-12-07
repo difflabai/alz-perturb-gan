@@ -1,0 +1,778 @@
+{
+  "cross_validation": {
+    "challenger": {
+      "brier_le_1uM": 0.05325978100299835,
+      "mean_mae_log10": 0.4307873610509579,
+      "median_mae_log10": 0.40827430893128575
+    },
+    "group": {
+      "brier_le_1uM": 0.059637188208616784,
+      "mean_mae_log10": 0.44296507160971316,
+      "median_mae_log10": 0.40577332666757393
+    },
+    "linear": {
+      "brier_le_1uM": 0.05334651612124138,
+      "mean_mae_log10": 0.3753669699405082,
+      "median_mae_log10": 0.3977157086682777
+    },
+    "pooled": {
+      "brier_le_1uM": 0.053601618162057704,
+      "mean_mae_log10": 0.4184073272092629,
+      "median_mae_log10": 0.4132882109780767
+    },
+    "primary": {
+      "brier_le_1uM": 0.05320522859692574,
+      "mean_mae_log10": 0.425932925941496,
+      "median_mae_log10": 0.4108466546897148
+    }
+  },
+  "cv_learning": {
+    "challenger_1500": {
+      "brier_le_1uM": 0.05342895984649658,
+      "mean_mae_log10": 0.4299927833986697
+    },
+    "challenger_3000": {
+      "brier_le_1uM": 0.05325978100299835,
+      "mean_mae_log10": 0.4307873610509579
+    },
+    "challenger_750": {
+      "brier_le_1uM": 0.05259855911135673,
+      "mean_mae_log10": 0.424470182044885
+    },
+    "primary_1500": {
+      "brier_le_1uM": 0.05354022607207298,
+      "mean_mae_log10": 0.42639226834463173
+    },
+    "primary_3000": {
+      "brier_le_1uM": 0.05320522859692574,
+      "mean_mae_log10": 0.425932925941496
+    },
+    "primary_750": {
+      "brier_le_1uM": 0.05251064896583557,
+      "mean_mae_log10": 0.42403866891343744
+    }
+  },
+  "cv_predictions": {
+    "AM1241": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.3191817731682995,
+          "median_log10": 1.3320860869106206,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.144473055486029,
+          "median_log10": 1.337672901096366,
+          "p_le_1uM": 0.16666666666666666
+        },
+        "linear": {
+          "mean_log10": 1.4059056706099988,
+          "median_log10": 1.5625456768473136,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.2936177595905631,
+          "median_log10": 1.3254313558631317,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": 6.19
+    },
+    "BMS 777607": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.0369102920583662,
+          "median_log10": 1.04711421968468,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 3.2
+    },
+    "Cisapride hydrate": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.0195349903738298,
+          "median_log10": 1.1543500280393837,
+          "p_le_1uM": 0.1033935546875
+        },
+        "group": {
+          "mean_log10": 0.9742628583009557,
+          "median_log10": 1.1851547311795505,
+          "p_le_1uM": 0.14285714285714285
+        },
+        "linear": {
+          "mean_log10": 1.1354599612712515,
+          "median_log10": 1.1950082104058257,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "pooled": {
+          "mean_log10": 1.0657056218128256,
+          "median_log10": 1.147580309627037,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "primary": {
+          "mean_log10": 1.0388319995082114,
+          "median_log10": 1.1407057657302784,
+          "p_le_1uM": 0.095947265625
+        }
+      },
+      "z_a": 4.42
+    },
+    "Clemastine": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.2978196024826827,
+          "median_log10": 1.3031413242313339,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.3421552716329932,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.2322383337336733,
+          "median_log10": 1.3888783399709879,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.272400013290617,
+          "median_log10": 1.2892875374841086,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": 3.93
+    },
+    "Dasatinib": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 0.8660188157782612,
+          "median_log10": 0.8762227434045751,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 1.89
+    },
+    "Desloratadine": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.0780593404677767,
+          "median_log10": 1.1485387636314197,
+          "p_le_1uM": 0.07666015625
+        },
+        "group": {
+          "mean_log10": 1.1571483853246955,
+          "median_log10": 1.1100058880745234,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 0.9901785094337024,
+          "median_log10": 1.0497267585682764,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "pooled": {
+          "mean_log10": 1.0657056218128256,
+          "median_log10": 1.147580309627037,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "primary": {
+          "mean_log10": 1.0924838966704535,
+          "median_log10": 1.1485700764526392,
+          "p_le_1uM": 0.0606689453125
+        }
+      },
+      "z_a": 2.91
+    },
+    "Dihydroergocristine mesylate": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.3191817731682995,
+          "median_log10": 1.3320860869106206,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.144473055486029,
+          "median_log10": 1.337672901096366,
+          "p_le_1uM": 0.16666666666666666
+        },
+        "linear": {
+          "mean_log10": 1.3736312097745749,
+          "median_log10": 1.53027121601189,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.2936177595905631,
+          "median_log10": 1.3254313558631317,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": 5.77
+    },
+    "Haloperidol": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.104745076535965,
+          "median_log10": 1.114949004162279,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 3.72
+    },
+    "Harmine": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.0780593404677767,
+          "median_log10": 1.1485387636314197,
+          "p_le_1uM": 0.07666015625
+        },
+        "group": {
+          "mean_log10": 1.1571483853246955,
+          "median_log10": 1.1100058880745234,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.0094210858360269,
+          "median_log10": 1.0689693349706006,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "pooled": {
+          "mean_log10": 1.0657056218128256,
+          "median_log10": 1.147580309627037,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "primary": {
+          "mean_log10": 1.0924838966704535,
+          "median_log10": 1.1485700764526392,
+          "p_le_1uM": 0.0606689453125
+        }
+      },
+      "z_a": 3.11
+    },
+    "Imatinib": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.2978196024826827,
+          "median_log10": 1.3031413242313339,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.3421552716329932,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.1753738074998321,
+          "median_log10": 1.332013813737147,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.272400013290617,
+          "median_log10": 1.2892875374841086,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": 3.19
+    },
+    "Indacaterol Maleate": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.0042974149056745,
+          "median_log10": 1.0145013425319882,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 2.95
+    },
+    "Maprotiline HCl": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.0195349903738298,
+          "median_log10": 1.1543500280393837,
+          "p_le_1uM": 0.1033935546875
+        },
+        "group": {
+          "mean_log10": 0.9742628583009557,
+          "median_log10": 1.1851547311795505,
+          "p_le_1uM": 0.14285714285714285
+        },
+        "linear": {
+          "mean_log10": 1.1893391751977596,
+          "median_log10": 1.248887424332334,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "pooled": {
+          "mean_log10": 1.0657056218128256,
+          "median_log10": 1.147580309627037,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "primary": {
+          "mean_log10": 1.0388319995082114,
+          "median_log10": 1.1407057657302784,
+          "p_le_1uM": 0.095947265625
+        }
+      },
+      "z_a": 4.98
+    },
+    "Niguldipine HCl": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.3191817731682995,
+          "median_log10": 1.3320860869106206,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.144473055486029,
+          "median_log10": 1.337672901096366,
+          "p_le_1uM": 0.16666666666666666
+        },
+        "linear": {
+          "mean_log10": 1.3136929253659322,
+          "median_log10": 1.470332931603247,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.2936177595905631,
+          "median_log10": 1.3254313558631317,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": 4.99
+    },
+    "Nortriptyline hydrochloride": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.1490985894636259,
+          "median_log10": 1.1593025170899396,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 4.06
+    },
+    "Propafenone HCl": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.0195349903738298,
+          "median_log10": 1.1543500280393837,
+          "p_le_1uM": 0.1033935546875
+        },
+        "group": {
+          "mean_log10": 0.9742628583009557,
+          "median_log10": 1.1851547311795505,
+          "p_le_1uM": 0.14285714285714285
+        },
+        "linear": {
+          "mean_log10": 1.5126144587568098,
+          "median_log10": 1.5721627078913838,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.0657056218128256,
+          "median_log10": 1.147580309627037,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "primary": {
+          "mean_log10": 1.0388319995082114,
+          "median_log10": 1.1407057657302784,
+          "p_le_1uM": 0.095947265625
+        }
+      },
+      "z_a": 8.34
+    },
+    "Rebastinib": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.2978196024826827,
+          "median_log10": 1.3031413242313339,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.3421552716329932,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 0.7081625649298939,
+          "median_log10": 0.8648025711672088,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.272400013290617,
+          "median_log10": 1.2892875374841086,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": -2.89
+    },
+    "Roxarsone": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.1882340420468558,
+          "median_log10": 1.1984379696731697,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 4.36
+    },
+    "Trifluoperazine 2HCl": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.0195349903738298,
+          "median_log10": 1.1543500280393837,
+          "p_le_1uM": 0.1033935546875
+        },
+        "group": {
+          "mean_log10": 0.9742628583009557,
+          "median_log10": 1.1851547311795505,
+          "p_le_1uM": 0.14285714285714285
+        },
+        "linear": {
+          "mean_log10": 1.2711201249076385,
+          "median_log10": 1.3306683740422125,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "pooled": {
+          "mean_log10": 1.0657056218128256,
+          "median_log10": 1.147580309627037,
+          "p_le_1uM": 0.07142857142857142
+        },
+        "primary": {
+          "mean_log10": 1.0388319995082114,
+          "median_log10": 1.1407057657302784,
+          "p_le_1uM": 0.095947265625
+        }
+      },
+      "z_a": 5.83
+    },
+    "Vemurafenib": {
+      "bin": 1,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.3191817731682995,
+          "median_log10": 1.3320860869106206,
+          "p_le_1uM": 0.0390625
+        },
+        "group": {
+          "mean_log10": 1.144473055486029,
+          "median_log10": 1.337672901096366,
+          "p_le_1uM": 0.16666666666666666
+        },
+        "linear": {
+          "mean_log10": 1.3828524842989818,
+          "median_log10": 1.539492490536297,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "pooled": {
+          "mean_log10": 1.2509173257190094,
+          "median_log10": 1.3135712646883335,
+          "p_le_1uM": 0.07692307692307693
+        },
+        "primary": {
+          "mean_log10": 1.2936177595905631,
+          "median_log10": 1.3254313558631317,
+          "p_le_1uM": 0.0533447265625
+        }
+      },
+      "z_a": 5.89
+    },
+    "Y-320": {
+      "bin": 0,
+      "methods": {
+        "challenger": {
+          "mean_log10": 1.1662602406266371,
+          "median_log10": 1.2877266082525882,
+          "p_le_1uM": 0.0
+        },
+        "group": {
+          "mean_log10": 1.1481302268933362,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "linear": {
+          "mean_log10": 1.2038882230801478,
+          "median_log10": 1.2140921507064617,
+          "p_le_1uM": 0.0
+        },
+        "pooled": {
+          "mean_log10": 1.1880333474182239,
+          "median_log10": 1.3258794548195623,
+          "p_le_1uM": 0.0
+        },
+        "primary": {
+          "mean_log10": 1.160741317086281,
+          "median_log10": 1.2984502609319715,
+          "p_le_1uM": 0.0
+        }
+      },
+      "z_a": 4.48
+    }
+  },
+  "external": {
+    "challenger": {
+      "brier_le_1uM": 0.39699578285217285,
+      "mean_mae_log10": 1.2229413036846246,
+      "median_mae_log10": 1.2902710009677396
+    },
+    "group": {
+      "brier_le_1uM": 0.37857142857142856,
+      "mean_mae_log10": 1.2018195947292794,
+      "median_mae_log10": 1.2712238681660841
+    },
+    "linear": {
+      "brier_le_1uM": 0.3882142857142857,
+      "mean_mae_log10": 1.1965336107038538,
+      "median_mae_log10": 1.2234305409742128
+    },
+    "pooled": {
+      "brier_le_1uM": 0.3882142857142857,
+      "mean_mae_log10": 1.2080839335584765,
+      "median_mae_log10": 1.271415500825885
+    },
+    "primary": {
+      "brier_le_1uM": 0.3900999959026064,
+      "mean_mae_log10": 1.222240897390078,
+      "median_mae_log10": 1.2902168395553928
+    }
+  },
+  "two_slots": {
+    "challenger": {
+      "selection_weights": {
+        "Atorvastatin": 1.0,
+        "Cerivastatin": 0,
+        "Fluvastatin Na": 0,
+        "Lovastatin": 0,
+        "Mevastatin": 0,
+        "Pitavastatin Calcium": 1.0,
+        "Simvastatin": 0
+      },
+      "two_best_recovered": 1.0
+    },
+    "group": {
+      "selection_weights": {
+        "Atorvastatin": 0,
+        "Cerivastatin": 0.4,
+        "Fluvastatin Na": 0.4,
+        "Lovastatin": 0.4,
+        "Mevastatin": 0.4,
+        "Pitavastatin Calcium": 0,
+        "Simvastatin": 0.4
+      },
+      "two_best_recovered": 0.4
+    },
+    "linear": {
+      "selection_weights": {
+        "Atorvastatin": 1.0,
+        "Cerivastatin": 0,
+        "Fluvastatin Na": 0,
+        "Lovastatin": 0,
+        "Mevastatin": 0,
+        "Pitavastatin Calcium": 1,
+        "Simvastatin": 0
+      },
+      "two_best_recovered": 1.0
+    },
+    "pooled": {
+      "selection_weights": {
+        "Atorvastatin": 0.2857142857142857,
+        "Cerivastatin": 0.2857142857142857,
+        "Fluvastatin Na": 0.2857142857142857,
+        "Lovastatin": 0.2857142857142857,
+        "Mevastatin": 0.2857142857142857,
+        "Pitavastatin Calcium": 0.2857142857142857,
+        "Simvastatin": 0.2857142857142857
+      },
+      "two_best_recovered": 0.5714285714285714
+    },
+    "primary": {
+      "selection_weights": {
+        "Atorvastatin": 1.0,
+        "Cerivastatin": 0,
+        "Fluvastatin Na": 0,
+        "Lovastatin": 0,
+        "Mevastatin": 0,
+        "Pitavastatin Calcium": 1.0,
+        "Simvastatin": 0
+      },
+      "two_best_recovered": 1.0
+    },
+    "raw_screen_z": {
+      "selection_weights": {
+        "Atorvastatin": 0,
+        "Cerivastatin": 0,
+        "Fluvastatin Na": 0,
+        "Lovastatin": 1,
+        "Mevastatin": 1.0,
+        "Pitavastatin Calcium": 0,
+        "Simvastatin": 0
+      },
+      "two_best_recovered": 0.0
+    }
+  }
+}

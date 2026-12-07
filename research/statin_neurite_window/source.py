@@ -104,7 +104,7 @@ def extract(w):
             train.append(dict(sample, ec50=row[2]))
     train.sort(key=lambda r: r["name"].casefold())
     holdout.sort(key=lambda r: r["name"].casefold())
-    assert len(set(r["name"].casefold() for r in train)) == len(train)
+    assert len({r["name"].casefold() for r in train}) == len(train)
     assert len(holdout) == 7 and len(audit) == 52
     for i, r in enumerate(train):
         r.update(id=i + 1, fold=i % 3)
