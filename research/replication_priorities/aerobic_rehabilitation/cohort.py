@@ -28,7 +28,7 @@ def dad(visit):
     return yes, 40 - na
 
 
-def records(book):
+def participants(book):
     sheet = iter(book["ADEPT_Data.csv"].values)
     header = next(sheet)
     visits = defaultdict(dict)
@@ -40,7 +40,11 @@ def records(book):
             raise ValueError("Duplicate visit")
         visits[person][time] = row
     for person, times in visits.items():
-        baseline, last = times["Baseline"], times["Week_26"]
+        yield person, times["Baseline"], times["Week_26"]
+
+
+def records(book):
+    for person, baseline, last in participants(book):
         arm = {"AEx": "active", "ST": "control"}[baseline["Arm"]]
         priority = {0.5: 0, 1: 1}[baseline["GLOBALCDR_BL"]]
         x, n = dad(baseline)
