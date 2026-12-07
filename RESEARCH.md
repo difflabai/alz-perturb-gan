@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+An independent 24-week extended-release memantine trial recorded 34/341 versus 21/335 discontinuations due to adverse events. The source model predicted fewer discontinuations on treatment. Cognitive and everyday-function results differed in the trial. [Additional randomized evidence and model check](research/eligibility_transfer/grouped/README.md)
+
 The 24-week memantine add-on trial in mild-to-moderate Alzheimer’s found no measurable cognitive or functional advantage. For discontinuation due to adverse events, a simple shrinkage estimate was closer to the published count than ParticleGAN. [External randomized trial comparison](research/eligibility_transfer/README.md)
 
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
