@@ -6,7 +6,7 @@ import hashlib
 import io
 import tempfile
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import numpy as np
 from PIL import Image
@@ -53,7 +53,8 @@ MARKS = [
 
 def source(url, sha, path):
     if not path.exists():
-        with urlopen(url, timeout=45) as response:
+        request = Request(url, headers={"User-Agent": "research-reproduction/1.0"})
+        with urlopen(request, timeout=45) as response:
             path.write_bytes(response.read())
     if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
         raise ValueError(f"Different source file at {url}")
