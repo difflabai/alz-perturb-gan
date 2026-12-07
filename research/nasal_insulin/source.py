@@ -78,11 +78,7 @@ def factorial(cache, reserved):
     )
     for i, key, sign in [(1, "PACC5", 1), (2, "ADAS14", -1)]:
         m = ms[i]
-        assert (
-            key.split("1")[0][:4] in m["title"]
-            or key == "ADAS14"
-            and "ADAS-Cog 14" in m["title"]
-        )
+        assert {"PACC5": "PACC5", "ADAS14": "ADAS-Cog 14"}[key] in m["title"]
         assert m["paramType"] == "MEAN" and m["dispersionType"] == "Standard Deviation"
         assert [g["title"] for g in m["groups"]] == [
             "Intranasal Insulin and Empagliflozin Placebo",
