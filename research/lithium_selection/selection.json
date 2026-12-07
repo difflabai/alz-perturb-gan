@@ -1,0 +1,232 @@
+{
+  "cortex_cutoff_ng_g": 1.4034940430040002,
+  "serum_cutoff_ng_ml": 2.965,
+  "groups": {
+    "NCI": {
+      "cortex": {
+        "low": 45,
+        "n": 177,
+        "wilson95": [
+          0.19578067845612052,
+          0.3231349475991789
+        ]
+      },
+      "serum": {
+        "low": 36,
+        "n": 141,
+        "wilson95": [
+          0.19050117188783672,
+          0.33311588802165887
+        ]
+      },
+      "reported_pairs": 133,
+      "cortex_mean_ng_g": 2.3616744671757965,
+      "serum_mean_ng_ml": 4.390631205673759,
+      "ratio_matches": {
+        "1e-09": {
+          "no_match": 133,
+          "multiple": 0,
+          "unique_candidates": 0,
+          "unique_within_multiplicity": 0
+        },
+        "1e-07": {
+          "no_match": 132,
+          "multiple": 0,
+          "unique_candidates": 1,
+          "unique_within_multiplicity": 1
+        },
+        "1e-05": {
+          "no_match": 113,
+          "multiple": 2,
+          "unique_candidates": 18,
+          "unique_within_multiplicity": 14
+        }
+      },
+      "margin_only_bounds": {
+        "low_cortex": [
+          1.0,
+          45.0
+        ],
+        "low_serum": [
+          28.0,
+          36.0
+        ],
+        "both": [
+          0.0,
+          36.0
+        ],
+        "low_cortex_missed": [
+          0.0,
+          45.0
+        ],
+        "fraction_low_cortex": [
+          0.007518796992481203,
+          0.3383458646616541
+        ],
+        "yield_among_low_serum": [
+          0.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.0,
+          1.0
+        ],
+        "yield_minus_paired_prevalence": [
+          -0.3383458646616541,
+          0.7894736842105263
+        ]
+      }
+    },
+    "MCI": {
+      "cortex": {
+        "low": 22,
+        "n": 66,
+        "wilson95": [
+          0.2315642912150234,
+          0.4534365611228237
+        ]
+      },
+      "serum": {
+        "low": 15,
+        "n": 62,
+        "wilson95": [
+          0.1524589620533375,
+          0.3615250751602741
+        ]
+      },
+      "reported_pairs": 58,
+      "cortex_mean_ng_g": 1.9027463884003637,
+      "serum_mean_ng_ml": 4.327064516129033,
+      "ratio_matches": {
+        "1e-09": {
+          "no_match": 58,
+          "multiple": 0,
+          "unique_candidates": 0,
+          "unique_within_multiplicity": 0
+        },
+        "1e-07": {
+          "no_match": 58,
+          "multiple": 0,
+          "unique_candidates": 0,
+          "unique_within_multiplicity": 0
+        },
+        "1e-05": {
+          "no_match": 56,
+          "multiple": 0,
+          "unique_candidates": 2,
+          "unique_within_multiplicity": 2
+        }
+      },
+      "margin_only_bounds": {
+        "low_cortex": [
+          14.0,
+          22.0
+        ],
+        "low_serum": [
+          11.0,
+          15.0
+        ],
+        "both": [
+          0.0,
+          15.0
+        ],
+        "low_cortex_missed": [
+          0.0,
+          22.0
+        ],
+        "fraction_low_cortex": [
+          0.2413793103448276,
+          0.3793103448275862
+        ],
+        "yield_among_low_serum": [
+          0.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.0,
+          1.0
+        ],
+        "yield_minus_paired_prevalence": [
+          -0.3793103448275862,
+          0.7586206896551724
+        ]
+      }
+    },
+    "AD": {
+      "cortex": {
+        "low": 46,
+        "n": 105,
+        "wilson95": [
+          0.34704364160611384,
+          0.5335165774422522
+        ]
+      },
+      "serum": {
+        "low": 28,
+        "n": 101,
+        "wilson95": [
+          0.19931815046328658,
+          0.37146233555645125
+        ]
+      },
+      "reported_pairs": 94,
+      "cortex_mean_ng_g": 1.7984575991247431,
+      "serum_mean_ng_ml": 4.050930693069306,
+      "ratio_matches": {
+        "1e-09": {
+          "no_match": 94,
+          "multiple": 0,
+          "unique_candidates": 0,
+          "unique_within_multiplicity": 0
+        },
+        "1e-07": {
+          "no_match": 94,
+          "multiple": 0,
+          "unique_candidates": 0,
+          "unique_within_multiplicity": 0
+        },
+        "1e-05": {
+          "no_match": 91,
+          "multiple": 0,
+          "unique_candidates": 3,
+          "unique_within_multiplicity": 3
+        }
+      },
+      "margin_only_bounds": {
+        "low_cortex": [
+          35.0,
+          46.0
+        ],
+        "low_serum": [
+          21.0,
+          28.0
+        ],
+        "both": [
+          0.0,
+          28.0
+        ],
+        "low_cortex_missed": [
+          7.0,
+          46.0
+        ],
+        "fraction_low_cortex": [
+          0.3723404255319149,
+          0.48936170212765956
+        ],
+        "yield_among_low_serum": [
+          0.0,
+          1.0
+        ],
+        "sensitivity": [
+          0.0,
+          0.8
+        ],
+        "yield_minus_paired_prevalence": [
+          -0.48936170212765956,
+          0.6276595744680851
+        ]
+      }
+    }
+  },
+  "blood_model_eligible": false
+}

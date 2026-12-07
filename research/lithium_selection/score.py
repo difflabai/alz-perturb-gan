@@ -52,6 +52,7 @@ def evaluate():
         distributions[variant] = [np.concatenate([d[i] for d in draws]) for i in (0, 2)]
     predictions = {}
     scores = {}
+    losses = {}
     for method in ("observed", "log_normal", "pooled", "primary", "challenger"):
         log_density = []
         loss = []
@@ -84,6 +85,27 @@ def evaluate():
             "auc": float(roc_auc_score(truth, p)),
         }
         predictions[method] = p
+        losses[method] = np.column_stack([per_person, actual_loss])
+    # Exploratory uncertainty on the fixed forecasts. Preserve both diagnosis
+    # group sizes and pair the competing methods on the same sampled cases.
+    rng = np.random.default_rng(81203)
+    indices = [
+        rng.choice(idx, (10000, len(idx)), replace=True)
+        for idx in (np.flatnonzero(~truth), np.flatnonzero(truth))
+    ]
+    uncertainty = {}
+    for method in ("primary", "challenger"):
+        delta = losses[method] - losses["observed"]
+        replicates = (
+            delta[indices[0]].mean(axis=1) + delta[indices[1]].mean(axis=1)
+        ) / 2
+        uncertainty[method] = dict(
+            zip(
+                ("balanced_brier", "balanced_crps_log"),
+                np.quantile(replicates, [0.025, 0.975], axis=0).T.tolist(),
+                strict=True,
+            )
+        )
     threshold = float(np.quantile(np.exp(x["NCI"]), 0.25))
     flags = {}
     for g in groups:
@@ -116,6 +138,7 @@ def evaluate():
         )
     return {
         "metrics": scores,
+        "paired_bootstrap_95_vs_observed": uncertainty,
         "models_passing": passes,
         "lower_quartile_cortex": threshold,
         "external": flags,
