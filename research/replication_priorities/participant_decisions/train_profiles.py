@@ -21,9 +21,16 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("setting", choices=("primary", "challenger"))
     cli.add_argument("seed", type=int, choices=(22, 251))
+    cli.add_argument(
+        "--data-dir",
+        type=Path,
+        default=HERE,
+        help="Directory containing the cohort tables and fitted probabilities",
+    )
     cli.add_argument("--write", action="store_true")
     cli.add_argument("--check-pypi", action="store_true")
     args = cli.parse_args()
+    folder = args.data_dir
     spec = json.loads(SPEC_FILE.read_text())
     if (
         hashlib.sha256(SPEC_FILE.read_bytes()).hexdigest() != ALZ_SPEC_SHA256
@@ -33,7 +40,7 @@ def main():
     if args.check_pypi:
         check_pypi(spec)
     torch.set_num_threads(1)
-    rows = read(HERE / "development.csv")
+    rows = read(folder / "development.csv")
     events = np.array([int(r["events"]) for r in rows])
     sizes = np.array([int(r["n"]) for r in rows])
     if (sizes < 2).any() or (events < 0).any() or (events > sizes).any():
@@ -51,7 +58,7 @@ def main():
         for row, h, s in zip(rows, positive, continuous, strict=True)
     ]
     table(
-        HERE / f"{args.setting}_{args.seed}.csv",
+        folder / f"{args.setting}_{args.seed}.csv",
         ["profile", "positive", "continuous"],
         output,
         args.write,

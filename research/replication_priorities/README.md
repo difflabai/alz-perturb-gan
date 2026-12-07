@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Can dementia severity identify who benefits from supervised aerobic exercise?](aerobic_rehabilitation/README.md)
+
 [Does coordinated dementia care give people more time at home?](home_time/README.md)
 
 [Did hearing care reduce falls?](hearing_falls/README.md)
