@@ -37,10 +37,12 @@ def fmt(x):
     return "" if x is None else f"{x:.10f}"
 
 
-def forecasts(empirical):
+def forecasts(empirical, folder=HERE):
     models = {"source frequencies": empirical}
     for setting in ("primary", "challenger"):
-        members = [arms(HERE / f"enriched_{setting}_{seed}.csv") for seed in (22, 251)]
+        members = [
+            arms(folder / f"enriched_{setting}_{seed}.csv") for seed in (22, 251)
+        ]
         for scale in ("positive", "continuous"):
             pairs = [[float(r[scale + "_risk"]) for r in data] for data in members]
             if any(not 0 <= p <= 1 for pair in pairs for p in pair):

@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Does APOE genotype help predict brain swelling with modified donanemab titration?](pretreatment/README.md)
+
 [Does a rivastigmine patch improve tolerability enough to change the choice of formulation?](regimen_decisions/README.md)
 
 [How often did adverse effects lead people to stop a higher dose of donepezil?](clinical_events/README.md)
