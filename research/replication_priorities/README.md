@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Did gains in word recall coincide with better daily function?](participant_decisions/README.md)
+
 [Does genotype-specific edema risk transfer from donanemab to lecanemab?](marker_replication/README.md)
 
 [Does APOE genotype help predict brain swelling with modified donanemab titration?](pretreatment/README.md)
