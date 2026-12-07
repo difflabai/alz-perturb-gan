@@ -76,6 +76,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
+Shingles-vaccine eligibility coincided with fewer dementia diagnoses in Wales, Australia and Ontario. An English hospital-record analysis found little change. On twelve English birth cohorts, ParticleGAN matched the accuracy of the local age trend. Randomized dementia outcomes for the recombinant vaccine are pending. [Eligibility effects, forecasts and trials](research/zoster_eligibility/README.md)
+
 ## Evidence and reproduction
 
 Run `python3 -B research/build.py --check` from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. [Machine-readable leaderboard](docs/leaderboard.json) · [Round adapter](research/round.py) · [How to score the next round](research/PROTOCOL.md#replay-or-open-a-round)

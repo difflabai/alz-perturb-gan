@@ -1,0 +1,20 @@
+{
+  "recorded": "2026-12-07",
+  "DAN-ZOSTER": {
+    "id": "NCT07485283",
+    "endpoint": "Three-year cumulative risk of the registered new-dementia composite under randomized assignment, active minus control in percentage points",
+    "benchmarks_pp": {
+      "no_effect": 0,
+      "Welsh_three_year_live_vaccine_receipt_effect": -2.0
+    },
+    "score": "If both arm risks or an adjusted cumulative risk difference at three years are reported, compare absolute errors. Use the study's competing-risk and censoring definition. Keep the confidence interval. Do not convert an isolated hazard ratio to a risk difference or pool this comparison with Finland.",
+    "scope": "The Welsh benchmark is from Figure 3b and concerns live vaccine receipt among cutoff compliers. Its applicability to randomized recombinant vaccine assignment, younger participants, crossover and different records is uncertain."
+  },
+  "Finland": {
+    "id": "NCT07502560",
+    "endpoint": "Registered hazard ratio for incident dementia from first dose",
+    "null_hazard_ratio": 1.0,
+    "planning_hazard_ratios": [0.8, 0.9],
+    "score": "Report the observed hazard ratio and confidence interval alongside the null and planning scenarios. Neither scenario is a vaccine-effect estimate derived from the Welsh seven-year risk ratio. Report Alzheimer-specific outcomes separately."
+  }
+}
