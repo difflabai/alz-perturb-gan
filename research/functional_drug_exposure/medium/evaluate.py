@@ -109,6 +109,7 @@ def summaries(out):
         "positive_serum": out[serum],
         "no_serum": out[~serum],
         "positive_exclude_midpoints": out[serum & ~midpoint],
+        "positive_observed_le_quarter_exploratory": out[serum & (out.observed <= 0.25)],
     }
     sets.update(dict(tuple(out.groupby("medium"))))
     methods = list(out.columns[out.columns.get_loc("always_free") :])
