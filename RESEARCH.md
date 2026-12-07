@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+For families who want to continue caring for a parent at home, test flexible caregiver counseling with days alive in the preferred setting and caregiver burden as outcomes. In a 107-family trial, 20/54 parents entered residential care with counseling versus 35/53 with contact control. Most of the difference concerned assisted living. The allocation of deaths before placement across arms was unavailable, and the held-out ParticleGAN analysis could not improve on a simple allocation rule. [Caregiver intervention results and competing outcomes](research/caregiver_placement/README.md)
+
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
 ## Evidence and reproduction
