@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE.parent / "replication_priorities"))
 from clinical_events.evaluate import table
 from risk_readout.train import ALZ_SPEC_SHA256, SPEC_FILE, check_pypi
+
 from paper_watch.alztest.harness import (
     ConditionalPGAN,
     TrainingSettings,
