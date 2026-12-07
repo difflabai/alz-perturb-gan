@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Do participant and caregiver ratings confirm gains in daily function?](participant_decisions/README.md#did-participants-and-caregivers-agree-on-gains-in-daily-function)
+
 [Did gains in word recall coincide with better daily function?](participant_decisions/README.md)
 
 [Does genotype-specific edema risk transfer from donanemab to lecanemab?](marker_replication/README.md)
