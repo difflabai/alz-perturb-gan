@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Predicting stage progression and global improvement with separate treatment-arm models](arm_sharing/README.md)
+
 [Donanemab, confirmed stage progression and the need for frequent help at home](daily_function/README.md)
 
 [What donanemab participants experienced at 24 and 52 weeks](early_visits/README.md)

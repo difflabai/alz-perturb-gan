@@ -95,7 +95,7 @@ def readouts(model, count, seed, spec):
     )
 
 
-def fit(spec, variant, seed, totals, events):
+def fit(spec, variant, seed, totals, events, *, after_step=None):
     config = spec["variants"][variant].copy()
     lr = config.pop("lr")
     settings = TrainingSettings(**spec["settings"], **config)
@@ -111,7 +111,15 @@ def fit(spec, variant, seed, totals, events):
             learning_rate=lr,
             settings=settings,
         )
-        model.fit(observations, labels, spec["updates"], min_condition_rows=2)
+        model.fit(
+            observations,
+            labels,
+            spec["updates"],
+            min_condition_rows=2,
+            after_step=(lambda step: after_step(step, model))
+            if after_step is not None
+            else None,
+        )
         if model.trainer.completed_steps != spec["updates"]:
             raise ValueError("Incomplete fit")
         return readouts(model, len(totals), seed, spec)
