@@ -1,0 +1,257 @@
+{
+  "source_sha256": "2b59e7fd81f7ce9a3ba3e13f7ce75f0f780b14bbd3421b19b9661a3e9c49c28f",
+  "absolute_risk_thresholds": [
+    0,
+    0.01,
+    0.025,
+    0.05,
+    0.1
+  ],
+  "observed_absolute_benefit": {
+    "memory": 0.03908729218964618,
+    "reasoning": 0.042538603224576255,
+    "speed": 0.051214835794297364
+  },
+  "observed_act_at_thresholds": {
+    "memory": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "reasoning": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    "speed": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "forecasts": {
+    "direct": {
+      "forecast_absolute_benefit": {
+        "memory": 0.05078430700472453,
+        "reasoning": 0.04611700994976303,
+        "speed": 0.06684155816976634
+      },
+      "act_at_thresholds": {
+        "memory": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "reasoning": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "speed": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 0.6563660041250112
+    },
+    "half": {
+      "forecast_absolute_benefit": {
+        "memory": 0.025492643765187006,
+        "reasoning": 0.023136276342681006,
+        "speed": 0.03363203402438597
+      },
+      "act_at_thresholds": {
+        "memory": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "reasoning": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "speed": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 1.450699453827608
+    },
+    "no_contrast": {
+      "forecast_absolute_benefit": {
+        "memory": 0.0,
+        "reasoning": 0.0,
+        "speed": 0.0
+      },
+      "act_at_thresholds": {
+        "memory": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "reasoning": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "speed": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 9.933847634089245
+    },
+    "binary_primary": {
+      "forecast_absolute_benefit": {
+        "memory": 0.0,
+        "reasoning": 0.0,
+        "speed": 0.0
+      },
+      "act_at_thresholds": {
+        "memory": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "reasoning": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "speed": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 9.933847634089245
+    },
+    "binary_challenger": {
+      "forecast_absolute_benefit": {
+        "memory": 0.0,
+        "reasoning": 0.0,
+        "speed": 0.0
+      },
+      "act_at_thresholds": {
+        "memory": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "reasoning": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "speed": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 9.933847634089245
+    },
+    "spread_primary": {
+      "forecast_absolute_benefit": {
+        "memory": 0.02349246495847468,
+        "reasoning": 0.016363689455889452,
+        "speed": 0.003990200965383106
+      },
+      "act_at_thresholds": {
+        "memory": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "reasoning": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "speed": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 5.264151469820967
+    },
+    "spread_challenger": {
+      "forecast_absolute_benefit": {
+        "memory": 0.025126623313504515,
+        "reasoning": 0.014621062505951299,
+        "speed": 0.004789023189496755
+      },
+      "act_at_thresholds": {
+        "memory": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "reasoning": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "speed": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "mean_loss_per_1000": 5.2160757187690265
+    }
+  }
+}

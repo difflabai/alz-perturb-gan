@@ -6,6 +6,8 @@ Twenty-year Medicare follow-up covered 2,021 of the original 2,802 participants.
 
 The three predictions use the observed proportion ever diagnosed during follow-up in the linked no-contact arm. Follow-up ends at diagnosis, death, Medicare Advantage enrollment or study end as applicable. The published hazard models address follow-up time. The raw proportions and their errors below do not adjust for censoring and cannot establish dementia prevention. The two reports share participants. An independent trial with blinded functional outcomes and prespecified dementia ascertainment would address the remaining decision.
 
+An independent randomized trial found fewer new self-reported everyday difficulties after boosted speed training. The larger PACT trial of clinically diagnosed impairment has no posted results. [Independent trials and decision analysis](clinical_decisions/README.md)
+
 ## Forecasting the later intervention groups
 
 Each forecast receives the later control rate. The early intervention contrast determines how far its forecast moves from that rate. The unmodified binary encoding produced identical positive draw counts in all arms within every fit. Giving the two classes continuous ranges restored some separation. The percentages below show how much of the original observed log odds difference the primary spread model reproduced in seeds 22 and 251, respectively.
