@@ -1,6 +1,6 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
-[How much time did donanemab add before a sustained change in dementia stage?](time_before_event/README.md)
+[How much time did donanemab add before a sustained change in dementia stage?](time_before_event/README.md) [Uncertainty and timing of the gain](time_before_event/README.md#how-much-gain-is-supported)
 
 [Did aerobic exercise preserve both delayed recall and everyday function?](paired_rehabilitation/README.md)
 

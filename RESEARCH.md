@@ -1,6 +1,6 @@
 # Alzheimer’s treatment research
 
-Over 76 weeks, the published combined-tau curves imply about 31 additional days before a sustained increase in Clinical Dementia Rating global stage with donanemab. The mean early hazard forecast the later treatment difference within one day. Both ParticleGAN settings and the transferred model had larger errors. [Trial curves and forecast results](research/replication_priorities/time_before_event/README.md)
+Over 76 weeks, the published combined-tau curves imply about 31 additional days before a sustained increase in Clinical Dementia Rating global stage with donanemab. The mean early hazard forecast the later treatment difference within one day. Both ParticleGAN settings and the transferred model had larger errors. [Trial curves and forecast results](research/replication_priorities/time_before_event/README.md) [Uncertainty and timing of the gain](research/replication_priorities/time_before_event/README.md#how-much-gain-is-supported)
 
 Can a drug screen pick compounds that preserve human neurons and, eventually, memory and daily independence? Accounting for cell survival found seven amyloid-screen hits in 50 picks. The next test is whether the picks protect neuronal connections.
 
