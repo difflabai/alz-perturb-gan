@@ -2,6 +2,8 @@
 
 The trial supports testing whether metacognitive training transfers to everyday memory. Among those assessed, 16/21 assigned to training and 10/22 assigned to active cognitive exercises reached the maximum figure-recall score. Group mean ranks were 25.48 and 18.68, reproducing Table 5. The file covers the 45 training completers. The paper reports 50 randomized people, 25 per arm. Counting all 50 preserves a small positive lower bound for this test in this sample. The ceiling limits discrimination. The study did not require Alzheimer biomarker confirmation or establish preservation of independence. An independent trial with a prospectively chosen everyday-memory outcome would change the treatment decision. [Trial report](https://pmc.ncbi.nlm.nih.gov/articles/PMC11121656/) · [Participant data](https://data.mendeley.com/datasets/s24bb5p42t/1)
 
+Memory-strategy use increased by at least half a scale point in 11/21 assessed participants after metacognitive training and 5/22 after active exercises. A separate calendar-training trial found a short-term improvement in partner-rated memory activities, with durability uncertain. [Second participant outcome and independent evidence](goal_outcomes/README.md)
+
 ## Comparison across randomized arms
 
 Doors and People immediate figure recall at six months (0–36). The treatment comparison uses two different people, one drawn from each arm. A positive net win fraction means more pairs favor Metacognitive training than Active cognitive exercises. The difference is expressed in percentage points. Two deaths tie. A living participant ranks above a deceased participant. The [protocol](PROTOCOL.md) specifies the score difference needed for a win and how missing scores enter the bounds.

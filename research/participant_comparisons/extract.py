@@ -45,7 +45,8 @@ def participant_rows(payload):
 UNLINKED = [2, 3]
 
 
-def extract(payload):
+def assigned_rows(payload):
+    """Yield the original arm-stratified fold and endpoint for each allocation."""
     if hashlib.sha256(payload).hexdigest() != TRIAL["sha256"]:
         raise ValueError("Source checksum differs")
     groups = [[], []]
@@ -59,15 +60,21 @@ def extract(payload):
         key = hashlib.sha256(
             ("participant-comparisons-v1:" + str(identity).strip()).encode()
         ).digest()
-        groups[arm].append((key, status, low, high))
-    counts = Counter()
+        groups[arm].append((key, identity, status, low, high))
     for arm, group in enumerate(groups):
         if len(group) + UNLINKED[arm] != TRIAL["n"][arm]:
             raise ValueError("Participant count differs from the randomized allocation")
-        for index, (_, status, low, high) in enumerate(sorted(group)):
-            counts[index % 2, arm, status, low, high] += 1
-        if UNLINKED[arm]:
-            counts[-1, arm, "unknown", DEAD, TRIAL["limit"]] = UNLINKED[arm]
+        for index, (_, identity, status, low, high) in enumerate(sorted(group)):
+            yield identity, index % 2, arm, status, low, high
+        for _ in range(UNLINKED[arm]):
+            yield None, -1, arm, "unknown", DEAD, TRIAL["limit"]
+
+
+def extract(payload):
+    counts = Counter(
+        (fold, arm, status, low, high)
+        for _, fold, arm, status, low, high in assigned_rows(payload)
+    )
     stream = io.StringIO()
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(["fold", "arm", "status", "low", "high", "count"])
