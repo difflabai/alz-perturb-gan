@@ -32,6 +32,7 @@ def describe(smiles):
     if mol is None:
         raise ValueError("Unparseable source structure")
     mol = rdMolStandardize.Uncharger().uncharge(rdMolStandardize.FragmentParent(mol))
+    Chem.SanitizeMol(mol)
     parent = Chem.MolToSmiles(mol)
     scaffold = (
         MurckoScaffold.MurckoScaffoldSmiles(mol=mol, includeChirality=False)
