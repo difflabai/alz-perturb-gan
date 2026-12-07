@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Does increasing donepezil from 5 to 10 mg improve global function?](external_populations/README.md)
+
 [Predicting stage progression and global improvement with separate treatment-arm models](arm_sharing/README.md)
 
 [Donanemab, confirmed stage progression and the need for frequent help at home](daily_function/README.md)
