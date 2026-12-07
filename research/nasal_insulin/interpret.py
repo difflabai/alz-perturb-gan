@@ -6,6 +6,7 @@ import math
 from itertools import product
 
 import numpy as np
+from forecast import design
 from source import ROOT, endpoints, save, study
 
 
@@ -117,7 +118,20 @@ def check(cache):
     d1, d2 = (-2.81, -6.09, 0.45), (0.0258, -1.771, 1.822)
     half = math.hypot((d1[2] - d1[1]) / 2, (d2[2] - d2[1]) / 2)
     dif = d1[0] - d2[0]
+    _, source_residuals, groups = design(
+        json.loads((ROOT / "development.json").read_text())
+    )
+    source_means = [float(np.mean(source_residuals[groups == g])) for g in (0, 1)]
+    learned = {}
+    for step in (750, 1500, 3000):
+        per_seed = []
+        for seed in (22, 251):
+            with np.load(ROOT / "weights" / f"primary-{seed}.npz") as archive:
+                per_seed.append(archive[f"residual_{step}"])
+        learned[step] = np.mean(per_seed, axis=0).tolist()
     return {
+        "source_conditional_residual_means": source_means,
+        "learned_primary_conditional_residual_means": learned,
         "participant_missingness": validate_missing(a, b, target),
         "fixed_forecast_error_gap_rounding": estimate_gap(a, b, f),
         "four_week_serious_related": {
