@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Does coordinated dementia care give people more time at home?](home_time/README.md)
+
 [Did hearing care reduce falls?](hearing_falls/README.md)
 
 [Can a risk score identify who gains cognitively from hearing care?](hearing_care/README.md)

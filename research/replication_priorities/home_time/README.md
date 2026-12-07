@@ -1,0 +1,17 @@
+# Does coordinated dementia care give people more time at home?
+
+D-CARE randomized 2,176 community-dwelling people with dementia and their caregivers to health-system co-management, community-based care delivered by phone, or usual care. A later analysis used Medicare records for 1,968 participants. Across 546 days, the site-adjusted community programme advantage over usual care was **6.9 days at home** (98.3% CI −41.3 to 55.5). Health-system care differed from usual care by −0.3 days (−48.4 to 47.7). These intervals account for three comparisons and leave room for benefits and harms that families could notice. Neither programme clearly increased time at home. [D-CARE home-time study](https://doi.org/10.1111/jgs.70838) · [Published contrasts](published_effects.csv)
+
+| D-CARE group | Medicare records / randomized | Mean days at home | Mean days after death | Mean facility days while alive |
+|---|---:|---:|---:|---:|
+| Health-system care | 924/1,016 | 456.0 | 65.3 | 24.7 |
+| Community-based care | 913/1,016 | 463.3 | 60.0 | 22.7 |
+| Usual care | 131/144 | 456.3 | 68.3 | 21.4 |
+
+The crude seven-day advantage with community care includes 8.3 fewer days after death and approximately 1.3 more overnight facility days. These components describe the observed groups. The trial did not establish a survival advantage. Home hospice counted as time at home. A facility stay or a planned move can be appropriate. The main trial also found uncertain differences in behavioral symptoms and caregiver strain. [Components calculated from published means](decomposition.csv) · [D-CARE primary outcomes](https://pubmed.ncbi.nlm.nih.gov/39878968/)
+
+**Missing records matter.** For the 208 people without linked data, we varied their mean home time separately in each arm. Suppose the unlinked community group averaged 90 fewer days at home than its linked participants, while the unlinked usual-care group matched its linked participants. The crude community advantage would change from +7.0 to −2.1 days. If both unlinked groups averaged 90 fewer days, it would be +6.0. These are sensitivity scenarios. Allowing the full zero-to-546-day range gives outer bounds of −48.2 to +56.7 days for the crude difference. Those bounds reflect missing records and reported rounding only. [Source means](home_days.csv) · [All scenarios](sensitivity.csv)
+
+An earlier Baltimore pilot, MIND at Home, tested in-home coordination in 303 older people with a cognitive disorder and a study partner. By 18 months 30.9% versus 45.6% had permanently moved away or died, with a reported mean difference of 51 days until that event. D-CARE deducted temporary facility stays and tested different programmes. Applying the pilot’s 51-day estimate to a D-CARE service budget would require evidence that the intervention and outcome carry over. For evaluating a service, record time alive at home, temporary stays, caregiver strain and whether a move met the family’s goals. [MIND at Home randomized trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC4034346/)
+
+From the repository root, `python3 -B research/replication_priorities/home_time/evaluate.py` reproduces the crude decomposition and all sensitivity scenarios from the rounded arm means. The site-adjusted contrasts come from the primary publication. The available aggregates support a comparison of services; individual treatment-benefit prediction would require linked baseline and outcome records.
