@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+For efavirenz, measure unbound parent drug and its 8-hydroxy metabolite at the Alzheimer’s study exposures before interpreting the neuron tau response. In a 47-person pharmacokinetic cohort, screening only those with high plasma parent would have missed 12 of 14 people above the laboratory metabolite comparator in cerebrospinal fluid. A log-linear regression predicted parent concentrations more accurately than ParticleGAN in the 34 recoverable pairs. [Paired exposure study and clinical pilot audit](https://github.com/difflabai/alz-perturb-gan/tree/a59dc8251a5d200822bbed9b29552bbd77fdf685/research/efavirenz_exposure)
+
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
 ## Evidence and reproduction
