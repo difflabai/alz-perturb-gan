@@ -1,0 +1,23 @@
+{
+  "trial": "NCT06072963",
+  "endpoint": "12-month primary balanced executive-function and episodic-memory composite change",
+  "population": "Mild cognitive impairment with metabolic syndrome",
+  "active_arms": [
+    "intranasal insulin",
+    "oral semaglutide",
+    "both"
+  ],
+  "reference": "double placebo",
+  "higher_is_better_after_orientation": true,
+  "input": "Three registered placebo and single-agent mean changes. a and b are oriented single-agent improvements over placebo; s=max(abs(a)+abs(b), placebo standard error).",
+  "primary_combination_improvement_over_placebo": "a + b + s * r[int(a > 0 and b > 0)]",
+  "r": [
+    0.0686570588466951,
+    0.047229536059124604
+  ],
+  "strongest_single_comparator": "max(a,b)",
+  "additive_comparator": "a+b",
+  "mean_single_comparator": "(a+b)/2",
+  "decision": "Compare error in the reserved combination mean, scaled to the placebo SD if reported, with all three comparators. Require >=10% reduction over the best comparator and the correct sign for adding semaglutide to insulin. Report observed direct and interaction contrasts and uncertainty.",
+  "handling": "Use the randomized trial's reported 12-month population and endpoint. Record missingness and the averaging or adjustment method. If placebo SE and compatible arm means cannot be recovered, leave the prediction unevaluated. Retain the published composite score definition. No fitting or endpoint substitution."
+}

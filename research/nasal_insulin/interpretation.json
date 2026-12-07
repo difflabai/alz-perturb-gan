@@ -1,0 +1,136 @@
+{
+  "source_conditional_residual_means": [
+    0.5437690959721584,
+    -0.45008356127818044
+  ],
+  "learned_primary_conditional_residual_means": {
+    "750": [
+      -0.09320457641774386,
+      -0.1140228510089093
+    ],
+    "1500": [
+      -0.07392035176436669,
+      -0.09129431875803616
+    ],
+    "3000": [
+      0.0686570588466951,
+      0.047229536059124604
+    ]
+  },
+  "participant_missingness": {
+    "PACC5": {
+      "insulin_missing": 5,
+      "randomized_insulin": 14,
+      "missing_insulin_mean_for_both_minus_insulin": {
+        "-0.1": 0.48000000000000026,
+        "0": 0.20000000000000004,
+        "0.1": -0.07999999999999999
+      }
+    },
+    "ADAS14": {
+      "insulin_missing": 5,
+      "randomized_insulin": 14,
+      "missing_insulin_mean_for_both_minus_insulin": {
+        "-1.0": 9.3,
+        "0.0": 6.5,
+        "1.0": 3.7
+      }
+    }
+  },
+  "fixed_forecast_error_gap_rounding": [
+    0.052145326260579106,
+    0.20168458307909717
+  ],
+  "four_week_serious_related": {
+    "events": 0,
+    "evaluated": 46,
+    "combination_evaluated": 11,
+    "combination_one_sided_95_upper": 0.2384041903808527,
+    "one_sided_exact_95_upper": 0.06304930167405454
+  },
+  "sniff_device2_12_month_means_insulin_placebo": {
+    "ADAS12": [
+      3.893,
+      3.867
+    ],
+    "memory": [
+      -0.496,
+      -0.433
+    ],
+    "ADL_MCI": [
+      -3.63,
+      -4.26
+    ],
+    "CDR_SB": [
+      1.682,
+      1.402
+    ]
+  },
+  "sniff_difference_of_device_contrasts": {
+    "estimate": -2.8358,
+    "approx_ci": [
+      -6.566793466893235,
+      0.8951934668932351
+    ]
+  },
+  "acute_crossover": {
+    "csf_insulin": {
+      "CPS": {
+        "n_by_sequence": [
+          1,
+          4
+        ],
+        "dose_40_minus_20_by_sequence": [
+          0.22000000000000003,
+          -0.07999999999999999
+        ],
+        "participant_weighted": -0.019999999999999983,
+        "equal_sequence_weight": 0.07000000000000002,
+        "period_2_minus_1_additive_model": 0.15000000000000002,
+        "missing_three_mean_difference_for_zero_full_contrast": 0.033333333333333305
+      },
+      "VP7": {
+        "n_by_sequence": [
+          3,
+          2
+        ],
+        "dose_40_minus_20_by_sequence": [
+          0.03,
+          0.79
+        ],
+        "participant_weighted": 0.334,
+        "equal_sequence_weight": 0.41000000000000003,
+        "period_2_minus_1_additive_model": -0.38
+      }
+    },
+    "recall": {
+      "CPS": {
+        "n_by_sequence": [
+          1,
+          4
+        ],
+        "dose_40_minus_20_by_sequence": [
+          2.0,
+          -1.0
+        ],
+        "participant_weighted": -0.4,
+        "equal_sequence_weight": 0.5,
+        "period_2_minus_1_additive_model": 1.5,
+        "missing_three_mean_difference_for_zero_full_contrast": 0.6666666666666666
+      },
+      "VP7": {
+        "n_by_sequence": [
+          3,
+          2
+        ],
+        "dose_40_minus_20_by_sequence": [
+          -1.2999999999999998,
+          0.0
+        ],
+        "participant_weighted": -0.7799999999999999,
+        "equal_sequence_weight": -0.6499999999999999,
+        "period_2_minus_1_additive_model": -0.6499999999999999
+      }
+    }
+  }
+}
