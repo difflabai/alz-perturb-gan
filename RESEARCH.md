@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+In two trials of oral semaglutide, a reported week-130 daily-function benefit in EVOKE could not be reproduced from the cited slide. Final registries show a three-year difference of +1.06 ADCS-ADL-MCI points (95% CI −0.37 to +2.49) among the 982 of 3,808 participants with scores. Permanent discontinuation for adverse events was 16.9% versus 8.4%. ParticleGAN missed its advancement rule against local placebo progression. [Semaglutide, function and treatment burden](https://github.com/difflabai/alz-perturb-gan/tree/73e12ade7bc38b3ee93112d8dadcd38f80999828/research/semaglutide)
+
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
 ## Evidence and reproduction
