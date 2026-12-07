@@ -1,0 +1,529 @@
+{
+  "clinical": {
+    "arms": {
+      "leisure": {
+        "assigned": 83,
+        "deaths": 2,
+        "withdrawals": 2,
+        "undocumented_carried_berg": 4,
+        "barthel": {
+          "paired": 67,
+          "average_change": -0.7014925373134329,
+          "nondeclining": 34,
+          "improving": 21
+        },
+        "berg": {
+          "paired": 70,
+          "average_change": 0.6428571428571429,
+          "nondeclining": 43,
+          "improving": 38
+        },
+        "endpoints_success_unknown": {
+          "daily_function_preserved": [
+            34,
+            14
+          ],
+          "daily_function_improved": [
+            21,
+            14
+          ],
+          "both_berg_1_and_adl_preserved": [
+            20,
+            13
+          ],
+          "both_berg_5_and_adl_preserved": [
+            8,
+            11
+          ],
+          "both_berg_8_and_adl_preserved": [
+            5,
+            9
+          ]
+        },
+        "barthel_preservation_among_balance_gainers": {
+          "1": {
+            "yes": 20,
+            "no": 13,
+            "unknown": 5
+          },
+          "5": {
+            "yes": 8,
+            "no": 4,
+            "unknown": 3
+          },
+          "8": {
+            "yes": 5,
+            "no": 2,
+            "unknown": 1
+          }
+        }
+      },
+      "exercise": {
+        "assigned": 87,
+        "deaths": 1,
+        "withdrawals": 5,
+        "undocumented_carried_berg": 6,
+        "barthel": {
+          "paired": 69,
+          "average_change": 0.13043478260869565,
+          "nondeclining": 41,
+          "improving": 30
+        },
+        "berg": {
+          "paired": 74,
+          "average_change": 3.391891891891892,
+          "nondeclining": 54,
+          "improving": 49
+        },
+        "endpoints_success_unknown": {
+          "daily_function_preserved": [
+            41,
+            17
+          ],
+          "daily_function_improved": [
+            30,
+            17
+          ],
+          "both_berg_1_and_adl_preserved": [
+            24,
+            16
+          ],
+          "both_berg_5_and_adl_preserved": [
+            9,
+            15
+          ],
+          "both_berg_8_and_adl_preserved": [
+            7,
+            15
+          ]
+        },
+        "barthel_preservation_among_balance_gainers": {
+          "1": {
+            "yes": 24,
+            "no": 19,
+            "unknown": 6
+          },
+          "5": {
+            "yes": 9,
+            "no": 10,
+            "unknown": 5
+          },
+          "8": {
+            "yes": 7,
+            "no": 6,
+            "unknown": 5
+          }
+        }
+      }
+    },
+    "exercise_minus_leisure": {
+      "daily_function_preserved": {
+        "documented_difference": 0.06162581359922448,
+        "newcombe_95ci": [
+          -0.08618312198231409,
+          0.20547130876639288
+        ],
+        "sample_bounds_missing": [
+          -0.10704888519595623,
+          0.2570281124497992
+        ]
+      },
+      "daily_function_improved": {
+        "documented_difference": 0.09181553801412551,
+        "newcombe_95ci": [
+          -0.045899336026403226,
+          0.22414963174191888
+        ],
+        "sample_bounds_missing": [
+          -0.0768591607810552,
+          0.28721783686470026
+        ]
+      },
+      "both_berg_1_and_adl_preserved": {
+        "documented_difference": 0.03489821354383049,
+        "newcombe_95ci": [
+          -0.09665726136644559,
+          0.16394815788052874
+        ],
+        "sample_bounds_missing": [
+          -0.1217282924802659,
+          0.21880625952084198
+        ]
+      },
+      "both_berg_5_and_adl_preserved": {
+        "documented_difference": 0.00706273369339426,
+        "newcombe_95ci": [
+          -0.0883655490729749,
+          0.10109871068811008
+        ],
+        "sample_bounds_missing": [
+          -0.12546738678853347,
+          0.17947652679684256
+        ]
+      },
+      "both_berg_8_and_adl_preserved": {
+        "documented_difference": 0.02021880625952084,
+        "newcombe_95ci": [
+          -0.06360235701948096,
+          0.10395978249733451
+        ],
+        "sample_bounds_missing": [
+          -0.0882149286802382,
+          0.19263259936296911
+        ]
+      }
+    }
+  },
+  "selection": {
+    "eligible_reserved": 83,
+    "reserved_cells": {
+      "leisure/below_15": {
+        "n": 24,
+        "documented": 12,
+        "unknown": 3,
+        "risk": 0.5,
+        "binomial_bounds": [
+          0.24589582787727013,
+          0.75410417212273
+        ],
+        "missing_bounds": [
+          0.5,
+          0.625
+        ]
+      },
+      "leisure/at_least_15": {
+        "n": 20,
+        "documented": 9,
+        "unknown": 2,
+        "risk": 0.45,
+        "binomial_bounds": [
+          0.18660267011580975,
+          0.7357199683251785
+        ],
+        "missing_bounds": [
+          0.45,
+          0.55
+        ]
+      },
+      "exercise/below_15": {
+        "n": 22,
+        "documented": 12,
+        "unknown": 4,
+        "risk": 0.5454545454545454,
+        "binomial_bounds": [
+          0.27282398993854934,
+          0.7995224503196277
+        ],
+        "missing_bounds": [
+          0.5454545454545454,
+          0.7272727272727273
+        ]
+      },
+      "exercise/at_least_15": {
+        "n": 17,
+        "documented": 7,
+        "unknown": 1,
+        "risk": 0.4117647058823529,
+        "binomial_bounds": [
+          0.14261504802034897,
+          0.7267002613708375
+        ],
+        "missing_bounds": [
+          0.4117647058823529,
+          0.47058823529411764
+        ]
+      }
+    },
+    "development_predictions": {
+      "arm_only": {
+        "leisure/below_15": 0.375,
+        "leisure/at_least_15": 0.375,
+        "exercise/below_15": 0.4891304347826087,
+        "exercise/at_least_15": 0.4891304347826087
+      },
+      "matched": {
+        "leisure/below_15": 0.40476190476190477,
+        "leisure/at_least_15": 0.34375,
+        "exercise/below_15": 0.62,
+        "exercise/at_least_15": 0.3409090909090909
+      },
+      "primary": {
+        "leisure/below_15": 0.46131591796875,
+        "leisure/at_least_15": 0.4119140625,
+        "exercise/below_15": 0.5533447265625,
+        "exercise/at_least_15": 0.4053548177083333
+      },
+      "challenger": {
+        "leisure/below_15": 0.437762451171875,
+        "leisure/at_least_15": 0.38818359375,
+        "exercise/below_15": 0.552886962890625,
+        "exercise/at_least_15": 0.3831205822172619
+      }
+    },
+    "rules": {
+      "arm_only": {
+        "exercise_by_baseline": {
+          "below_15": true,
+          "at_least_15": true
+        },
+        "offered": 83,
+        "net_value": 0.43585786998260423,
+        "brier": 0.2551956407862072,
+        "comparisons": {
+          "exercise_all": {
+            "difference": 0.0,
+            "binomial_bounds": [
+              0.0,
+              0.0
+            ],
+            "missing_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          "leisure_all": {
+            "difference": -0.0418529733908898,
+            "binomial_bounds": [
+              -0.5811297642379638,
+              0.49759560853957197
+            ],
+            "missing_bounds": [
+              -0.15570839507763679,
+              0.08513626699310613
+            ]
+          },
+          "matched": {
+            "difference": -0.039333805811481236,
+            "binomial_bounds": [
+              -0.2866853259190204,
+              0.21847723947513287
+            ],
+            "missing_bounds": [
+              -0.08391211906449329,
+              -0.013111268603827083
+            ]
+          }
+        }
+      },
+      "matched": {
+        "exercise_by_baseline": {
+          "below_15": true,
+          "at_least_15": false
+        },
+        "offered": 46,
+        "net_value": 0.4751916757940854,
+        "brier": 0.2550995685855244,
+        "comparisons": {
+          "exercise_all": {
+            "difference": 0.039333805811481236,
+            "binomial_bounds": [
+              -0.21847723947513287,
+              0.2866853259190204
+            ],
+            "missing_bounds": [
+              0.013111268603827083,
+              0.08391211906449329
+            ]
+          },
+          "leisure_all": {
+            "difference": -0.0025191675794085672,
+            "binomial_bounds": [
+              -0.29444443831894346,
+              0.2791183690644391
+            ],
+            "missing_bounds": [
+              -0.0717962760131435,
+              0.09824753559693321
+            ]
+          },
+          "matched": {
+            "difference": 0.0,
+            "binomial_bounds": [
+              0.0,
+              0.0
+            ],
+            "missing_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "primary": {
+        "exercise_by_baseline": {
+          "below_15": true,
+          "at_least_15": false
+        },
+        "offered": 46,
+        "net_value": 0.4751916757940854,
+        "brier": 0.24806248632939149,
+        "comparisons": {
+          "exercise_all": {
+            "difference": 0.039333805811481236,
+            "binomial_bounds": [
+              -0.21847723947513287,
+              0.2866853259190204
+            ],
+            "missing_bounds": [
+              0.013111268603827083,
+              0.08391211906449329
+            ]
+          },
+          "leisure_all": {
+            "difference": -0.0025191675794085672,
+            "binomial_bounds": [
+              -0.29444443831894346,
+              0.2791183690644391
+            ],
+            "missing_bounds": [
+              -0.0717962760131435,
+              0.09824753559693321
+            ]
+          },
+          "matched": {
+            "difference": 0.0,
+            "binomial_bounds": [
+              0.0,
+              0.0
+            ],
+            "missing_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "challenger": {
+        "exercise_by_baseline": {
+          "below_15": true,
+          "at_least_15": false
+        },
+        "offered": 46,
+        "net_value": 0.4751916757940854,
+        "brier": 0.249478864238644,
+        "comparisons": {
+          "exercise_all": {
+            "difference": 0.039333805811481236,
+            "binomial_bounds": [
+              -0.21847723947513287,
+              0.2866853259190204
+            ],
+            "missing_bounds": [
+              0.013111268603827083,
+              0.08391211906449329
+            ]
+          },
+          "leisure_all": {
+            "difference": -0.0025191675794085672,
+            "binomial_bounds": [
+              -0.29444443831894346,
+              0.2791183690644391
+            ],
+            "missing_bounds": [
+              -0.0717962760131435,
+              0.09824753559693321
+            ]
+          },
+          "matched": {
+            "difference": 0.0,
+            "binomial_bounds": [
+              0.0,
+              0.0
+            ],
+            "missing_bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "exercise_all": {
+        "exercise_by_baseline": {
+          "below_15": true,
+          "at_least_15": true
+        },
+        "offered": 83,
+        "net_value": 0.43585786998260423,
+        "comparisons": {
+          "exercise_all": {
+            "difference": 0.0,
+            "binomial_bounds": [
+              0.0,
+              0.0
+            ],
+            "missing_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          "leisure_all": {
+            "difference": -0.0418529733908898,
+            "binomial_bounds": [
+              -0.5811297642379638,
+              0.49759560853957197
+            ],
+            "missing_bounds": [
+              -0.15570839507763679,
+              0.08513626699310613
+            ]
+          },
+          "matched": {
+            "difference": -0.039333805811481236,
+            "binomial_bounds": [
+              -0.2866853259190204,
+              0.21847723947513287
+            ],
+            "missing_bounds": [
+              -0.08391211906449329,
+              -0.013111268603827083
+            ]
+          }
+        }
+      },
+      "leisure_all": {
+        "exercise_by_baseline": {
+          "below_15": false,
+          "at_least_15": false
+        },
+        "offered": 0,
+        "net_value": 0.477710843373494,
+        "comparisons": {
+          "exercise_all": {
+            "difference": 0.0418529733908898,
+            "binomial_bounds": [
+              -0.49759560853957197,
+              0.5811297642379638
+            ],
+            "missing_bounds": [
+              -0.08513626699310613,
+              0.15570839507763679
+            ]
+          },
+          "leisure_all": {
+            "difference": 0.0,
+            "binomial_bounds": [
+              0.0,
+              0.0
+            ],
+            "missing_bounds": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "difference": 0.0025191675794085672,
+            "binomial_bounds": [
+              -0.2791183690644391,
+              0.29444443831894346
+            ],
+            "missing_bounds": [
+              -0.09824753559693321,
+              0.0717962760131435
+            ]
+          }
+        }
+      }
+    },
+    "advance_model": false
+  }
+}
