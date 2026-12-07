@@ -5,8 +5,8 @@ import csv
 import hashlib
 import io
 from pathlib import Path
-from xml.etree import ElementTree
 from urllib.request import urlopen
+from xml.etree import ElementTree
 
 import openpyxl
 
