@@ -30,6 +30,12 @@ def main():
     parser.add_argument("seed", type=int, choices=(22, 251))
     parser.add_argument("--check-pypi", action="store_true")
     parser.add_argument("--write", action="store_true")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=HERE,
+        help="Directory containing development.csv and the saved arm forecasts",
+    )
     args = parser.parse_args()
     spec = json.loads(SPEC_FILE.read_text())
     if (
@@ -42,7 +48,7 @@ def main():
     if args.check_pypi:
         check_pypi(spec)
     torch.set_num_threads(1)
-    data = read(HERE / "development.csv")
+    data = read(args.data_dir / "development.csv")
     if sorted(r["arm"] for r in data) != sorted(ARMS):
         raise ValueError("Expected one development row per randomized arm")
     weight = WEIGHTS[args.sampling]
@@ -64,7 +70,7 @@ def main():
             population_probability(soft[i], weight),
         ]
         output.append([arm, *[f"{v:.10f}" for v in values]])
-    path = HERE / f"{args.sampling}_{args.setting}_{args.seed}.csv"
+    path = args.data_dir / f"{args.sampling}_{args.setting}_{args.seed}.csv"
     table(
         path,
         ["arm", "positive_draw", "continuous", "positive_risk", "continuous_risk"],
