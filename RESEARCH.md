@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+Dextromethorphan–bupropion produced mixed five-week agitation results. In the larger initiation trial, 18/204 on drug and 8/204 on placebo reported dizziness or somnolence. Among sustained responders, continuing treatment gave about 3.2 more weeks before first relapse on average over 24 weeks. [Starting treatment, monitoring symptoms and continuing after response](research/agitation_withdrawal/README.md)
+
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
 ## Evidence and reproduction
