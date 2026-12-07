@@ -1,0 +1,16 @@
+disease,comparison,role,development_family,folder,evaluation_file,row_selector,active_events_column,active_n_column,control_events_column,control_n_column
+alz,Donepezil adverse-event stops,primary,Study 301,clinical_events,evaluation.csv,cohort=US study 302,active_events,active_total,control_events,control_total
+alz,Rivastigmine patch nausea,primary,IDEAL,regimen_decisions,observations.csv,role=target,active_events,active_n,comparator_events,comparator_n
+alz,Brexpiprazole adverse-event stops,primary,Trial 213,agitation_tolerability,evaluation.csv,,active_events,active_total,control_events,control_total
+osteo,Clinical fractures in men,primary,HORIZON Recurrent Fracture Trial,clinical_events,evaluation.csv,,active_events,active_total,control_events,control_total
+osteo,Delayed union after hip fracture,primary,HORIZON Recurrent Fracture Trial,regimen_decisions,observations.csv,role=target,active_events,active_n,comparator_events,comparator_n
+osteo,Romosozumab cardiovascular events,primary,FRAME,cardiovascular_events,evaluation.csv,,active_events,active_total,control_events,control_total
+osteo,Case management and treatment starts,primary,Wrist fracture pilot,fracture_liaison,validation.csv,,arm,events,arm,total
+copd,Dupilumab severe exacerbations,primary,BOREAS,clinical_events,evaluation.csv,cohort=NOTUS,active_events,active_total,control_events,control_total
+copd,Triple inhaler confirmed pneumonia,primary,IMPACT,regimen_decisions,observations.csv,trial=ETHOS 320|outcome=confirmed pneumonia,active_events,active_n,comparator_events,comparator_n
+copd,Varenicline one-year documented cessation,primary,Tashkin outpatient COPD trial,cessation_after_admission/week52,evaluation.csv,,active_events,active_total,control_events,control_total
+copd,Home ventilation one-year deaths,primary,Köhnlein stable COPD trial,home_ventilation,evaluation.csv,,active_events,active_total,control_events,control_total
+alz,Donepezil 23 versus 10 mg stops,sensitivity,Study 301,clinical_events,evaluation.csv,cohort=Farlow safety population,active_events,active_total,control_events,control_total
+alz,Brexpiprazole trial 283 study exits,sensitivity,Trial 213,agitation_tolerability,clinical_counts.csv,study=Trial 283,active_events,active_n,comparison_events,comparison_n
+copd,Triple inhaler 24-week pneumonia,sensitivity,IMPACT,regimen_decisions,observations.csv,trial=KRONOS 24 weeks (post hoc),active_events,active_n,comparator_events,comparator_n
+copd,Earlier post-admission ventilation deaths,sensitivity,Köhnlein stable COPD trial,home_ventilation,clinical_counts.csv,study=RESCUE,active_events,active_n,comparison_events,comparison_n
