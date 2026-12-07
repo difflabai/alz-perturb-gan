@@ -17,12 +17,21 @@ def read(path):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--write", action="store_true")
+    cli.add_argument(
+        "--verify-models", type=Path, help="Shared benchmark case_estimates.csv"
+    )
     args = cli.parse_args()
     samples = read(HERE / "circulating.csv")
     endpoints = read(HERE / "cell_assay.csv")
     models = read(HERE / "case_models.csv")
     if len({r["drug"] for r in samples + models}) != 1:
         raise ValueError("The clinical and model chemical identities must agree")
+    if args.verify_models:
+        expected = [
+            row for row in read(args.verify_models) if row["drug"] == samples[0]["drug"]
+        ]
+        if models != expected:
+            raise ValueError("Local case forecasts differ from the shared benchmark")
     (primary,) = [r for r in models if r["method"] == "primary"]
     output = io.StringIO(newline="")
     writer = csv.writer(output, lineterminator="\n")
@@ -33,8 +42,8 @@ def main():
             "total_uM",
             "free_low_uM",
             "free_high_uM",
-            "nominal_over_free_low_fold",
-            "nominal_over_free_high_fold",
+            "nominal_to_free_ratio_min",
+            "nominal_to_free_ratio_max",
             "model_free_uM",
             "nominal_over_model_free_fold",
         ]
