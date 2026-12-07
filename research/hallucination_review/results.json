@@ -1,0 +1,423 @@
+{
+  "baseline": {
+    "interaction": [
+      0.19728417362688455,
+      -0.17583779711337252,
+      0.5609786632804534
+    ],
+    "policy": {
+      "continue_all": {
+        "continuation": 1.0,
+        "extra_vs_continuation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.4303083280356008,
+          "0.2": -0.5303083280356009,
+          "0.3": -0.6303083280356008
+        },
+        "prevented_vs_withdrawal": [
+          0.2599265010739086,
+          0.0743269078340864,
+          0.44301817108722474
+        ],
+        "relapse": [
+          0.33030832803560084,
+          0.21956452638270824,
+          0.4434361093452003
+        ]
+      },
+      "continue_if_absent": {
+        "continuation": 0.6090909090909091,
+        "extra_vs_continuation": [
+          0.14858083093377206,
+          0.03537638831756473,
+          0.2547099958864665
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.5397982498784638,
+          "0.2": -0.6007073407875547,
+          "0.3": -0.6616164316966456
+        },
+        "prevented_vs_withdrawal": [
+          0.11134567014013652,
+          -0.03731584620912681,
+          0.2588034495149121
+        ],
+        "relapse": [
+          0.4788891589693729,
+          0.3636849781234809,
+          0.5896329606222654
+        ]
+      },
+      "continue_if_present": {
+        "continuation": 0.39090909090909093,
+        "extra_vs_continuation": [
+          0.11134567014013652,
+          -0.03731584620912687,
+          0.258803449514912
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.4807449072666464,
+          "0.2": -0.5198358163575556,
+          "0.3": -0.5589267254484647
+        },
+        "prevented_vs_withdrawal": [
+          0.14858083093377206,
+          0.03537638831756473,
+          0.2547099958864665
+        ],
+        "relapse": [
+          0.44165399817573736,
+          0.29779568257829125,
+          0.5891000304043782
+        ]
+      },
+      "withdraw_all": {
+        "continuation": 0.0,
+        "extra_vs_continuation": [
+          0.2599265010739086,
+          0.0743269078340864,
+          0.44301817108722474
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.5902348291095094,
+          "0.2": -0.5902348291095094,
+          "0.3": -0.5902348291095094
+        },
+        "prevented_vs_withdrawal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relapse": [
+          0.5902348291095094,
+          0.4418042315740526,
+          0.7386654266449664
+        ]
+      }
+    },
+    "risk_reduction": {
+      "absent": [
+        0.18280632411067194,
+        -0.06126482213438739,
+        0.424901185770751
+      ],
+      "present": [
+        0.3800904977375565,
+        0.0904977375565611,
+        0.6515837104072397
+      ]
+    }
+  },
+  "current": {
+    "interaction": [
+      -0.08333333333333337,
+      -0.657142857142857,
+      0.4666666666666666
+    ],
+    "policy": {
+      "continue_all": {
+        "continuation": 1.0,
+        "extra_vs_continuation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.4280303030303031,
+          "0.2": -0.5280303030303031,
+          "0.3": -0.628030303030303
+        },
+        "prevented_vs_withdrawal": [
+          0.2719696969696969,
+          0.08279220779220775,
+          0.45649350649350656
+        ],
+        "relapse": [
+          0.32803030303030306,
+          0.2265151515151515,
+          0.44166666666666665
+        ]
+      },
+      "continue_if_absent": {
+        "continuation": 0.8636363636363636,
+        "extra_vs_continuation": [
+          0.027272727272727226,
+          -0.040909090909090895,
+          0.09545454545454546
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.44166666666666665,
+          "0.2": -0.5280303030303031,
+          "0.3": -0.6143939393939394
+        },
+        "prevented_vs_withdrawal": [
+          0.2446969696969697,
+          0.06785714285714284,
+          0.4153679653679654
+        ],
+        "relapse": [
+          0.3553030303030303,
+          0.24166666666666667,
+          0.47045454545454546
+        ]
+      },
+      "continue_if_present": {
+        "continuation": 0.13636363636363635,
+        "extra_vs_continuation": [
+          0.2446969696969697,
+          0.06785714285714284,
+          0.41536796536796544
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.5863636363636364,
+          "0.2": -0.6,
+          "0.3": -0.6136363636363636
+        },
+        "prevented_vs_withdrawal": [
+          0.027272727272727226,
+          -0.040909090909091006,
+          0.09545454545454546
+        ],
+        "relapse": [
+          0.5727272727272728,
+          0.42467532467532465,
+          0.7181818181818181
+        ]
+      },
+      "withdraw_all": {
+        "continuation": 0.0,
+        "extra_vs_continuation": [
+          0.2719696969696969,
+          0.08279220779220775,
+          0.45649350649350656
+        ],
+        "net_at_thresholds": {
+          "0.1": -0.6,
+          "0.2": -0.6,
+          "0.3": -0.6
+        },
+        "prevented_vs_withdrawal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "relapse": [
+          0.6,
+          0.44935064935064933,
+          0.7506493506493507
+        ]
+      }
+    },
+    "risk_reduction": {
+      "absent": [
+        0.2833333333333333,
+        0.07857142857142857,
+        0.48095238095238096
+      ],
+      "present": [
+        0.19999999999999996,
+        -0.3,
+        0.7000000000000001
+      ]
+    }
+  },
+  "external": {
+    "arm_only": {
+      "error_16_at_source_mix": [
+        0.1836834465838947,
+        0.34330015645512174
+      ],
+      "min_overprediction_16": [
+        0.1836834465838947,
+        0.34330015645512163
+      ],
+      "min_overprediction_crude": [
+        0.22330827067669173,
+        0.3627118644067796
+      ]
+    },
+    "challenger_hard": {
+      "error_16_at_source_mix": [
+        0.29883205529939805,
+        0.27799919764830344
+      ],
+      "min_overprediction_16": [
+        0.29859346332496617,
+        0.18800230489262165
+      ],
+      "min_overprediction_crude": [
+        0.33821828741776316,
+        0.20741401284427965
+      ]
+    },
+    "challenger_soft": {
+      "error_16_at_source_mix": [
+        0.2888309548853263,
+        0.2718018130128062
+      ],
+      "min_overprediction_16": [
+        0.2864912902675377,
+        0.18409757891106554
+      ],
+      "min_overprediction_crude": [
+        0.3261161143603347,
+        0.20350928686272354
+      ]
+    },
+    "empirical": {
+      "error_16_at_source_mix": [
+        0.18542034604806698,
+        0.33353498556463107
+      ],
+      "min_overprediction_16": [
+        0.1505665634670116,
+        0.22156102602033906
+      ],
+      "min_overprediction_crude": [
+        0.19019138755980863,
+        0.24097273397199706
+      ]
+    },
+    "primary_hard": {
+      "error_16_at_source_mix": [
+        0.30244644627951156,
+        0.29102409999205353
+      ],
+      "min_overprediction_16": [
+        0.30225557269996617,
+        0.19105406270512165
+      ],
+      "min_overprediction_crude": [
+        0.34188039679276316,
+        0.21046577065677965
+      ]
+    },
+    "primary_soft": {
+      "error_16_at_source_mix": [
+        0.29692601594786505,
+        0.29093515497673333
+      ],
+      "min_overprediction_16": [
+        0.2944642057470509,
+        0.19228183371944968
+      ],
+      "min_overprediction_crude": [
+        0.3340890298398479,
+        0.21169354167110768
+      ]
+    },
+    "shrunk": {
+      "error_16_at_source_mix": [
+        0.18394506778034145,
+        0.3321431316617332
+      ],
+      "min_overprediction_16": [
+        0.15394583725444863,
+        0.24330015645512165
+      ],
+      "min_overprediction_crude": [
+        0.19357066134724565,
+        0.2627118644067796
+      ]
+    }
+  },
+  "loo_brier": {
+    "additive": 0.23387469200835295,
+    "arm": 0.236293992146835,
+    "challenger_hard": 0.23490630022504114,
+    "challenger_soft": 0.23337713944898344,
+    "empirical": 0.23610819043351558,
+    "marker": 0.24624027422138403,
+    "pooled": 0.24922144600622845,
+    "primary_hard": 0.23534196872602808,
+    "primary_soft": 0.23383452425077197,
+    "shrunk": 0.23493095896435992
+  },
+  "paired_bounds": {
+    "continue": {
+      "no_relapse": {
+        "absent_initially_present_at_review": [
+          0,
+          6
+        ],
+        "present_initially_absent_at_review": [
+          10,
+          16
+        ]
+      },
+      "relapse": {
+        "absent_initially_present_at_review": [
+          0,
+          4
+        ],
+        "present_initially_absent_at_review": [
+          6,
+          10
+        ]
+      }
+    },
+    "withdraw": {
+      "no_relapse": {
+        "absent_initially_present_at_review": [
+          0,
+          2
+        ],
+        "present_initially_absent_at_review": [
+          2,
+          4
+        ]
+      },
+      "relapse": {
+        "absent_initially_present_at_review": [
+          0,
+          3
+        ],
+        "present_initially_absent_at_review": [
+          10,
+          13
+        ]
+      }
+    }
+  },
+  "threshold_choices": {
+    "arm_only": {
+      "0.1": "continue_all",
+      "0.2": "continue_all",
+      "0.3": "withdraw_all"
+    },
+    "challenger_hard": {
+      "0.1": "continue_if_present",
+      "0.2": "continue_if_present",
+      "0.3": "withdraw_all"
+    },
+    "challenger_soft": {
+      "0.1": "continue_if_present",
+      "0.2": "continue_if_present",
+      "0.3": "withdraw_all"
+    },
+    "empirical": {
+      "0.1": "continue_all",
+      "0.2": "continue_if_present",
+      "0.3": "continue_if_present"
+    },
+    "primary_hard": {
+      "0.1": "continue_if_present",
+      "0.2": "continue_if_present",
+      "0.3": "withdraw_all"
+    },
+    "primary_soft": {
+      "0.1": "continue_if_present",
+      "0.2": "continue_if_present",
+      "0.3": "withdraw_all"
+    },
+    "shrunk": {
+      "0.1": "continue_all",
+      "0.2": "continue_all",
+      "0.3": "continue_if_present"
+    }
+  }
+}
