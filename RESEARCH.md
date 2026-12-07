@@ -18,6 +18,8 @@ For flexible-dose brexpiprazole, trial 284 permits a small disadvantage or an ad
 
 In the ADEPT workbook, 14/39 aerobic-exercise participants and 13/37 stretching participants maintained both daily function and delayed recall. The report also compares evidence for rehabilitation directed at a patient-selected everyday task. [Paired rehabilitation outcomes](research/replication_priorities/paired_rehabilitation/README.md)
 
+Two trials tested starting galantamine in people with mild cognitive impairment. Neither established a delay in dementia or better everyday function. Adverse events led 21% and 23% of treated participants to stop, compared with 9% and 10% on placebo. [Galantamine timing, safety and forecast comparison](https://github.com/difflabai/alz-perturb-gan/blob/4c7dc042e5b282df9faec59f4f7383b1e1b56263/research/galantamine_mci/README.md)
+
 ## Research approach
 
 Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
