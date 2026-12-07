@@ -15,13 +15,50 @@ URL = "https://www.medrxiv.org/content/10.64898/2026.07.20.26358345v1.full.pdf"
 SHA = "7a4a5f736a8fcbed549ed3ae0f43559cb00f9161cef7aee42ab8e8877ef5a91a"
 
 
+def disk_centers(xs, rough, r, g, b):
+    """Fit each visible blue disk while masking the red trend and overlapping neighbors."""
+    signal = np.clip((b - r - 19) / 48, 0, 1)
+    visible = ~((r - g > 12) & (r - b > 5))
+    ys = rough.copy()
+    for sweep in range(5):
+        order = range(len(xs)) if sweep % 2 == 0 else reversed(range(len(xs)))
+        for i in order:
+            xf = xs[i]
+            yc = round(rough[i])
+            xx, yy = np.meshgrid(
+                np.arange(round(xf) - 3, round(xf) + 4), np.arange(yc - 56, yc + 57)
+            )
+            neighbors = np.zeros(xx.shape)
+            if sweep:
+                for j in (i - 1, i + 1):
+                    if 0 <= j < len(xs):
+                        disk = np.clip(4.1 - np.hypot(xx - xs[j], yy - ys[j]), 0, 1)
+                        neighbors = np.maximum(neighbors, disk)
+            candidates = (
+                np.arange(yc - 52, yc + 53, 0.25)
+                if sweep == 0
+                else np.arange(
+                    max(yc - 52, ys[i] - 8), min(yc + 52, ys[i] + 8) + 0.125, 0.25
+                )
+            )
+            shape = np.clip(
+                4.1 - np.hypot(xx[None] - xf, yy[None] - candidates[:, None, None]),
+                0,
+                1,
+            )
+            errors = (
+                visible[yy, xx] * (np.maximum(shape, neighbors) - signal[yy, xx]) ** 2
+            ).sum(axis=(1, 2))
+            ys[i] = np.median(candidates[errors <= errors.min() + 1e-8])
+    return ys
+
+
 def measure(image):
     a = np.array(image.convert("RGB")).astype(int)
     r, g, b = a.transpose(2, 0, 1)
     grey = (
         (r > 138) & (r < 226) & (b - r >= 5) & (b - r <= 22) & (g >= r) & (g - r < 12)
     )
-    blue = (b - r > 46) & (r < 174) & (g - r > 21)
     # Calibrate the evenly spaced x coordinates from the thin interval stems.
     grid = np.arange(-96, 97)
     rough = np.linspace(126, 1013, len(grid))
@@ -35,15 +72,15 @@ def measure(image):
     yt = centers((r[100:930, 99] < 248) & (r[100:930, 99] == g[100:930, 99])) + 100
     assert len(yt) == 5
     ymap = np.polyfit(yt, [25, 20, 15, 10, 5], 1)
+    rough_curve = np.interp(
+        grid,
+        [-96, -72, -48, -24, 0, 24, 48, 72, 96],
+        [105, 177, 264, 394, 519, 625, 750, 818, 875],
+    )
+    dots = disk_centers(xt, rough_curve, r, g, b)
     output = []
-    for m, xf in zip(grid, xt, strict=True):
+    for m, xf, rough_y, dot in zip(grid, xt, rough_curve, dots, strict=True):
         x = round(xf)
-        # Isolate marks in the data region, away from axes, legend and annotation.
-        rough_y = np.interp(
-            m,
-            [-96, -72, -48, -24, 0, 24, 48, 72, 96],
-            [105, 177, 264, 394, 519, 625, 750, 818, 875],
-        )
         ya, yb = round(rough_y - 58), round(rough_y + 58)
         cols = np.arange(x - 2, x + 3)
         ys, counts = zip(
@@ -58,10 +95,6 @@ def measure(image):
         # Fit the marker center from both ends of the plotted binomial interval.
         assert len(stem) >= 5, (m, len(stem))
         mid = (stem[0] + stem[-1]) / 2
-        # Independent center from the blue disk, restricted to its immediate region.
-        yy = np.arange(round(mid) - 8, round(mid) + 9)
-        weights = blue[yy, x - 1 : x + 2].sum(axis=1)
-        dot = float(np.average(yy, weights=weights)) if weights.sum() else mid
         output.append(
             (
                 m,

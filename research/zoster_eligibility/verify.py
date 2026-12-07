@@ -79,7 +79,24 @@ def verify():
     # for cutoff compliers with baseline risk equal to the English local age trend.
     baseline = check["evaluations"]["risk_percent_24_0"]["cutoff"]
     limit = -diag["england_signed_itt_pp"]["dementia"][1]
+    sites = {}
+    for site, observation in diag["natural_experiments"].items():
+        if site == "Wales":
+            continue
+        observed = -observation["policy_reduction_pp"]
+        uptake_ratio = (
+            observation["uptake_increase_pp"]
+            / diag["natural_experiments"]["Wales"]["uptake_increase_pp"]
+        )
+        sites[site] = {
+            "observed_pp": observed,
+            "empirical_gap_pp": abs(refs["empirical"]["shift_pp"] - observed),
+            "model_gap_pp": abs(refs["primary_3000"]["shift_pp"] - observed),
+            "common_receipt_effect_predicted_pp": refs["empirical"]["shift_pp"]
+            * uptake_ratio,
+        }
     return {
+        "descriptive_external_effect_comparisons": sites,
         "welsh_bandwidth": sensitivity,
         "max_gap_between_english_readings_pp": float(
             np.max(abs(en["risk_percent"] - en["dot_risk_percent"]))
