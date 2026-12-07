@@ -26,8 +26,8 @@ def arms(path):
     return [keyed[a] for a in ARMS]
 
 
-def forecasts():
-    source = arms(HERE / "development.csv")
+def forecasts(folder=HERE):
+    source = arms(folder / "development.csv")
     total = [int(r["total"]) for r in source]
     events = [int(r["events"]) for r in source]
     baseline = [e / n for e, n in zip(events, total, strict=True)]
@@ -41,7 +41,7 @@ def forecasts():
         ("ordinary", "enriched"), ("primary", "challenger")
     ):
         members = [
-            arms(HERE / f"{sampling}_{setting}_{seed}.csv") for seed in (22, 251)
+            arms(folder / f"{sampling}_{setting}_{seed}.csv") for seed in (22, 251)
         ]
         for scale in ("positive", "continuous"):
             pairs = [[float(r[scale + "_risk"]) for r in rows] for rows in members]
@@ -110,17 +110,24 @@ def rendered(values):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--write", action="store_true")
-    write = cli.parse_args().write
-    methods = forecasts()
+    cli.add_argument(
+        "--data-dir",
+        type=Path,
+        default=HERE,
+        help="Directory containing the development fits and evaluation counts",
+    )
+    args = cli.parse_args()
+    folder, write = args.data_dir, args.write
+    methods = forecasts(folder)
     baseline = methods["source frequencies"]
     table(
-        HERE / "forecasts.csv",
+        folder / "forecasts.csv",
         ["method", "active_risk", "control_risk"],
         [[method, *rendered(pair)] for method, pair in methods.items()],
         write,
     )
     effects, scores = [], []
-    for cohort in read(HERE / "evaluation.csv"):
+    for cohort in read(folder / "evaluation.csv"):
         counts = [(int(cohort[a + "_events"]), int(cohort[a + "_total"])) for a in ARMS]
         bounds = [simultaneous_arm_interval(e, n) for e, n in counts]
         risks = [e / n for e, n in counts]
@@ -152,13 +159,13 @@ def main():
                 ]
             )
     table(
-        HERE / "effects.csv",
+        folder / "effects.csv",
         ["cohort", "active_risk", "control_risk", "difference", "lower95", "upper95"],
         effects,
         write,
     )
     table(
-        HERE / "scores.csv",
+        folder / "scores.csv",
         [
             "cohort",
             "method",

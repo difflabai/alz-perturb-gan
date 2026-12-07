@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Did hearing care reduce falls?](hearing_falls/README.md)
+
 [Can a risk score identify who gains cognitively from hearing care?](hearing_care/README.md)
 
 [Do participant and caregiver ratings confirm gains in daily function?](participant_decisions/README.md#did-participants-and-caregivers-agree-on-gains-in-daily-function)
