@@ -18,6 +18,8 @@ For flexible-dose brexpiprazole, trial 284 permits a small disadvantage or an ad
 
 In the ADEPT workbook, 14/39 aerobic-exercise participants and 13/37 stretching participants maintained both daily function and delayed recall. The report also compares evidence for rehabilitation directed at a patient-selected everyday task. [Paired rehabilitation outcomes](research/replication_priorities/paired_rehabilitation/README.md)
 
+Pitavastatin activated the STMN2 reporter at 0.120 µM. Its per-cell fit was uncertain and the preprint's cortical neurite gain occurred with cerivastatin. Free exposure and preserved function in mature neurons remain the decisions for pitavastatin. [Reporter, neurites and human exposure](https://github.com/difflabai/alz-perturb-gan/blob/f02ea7a9aca3c088a704d2c0f6a1d3dd4729e990/research/statin_neurite_window/README.md)
+
 ## Research approach
 
 Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
