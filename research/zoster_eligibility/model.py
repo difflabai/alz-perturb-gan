@@ -29,19 +29,24 @@ def inputs():
 
 
 def train(variant, seed, write):
+    from importlib.metadata import version
+
     import torch
 
     sys.path.insert(0, str(ROOT.parent / "replication_priorities/risk_readout"))
     from train import (
+        ALZ_SPEC_SHA256,
+        SPEC_FILE,
         ConditionalPGAN,
         NormalNoiseManipulator,
         TrainingSettings,
         check_pypi,
-        load_formulation,
         seeded_cpu_rng,
     )
 
-    spec = load_formulation()
+    spec = json.loads(SPEC_FILE.read_text())
+    assert hashlib.sha256(SPEC_FILE.read_bytes()).hexdigest() == ALZ_SPEC_SHA256
+    assert version("particlegan") == spec["release"]
     check_pypi(spec)
     torch.set_num_threads(1)
     y, group, coef = inputs()
@@ -118,7 +123,7 @@ def train(variant, seed, write):
 
 
 def forecast():
-    y, group, coef = inputs()
+    _, group, coef = inputs()
     risks = {
         "empirical": coef[:, 1],
         "zero": np.repeat(coef[0, 1], 2),
