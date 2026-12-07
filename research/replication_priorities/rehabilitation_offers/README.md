@@ -17,6 +17,10 @@ The source median MMSE was 23.5 and the target median was 26. At the stricter 20
 
 The table compares each proposed offer with standard rehabilitation for everyone. We subtract one success equivalent per ten offers as an illustrative burden. The estimate uses the original randomization and includes all target participants. We counted missing functional assessments as lacking documented success and also varied their possible clinical outcomes. The sensitivity table includes thresholds of 0, 5, 10 and 20 extra successes per 100 offers, uncertainty from sampling, and a separate check allowing missing outcomes and baseline groups to vary. Stratum-standardized estimates assess sensitivity to severity imbalance in the observed-marker population. The trials randomized programmes directly. Policy performance is an estimate from that randomization. [Original analysis plan](https://github.com/difflabai/alz-perturb-gan/blob/7d18c4bdd21b7c7d1923f21dd183aa1b1030017e/research/replication_priorities/rehabilitation_offers/PROTOCOL.md) · [Frozen source predictions](https://github.com/difflabai/alz-perturb-gan/blob/5e2a35b39bd597c75ff2a2151c6aa98d50ffbe1e/research/replication_priorities/rehabilitation_offers/forecasts.csv) · [Policy values](policy_values.csv) · [Sparse-cell interval method](PROTOCOL.md)
 
+## Did people with poorer baseline function actually benefit more?
+
+In an exploratory interaction check, the add-on changed documented success by −0.4 percentage points in the lower group and +20.6 in the higher group. The lower-minus-higher difference was **−21.0 points** (approximate 95% interval −60.6 to +22.5). The corresponding source-trial interaction was −48.2 points. The sample estimate changed to −1.2 points when both trials used the source MMSE cutoff. One randomized target participant lacked a baseline MMSE. Both directions of effect modification remain plausible in the external trial. These intervals combine independent severity-group risk-difference intervals and condition on the measured baseline classification. [Interaction and missing-outcome checks](interaction.csv) · [Interval method](https://www.sciencedirect.com/science/article/pii/S0167947308004623)
+
 ## What practical service did a separate randomized trial support?
 
 For a person whose priority is a specific daily task, GREAT tested individualized practice of chosen goals in 475 people with early Alzheimer’s, vascular or mixed dementia. The adjusted participant-rated advantage at three months was **1.58 points on the 0–10 goal scale** (95% CI 1.27–1.90) and persisted at nine months. Ratings concerned the goals selected for practice. The average intervention cost was £1,736 over nine months, and the economic analysis found little evidence of a broader quality-adjusted life-year (QALY) gain. [GREAT randomized trial, table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6593854/) · [GREAT economic evaluation](https://www.ncbi.nlm.nih.gov/books/NBK538640/)
@@ -41,5 +45,6 @@ done
 python3 -B "$study/forecast.py"
 python3 -B "$study/target.py"
 python3 -B "$study/evaluate.py"
+python3 -B "$study/interaction.py"
 python3 -B "$study/budget.py"
 ```
