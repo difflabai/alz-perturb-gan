@@ -18,6 +18,8 @@ For flexible-dose brexpiprazole, trial 284 permits a small disadvantage or an ad
 
 In the ADEPT workbook, 14/39 aerobic-exercise participants and 13/37 stretching participants maintained both daily function and delayed recall. The report also compares evidence for rehabilitation directed at a patient-selected everyday task. [Paired rehabilitation outcomes](research/replication_priorities/paired_rehabilitation/README.md)
 
+Lower cortical lithium repeated in 43 independent brain-bank cases. In 58 people with mild cognitive impairment, the published serum and cortex measurements could not establish who had low levels in both. Two randomized carbonate trials gave mixed results on memory and function. Keep baseline serum lithium as a trial measurement and enroll across its range. [Assay data, forecasts and randomized evidence](https://github.com/difflabai/alz-perturb-gan/blob/be6cd86b5b95b7a941546c5c6b86d1898dab7dfd/research/lithium_selection/README.md)
+
 ## Research approach
 
 Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)

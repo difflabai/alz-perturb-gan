@@ -1,0 +1,66 @@
+{
+  "metrics": {
+    "observed": {
+      "balanced_brier": 0.20276614008709126,
+      "balanced_crps_log": 0.4274960795145495,
+      "auc": 0.7662337662337663
+    },
+    "log_normal": {
+      "balanced_brier": 0.2050393022718095,
+      "balanced_crps_log": 0.4309532979616769,
+      "auc": 0.7662337662337663
+    },
+    "pooled": {
+      "balanced_brier": 0.25,
+      "balanced_crps_log": 0.4555677458832597,
+      "auc": 0.5
+    },
+    "primary": {
+      "balanced_brier": 0.1975236874308508,
+      "balanced_crps_log": 0.43130204539647365,
+      "auc": 0.777056277056277
+    },
+    "challenger": {
+      "balanced_brier": 0.19578390575212007,
+      "balanced_crps_log": 0.4309270017750687,
+      "auc": 0.7662337662337663
+    }
+  },
+  "paired_bootstrap_95_vs_observed": {
+    "primary": {
+      "balanced_brier": [
+        -0.011827122141745812,
+        0.0015926351804276618
+      ],
+      "balanced_crps_log": [
+        -0.003281471412107996,
+        0.010904265377952622
+      ]
+    },
+    "challenger": {
+      "balanced_brier": [
+        -0.01396883500215612,
+        0.0001068337313259691
+      ],
+      "balanced_crps_log": [
+        -0.003050740901278485,
+        0.010083157682557062
+      ]
+    }
+  },
+  "models_passing": [],
+  "lower_quartile_cortex": 1.4034940430040002,
+  "external": {
+    "NCI": {
+      "n": 22,
+      "below": 5,
+      "mean": 3.5079942727272724
+    },
+    "AD": {
+      "n": 21,
+      "below": 8,
+      "mean": 1.6784811904761903
+    }
+  },
+  "lower_cortex_auc": 0.7662337662337663
+}
