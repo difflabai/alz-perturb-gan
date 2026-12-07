@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Donepezil, cognition and daily function in a separate Lewy body dementia trial](setting_evidence/README.md)
+
 [Prospective TRAILBLAZER-ALZ 7 forecast for donanemab and one-year cognitive decline](prospective/README.md)
 
 [Forecasts of placebo decline and antibody benefit](background_risk/README.md)
