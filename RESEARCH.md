@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+A rule trained on the Holthoff trial would offer aerobic exercise to 75 of 76 ADEPT participants at a ten-point minimum benefit. The choice matched simple group rates and added little over a universal offer. Separate UK trials found benefit on individually practised goals in GREAT and higher costs without better general daily function in VALID. [Randomized offer comparison and service costs](research/replication_priorities/rehabilitation_offers/README.md)
+
 In ADEPT, 17/21 participants with early decline and 11/46 without it finished below their own baseline. Simple source group rates had lower prediction error than ParticleGAN. The early score can prioritize a follow-up hypothesis, although it missed 11 of 28 assessed later declines. [External rehabilitation trial](research/replication_priorities/functional_checkpoint/README.md)
 
 In the 34 mg HARMONY Alzheimer subgroup, psychosis relapse was documented in 14/59 assigned to stop pimavanserin and 6/57 assigned to continue. The hazard ratio for continuation was 0.47 (95% CI 0.18–1.21). The earlier risperidone model came close to the documented relapse fraction, but uncertainty and early censoring prevent a patient-level stopping rule. The modest model advantage in the 34 mg subgroup disappeared in the sponsor’s broader 123-person Alzheimer analysis. [Reduced-course evidence and forecasts](research/replication_priorities/shorter_course/README.md)

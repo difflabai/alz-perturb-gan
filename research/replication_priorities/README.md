@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Should baseline cognition decide who receives additional exercise for Alzheimer’s?](rehabilitation_offers/README.md)
+
 [Does a week-13 decline in daily function identify who still needs help at six months?](functional_checkpoint/README.md)
 
 [What is the relapse risk when an antipsychotic is stopped after an Alzheimer’s patient responds?](shorter_course/README.md)
