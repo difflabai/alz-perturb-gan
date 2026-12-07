@@ -27,10 +27,9 @@ def trial_data(trial):
     if data["id"] != TRIALS[trial]:
         raise ValueError("Unexpected trial source")
     rows = [
-        (v["n"], v["terms"][t])
-        for a in ARMS
-        for t in SYMPTOMS
-        if (v := data["arms"][a])
+        (data["arms"][arm]["n"], data["arms"][arm]["terms"][symptom])
+        for arm in ARMS
+        for symptom in SYMPTOMS
     ]
     totals, events = np.array(rows, dtype=int).T
     if len(rows) != 4 or np.any(totals < 2) or np.any((events < 0) | (events > totals)):
