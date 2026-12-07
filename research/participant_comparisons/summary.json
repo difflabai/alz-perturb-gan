@@ -1,0 +1,70 @@
+{
+  "comparison": {
+    "randomized": [
+      25,
+      25
+    ],
+    "evaluated": [
+      22,
+      21
+    ],
+    "evaluated_win_tie_loss": [
+      221,
+      166,
+      75
+    ],
+    "evaluated_net": 0.31601731601731603,
+    "bootstrap_95": [
+      0.01948051948051948,
+      0.5996212121212113
+    ],
+    "fixed_win_tie_loss": [
+      221,
+      166,
+      75
+    ],
+    "unresolved": 163,
+    "all_pairs": 625,
+    "net_bounds": [
+      0.0496,
+      0.4304
+    ]
+  },
+  "folds": [
+    {
+      "heldout": 0,
+      "control": 11,
+      "active": 11,
+      "observed": 0.495867768595,
+      "predicted": {
+        "empirical": 0.145454545455,
+        "pooled": 0.0,
+        "half_shrinkage": 0.072727272727,
+        "primary": -0.025226488709,
+        "challenger": 0.022847622633
+      }
+    },
+    {
+      "heldout": 1,
+      "control": 11,
+      "active": 10,
+      "observed": 0.145454545455,
+      "predicted": {
+        "empirical": 0.495867768595,
+        "pooled": 0.0,
+        "half_shrinkage": 0.247933884298,
+        "primary": 0.32511909306,
+        "challenger": 0.330713674426
+      }
+    }
+  ],
+  "mean_absolute_error": {
+    "empirical": 0.35041322314,
+    "pooled": 0.320661157025,
+    "half_shrinkage": 0.26280991735549997,
+    "primary": 0.35037940245449994,
+    "challenger": 0.3291396374665
+  },
+  "beats_baselines": false,
+  "prioritize_model_test": false
+}
