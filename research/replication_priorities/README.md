@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[How many people had agitation relief without an adverse-event exit?](joint_outcomes/README.md)
+
 [Can a small local sample improve treatment forecasts?](local_outcomes/README.md)
 
 [Which Alzheimer’s treatment effects carried into another trial?](treatment_forecasts/README.md)

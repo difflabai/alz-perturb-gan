@@ -6,6 +6,8 @@ Randomized trials distinguish slowing daily decline from reducing agitation. A f
 
 Twenty-five completed outcomes per arm improved forecasts of the remaining participants when combined with earlier trial rates. A small sample from a different trial increased the error for adverse-event study exits. [Local outcomes and forecasts](research/replication_priorities/local_outcomes/README.md)
 
+For flexible-dose brexpiprazole, trial 284 permits a small disadvantage or an advantage in the proportion achieving agitation relief without an adverse-event exit. [Joint treatment outcomes](research/replication_priorities/joint_outcomes/README.md)
+
 ## Research approach
 
 Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
