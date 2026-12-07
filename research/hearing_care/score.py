@@ -161,6 +161,32 @@ def analyze():
                 [b for a, b in limits],
             ),
         }
+    # Witnesses match both common quantile conventions as well as the drawn whiskers.
+    examples = []
+    for pair in read("compatible_examples")["hearing_then_control"]:
+        event_counts = []
+        for i, hist in enumerate(pair):
+            values = np.repeat(np.arange(0, 41, 2), hist)
+            assert len(values) == hears["assessed"][i]
+            assert round(np.mean(values), 1) == hears["mean"][i]
+            assert round(np.std(values, ddof=1), 1) == hears["sd"][i]
+            for rule in ("linear", "averaged_inverted_cdf"):
+                np.testing.assert_array_equal(
+                    np.quantile(values, [0.25, 0.5, 0.75], method=rule),
+                    hears["quartiles"][i],
+                )
+            assert [min(values), max(values)] == [[0, 34], [2, 40]][i]
+            event_counts.append(int(sum(values >= 10)))
+        examples.append(
+            {
+                "events": event_counts,
+                "primary_minus_raw": brier(
+                    hears["assessed"], event_counts, p["primary"]
+                )
+                - brier(hears["assessed"], event_counts, p["raw"]),
+            }
+        )
+    results["compatible_examples"] = examples
     final_pass = all(
         v["primary_minus_method_range"][1] <= -0.005
         for k, v in results["year_3"]["scores"].items()
