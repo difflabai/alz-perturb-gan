@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Which Alzheimer’s treatment effects carried into another trial?](treatment_forecasts/README.md)
+
 [How often do people stop brexpiprazole for adverse effects during treatment for agitation?](agitation_tolerability/README.md)
 
 [Can dementia severity identify who benefits from supervised aerobic exercise?](aerobic_rehabilitation/README.md)
