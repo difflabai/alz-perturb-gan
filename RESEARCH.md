@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+In two large prevention trials of standardized ginkgo, the restricted mean time before diagnosis through five years was similar on extract and placebo. The French trial’s last interval favored ginkgo, but the average five-year difference was −2.4 days for probable Alzheimer’s disease. In GEM the difference was −6.5 days for any dementia. ParticleGAN missed the French late separation when trained on GEM. [Trial curves, cognitive outcomes and external forecasts](research/ginkgo_prevention/README.md)
+
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
 ## Evidence and reproduction
