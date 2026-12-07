@@ -74,6 +74,8 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
+Goal-oriented cognitive rehabilitation improved patients’ ratings of progress on their chosen everyday activities over usual care by 1.58 points on a ten-point scale at three months and 1.71 at nine months. In later community services, 84 agreed to receive rehabilitation, 54 completed it and 42 had a first goal documented as at least 75% attained. The trial-trained ParticleGAN forecast 56% high attainment among rated first goals in community practice, compared with 86% measured. Track delivery and goal-specific progress locally. [Randomized effectiveness, service reach and external forecasts](research/everyday_goal_rehab/README.md)
+
 Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
 
 ## Evidence and reproduction
