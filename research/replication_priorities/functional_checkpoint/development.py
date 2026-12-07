@@ -10,9 +10,8 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from clinical_events.evaluate import table
-
 import pyreadstat
+from clinical_events.evaluate import table
 
 URL = "https://pmc-oa-opendata.s3.amazonaws.com/PMC4401690.1/pone.0121478.s003.sav"
 SHA256 = "a9e829071cf0445e6ca7ac702bfebda6299e56aa905e4c0b1695dc4b2ae4b8fa"

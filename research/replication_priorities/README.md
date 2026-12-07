@@ -1,5 +1,7 @@
 # Which Alzheimer’s programs would a two-place research shortlist miss?
 
+[Does a week-13 decline in daily function identify who still needs help at six months?](functional_checkpoint/README.md)
+
 [What is the relapse risk when an antipsychotic is stopped after an Alzheimer’s patient responds?](shorter_course/README.md)
 
 [How much time did donanemab add before a sustained change in dementia stage?](time_before_event/README.md) [Uncertainty and timing of the gain](time_before_event/README.md#how-much-gain-is-supported)

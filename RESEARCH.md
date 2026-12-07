@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In ADEPT, 17/21 participants with early decline and 11/46 without it finished below their own baseline. Simple source group rates had lower prediction error than ParticleGAN. The early score can prioritize a follow-up hypothesis, although it missed 11 of 28 assessed later declines. [External rehabilitation trial](research/replication_priorities/functional_checkpoint/README.md)
+
 In the 34 mg HARMONY Alzheimer subgroup, psychosis relapse was documented in 14/59 assigned to stop pimavanserin and 6/57 assigned to continue. The hazard ratio for continuation was 0.47 (95% CI 0.18–1.21). The earlier risperidone model came close to the documented relapse fraction, but uncertainty and early censoring prevent a patient-level stopping rule. The modest model advantage in the 34 mg subgroup disappeared in the sponsor’s broader 123-person Alzheimer analysis. [Reduced-course evidence and forecasts](research/replication_priorities/shorter_course/README.md)
 
 Over 76 weeks, the published combined-tau curves imply about 31 additional days before a sustained increase in Clinical Dementia Rating global stage with donanemab. The mean early hazard forecast the later treatment difference within one day. Both ParticleGAN settings and the transferred model had larger errors. [Trial curves and forecast results](research/replication_priorities/time_before_event/README.md) [Uncertainty and timing of the gain](research/replication_priorities/time_before_event/README.md#how-much-gain-is-supported)
