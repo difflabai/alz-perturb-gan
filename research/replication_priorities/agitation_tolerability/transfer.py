@@ -10,8 +10,10 @@ sys.path.insert(0, str(HERE.parent))
 from clinical_events.evaluate import ARMS, arms, effect, read, rendered, table
 
 
-def predictive_interval(events, total, target_n, prior):
-    """Equal-tailed 97.5% beta-binomial interval for one new arm's event count."""
+def predictive_interval(events, total, target_n, prior, *, tail=0.0125):
+    """Equal-tailed beta-binomial count interval, 97.5% by default."""
+    if not 0 < tail < 0.5:
+        raise ValueError("Invalid predictive tail probability")
     alpha, beta = events + prior, total - events + prior
     # Adjacent beta-binomial probabilities share their normalizing constant.
     log_mass = [0.0]
@@ -30,9 +32,9 @@ def predictive_interval(events, total, target_n, prior):
     cumulative = 0.0
     for k, weight in enumerate(mass):
         cumulative += weight / normalizer
-        if lower is None and cumulative >= 0.0125:
+        if lower is None and cumulative >= tail:
             lower = k
-        if cumulative >= 0.9875:
+        if cumulative >= 1 - tail:
             return lower, k
     raise ArithmeticError("Predictive quantiles unavailable")
 
