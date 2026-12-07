@@ -29,6 +29,12 @@ The challenger forecast 26.2% documented relapse after withdrawal, compared with
 
 For the odds-based forecasts, we applied the source odds ratio (reduced versus continued) to the target continued-course risk. Count estimates used a Jeffreys half-event correction. Model forecasts used the mean of the two seeds’ continuous risks after correction for eightfold enrichment of source events. The Brier comparison intervals hold the forecasts and target comparator count fixed and vary the reduced-arm event probability over its exact binomial interval. Each disease contributes one independent target trial. The scoring and tolerance analyses assess trial-group averages. [Baseline and model formulas](forecast.py) · [Change in the observed risk difference across trials](transport.csv)
 
+## Does the finding hold across pimavanserin doses?
+
+The sponsor also reported 123 Alzheimer responders across doses. Documented relapse was 22.6% after withdrawal and 13.1% with continuation, with a time-to-relapse hazard ratio of 0.62. Applying the unchanged source models to the reported 13.1% comparator risk gave 30.6% and 29.8% for withdrawal. Halving the earlier log odds ratio gave 20.7%, closest to the reported 22.6%. The model’s small point advantage in the 34 mg subgroup did not survive including the other seven participants. This analysis uses the sponsor’s rounded percentages and overlaps the primary subgroup. [Sponsor data filed with the SEC, slide 9](https://www.sec.gov/Archives/edgar/data/1070494/000119312521362806/d276846dex992.htm)
+
+This post hoc sensitivity uses the reported continued-arm probability directly and leaves the earlier-trial contrasts fixed. [Six forecast errors](alternative_scores.csv)
+
 ## Reproduction
 
 Run from the repository root in the shared treatment environment with SciPy installed. The fit command checks the current published ParticleGAN wheel, its digest and the ALZ formulation. The remaining commands reproduce the held-out comparison, tolerance checks and follow-up sensitivity offline. [Training environment](../risk_readout/README.md) · [Shared formulation](../inputs/formulation.json)
@@ -44,4 +50,5 @@ done
 python3 -B "$study/forecast.py"
 python3 -B "$study/score.py"
 python3 -B "$study/followup.py"
+python3 -B "$study/alternative.py"
 ```

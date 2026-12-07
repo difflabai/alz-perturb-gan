@@ -25,12 +25,7 @@ def jeffreys(row):
     return (events + 0.5) / (total + 1)
 
 
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--write", action="store_true")
-    args = cli.parse_args()
-    (comparator,) = read(HERE / "comparator.csv")
-    anchor = jeffreys(comparator)
+def predict(anchor):
     rates = [jeffreys(r) for r in arms(HERE / "development.csv")]
     continued, reduced = rates
     ratio = odds_ratio(reduced, continued)
@@ -47,6 +42,16 @@ def main():
         if odds is None:
             raise ValueError("Cannot transport odds at a probability boundary")
         guesses[setting] = anchored(odds, anchor)
+    return guesses
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--write", action="store_true")
+    args = cli.parse_args()
+    (comparator,) = read(HERE / "comparator.csv")
+    anchor = jeffreys(comparator)
+    guesses = predict(anchor)
     table(
         HERE / "forecasts.csv",
         ["method", "continued_anchor", "reduced_risk", "excess_pp"],
