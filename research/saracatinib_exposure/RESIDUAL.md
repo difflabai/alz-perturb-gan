@@ -1,0 +1,7 @@
+# Can a proportional exposure model anchor the uncertainty estimate?
+
+We observed primary held-out errors of 4.17 nM for the joint ParticleGAN and 0.57 nM for a through-origin line fitted without the held-out cohort. The primary model gave the same CSF estimate at 30 and 36 nM in the full-cohort fit. The test below was specified after scoring those 17 pairs. It is an exploratory repair requiring independent paired observations.
+
+In each original fold estimate the through-origin slope on training participants only and replace the CSF training target with measured CSF minus the slope times free plasma. Keep the original ALZ Unified v17 formulation, both settings, seeds, number of draws, conditioning window and checkpoints. At inference add the fitted proportional response for that query to each predicted residual, truncate below zero, and derive the mean and fractions ≥2, ≥5, and ≥10 nM. The same full-sample fit supplies illustrative estimates at 30 and 36 nM.
+
+Compare against the original proportional line, the same line plus every observed training residual with equal weight, and using the nearest three training residuals. Score absolute error, false-high calls and Brier scores per threshold. Report the primary result beside this exploration. Estimate the ranges of generated plasma coverage to diagnose extrapolation. Scientific use of a residual model requires evidence of better error or calibration than empirical residuals in new patients.
