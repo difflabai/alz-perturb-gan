@@ -8,52 +8,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-
 from fit import ARMS, SPEC_FILE
 from forecast import TARGETS, allocation, generated
 from source import HERE, baseline, features, table
 
 # fit imports the shared trainer from the frozen formulation directory.
 # isort: split
-from train import (
-    ConditionalPGAN,
-    NormalNoiseManipulator,
-    TrainingSettings,
-    seeded_cpu_rng,
-)
-
-
-def restore(archive, spec, variant, seed, cpus):
-    settings = spec["variants"][variant].copy()
-    lr = settings.pop("lr")
-    model = ConditionalPGAN(
-        len(archive["mean"]),
-        1,
-        seed,
-        recipe_name=spec["recipe"],
-        learning_rate=lr,
-        settings=TrainingSettings(**spec["settings"], **settings),
-    )
-    os.sched_setaffinity(0, cpus)
-    for name, module in [
-        ("generator", model.G),
-        ("critic", model.D),
-        ("prior", model.prior),
-    ]:
-        state = {}
-        for key, default in module.state_dict().items():
-            value = archive[f"{name}.{key}"]
-            state[key] = (
-                torch.from_numpy(value.copy())
-                if torch.is_tensor(default)
-                else json.loads(value.item())
-            )
-        module.load_state_dict(state)
-    (noise,) = (
-        m for m in model.prior.modules() if isinstance(m, NormalNoiseManipulator)
-    )
-    noise.sigma = spec["draw_jitter"]
-    return model
+from fit_joint import restore
+from train import seeded_cpu_rng
 
 
 def verify(cache, write, capped=False):
