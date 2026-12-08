@@ -120,7 +120,8 @@ def fixed_effects(d, exposure, period):
         inv @ (home_scores.T @ home_scores) @ inv * (g / (g - 1)) * ((n - 1) / (n - k))
     )
     se = np.sqrt(variance[1, 1])
-    margin = t.ppf(0.975, g - 1) * se
+    # The protocol fixes the reference t distribution at 23 randomized homes minus one.
+    margin = t.ppf(0.975, 22) * se
     return {
         "homes": g,
         "home_periods": n,
