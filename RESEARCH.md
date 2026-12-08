@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+A direct training recall score matched ParticleGAN in finding five of seven people with low later recall of a personal event. In a second study the model assigned zero probability of low recognition to all 20 app users, including five who subsequently scored low. Continue to check the practised memory directly. [Held-out predictions and observed memory outcomes](research/memory_practice/README.md)
+
 In DOMINO-AD, continuing donepezil for one year reduced estimated nursing-home placement from 37% to 20% in people already taking it. ParticleGAN predicted the one-year difference among participants starting memantine within half a percentage point, then substantially overstated the four-year advantage. [Patient outcomes, held-out forecasts and treatment duration](research/donepezil_placement/README.md)
 
 In a retrospective test across two human brain donors, ParticleGAN and the source measurements both ranked 1C22 first for preserving electrical plasticity in mouse slices. Both retained measurements at two concentrations for all three candidates. The lecanemab analogue ranked last of six for human-neuron branch protection in all three structural experiments, making it an important clinical benchmark for the next functional panel. [Electrical predictions, source discrepancies and exposure](research/antibody_plasticity/README.md)
