@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+After six weeks of group PARO sessions for mild dementia, ten of the 19 people who gained at least two cognitive-test points at week 10 had shown no such gain at week 6. With seven review appointments in a held setting, ParticleGAN and logistic regression each found two of five people whose scores fell after sessions ended. [Frozen forecasts, observed trajectories and a randomized plush-toy comparison](research/paro_followup/README.md)
+
 In a randomized pilot of supervised exercise added to cognitive training and diet, seven of 15 older adults gained a point of delayed recall in each group. ParticleGAN tied ridge regression on the value of prioritizing 15 places. The broader memory battery favored exercise by six points and warrants replication with everyday function measured. [Frozen individual forecasts and randomized memory outcomes](research/exercise_memory/README.md)
 
 In 17 people with paired saracatinib measurements, a proportional blood-to-CSF model had 0.57 nM held-out error versus 4.17 for the original ParticleGAN. Anchoring ParticleGAN to the line recovered 0.57 nM. The later trial’s rounded molar summary allows at most two of 13 sampled participants to have reached the 10 nM used in a functional neuron assay. Test 2 and 5 nM alongside 10 nM before advancing the compound. [Paired human exposures, model comparison and bounds on assay coverage](research/saracatinib_exposure/README.md)
