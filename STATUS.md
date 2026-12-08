@@ -32,6 +32,8 @@ configuration and the evidence for that choice.
 
 **Stretch goal.** To test reversal, document a loss of function before starting treatment, follow the same outcome over time and compare recovery with untreated controls. Preventing additional damage is already a worthwhile result. Recovery in a dish would justify further study. Evidence for regained memory or independence would have to come from people.
 
+**Sleep apnea and cognitive impairment.** A 55-person MCI series had 17 people with low CPAP use at three months and 21 by one year. At least four would be missed by reserving further support for the initial 17. Two weeks of use carried information in general sleep clinics, but the available validation tables cannot establish who benefits from extra outreach. The randomized Alzheimer’s comparison found a small, uncertain cognitive difference. [CPAP use, outreach and randomized cognitive outcomes](https://github.com/difflabai/alz-perturb-gan/blob/53dd625fa8321331e1032ceabbdf67b2eddf3a5f/research/cpap_early_support/README.md)
+
 ## Current default
 
 The CLI default ([config](configs/microglia_default.json),
