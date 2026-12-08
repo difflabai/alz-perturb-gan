@@ -13,7 +13,8 @@ from cohort import FEATURES, HERE, allocate, irish, table
 from sklearn.linear_model import LogisticRegression
 
 sys.path.insert(0, str(HERE.parent / "rivastigmine_review"))
-from data import CLASSES, FEATURES as KOREAN_FEATURES, screening, training
+from data import CLASSES, screening, training
+from data import FEATURES as KOREAN_FEATURES
 from fit import SPEC_FILE, archive, check_pypi, restore, seeded_cpu_rng
 from predict import density, posterior
 
