@@ -36,7 +36,7 @@ def book(cache, number):
     return load_workbook(path, data_only=True)
 
 
-def profiles(cache, visit, early=False):
+def profiles(cache, visit, early=False, sample_column=None):
     main, supp = book(cache, 4), book(cache, 5)
     f, s = main["Figure1 - PRI-002 plasma level"], supp["Table S8"]
     offset = 0 if visit == 1 else 5
@@ -47,7 +47,11 @@ def profiles(cache, visit, early=False):
         ident = int(s.cell(person + 3, start - 1).value)
         assert ident == (6 if person == 8 else person)
         record = {"person": person, "fold": (person - 1) % 3}
-        for i in [2] if early else range(5):
+        for i in (
+            [COLS.index(sample_column)]
+            if sample_column
+            else ([2] if early else range(5))
+        ):
             value = f.cell(person + 5, 2 + offset + i).value
             second = s.cell(person + 3, start + i).value
             if value != second:
@@ -59,7 +63,7 @@ def profiles(cache, visit, early=False):
     main.close()
     supp.close()
     d = pd.DataFrame(records).set_index("person")
-    if not early:
+    if not early and sample_column is None:
         d["late"] = d.c2 + d.c4
         d["total"] = np.trapz(d[COLS].to_numpy(float), TIMES, axis=1)
     return d
