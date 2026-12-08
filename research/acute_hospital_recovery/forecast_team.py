@@ -7,9 +7,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-
 from fit_team import SPEC_FILE, archive
+from sklearn.linear_model import LogisticRegression
 from team_data import ARMS, FEATURES, HERE, eligible, load, table
 
 sys.path.append(str(HERE.parent / "paro_followup"))

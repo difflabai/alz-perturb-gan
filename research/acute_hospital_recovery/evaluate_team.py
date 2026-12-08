@@ -5,9 +5,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import binomtest
-
 from forecast_team import PRIMARY, SIMPLE
+from scipy.stats import binomtest
 from team_data import ARMS, HERE, load, table
 
 
@@ -111,7 +110,13 @@ def clinical(d, write):
                 "released": len(group),
                 "alive": alive.sum(),
                 "initial_mmse": group.admission_mmse.count(),
-                "followup_mmse": group.po_mmse_total.count(),
+                "followup_raw_total_present": group.po_mmse_total.count(),
+                "followup_mmse_among_survivors": group.loc[
+                    alive, "po_mmse_total"
+                ].count(),
+                "zero_total_after_death": group.loc[~alive, "po_mmse_total"]
+                .eq(0)
+                .sum(),
                 "followup_complete_items": group.followup_sum.count(),
                 "item_total_disagreements": (
                     group.po_mmse_total[comparable] != group.followup_sum[comparable]

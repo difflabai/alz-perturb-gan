@@ -70,9 +70,12 @@ def load(cache):
     assert d.po_mmse_total.dropna().isin(range(31)).all()
     for key in ["pi_trans_b", "po_trans_b", "pi_mob_b", "po_mob_b"]:
         assert d[key].dropna().isin(range(4)).all()
-    d["mmse_gain"] = d.po_mmse_total - d.admission_mmse
     d["arm"] = np.where(d.wardtype == 0, "specialist", "usual")
     d["alive"] = d.po_status.eq("A")
+    # The workbook fills follow-up totals with zero after death.
+    assert d.loc[~d.alive, "po_mmse_total"].eq(0).all()
+    assert d.loc[~d.alive, "followup_sum"].isna().all()
+    d["mmse_gain"] = (d.po_mmse_total - d.admission_mmse).where(d.alive)
     return d
 
 

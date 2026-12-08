@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-
 from fit_team import SPEC_FILE, archive
 from forecast_team import generated, weights_at_cutoff
 from team_data import ARMS, FEATURES, HERE, eligible, load, table
