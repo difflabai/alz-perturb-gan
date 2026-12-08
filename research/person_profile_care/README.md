@@ -4,7 +4,7 @@ A Swiss trial randomized 23 care homes to start monthly meetings at three, six o
 
 ## What happened to residents?
 
-At six months the 17 rated residents in early-start homes had all received the program, and the 66 rated residents in late-start homes were still under usual care plus assessment. Coverage differed substantially. The early group had ratings for 17/36 baseline residents (47%) in four of five homes. The late group had ratings for 66/82 (80%) in all eight homes. One additional rating in the wider window brought the fifth early home back into the comparison. Each home has equal weight. [Coverage and exposure by home](coverage.csv)
+At six months all 17 early-start ratings came from homes already offering the meetings. All 66 late-start ratings came from homes still providing usual care plus assessment. Coverage differed substantially. The early group had ratings for 17/36 baseline residents (47%) in four of five homes. The late group had ratings for 66/82 (80%) in all eight homes. One additional rating in the wider window brought the fifth early home back into the comparison. Each home has equal weight. [Coverage and exposure by home](coverage.csv)
 
 | Six-month comparison | Early minus late, points | 95% interval |
 | --- | ---: | ---: |
@@ -14,7 +14,7 @@ At six months the 17 rated residents in early-start homes had all received the p
 | Adjusted for primary ParticleGAN forecast | +3.90 | −5.07 to +12.88 |
 | Change from baseline, wider window | +1.78 | −5.96 to +9.52 |
 
-The observed difference in change remained positive when each available home was omitted in turn (+0.49 to +4.91). In the wider window omitting one home gave differences from −0.63 to +3.47. These intervals and sensitivity checks describe residents with ratings. Of the 19 missing early ratings, 18 residents had a death recorded; all 16 missing late ratings were in residents with a death recorded. The file gives no death dates. Assigning every missing score the extremes of the scale yields arithmetic bounds of −39.28 to +32.78 points across all 13 homes. A score after death is undefined, so these bounds only illustrate how much information is missing. [Both windows and leave-one-home-out estimates](effects.csv) · [Bounds](bounds.csv)
+The observed difference in change remained positive when each available home was omitted in turn (+0.49 to +4.91). In the wider window omitting one home gave differences from −0.63 to +3.47. These intervals and sensitivity checks describe residents with ratings. Of the 19 missing early ratings, 18 residents had a death recorded. All 16 residents missing late ratings had a death recorded. The file gives no death dates. Assigning every missing score the extremes of the scale yields arithmetic bounds of −39.28 to +32.78 points across all 13 homes. A score after death is undefined, so these bounds only illustrate how much information is missing. [Both windows and leave-one-home-out estimates](effects.csv) · [Bounds](bounds.csv)
 
 ## How much does study time matter?
 
@@ -31,7 +31,7 @@ There were 979 resident visits across 127 observed home-periods. The first perio
 
 ## Did the model help?
 
-We used the ten middle-sequence homes for development. Nine contributed the 80 residents with complete baseline and six-month pairs; 71 of those 80 six-month visits occurred after crossover. From baseline total, age, care relationship and social relations, we predicted the follow-up score under that mixed schedule. All 118 baseline residents in the 13 reserved early and late homes had complete predictors. We froze their forecasts before opening follow-up scores. The model predicts prognosis. Randomized start time supplies the treatment comparison. [Protocol commit](https://github.com/difflabai/alz-perturb-gan/commit/5c72e19801d7cdd7e267b854ec0aa1444c983009) · [Forecast commit](https://github.com/difflabai/alz-perturb-gan/commit/1e176fc2a485188472e000592b9777819f545d12)
+We used the ten middle-sequence homes for development. Nine contributed the 80 residents with complete baseline and six-month pairs. Of those 80 six-month visits, 71 occurred after crossover. From baseline total, age, care relationship and social relations, we predicted the follow-up score under that mixed schedule. All 118 baseline residents in the 13 reserved early and late homes had complete predictors. We froze their forecasts before opening follow-up scores. The model predicts prognosis. Randomized start time supplies the treatment comparison. [Protocol commit](https://github.com/difflabai/alz-perturb-gan/commit/5c72e19801d7cdd7e267b854ec0aa1444c983009) · [Forecast commit](https://github.com/difflabai/alz-perturb-gan/commit/1e176fc2a485188472e000592b9777819f545d12)
 
 | Prognostic adjustment | Error in late-start controls (RMSE, points) | Width of six-month contrast interval |
 | --- | ---: | ---: |
