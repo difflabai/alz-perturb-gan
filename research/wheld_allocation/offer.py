@@ -38,16 +38,16 @@ def generated(a, draws, x):
     return neighbors(draws[:, :3], positive, q, 128)
 
 
-def data(cache):
-    dev = development(cache)
+def data(cache, block=3):
+    dev = development(cache, block)
     d = design(cache)
-    held = d[d.block == 3].copy()
+    held = d[d.block == block].copy()
     x = held[FEATURES].fillna(dev[FEATURES].median()).to_numpy(float)
     return dev, held, x
 
 
-def forecast(cache, write):
-    dev, held, x = data(cache)
+def forecast(cache, write, block=3):
+    dev, held, x = data(cache, block)
     spec = json.loads(SPEC_FILE.read_bytes())
     scores = {}
     rates = []
@@ -64,7 +64,7 @@ def forecast(cache, write):
         for variant in spec["variants"]:
             results = {step: [] for step in STEPS}
             for seed in spec["seeds"]:
-                with np.load(archive(arm, variant, seed)) as a:
+                with np.load(archive(arm, variant, seed, block)) as a:
                     for k, v in meta.items():
                         np.testing.assert_array_equal(a[k], v)
                     for step, preds in results.items():
@@ -81,11 +81,11 @@ def forecast(cache, write):
                 .mean(),
             }
         )
-    save(pd.DataFrame(rates), "development_rates.csv", write)
+    save(pd.DataFrame(rates), "development_rates.csv", write, block)
     ppl = held[["home", "arm"]].copy()
     for (method, arm), v in scores.items():
         ppl[f"{method}_arm{arm}"] = v
-    save(ppl.reset_index(), "resident_forecasts.csv", write)
+    save(ppl.reset_index(), "resident_forecasts.csv", write, block)
     need = pd.DataFrame(
         {
             "home": held.home,
@@ -105,12 +105,13 @@ def forecast(cache, write):
         offer = weights_at_cutoff(series, len(series) // 2)
         for home, v, w in zip(ranks.index, series, offer, strict=True):
             rows.append({"home": home, "method": m, "score": v, "offer": w})
-    save(pd.DataFrame(rows), "home_offers.csv", write)
+    save(pd.DataFrame(rows), "home_offers.csv", write, block)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache", type=Path)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--block", type=int, choices=[1, 2, 3], default=3)
     a = p.parse_args()
-    forecast(a.cache, a.write)
+    forecast(a.cache, a.write, a.block)

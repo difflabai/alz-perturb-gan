@@ -1,6 +1,7 @@
 """Load the public WHELD participant file, keeping the held follow-up rows separate."""
 
 import hashlib
+import os
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -23,19 +24,25 @@ def source(cache):
             data = response.read()
         if hashlib.sha256(data).hexdigest() != SHA:
             raise ValueError("Published WHELD file differs")
-        path.write_bytes(data)
+        temporary = path.with_suffix(f".{os.getpid()}.tmp")
+        try:
+            temporary.write_bytes(data)
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("WHELD source hash differs")
     return path
 
 
 def records(cache, columns, offset=0, limit=0):
-    d, _ = pyreadstat.read_sav(
+    d, meta = pyreadstat.read_sav(
         source(cache),
         usecols=["WHELD_ID", "Treat", *columns],
         row_offset=offset,
         row_limit=limit,
     )
+    assert meta.variable_value_labels["Treat"] == {0: "TAU", 1: "WHELD"}
     d["id"] = d.pop("WHELD_ID").astype(int)
     d["arm"] = d.pop("Treat").astype(int)
     d["home"] = d.id // 1000
@@ -57,10 +64,21 @@ def change(follow, base):
     return (follow - base).round(8)
 
 
-def development(cache):
+def directory(block):
+    return HERE if block == 3 else HERE / f"block{block}"
+
+
+def development(cache, block=3):
     baseline = design(cache)
-    d = records(cache, [*FEATURES, OUTCOME], limit=625)
-    assert d.index.equals(baseline.iloc[:625].index)
+    groups = []
+    offset = 0
+    for number, rows in baseline.groupby("block", sort=False):
+        if number != block:
+            group = records(cache, [*FEATURES, OUTCOME], offset=offset, limit=len(rows))
+            assert group.index.equals(rows.index)
+            groups.append(group)
+        offset += len(rows)
+    d = pd.concat(groups)
     d["documented"] = change(d[OUTCOME], d[FEATURES[0]]) >= 0
     return d
 
@@ -75,10 +93,15 @@ def training(d, arm):
     return raw, {"input_sha256": np.array(h), "source_ids": rows.index.to_numpy()}
 
 
-def save(d, name, write):
+def save(d, name, write, block=3):
     data = d.to_csv(index=False, float_format="%.12g", lineterminator="\n").encode()
-    path = HERE / name
+    path = directory(block) / name
     if write:
-        path.write_bytes(data)
+        temporary = path.with_suffix(f".{os.getpid()}.tmp")
+        try:
+            temporary.write_bytes(data)
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
     elif path.read_bytes() != data:
         raise ValueError("Cannot reproduce " + name)
