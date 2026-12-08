@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In ACTIVE, memory training yielded seven more documented two-year word-list gains per 100 than no contact. The frozen ParticleGAN rule for 315 places among 633 people in three held centers had an estimated one-year advantage of two gains per 100 over lottery (95% interval −1 to +5). In the 272-person functional subset its choices scored worse on everyday problem solving at two years. Keep access to training independent of this forecast. [Frozen offers, all trial participants and functional outcomes](research/active_memory_places/README.md)
+
 In 23 Swiss dementia care homes, adding monthly nurse-led care-planning meetings to structured symptom assessment had an uncertain effect on staff-rated quality of life. Accounting for study period gave −1.33 points on the 100-point scale (95% CI −5.71 to +3.05). In 66 held-out residents awaiting the program, real-only regression forecast six-month quality of life with 10.13 points of error compared with 10.38 for ParticleGAN. [Randomized rollout, missing follow-up and frozen forecasts](research/person_profile_care/README.md)
 
 Among 426 older adults with low measured flavanol intake, a randomized cocoa extract improved one-year recall by 0.635 words on a 20-word test. The three-year estimate was 0.14 words (95% CI −0.44 to +0.72). Frozen no-assay predictions did not establish who should receive the supplement. [COSMOS-Web individual treatment comparisons](research/flavanol_memory/README.md)
