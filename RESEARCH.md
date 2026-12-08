@@ -18,6 +18,8 @@ For flexible-dose brexpiprazole, trial 284 permits a small disadvantage or an ad
 
 In the ADEPT workbook, 14/39 aerobic-exercise participants and 13/37 stretching participants maintained both daily function and delayed recall. The report also compares evidence for rehabilitation directed at a patient-selected everyday task. [Paired rehabilitation outcomes](research/replication_priorities/paired_rehabilitation/README.md)
 
+Two weeks of CPAP use can identify many people likely to need help. In a separate 200-person UK sample, 59% had low use at three months. The original two-week rate predicted 58.8% and ParticleGAN predicted 68.7%. Randomized support improved device use in general sleep clinics. Cognitive benefit in Alzheimer’s remains uncertain. [CPAP use, outreach and randomized cognitive outcomes](https://github.com/difflabai/alz-perturb-gan/blob/53dd625fa8321331e1032ceabbdf67b2eddf3a5f/research/cpap_early_support/README.md)
+
 ## Research approach
 
 Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
