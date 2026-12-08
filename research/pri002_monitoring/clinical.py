@@ -93,19 +93,42 @@ def clinical(cache, write):
     )
     d = d.merge(exposure, on=["arm", "person"], how="left", validate="one_to_one")
     table("clinical_observations.csv", d, write)
-    active = d[d.arm == "active"]
+    active = d[d.arm == "active"].copy()
     tests = [
         correlation(active, "late", outcome)
         for outcome in ("oligomers", "cerad", "wms")
     ]
     tests.append(correlation(fig, "published_plasma", "published_slope"))
-    table("clinical_correlations.csv", pd.DataFrame(tests), write)
     d_one = profiles(cache, 1)
     sources = {
         col: d_one[col].to_numpy() for col in ("c05", "c1", "c2", "c4", "late", "total")
     }
     sources["observed_cmax"] = d_one[["c05", "c1", "c2", "c4"]].max(axis=1).to_numpy()
-    # Figure 3 contains no person IDs. These checks only compare the two numerical sets.
+    active["day1_peak"] = active.person.map(
+        d_one[["c05", "c1", "c2", "c4"]].max(axis=1)
+    )
+    active["oligomer_log2_ratio"] = np.log2(active.oligomers_28 / active.oligomers_1)
+    # Peak values are distinct and recover the Figure 3 pairs to the source rounding.
+    match = active.sort_values("day1_peak").copy()
+    f = fig.sort_values("published_plasma")
+    assert np.allclose(match.day1_peak, f.published_plasma, rtol=0, atol=0.005)
+    assert np.allclose(
+        match.oligomer_log2_ratio, f.published_slope, rtol=0, atol=0.0006
+    )
+    match["figure3_x"] = f.published_plasma.to_numpy()
+    match["figure3_y"] = f.published_slope.to_numpy()
+    table(
+        "figure3_pairs.csv",
+        match[["person", "day1_peak", "figure3_x", "oligomer_log2_ratio", "figure3_y"]],
+        write,
+    )
+    for predictor, outcome in [
+        ("day1_peak", "oligomers"),
+        ("day1_peak", "oligomer_log2_ratio"),
+        ("late", "oligomer_log2_ratio"),
+    ]:
+        tests.append(correlation(active, predictor, outcome))
+    table("clinical_correlations.csv", pd.DataFrame(tests), write)
     audit = [
         {
             "candidate": k,
