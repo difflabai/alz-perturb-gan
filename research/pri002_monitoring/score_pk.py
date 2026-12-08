@@ -5,8 +5,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from cohort import COLS, HERE, TARGETS, book, profiles, table
 from scipy.stats import spearmanr
+
+# isort: split
+from cohort import COLS, HERE, TARGETS, book, profiles, table
 
 
 def auc_comparison(cache, first, repeat):

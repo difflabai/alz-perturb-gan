@@ -6,8 +6,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from cohort import book, profiles, table
 from scipy.stats import rankdata, spearmanr, t
+
+# isort: split
+from cohort import book, profiles, table
 
 
 def observations(cache):

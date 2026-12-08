@@ -4,8 +4,10 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-from cohort import HERE, profiles, table
 from scipy.stats import spearmanr
+
+# isort: split
+from cohort import HERE, profiles, table
 from score_pk import ranks
 
 

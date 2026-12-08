@@ -5,9 +5,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import spearmanr
+
+# isort: split
 from clinical import correlation, observations
 from cohort import HERE, book, profiles, table
-from scipy.stats import spearmanr
 from score_pk import selected
 
 

@@ -6,8 +6,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from cohort import HERE, table
 from scipy.spatial import Delaunay
+
+# isort: split
+from cohort import HERE, table
 
 OLD = HERE.parent / "pri002_recall"
 sys.path.insert(0, str(OLD))

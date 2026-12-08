@@ -9,8 +9,10 @@ from urllib.request import urlopen
 import matplotlib
 import numpy as np
 import pandas as pd
-from cohort import COLS, HERE, TIMES, profiles, table
 from PIL import Image
+
+# isort: split
+from cohort import COLS, HERE, TIMES, profiles, table
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

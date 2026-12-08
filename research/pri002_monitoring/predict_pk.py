@@ -9,9 +9,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from sklearn.linear_model import Ridge
+
+# isort: split
 from cohort import HERE, TARGETS, profiles, table, training
 from fit_pk import SPEC_FILE, archive
-from sklearn.linear_model import Ridge
+
+# fit_pk adds the shared ALZ trainer to the import path.
+# isort: split
 from train import seeded_cpu_rng
 
 sys.path.insert(0, str(HERE.parent / "exercise_memory"))
