@@ -35,7 +35,7 @@ def forecast():
         xz, zz = (x - m) / s, (z - m) / s
         assert set(train.chemical).isdisjoint(test.chemical)
 
-        def record(values, method, setting="", seed="", step=0, mass=0):
+        def record(values, method, setting="", seed="", step=0, mass=0, *, test=test):
             df = test[KEYS + ["fold", "cux2", "source_score"]].copy()
             df["method"], df["setting"], df["seed"] = method, setting, seed
             df["step"], df["mass"] = step, mass

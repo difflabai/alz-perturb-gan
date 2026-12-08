@@ -8,19 +8,18 @@ import sys
 from importlib.metadata import version
 
 import numpy as np
-import pandas as pd
 import torch
 
-from source import HERE, FEATURES, KEYS, training, digest
+from source import FEATURES, HERE, KEYS, digest, training
 
 sys.path.insert(0, str(HERE.parent / "replication_priorities/risk_readout"))
 from train import (
     ALZ_SPEC_SHA256,
     SPEC_FILE,
-    check_pypi,
     ConditionalPGAN,
     NormalNoiseManipulator,
     TrainingSettings,
+    check_pypi,
     seeded_cpu_rng,
 )
 
