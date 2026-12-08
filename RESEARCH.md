@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In DOMINO-AD, continuing donepezil for one year reduced estimated nursing-home placement from 37% to 20% in people already taking it. ParticleGAN predicted the one-year difference among participants starting memantine within half a percentage point, then substantially overstated the four-year advantage. [Patient outcomes, held-out forecasts and treatment duration](research/donepezil_placement/README.md)
+
 In a retrospective test across two human brain donors, ParticleGAN and the source measurements both ranked 1C22 first for preserving electrical plasticity in mouse slices. Both retained measurements at two concentrations for all three candidates. The lecanemab analogue ranked last of six for human-neuron branch protection in all three structural experiments, making it an important clinical benchmark for the next functional panel. [Electrical predictions, source discrepancies and exposure](research/antibody_plasticity/README.md)
 
 A controlled test showed that the shared ALZ generator missed a known two-standard-deviation treatment difference. Separate networks recovered 1.92–2.05 SD, but in the THC–CBD trial they would have shortened follow-up for four people who maintained both outcomes. Retain the full assessments. [Positive controls and held-out decisions](research/treatment_conditioning/README.md)

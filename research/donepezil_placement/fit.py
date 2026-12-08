@@ -27,7 +27,7 @@ from train import (
 STEPS = (750, 1500, 3000)
 
 
-def fit(arm, setting, seed, write):
+def fit(arm, setting, seed, write, period=None):
     datafile = HERE / "source.csv"
     data = pd.read_csv(datafile)
     assert set(data.arm) == {"A", "C"}
@@ -40,6 +40,10 @@ def fit(arm, setting, seed, write):
     train = np.concatenate(list(series.values()))
     mean, sd = train.mean(axis=0), train.std(axis=0)
     x = (series[arm] - mean) / sd
+    if period is not None:
+        start = 0 if period == "first" else 6
+        x = x[start : start + 6, 1:]
+        mean, sd = mean[1:], sd[1:]
     assert hashlib.sha256(SPEC_FILE.read_bytes()).hexdigest() == ALZ_SPEC_SHA256
     spec = json.loads(SPEC_FILE.read_bytes())
     assert version("particlegan") == spec["release"]
@@ -55,7 +59,7 @@ def fit(arm, setting, seed, write):
     affinity = os.sched_getaffinity(0)
     with seeded_cpu_rng(seed):
         model = ConditionalPGAN(
-            2,
+            x.shape[1],
             1,
             seed,
             recipe_name=spec["recipe"],
@@ -73,7 +77,9 @@ def fit(arm, setting, seed, write):
                 try:
                     noise.sigma = spec["draw_jitter"]
                     draws = model.sample(0, 4096, seed=8003 + seed)
-                    assert draws.shape == (4096, 2) and np.isfinite(draws).all()
+                    assert (
+                        draws.shape == (4096, x.shape[1]) and np.isfinite(draws).all()
+                    )
                     out[f"draws_{step}"] = draws.astype(np.float32)
                 finally:
                     noise.sigma = old
@@ -97,7 +103,8 @@ def fit(arm, setting, seed, write):
                     if torch.is_tensor(value)
                     else np.array(json.dumps(value, sort_keys=True))
                 )
-    path = HERE / "weights" / f"{arm}-{setting}-{seed}.npz"
+    stem = arm if period is None else f"{arm}-{period}"
+    path = HERE / "weights" / f"{stem}-{setting}-{seed}.npz"
     if write:
         path.parent.mkdir(exist_ok=True)
         np.savez_compressed(path, **out)
@@ -114,7 +121,8 @@ if __name__ == "__main__":
     p.add_argument("arm", choices=["A", "C"])
     p.add_argument("setting", choices=["primary", "challenger"])
     p.add_argument("seed", type=int, choices=[22, 251])
+    p.add_argument("--period", choices=["first", "second"])
     p.add_argument("--write", action="store_true")
     a = p.parse_args()
     torch.set_num_threads(1)
-    fit(a.arm, a.setting, a.seed, a.write)
+    fit(a.arm, a.setting, a.seed, a.write, a.period)
