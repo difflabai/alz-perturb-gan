@@ -6,13 +6,12 @@ import json
 import os
 import sys
 from importlib.metadata import version
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 
-HERE = Path(__file__).resolve().parent
+from sources import HERE, table
 
 sys.path.insert(0, str(HERE.parent / "replication_priorities/risk_readout"))
 from train import (
@@ -26,15 +25,6 @@ from train import (
 )
 
 STEPS = (750, 1500, 3000)
-
-
-def table(frame, filename, write):
-    path = HERE / filename
-    content = frame.to_csv(index=False, float_format="%.10g", lineterminator="\n")
-    if write:
-        path.write_text(content)
-    elif path.read_text() != content:
-        raise ValueError(f"Result differs for {filename}")
 
 
 def development():

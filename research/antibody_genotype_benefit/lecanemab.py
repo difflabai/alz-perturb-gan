@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from sources import HERE, source
+from sources import HERE, source, table
 
 
 def render(path, page):
@@ -91,9 +91,4 @@ if __name__ == "__main__":
     p.add_argument("--write", action="store_true")
     args = p.parse_args()
     d = estimates(args.cache)
-    out = HERE / "lecanemab.csv"
-    value = d.to_csv(index=False, float_format="%.8g", lineterminator="\n")
-    if args.write:
-        out.write_text(value)
-    elif out.read_text() != value:
-        raise ValueError("Source plot reconstruction differs")
+    table(d, "lecanemab.csv", args.write, precision=8)

@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In early Alzheimer’s disease with two APOE ε4 copies, estimated CDR-SB benefit was −0.28 points for lecanemab and +0.41 for donanemab. Both intervals included zero. Their original regimens added roughly 29 and 37 MRI-detected swelling events per 100 treated in this group. A simple forecast that reduced differences between genotypes was closest on the independent trial’s clinical scale. [Clinical benefit, daily function and harm by genotype](research/antibody_genotype_benefit/README.md)
+
 A rule trained on the Holthoff trial would offer aerobic exercise to 75 of 76 ADEPT participants at a ten-point minimum benefit. The choice matched simple group rates and added little over a universal offer. Separate UK trials found benefit on individually practised goals in GREAT and higher costs without better general daily function in VALID. [Randomized offer comparison and service costs](research/replication_priorities/rehabilitation_offers/README.md)
 
 In ADEPT, 17/21 participants with early decline and 11/46 without it finished below their own baseline. Simple source group rates had lower prediction error than ParticleGAN. The early score can prioritize a follow-up hypothesis, although it missed 11 of 28 assessed later declines. [External rehabilitation trial](research/replication_priorities/functional_checkpoint/README.md)
