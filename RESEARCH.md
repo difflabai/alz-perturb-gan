@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+A controlled test showed that the shared ALZ generator missed a known two-standard-deviation treatment difference. Separate networks recovered 1.92–2.05 SD, but in the THC–CBD trial they would have shortened follow-up for four people who maintained both outcomes. Retain the full assessments. [Positive controls and held-out decisions](research/treatment_conditioning/README.md)
+
 In a small randomized THC–CBD trial, 4/13 treated participants and 4/12 placebo participants maintained both cognition on ADAS-Cog and caregiver-rated dementia severity at week 26. Of four evaluable people flagged by the early ParticleGAN forecast for abbreviated follow-up, two maintained both. Keep full outcome collection in a replication. [Held-out forecasts and observed trial outcomes](research/cannabinoid_cognitive_function/README.md)
 
 In early Alzheimer’s disease with two APOE ε4 copies, estimated CDR-SB benefit was −0.28 points for lecanemab and +0.41 for donanemab. Both intervals included zero. Their original regimens added roughly 29 and 37 MRI-detected swelling events per 100 treated in this group. A simple forecast that reduced differences between genotypes was closest on the independent trial’s clinical scale. [Clinical benefit, daily function and harm by genotype](research/antibody_genotype_benefit/README.md)
