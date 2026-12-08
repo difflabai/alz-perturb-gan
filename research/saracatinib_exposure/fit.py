@@ -19,27 +19,35 @@ from train import ALZ_SPEC_SHA256, SPEC_FILE, check_pypi
 FOLDS = ("50", "100", "125", "all")
 
 
-def data(fold):
+def data(fold, residual=False):
     all_rows = pd.read_csv(HERE / "participants.csv")
     train = all_rows if fold == "all" else all_rows[all_rows.dose_mg != int(fold)]
     raw = train[["free_plasma_nM", "csf_nM"]].to_numpy()
+    if residual:
+        x, y = raw.T
+        beta = (x @ y) / (x @ x)
+        raw = np.column_stack([x, y - beta * x])
     meta = {
         "input_sha256": np.array(
             hashlib.sha256(np.asarray(raw, dtype="<f8").tobytes()).hexdigest()
         ),
         "train_points": train.point.to_numpy(),
     }
+    if residual:
+        meta["slope"] = np.array(beta)
     return train, raw, meta
 
 
-def fit(fold, setting, seed, write):
-    _, raw, meta = data(fold)
+def fit(fold, setting, seed, write, residual=False):
+    _, raw, meta = data(fold, residual)
     fit_distribution(
         raw,
         meta,
         setting,
         seed,
-        HERE / "weights" / f"{fold}-{setting}-{seed}.npz",
+        HERE
+        / ("residual_weights" if residual else "weights")
+        / f"{fold}-{setting}-{seed}.npz",
         write,
     )
 
@@ -48,6 +56,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--residual", action="store_true")
     p.add_argument("--fold", choices=FOLDS)
     p.add_argument("--seed", type=int, choices=(22, 251))
     p.add_argument("--setting", choices=("primary", "challenger"))
@@ -67,6 +76,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(
         max_workers=a.jobs, mp_context=multiprocessing.get_context("spawn")
     ) as pool:
-        futures = [pool.submit(fit, *job, a.write) for job in jobs]
+        futures = [pool.submit(fit, *job, a.write, a.residual) for job in jobs]
         for future in futures:
             future.result()

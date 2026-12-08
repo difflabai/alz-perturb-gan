@@ -51,9 +51,12 @@ def phase2(cache):
     }
 
 
-def merged():
+def merged(residual=False):
     patients = pd.read_csv(HERE / "participants.csv")
-    forecasts = pd.read_csv(HERE / "forecasts.csv", dtype={"point": str, "fold": str})
+    forecasts = pd.read_csv(
+        HERE / ("residual_forecasts.csv" if residual else "forecasts.csv"),
+        dtype={"point": str, "fold": str},
+    )
     held = forecasts[forecasts.fold != "all"].copy()
     held["point"] = held.point.astype(int)
     held = held.merge(
@@ -173,14 +176,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache", type=Path)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--residual", action="store_true")
     a = p.parse_args()
-    people, forecasts, held = merged()
+    prefix = "residual_" if a.residual else ""
+    people, forecasts, held = merged(a.residual)
     scored, decision = scores(held)
-    save(scored, "errors.csv", a.write)
-    save(decision, "threshold_decisions.csv", a.write)
+    save(scored, prefix + "errors.csv", a.write)
+    save(decision, prefix + "threshold_decisions.csv", a.write)
     save(plasma_gate(people), "blood_cutoff.csv", a.write)
     trial = phase2(a.cache)
-    save(scenarios(people, forecasts, trial), "transfer.csv", a.write)
+    save(scenarios(people, forecasts, trial), prefix + "transfer.csv", a.write)
     counts = []
     for dose, g in people.groupby("dose_mg"):
         counts.append(

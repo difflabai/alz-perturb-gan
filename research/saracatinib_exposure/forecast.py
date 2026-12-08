@@ -35,14 +35,14 @@ def record(rows, fold, point, q, x, method, stats):
     rows.append(row)
 
 
-def predict():
+def predict(residual=False):
     source = pd.read_csv(
         HERE / "participants.csv", usecols=["point", "dose_mg", "free_plasma_nM"]
     )
     rows = []
     for fold in FOLDS:
-        train, raw, meta = data(fold)
-        x, y = raw.T
+        train, raw, meta = data(fold, residual)
+        x, y = train[["free_plasma_nM", "csf_nM"]].to_numpy().T
         if fold == "all":
             queries = [("trial_target", 30.0), ("trial_mean", 36.0)]
         else:
@@ -71,10 +71,22 @@ def predict():
                 rows, fold, point, q, x, "linear", point_stats(intercept + slope * q)
             )
             record(rows, fold, point, q, x, "three_nearest", nearest(x, y, q, 3))
+            if residual:
+                possible = np.maximum(raw[:, 1] + beta * q, 0.0)
+                for label, k in [
+                    ("empirical_residuals", len(x)),
+                    ("local_residuals", 3),
+                ]:
+                    record(rows, fold, point, q, x, label, nearest(x, possible, q, k))
+
         for setting in ["primary", "challenger"]:
             stats = {}
             for seed in [22, 251]:
-                with np.load(HERE / "weights" / f"{fold}-{setting}-{seed}.npz") as w:
+                with np.load(
+                    HERE
+                    / ("residual_weights" if residual else "weights")
+                    / f"{fold}-{setting}-{seed}.npz"
+                ) as w:
                     for key in meta:
                         np.testing.assert_array_equal(w[key], meta[key])
                     np.testing.assert_allclose(raw.mean(0), w["mean"])
@@ -82,7 +94,10 @@ def predict():
                     for step in STEPS:
                         draws = w[f"draws_{step}"].astype(float) * w["sd"] + w["mean"]
                         for point, q in queries:
-                            v = nearest(draws[:, 0], np.maximum(draws[:, 1], 0), q, 128)
+                            shift = beta * q if residual else 0.0
+                            v = nearest(
+                                draws[:, 0], np.maximum(draws[:, 1] + shift, 0), q, 128
+                            )
                             stats[seed, step, point] = v
                             record(
                                 rows, fold, point, q, x, f"{setting}_{seed}_{step}", v
@@ -104,4 +119,10 @@ def predict():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
-    save(predict(), "forecasts.csv", p.parse_args().write)
+    p.add_argument("--residual", action="store_true")
+    args = p.parse_args()
+    save(
+        predict(args.residual),
+        "residual_forecasts.csv" if args.residual else "forecasts.csv",
+        args.write,
+    )
