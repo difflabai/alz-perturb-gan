@@ -80,6 +80,14 @@ def prepare(src, write):
             df[f"{short}{time}"] = pd.to_numeric(merged[f"T{time} {original}"]).replace(
                 999, np.nan
             )
+    # The public workbook includes a zero on the 13–52 point QoL-AD scale.
+    # Preserve invalid values as missing just like the workbook's 999 sentinel.
+    for time in (0, 3, 6):
+        col = f"qol{time}"
+        df[col] = df[col].where(df[col].between(13, 52))
+    for short, maximum in [("mmse", 30), ("adas", 90), ("dsrs", 54)]:
+        for time in (0, 3, 6):
+            assert df[f"{short}{time}"].dropna().between(0, maximum).all()
     for event in cols[2:]:
         assert set(merged[event]).issubset({1, 2})
         df[event.lower().replace(" ", "_")] = (merged[event] == 2).astype(int)

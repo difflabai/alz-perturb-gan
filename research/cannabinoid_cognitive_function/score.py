@@ -6,7 +6,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 from statsmodels.stats.proportion import confint_proportions_2indep
-from sources import HERE, EVENTS, table
+
+from sources import EVENTS, HERE, table
 
 
 def adjusted(df, endpoint):
@@ -27,19 +28,19 @@ def adjusted(df, endpoint):
     groups = d.groupby("arm")
     means = groups[late].mean()
     change = groups[late].mean() - groups[baseline].mean()
-    return dict(
-        n_placebo=len(d[d.arm == 0]),
-        n_active=len(d[d.arm == 1]),
-        mean_placebo=means[0],
-        mean_active=means[1],
-        raw_difference=means[1] - means[0],
-        placebo_change=change[0],
-        active_change=change[1],
-        difference_in_changes=change[1] - change[0],
-        adjusted=coeff[1],
-        low=coeff[1] - half,
-        high=coeff[1] + half,
-    )
+    return {
+        "n_placebo": len(d[d.arm == 0]),
+        "n_active": len(d[d.arm == 1]),
+        "mean_placebo": means[0],
+        "mean_active": means[1],
+        "raw_difference": means[1] - means[0],
+        "placebo_change": change[0],
+        "active_change": change[1],
+        "difference_in_changes": change[1] - change[0],
+        "adjusted": coeff[1],
+        "low": coeff[1] - half,
+        "high": coeff[1] + half,
+    }
 
 
 def risk_row(name, d, positive):
@@ -49,16 +50,16 @@ def risk_row(name, d, positive):
     low, high = confint_proportions_2indep(
         a, na, p, np_, method="newcomb", compare="diff"
     )
-    return dict(
-        measure=name,
-        active_yes=a,
-        active_total=na,
-        placebo_yes=p,
-        placebo_total=np_,
-        difference=a / na - p / np_,
-        low=low,
-        high=high,
-    )
+    return {
+        "measure": name,
+        "active_yes": a,
+        "active_total": na,
+        "placebo_yes": p,
+        "placebo_total": np_,
+        "difference": a / na - p / np_,
+        "low": low,
+        "high": high,
+    }
 
 
 def evaluate(write):
@@ -74,6 +75,12 @@ def evaluate(write):
         "weight_gain",
     ]:
         risks.append(risk_row(c, d, d[c]))
+    mmse_known = d.dropna(subset=["mmse0", "mmse6"])
+    risks.append(
+        risk_row(
+            "maintained_mmse_week26", mmse_known, mmse_known.mmse6 >= mmse_known.mmse0
+        )
+    )
     table(pd.DataFrame(risks), "observed_risks.csv", write)
     r = risks[0]
     amin = r["active_yes"] / 15
@@ -83,14 +90,14 @@ def evaluate(write):
     table(
         pd.DataFrame(
             [
-                dict(
-                    randomized_active=15,
-                    randomized_placebo=14,
-                    active_observed=r["active_total"],
-                    placebo_observed=r["placebo_total"],
-                    lower_difference=amin - pmax,
-                    upper_difference=amax - pmin,
-                )
+                {
+                    "randomized_active": 15,
+                    "randomized_placebo": 14,
+                    "active_observed": r["active_total"],
+                    "placebo_observed": r["placebo_total"],
+                    "lower_difference": amin - pmax,
+                    "upper_difference": amax - pmin,
+                }
             ]
         ),
         "missing_bounds.csv",
@@ -170,6 +177,32 @@ def evaluate(write):
         ],
     )
     table(model, "model_scores.csv", write)
+    primary_rows = preds.query("method == 'primary' and updates == 3000").merge(
+        d[["key", "arm", "fold", "early_mmse", "late_adas", "late_dsrs"]],
+        on=["key", "arm", "fold"],
+        validate="one_to_one",
+    )
+    assert set(primary_rows.key) == set(d.key)
+    primary_rows["flagged"] = primary_rows.prob_maintenance < 0.2
+    primary_rows["maintained"] = (
+        (primary_rows.late_adas >= 0) & (primary_rows.late_dsrs >= 0)
+    ).where(primary_rows.late_adas.notna() & primary_rows.late_dsrs.notna())
+    table(primary_rows, "participant_decisions.csv", write)
+    # Post-scoring sensitivity: does arm information help a simple frequency forecast?
+    pooled_rows = []
+    for fold in sorted(d.fold.unique()):
+        train = known[known.fold != fold]
+        test = known[known.fold == fold]
+        pooled_rows.extend(
+            (row.key, fold, train.joint.mean(), row.joint) for row in test.itertuples()
+        )
+    pooled = pd.DataFrame(
+        pooled_rows, columns=["key", "fold", "training_joint_rate", "joint"]
+    )
+    pooled["squared_error"] = (
+        pooled.training_joint_rate - pooled.joint.astype(float)
+    ) ** 2
+    table(pooled, "pooled_baseline_sensitivity.csv", write)
     # Directly link independently observed cognitive, severity and safety outcomes.
     markers = []
     for arm, g in known.groupby("arm"):
