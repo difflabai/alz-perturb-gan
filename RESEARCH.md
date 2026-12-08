@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+Among 426 older adults with low measured flavanol intake, a randomized cocoa extract improved one-year recall by 0.635 words on a 20-word test. The three-year estimate was 0.14 words (95% CI −0.44 to +0.72). Frozen no-assay predictions did not establish who should receive the supplement. [COSMOS-Web individual treatment comparisons](research/flavanol_memory/README.md)
+
 Among 62 people with Alzheimer’s dementia receiving rivastigmine patches, nine with stable or improved MMSE still lost 5–25 points of daily function. With 16 caregiver interviews, logistic regression reached ten of 21 people with functional loss and the prespecified ParticleGAN rule reached six. In an independent randomized trial restricted to people with confirmed cognitive and functional decline, the higher patch strength slowed instrumental daily-activity loss but increased nausea and vomiting. [Frozen functional review, patient outcomes and randomized dose comparison](research/rivastigmine_review/README.md)
 
 In a randomized comparison of two memory aids for mild cognitive impairment or mild dementia, ten of 11 held participants who completed half or fewer of their first-week calls and photos later completed less than half. With seven review slots, simple regression found seven later low completers, ParticleGAN six. The model identified no supported subgroup for choosing timed reminders over a coached voice recorder. [Frozen app choices, measured task completion and home crossover evidence](research/home_reminders/README.md)
