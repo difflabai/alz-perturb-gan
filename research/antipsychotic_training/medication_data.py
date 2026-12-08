@@ -49,14 +49,26 @@ def split(cache, block):
     return train, held
 
 
-def training(train):
+def training(train, balanced=False):
     x = train[FEATURES].fillna(train[FEATURES].median()).to_numpy(float)
     raw = np.column_stack([x, 2 * train.success.astype(int) - 1])
     ids = train.index.to_numpy()
+    meta = {"source_ids": ids}
+    if balanced:
+        y = train.success.astype(int).to_numpy()
+        counts = np.bincount(y, minlength=2)
+        if counts.min() == 0:
+            raise ValueError(
+                "Both classes are required to balance the training distribution"
+            )
+        repetitions = (counts[::-1] // np.gcd(*counts))[y]
+        raw = np.repeat(raw, repetitions, axis=0)
+        meta.update(repetitions=repetitions, success_prior=np.array(y.mean()))
+        assert (raw[:, -1] == 1).sum() * 2 == len(raw)
     digest = hashlib.sha256(
         raw.astype("<f8").tobytes() + ids.astype("<i8").tobytes()
     ).hexdigest()
-    return raw, {"source_ids": ids, "input_sha256": np.array(digest)}
+    return raw, {**meta, "input_sha256": np.array(digest)}
 
 
 def table(frame, name, write):

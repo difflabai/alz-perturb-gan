@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+Among residents taking an antipsychotic at entry, 7/69 in WHELD staff-training homes and 8/72 receiving usual care were off medication with stable or improved agitation at nine months. Only five of those 15 had medication histories that corroborated prior use. In held care homes, a class-balanced ParticleGAN reached three of the 15 in 46 research places and missed all five corroborated cases. [Participant forecasts, medication histories and functional outcomes](research/antipsychotic_training/README.md)
+
 After an acute hospital admission with confusion, 43 of 115 people whose cognition improved needed help getting between bed and chair at 90 days. With 164 early checks, ParticleGAN reached 91 of the 150 known to need help and logistic regression reached 99. Specialist ward care improved the hospital experience, while its effect on later independent transfers remained uncertain. [Frozen patient-level predictions and randomized ward outcomes](research/acute_hospital_recovery/README.md)
 
 WHELD staff training improved proxy-rated quality of life and reduced agitation in the randomized care-home trial. Across 847 residents in 67 home ID groups, prioritizing homes by ParticleGAN estimated 0.7 more residents per 100 with documented quality of life maintained than a lottery at the same training capacity (95% interval −3.4 to +4.9). A stage-based rule also varied across blocks. [Frozen home offers, resident outcomes and randomized training evidence](research/wheld_allocation/README.md)

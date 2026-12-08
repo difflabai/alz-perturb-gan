@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from medication_data import BASE, FOLLOW, HERE, MED, outcomes, records, table
-from predict_medication import PRIMARY, PROB, SIMPLE
+from medication_data import BASE, FOLLOW, MED, outcomes, records, table
+from predict_medication import PRIMARY, PROB, forecasts_frame
 
 NOW = MED + "_1"
 
@@ -106,14 +106,9 @@ def limits(x):
     return np.nanquantile(x, [0.025, 0.975])
 
 
-def comparisons(d, totals):
+def comparisons(d, totals, measures):
     rows = []
-    for name, y in {
-        "documented_off_stable": d.success,
-        "documented_off": d.off,
-        "documented_off_stable_psychosis": d.success & d.psychosis_change.le(0),
-        "documented_off_change_le3": d.off & d.change.le(3),
-    }.items():
+    for name, y in measures.items():
         byhome = (
             d.assign(y=y)
             .groupby(["home", "block", "arm"])
@@ -148,10 +143,9 @@ def comparisons(d, totals):
     return pd.DataFrame(rows)
 
 
-def evaluate_scores(d, totals):
-    preds = pd.concat(
-        [pd.read_csv(HERE / f"forecasts_block{b}.csv") for b in [1, 2, 3]]
-    )
+def evaluate_scores(d, totals, balanced=False):
+    preds = forecasts_frame(balanced)
+    reference = f"balanced_{PRIMARY}" if balanced else PRIMARY
     assert not preds.duplicated(["id", "method"]).any()
     assert set(preds.id) == set(d.index)
     target = d[["home", "block", "arm", "success"]].reset_index()
@@ -167,22 +161,22 @@ def evaluate_scores(d, totals):
         w = resamples(homes)
         ids = homes.home
         base = (
-            p[p.method == PRIMARY]
+            p[p.method == reference]
             .groupby("home")
             .brier.sum()
             .reindex(ids, fill_value=0)
             .to_numpy()
         )
         n = (
-            p[p.method == PRIMARY]
+            p[p.method == reference]
             .groupby("home")
             .size()
             .reindex(ids, fill_value=0)
             .to_numpy()
         )
         for method, g in p.groupby("method"):
-            probabilistic = method in PROB or method.startswith(
-                ("primary_", "challenger_")
+            probabilistic = method in [*PROB, "pooled_rate"] or method.startswith(
+                ("primary_", "challenger_", "balanced_")
             )
             losses = g.groupby("home").brier.sum().reindex(ids, fill_value=0).to_numpy()
             diffs = (w @ (losses - base)) / (w @ n) if probabilistic else [np.nan]
@@ -225,8 +219,23 @@ def evaluate(cache, write):
     table(audit(d), "medication_coding.csv", write)
     clinical = clinical_rows(d)
     table(clinical, "observed_transitions.csv", write)
-    table(comparisons(users, totals), "randomized_comparisons.csv", write)
+    table(
+        comparisons(
+            users,
+            totals,
+            {
+                "documented_off_stable": users.success,
+                "documented_off": users.off,
+                "documented_off_stable_psychosis": users.success
+                & users.psychosis_change.le(0),
+                "documented_off_change_le3": users.off & users.change.le(3),
+            },
+        ),
+        "randomized_comparisons.csv",
+        write,
+    )
     table(evaluate_scores(users, totals), "held_scores.csv", write)
+    table(evaluate_scores(users, totals, balanced=True), "balanced_scores.csv", write)
     g = clinical[clinical.baseline_current.eq(1)].set_index("arm")
     low = g.off_and_stable / g.residents
     high = (g.off_and_stable + g.unknown_possible_success) / g.residents
