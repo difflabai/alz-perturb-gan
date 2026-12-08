@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In a randomized pilot of supervised exercise added to cognitive training and diet, seven of 15 older adults gained a point of delayed recall in each group. ParticleGAN tied ridge regression on the value of prioritizing 15 places. The broader memory battery favored exercise by six points and warrants replication with everyday function measured. [Frozen individual forecasts and randomized memory outcomes](research/exercise_memory/README.md)
+
 In 17 people with paired saracatinib measurements, a proportional blood-to-CSF model had 0.57 nM held-out error versus 4.17 for the original ParticleGAN. Anchoring ParticleGAN to the line recovered 0.57 nM. The later trial’s rounded molar summary allows at most two of 13 sampled participants to have reached the 10 nM used in a functional neuron assay. Test 2 and 5 nM alongside 10 nM before advancing the compound. [Paired human exposures, model comparison and bounds on assay coverage](research/saracatinib_exposure/README.md)
 
 In a human neuron screen, three compounds failed a higher concentration yet protected synapses and dendrites at a lower one after microglia were added. ParticleGAN’s five choices had one confirmed hit, one failure and three unknowns. Direct source measurements found two confirmed hits. Keep lower concentrations in the retest and use GNE-3511 as a laboratory comparator. [Whole-compound forecasts, dose reversals and the saracatinib clinical comparison](research/synapse_screen/README.md)
