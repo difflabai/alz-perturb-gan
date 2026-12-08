@@ -1,6 +1,6 @@
 # Alzheimer’s treatment research
 
-After an acute hospital admission with confusion, 43 of 115 people whose cognition improved still needed help getting between bed and chair at 90 days. With 164 early checks, ParticleGAN reached 91 of the 150 known to need help and logistic regression reached 99. Specialist ward care improved the hospital experience, while its effect on later independent transfers remained uncertain. [Frozen patient-level predictions and randomized ward outcomes](research/acute_hospital_recovery/README.md)
+After an acute hospital admission with confusion, 43 of 115 people whose cognition improved needed help getting between bed and chair at 90 days. With 164 early checks, ParticleGAN reached 91 of the 150 known to need help and logistic regression reached 99. Specialist ward care improved the hospital experience, while its effect on later independent transfers remained uncertain. [Frozen patient-level predictions and randomized ward outcomes](research/acute_hospital_recovery/README.md)
 
 WHELD staff training improved proxy-rated quality of life and reduced agitation in the randomized care-home trial. Across 847 residents in 67 home ID groups, prioritizing homes by ParticleGAN estimated 0.7 more residents per 100 with documented quality of life maintained than a lottery at the same training capacity (95% interval −3.4 to +4.9). A stage-based rule also varied across blocks. [Frozen home offers, resident outcomes and randomized training evidence](research/wheld_allocation/README.md)
 
