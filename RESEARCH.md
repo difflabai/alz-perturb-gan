@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In a human neuron screen, three compounds failed a higher concentration yet protected synapses and dendrites at a lower one after microglia were added. ParticleGAN’s five choices had one confirmed hit, one failure and three unknowns. Direct source measurements found two confirmed hits. Keep lower concentrations in the retest and use GNE-3511 as a laboratory comparator. [Whole-compound forecasts, dose reversals and the saracatinib clinical comparison](research/synapse_screen/README.md)
+
 A direct training recall score matched ParticleGAN in finding five of seven people with low later recall of a personal event. In a second study the model assigned zero probability of low recognition to all 20 app users, including five who subsequently scored low. Continue to check the practised memory directly. [Held-out predictions and observed memory outcomes](research/memory_practice/README.md)
 
 In DOMINO-AD, continuing donepezil for one year reduced estimated nursing-home placement from 37% to 20% in people already taking it. ParticleGAN predicted the one-year difference among participants starting memantine within half a percentage point, then substantially overstated the four-year advantage. [Patient outcomes, held-out forecasts and treatment duration](research/donepezil_placement/README.md)
