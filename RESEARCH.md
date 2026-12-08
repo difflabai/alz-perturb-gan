@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In a retrospective test across two human brain donors, ParticleGAN and the source measurements both ranked 1C22 first for preserving electrical plasticity in mouse slices. Both retained measurements at two concentrations for all three candidates. The lecanemab analogue ranked last of six for human-neuron branch protection in all three structural experiments, making it an important clinical benchmark for the next functional panel. [Electrical predictions, source discrepancies and exposure](research/antibody_plasticity/README.md)
+
 A controlled test showed that the shared ALZ generator missed a known two-standard-deviation treatment difference. Separate networks recovered 1.92–2.05 SD, but in the THC–CBD trial they would have shortened follow-up for four people who maintained both outcomes. Retain the full assessments. [Positive controls and held-out decisions](research/treatment_conditioning/README.md)
 
 In a small randomized THC–CBD trial, 4/13 treated participants and 4/12 placebo participants maintained both cognition on ADAS-Cog and caregiver-rated dementia severity at week 26. Of four evaluable people flagged by the early ParticleGAN forecast for abbreviated follow-up, two maintained both. Keep full outcome collection in a replication. [Held-out forecasts and observed trial outcomes](research/cannabinoid_cognitive_function/README.md)
