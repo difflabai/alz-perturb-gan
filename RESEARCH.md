@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In 23 Swiss dementia care homes, adding monthly nurse-led care-planning meetings to structured symptom assessment had an uncertain effect on staff-rated quality of life. Accounting for study period gave −1.33 points on the 100-point scale (95% CI −5.71 to +3.05). In 66 held-out residents awaiting the program, real-only regression forecast six-month quality of life with 10.13 points of error compared with 10.38 for ParticleGAN. [Randomized rollout, missing follow-up and frozen forecasts](research/person_profile_care/README.md)
+
 Among 426 older adults with low measured flavanol intake, a randomized cocoa extract improved one-year recall by 0.635 words on a 20-word test. The three-year estimate was 0.14 words (95% CI −0.44 to +0.72). Frozen no-assay predictions did not establish who should receive the supplement. [COSMOS-Web individual treatment comparisons](research/flavanol_memory/README.md)
 
 Among 62 people with Alzheimer’s dementia receiving rivastigmine patches, nine with stable or improved MMSE still lost 5–25 points of daily function. With 16 caregiver interviews, logistic regression reached ten of 21 people with functional loss and the prespecified ParticleGAN rule reached six. In an independent randomized trial restricted to people with confirmed cognitive and functional decline, the higher patch strength slowed instrumental daily-activity loss but increased nausea and vomiting. [Frozen functional review, patient outcomes and randomized dose comparison](research/rivastigmine_review/README.md)
