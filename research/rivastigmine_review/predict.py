@@ -10,8 +10,8 @@ import pandas as pd
 import torch
 from data import CLASSES, FEATURES, screening, table, training
 from fit import SPEC_FILE, archive, restore, seeded_cpu_rng
-from scipy.special import expit, logsumexp
 from scipy.spatial.distance import cdist
+from scipy.special import expit, logsumexp
 from sklearn.linear_model import LogisticRegression
 
 
