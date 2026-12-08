@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+In a randomized comparison of two memory aids for mild cognitive impairment or mild dementia, ten of 11 held participants who completed half or fewer of their first-week calls and photos later completed less than half. With seven review slots, simple regression found seven later low completers, ParticleGAN six. The model identified no supported subgroup for choosing timed reminders over a coached voice recorder. [Frozen app choices, measured task completion and home crossover evidence](research/home_reminders/README.md)
+
 Among eight PRI-002 recipients with full week-four profiles, a single one-hour blood measurement identified all three with the lowest later exposure. Direct ParticleGAN found two. Reconstructing a discrepant concentration from the published figure changed the numerical errors and preserved those choices. Exposure did not establish who improved on delayed recall. [Frozen monitoring test, source reconciliation and memory outcomes](research/pri002_monitoring/README.md)
 
 Four weeks after stopping PRI-002, the nine active recipients gained 2.69 more word-list learning points than the ten placebo recipients and 1.02 fewer delayed-recall words. A frozen ParticleGAN predicted individual delayed-recall change with 2.05 words of error versus 1.08 for the training-arm mean. The larger trial missed its 48-week primary efficacy endpoint. [Participant forecasts, memory measures and daily function](research/pri002_recall/README.md)
