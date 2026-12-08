@@ -15,19 +15,19 @@ FEATURES = ["hvltt", "mmse", "age"]
 VISITS = ["hvltt2", "hvltt3", "hvltt4"]
 
 
-def source(cache):
-    path = cache / "active.csv"
+def source(cache, name="active.csv", digest=SHA):
+    path = cache / name
     if not path.exists():
         cache.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(f".{os.getpid()}.tmp")
         try:
-            with urlopen(URL, timeout=60) as response:
+            with urlopen(URL.rsplit("/", 1)[0] + "/" + name, timeout=60) as response:
                 tmp.write_bytes(response.read())
-            assert hashlib.sha256(tmp.read_bytes()).hexdigest() == SHA
+            assert hashlib.sha256(tmp.read_bytes()).hexdigest() == digest
             tmp.replace(path)
         finally:
             tmp.unlink(missing_ok=True)
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == SHA
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
     return path
 
 

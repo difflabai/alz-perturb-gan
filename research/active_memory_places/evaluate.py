@@ -27,6 +27,10 @@ def interval(draw):
 def held_tables(cache, write):
     held = measured(cache, reserved(cache), VISITS)
     frozen = pd.read_csv(HERE / "forecasts.csv")
+    score_policy(held, frozen, "", write)
+
+
+def score_policy(held, frozen, prefix, write):
     d = (
         held.merge(frozen, on=["id", "site"], validate="one_to_one")
         .sort_values("id")
@@ -120,7 +124,7 @@ def held_tables(cache, write):
                 "upper",
             ],
         ),
-        "policy_values.csv",
+        prefix + "policy_values.csv",
         write,
     )
     table(
@@ -140,7 +144,7 @@ def held_tables(cache, write):
                 "site6",
             ],
         ),
-        "policy_contrasts.csv",
+        prefix + "policy_contrasts.csv",
         write,
     )
     table(
@@ -148,13 +152,17 @@ def held_tables(cache, write):
             errors,
             columns=["method", "n", "predicted", "observed", "brier", "lower", "upper"],
         ),
-        "errors.csv",
+        prefix + "errors.csv",
         write,
     )
 
 
 def effects(cache, write):
     d = measured(cache, baseline(cache), VISITS)
+    arm_effects(d, "", write)
+
+
+def arm_effects(d, prefix, write):
     summary, comparisons, strata = [], [], []
     for visit in VISITS:
         for arm, g in d.groupby("group"):
@@ -241,7 +249,7 @@ def effects(cache, write):
                 "followup_floor",
             ],
         ),
-        "arm_outcomes.csv",
+        prefix + "arm_outcomes.csv",
         write,
     )
     table(
@@ -258,7 +266,7 @@ def effects(cache, write):
                 "missing_high",
             ],
         ),
-        "trial_contrasts.csv",
+        prefix + "trial_contrasts.csv",
         write,
     )
     table(
@@ -274,7 +282,7 @@ def effects(cache, write):
                 "mean_change_observed",
             ],
         ),
-        "entry_scores.csv",
+        prefix + "entry_scores.csv",
         write,
     )
 

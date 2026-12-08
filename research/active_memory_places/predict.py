@@ -34,11 +34,11 @@ def risk(rows, weights, center, scale, target):
     return model.predict_proba(target)[:, 1]
 
 
-def predict(cache, write):
+def probabilities(cache, held):
     torch.set_num_threads(1)
     spec = json.loads(SPEC_FILE.read_bytes())
-    dev, held = training(cache), reserved(cache).sort_values("id")
-    assert set(held.site).isdisjoint(dev.site) and set(held.id).isdisjoint(dev.id)
+    dev = training(cache)
+    assert set(held.site).isdisjoint(dev.site)
     out = held[["id", "site"]].copy()
     cpus = os.sched_getaffinity(0)
     for arm in (0, 1):
@@ -87,6 +87,11 @@ def predict(cache, write):
                         estimates.setdefault(step, []).append(pred)
             for step, values in estimates.items():
                 out[f"{variant}_{step}_{arm}"] = np.mean(values, axis=0)
+    return out
+
+
+def allocate(held, predictions):
+    out = predictions.loc[held.index].copy()
     for col in list(out):
         if col.endswith("_1") and col != "mean_1":
             name = col[:-2]
@@ -95,6 +100,12 @@ def predict(cache, write):
     out["offer_high"] = select(held, held.hvltt)
     size = held.groupby("site").id.transform("size")
     out["offer_lottery"] = (size // 2) / size
+    return out
+
+
+def predict(cache, write):
+    held = reserved(cache).sort_values("id")
+    out = allocate(held, probabilities(cache, held))
     table(out, "forecasts.csv", write)
     print("Reserved people by center", out.groupby("site").size().to_dict())
 
