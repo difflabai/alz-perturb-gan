@@ -6,10 +6,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression, Ridge
-
 from fit_paro import SPEC_FILE
 from paro_data import ARMS, EARLY, HERE, features, frame, save, training
+from sklearn.linear_model import LogisticRegression, Ridge
 
 STEPS = (750, 1500, 3000)
 PRIMARY = "primary_3000"

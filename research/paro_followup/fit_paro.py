@@ -9,7 +9,6 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-
 from paro_data import ARMS, HERE, training, workbook
 
 sys.path.insert(0, str(HERE.parent / "replication_priorities" / "risk_readout"))
