@@ -14,6 +14,8 @@ configuration and the evidence for that choice.
 
 **Program aim.** Preserve memory and everyday independence with acceptable harms. Memantine anchors the program to an existing treatment with modest randomized evidence on daily function. Our experimental leads still need evidence of benefit in people. [Standing agent goal](AGENTS.md)
 
+High-dose DHA reached spinal fluid across APOE ε4 groups. PreventE4 found no clear two-year cognitive benefit, and the ADCS treatment trial found no daily-function advantage. The trial evidence gives no basis for selecting DHA by APOE status to preserve memory. [Genotype and clinical outcomes](https://github.com/difflabai/alz-perturb-gan/blob/e1a58f45fa6a6da653b32173e3c0ad57c501b85b/research/dha_apoe_function/README.md)
+
 | Treatment decision | What we have | What would change the decision |
 | --- | --- | --- |
 | Can we find cell-assay hits beyond the first five drugs? | On a full independent 1,258-drug Alzheimer’s neuron screen, a survival-aware chemical-neighbor model found 7 hits in 50 family-held-out picks, against 0.77 expected at random. Four of the seven met the lower-concentration amyloid retest. Excluding one mixture and rebuilding the folds gave 4/50, below the required five. Systematically excluding registry-identified heterogeneous substances gave 6/50. Atorvastatin’s earlier favorable tau signal coexisted with marked impairment of developing neuron branches in an independent assay. [Discovery writeup and list](paper_watch/drug_screen/DISCOVERY.md) | Test the novel picks blind across independent donors with neuronal branches, synapses and electrical function alongside counts. Use atorvastatin as an injury control and fluvastatin as a biomarker comparator. |

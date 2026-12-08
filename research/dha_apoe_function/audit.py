@@ -8,10 +8,9 @@ from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
+from evaluate import PUB, SUPP
 from lxml import etree
 from PIL import Image
-
-from evaluate import PUB, SUPP
 from source import PILOT, PREVENT, fetch, read, save, word_tables
 
 ADCS = "PMC3259852.1"

@@ -10,7 +10,6 @@ from zipfile import ZipFile
 import numpy as np
 from lxml import etree
 from PIL import Image
-
 from source import PREVENT, fetch, read, save, word_tables
 
 SUPP = "c09987147af6c3faeb239b1befaadff9bb2de8f621035ee5572449af89119065"
