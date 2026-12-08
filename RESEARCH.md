@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+Four weeks after stopping PRI-002, the nine active recipients gained 2.69 more word-list learning points than the ten placebo recipients and 1.02 fewer delayed-recall words. A frozen ParticleGAN predicted individual delayed-recall change with 2.05 words of error versus 1.08 for the training-arm mean. The larger trial missed its 48-week primary efficacy endpoint. [Participant forecasts, memory measures and daily function](research/pri002_recall/README.md)
+
 Seven of ten ketogenic-diet completers improved by at least four ADAS-Cog points. Of six responders retested a month after stopping, one retained that gain. A diary-based ParticleGAN had greater error than the other patients’ mean change. A separate 26-person randomized crossover trial favored the diet by 3.13 daily-function points over 12 weeks, with five ketogenic-period withdrawals. [Individual cognitive forecasts, post-diet follow-up and randomized function](research/ketogenic_cognition/README.md)
 
 Six months after training for amnestic MCI, 11/21 people receiving strategy coaching and 10/22 receiving ordinary cognitive exercises made fewer delayed-recall errors while preserving correct submissions. ParticleGAN targeting 15 coaching places gave an estimated +0.93 net recall points per eligible person over random offers, or +0.57 after regression adjustment (95% interval −0.02 to +1.17). Its prediction error improved by 0.07 points against the required 0.5. [Frozen patient forecasts, recall outcomes and everyday function](research/metacognitive_recall/README.md)
