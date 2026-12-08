@@ -1,5 +1,7 @@
 # Alzheimer’s treatment research
 
+WHELD staff training improved proxy-rated quality of life and reduced agitation in the randomized care-home trial. Across 847 residents in 67 home ID groups, prioritizing homes by ParticleGAN estimated 0.7 more residents per 100 with documented quality of life maintained than a lottery at the same training capacity (95% interval −3.4 to +4.9). A stage-based rule also varied across blocks. [Frozen home offers, resident outcomes and randomized training evidence](research/wheld_allocation/README.md)
+
 After six weeks of group PARO sessions for mild dementia, ten of the 19 people who gained at least two cognitive-test points at week 10 had shown no such gain at week 6. With seven review appointments in a held setting, ParticleGAN and logistic regression each found two of five people whose scores fell after sessions ended. [Frozen forecasts, observed trajectories and a randomized plush-toy comparison](research/paro_followup/README.md)
 
 In a randomized pilot of supervised exercise added to cognitive training and diet, seven of 15 older adults gained a point of delayed recall in each group. ParticleGAN tied ridge regression on the value of prioritizing 15 places. The broader memory battery favored exercise by six points and warrants replication with everyday function measured. [Frozen individual forecasts and randomized memory outcomes](research/exercise_memory/README.md)
