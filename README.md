@@ -1,6 +1,8 @@
 # ALZ treatment research
 
-**Current decision.** A cell-count-aware rule found 7 amyloid-screen hits in 50 picks across held-out chemical families. The next decision depends on neuronal function and achievable brain exposure.
+**Treatment decision · 11 December 2026**
+
+Saracatinib has a specific unanswered question. Does neuronal electrical function improve at 2–5 nM? CellGemma could not resolve the dose, and our tau model missed the held-out atorvastatin hit. Keep the functional controls in the comparison. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
 [Research overview](RESEARCH.md) · [Candidate leaderboard](RESEARCH.md#candidate-leaderboard) · [Benchmark leaderboard](RESEARCH.md#benchmark-leaderboard) · [Branded report](https://difflabai.github.io/alz-perturb-gan/)
 
@@ -24,7 +26,7 @@ The published report examines five frozen ParticleGAN 0.9.7 models of human micr
 
 The current model conditions on **pathology stage**, not gene edits or compounds. It is an observational proof of concept for generating cell populations and prioritizing experiments. It does not predict a treatment response, and we have not demonstrated state-of-the-art performance.
 
-## Current experimental default
+## Retained microglia experiment
 
 The [application config](configs/microglia_default.json) and [CLI](scripts/microglia.py) now select **ParticleGAN 0.10.0, the released native EMPF preset, `pbulk`, 20,000 updates**. This is an **owner-selected experimental default**, chosen after the fixed release comparison. The default generation command loads the retained, fully trained **fold 0/seed 0** model (25 training donors, 12 held-out development donors). It is not a full-cohort refit.
 

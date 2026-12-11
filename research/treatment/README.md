@@ -1,0 +1,61 @@
+# Alzheimer’s · Does the electrical effect survive at lower exposure?
+
+**Keep saracatinib as a low-exposure laboratory question.** In one human cortical neuron line, 10 nM during amyloid challenge closed about 76% of the sodium-current gap to control. In the year-long Alzheimer’s trial, mean CSF concentration in 13 treated participants at week 52 was 4.3 nM. The randomized trial found no significant benefit on its primary metabolic endpoint or clinical measures. The unresolved question is whether the electrical effect survives at 2 or 5 nM. CSF is an imperfect proxy for drug at a synapse. [Electrical study](https://doi.org/10.1002/alz.14044) · [Trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC6646979/) · [Exposure analysis](https://github.com/difflabai/alz-perturb-gan/pull/147)
+
+## What changed after inference
+
+**CellGemma could not choose a concentration.** We ran 60 new predictions on two microglia profiles, including 12 blanks. Responses ended naturally but contained a median of just four distinct recognized genes. The response matched the right exposure in 13 of 48 comparisons across seeds, including only 4 of 18 for the three saracatinib levels combined. None of the 48 changes exceeded the blank gap on both references. Even the injury comparator looked favorable in five of six batches.
+
+| Exposure | Batches positive on both RNA references | Interpretation |
+| --- | ---: | --- |
+| Saracatinib, 2 / 5 / 10 nM | 3 / 5 / 5 of 6 | No reliable dose choice |
+| Efavirenz / 8-hydroxyefavirenz, 10 nM | 5 / 4 of 6 | RNA does not resolve the metabolite hazard |
+| Memantine, 10 nM | 4 of 6 | Functional evidence came from a different concentration |
+| Atorvastatin, 10 nM | 5 of 6 | A favorable RNA score can coexist with neurite harm in another assay |
+| GNE-3511, 10 nM | 4 of 6 | Structural evidence starts at much higher exposures |
+
+**The tau ensemble recognized a training example.** We reran the three saved [structure networks](../../paper_watch/drug_screen/README.md) on all six molecules. They predict the worst of two tau and ATP measurements at nominal 5 µM in a single donor’s neurons, without dose input. A positive joint margin means both thresholds clear. For the three matching parents we use the archived prediction from the fold that excluded the chemical family. The all-data replay includes these parents in training. [All scores, including ridge and the two assay readouts](tau.csv)
+
+| Parent | All-data margin | Family-held-out margin | Measured repeat hit |
+| --- | ---: | ---: | --- |
+| Atorvastatin | +0.62 | −1.12 | Yes |
+| Efavirenz | −1.49 | −0.88 | No |
+| Memantine | −1.92 | −1.44 | No |
+| Saracatinib / 8-hydroxyefavirenz / GNE-3511 | −1.74 / −1.39 / −2.85 | Unavailable | Unknown |
+
+The saved network missed the measured atorvastatin hit when its family was held out. Even the measured hit is an inadequate selection rule. Atorvastatin impaired neurite growth before cell counts fell in a separate assay. Efavirenz ranked sixth in its held-out fold but missed the tau threshold. Its metabolite injured rat neuronal spines at 10 nM. Keep the parent and metabolite together for safety assessment. [Atorvastatin counterexample](../../paper_watch/drug_screen/neuronal_tolerance/README.md) · [Efavirenz evidence](../../paper_watch/functional_rescue/EFAVIRENZ.md) · [Metabolite experiment](https://pubmed.ncbi.nlm.nih.gov/22984227/)
+
+## Where to spend one experiment
+
+Compare free saracatinib exposure at nominal 2, 5 and 10 nM in multiple independent human neuronal donors. Include injury alone, drug alone, vehicle and a functional reference. Use sodium current as the primary measurement and check synapses, firing and viability in parallel. Establish a useful effect against blinded control variability before reading treatment identities. Stop if a benefit requires 10 nM or if apparent recovery accompanies loss of cells or abnormal firing. A deliberate post-injury experiment would also need to show the initial deficit before treatment.
+
+Use [memantine](../../paper_watch/functional_rescue/README.md) as a structural reference at its tested exposure. GNE-3511 preserved synapses at 0.78 µM in a separate screen. It supplies a laboratory comparator with uncertain human brain exposure. The earlier ParticleGAN synapse ranking found one confirmed hit in five picks, with three unknowns. A direct structural score found two, with all five reported. Keep the direct measurement as the baseline. [Synapse study and held-out comparisons](https://github.com/difflabai/alz-perturb-gan/pull/146)
+
+## Inputs
+
+The [PsychAD microglia slice](https://cellxgene.cziscience.com/collections/84ce6837-548d-4a1f-919f-0bc0d9a3952f) contains dorsolateral prefrontal cortex cells. We summed counts per person, calculated log1p counts per 10,000 and alternated the ordered Alzheimer’s donor codes into groups of 163 and 162. The PsychAD reference uses all 325 cases minus 260 controls and overlaps the prompts. The second is the archived [SEA-AD angular gyrus immune contrast](../../cellgemma-alz/p2b_seaad_sig.py) of high versus absent Alzheimer neuropathologic change. Neither is a neuronal drug-response measurement. To rebuild the profiles, supply the pinned PsychAD H5AD slice as the positional argument to `profiles.py`. The exporter checks its SHA-256.
+
+## How to read the scores
+
+This was a retrospective check of specific compounds. Existing results influenced panel selection. There were no new biological observations. The earlier [study protocol](../PROTOCOL.md) still governs a future test on unseen outcomes.
+
+* Run [Google CellGemma E4B](https://huggingface.co/google/cellgemma-e4b/tree/6212145e0131d3744171739ea5232afc6aaa7c76) in bfloat16 with its Tahoe drug prompt and expression decoder. Each input is an average expression profile outside the model's original perturbation setting. Rank the top 1,000 expressed genes in the source and in the source shifted by the Tahoe mean. Supply the name, SMILES and nominal µM in [the panel](panel.json). Chemical identifiers refer to the structures submitted. A parent structure does not reproduce a formulation, tissue distribution or metabolism.
+* Each batch uses one profile and one sampling seed (61, 127 or 293), rotating positions. Two identical synthetic blanks specify “none”, empty SMILES and zero concentration. They estimate how much the model varies when asked the same question twice. They are not biological vehicle controls. Truncate at 320 generated tokens, discarding the last word if it could be incomplete. Capping changes both gene coverage and the length features used by the decoder. Treat capped sequences as prefixes.
+* Decode the signed genes into expression residuals relative to the shared mean. Project onto the negative of each reference vector scaled to unit length on available genes. Subtract the two blanks’ mean projection within that batch. Positive means movement opposite the reference relative to these prompts. The **blank gap** is the absolute difference between the two blank projections. Count a batch only when the change exceeds that gap on every reference. This is a descriptive noise check with two blanks. It gives neither a significance test nor a probability of benefit.
+* Separately ask whether a response identifies its exposure. Center each active panel by subtracting its across-exposure mean vector. Match each centered response to the closest mean response from the other two seeds for that profile by cosine similarity, counting ties as misses. Similarity can reflect compound names, structure, concentration and generation artifacts. It does not establish accuracy.
+* [Raw generations](draws/) · [Decoder projections](scores.csv) · [Paired changes](paired.csv) · [Medians and counts](summary.csv) · [Exposure matches](matches.csv) · [Disease model code](targets.py)
+
+## Replay
+
+From this directory, use Python 3.11 in a separate environment. The CPU check needs only the pinned Tahoe decoder files from Hugging Face and the files in this repository. It rebuilds the prompt digests, runs the saved local models, decodes the cached generations and compares all numerical tables. The recorded run used PyTorch 2.14.1+cu130 and RTX A6000 GPUs. Hugging Face access to the model is needed on a cold cache.
+
+```sh
+python -m pip install -r requirements.txt
+python -B score.py --check
+```
+
+To generate again, work in a copy of this directory with the relevant `draws/` directory moved aside. Run `python -B generate.py` on a suitable GPU and repeat scoring without `--check`. Existing batches are reused after checking their configuration. Exact sampled strings can vary with the software and GPU. The [profile exporter](profiles.py) is optional. The input profiles are included.
+
+## Earlier attempts
+
+The [index of 117 earlier research PRs](previous.csv) records the review links, head commits and base branches on 2026-12-11. These are historical experiments. Their open status carries no priority. This review starts from `main` and is independent of the earlier branches.

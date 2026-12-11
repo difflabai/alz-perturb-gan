@@ -1,8 +1,12 @@
 # Project status
 
+**Treatment decision · 11 December 2026**
+
+Saracatinib has a specific unanswered question. Does neuronal electrical function improve at 2–5 nM? CellGemma could not resolve the dose, and our tau model missed the held-out atorvastatin hit. Keep the functional controls in the comparison. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
+
 [Current treatment report and leaderboards](RESEARCH.md)
 
-Updated 2026-12-03. This page is the current project index. A dated
+Earlier project index from 2026-12-03. A dated
 handoff or `CAL_GPU0_V1_*` observation describes the run when it was
 written. Some older `TAKEOVER.txt` files still describe work as live.
 Use the study's completion or result receipt for its outcome. If a

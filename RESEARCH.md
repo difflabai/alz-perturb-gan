@@ -1,6 +1,8 @@
 # Alzheimer’s treatment research
 
-Can a drug screen pick compounds that preserve human neurons and, eventually, memory and daily independence? Accounting for cell survival found seven amyloid-screen hits in 50 picks. The next test is whether the picks protect neuronal connections.
+**Treatment decision · 11 December 2026**
+
+Saracatinib has a specific unanswered question. Does neuronal electrical function improve at 2–5 nM? CellGemma could not resolve the dose, and our tau model missed the held-out atorvastatin hit. Keep the functional controls in the comparison. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
 ## Research approach
 
@@ -9,6 +11,8 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
 ## Candidate leaderboard
+
+**Earlier screens.** The tables preserve the original rankings and their endpoints. See the [Treatment decisions and model results](research/treatment/README.md) for which compounds merit follow-up now.
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)
 
@@ -58,7 +62,7 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 ## Next experiment
 
-Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
+Compare saracatinib at 2, 5 and 10 nM under amyloid stress across independent neuronal donors. Check measured free drug, sodium current, firing, synaptic integrity and viability. Stop if the benefit disappears below 10 nM or harms accompany it. Include memantine as a functional reference and atorvastatin as an injury comparator. The human trial did not establish efficacy. [Treatment decisions and model results](research/treatment/README.md)
 
 ## Evidence and reproduction
 
