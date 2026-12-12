@@ -11,3 +11,5 @@ The 10 treated mice improved 4.24 seconds per training day faster than the 10 co
 We examined the trajectory after seeing the day-five result. Our initial analysis used mean latency across the five days. It gave no significant results after correction for four behavioral measures. Four of the 24 randomized animals lack maze results. Treatment started before testing, and faster escape can have explanations beyond memory. [Estimates, code and limitations](MOUSE.md)
 
 Would an independent dataset support a prespecified difference in learning rate alongside memory retention, swim speed, missingness and brain target engagement? I would prioritize that question ahead of any claim about human benefit.
+
+A second question for the clinical pharmacology team is whether paired human data exist for free parent drug, active metabolites and central sEH engagement. The [exposure calculation](WINDOW.md) shows where two models give different answers.

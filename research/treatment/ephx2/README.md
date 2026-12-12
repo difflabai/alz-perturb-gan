@@ -2,6 +2,8 @@
 
 **The [EC5026 mouse learning curve](share.md) merits replication. The RNA comparison gives no basis for selecting a different inhibitor.** In a test against independently measured human neuron RNA from one person's cell line, only AR9281 ranked above its matched weak comparator. EC5026 came third, one place behind its comparator. No model met the [advance rule](PROTOCOL.md). Keep human central target engagement, tolerability and neuronal function open. The [animal analysis](MOUSE.md) and the [human records study](../claims/README.md) answer separate questions.
 
+The [human exposure calculation](WINDOW.md) puts the model’s 100 nM challenge in perspective. Even the higher of two structure-based estimates gives only 4.22 nM of free parent drug at the peak. Human central measurements would decide this question.
+
 ## Test against a measured effect
 
 We [committed the predictions](https://github.com/difflabai/alz-perturb-gan/commit/22d3da9) before reading the [Fig. 4i response values](https://static-content.springer.com/esm/art%3A10.1038%2Fs41593-026-02472-0/MediaObjects/41593_2026_2472_MOESM6_ESM.zip). The [study](https://doi.org/10.1038/s41593-026-02472-0) compares EPHX2 A/A with G/G in neurons derived from a person with Alzheimer’s disease. It reports lower EPHX2 protein for A/A. The corresponding RNA entry is **+0.751 log₂**. RNA and measured protein can differ. Neither the allele nor its RNA signature is interchangeable with acute enzyme inhibition.
