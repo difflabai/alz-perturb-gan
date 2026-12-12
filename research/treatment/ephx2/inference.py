@@ -225,7 +225,7 @@ def decoded(folder, sources, workflow):
     return matrices, pd.DataFrame(rows)
 
 
-def predictions(matrices, sources):
+def predictions(matrices, sources, reference=vectors):
     all_rows = []
     matches = []
     neurons = {}
@@ -234,7 +234,7 @@ def predictions(matrices, sources):
         for p, draws in profiles.items():
             assert set(draws) == set(SEEDS)
             data[p] = {seed: {k: x[k].values for k in x} for seed, x in draws.items()}
-            refs = vectors(kind, sources[kind], p)
+            refs = reference(kind, sources[kind], p)
             by_seed = [draws[s].sort_index(axis=1) for s in SEEDS]
             avg = sum(by_seed) / len(SEEDS)
             if kind == "neuron":

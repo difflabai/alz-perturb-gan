@@ -28,6 +28,20 @@ The neuronal v17 ordering won only two pairs consistently across all profiles. T
 
 EPHX2 ranked between 8,921 and 11,737 in the input profiles. Neither the top 1,000 input genes nor the mean-shifted prompts included it. Four generated texts mentioned it, all for airway blanks or a weak comparator. All 270 generations hit the 320-token ceiling. The primary comparison is therefore limited to prefixes. [Coverage](expression.csv) · [Lengths](draw_stats.csv)
 
+## What if each disease group has its own generator?
+
+We kept all 216 short CellGemma responses fixed and replaced the disease direction with the one from [separate ParticleGAN fits](../current_v17/SEPARATE.md). We also checked that the direct and empirical scores, retrieved identities and token counts matched the original run. This is a secondary analysis of the same molecules and profiles.
+
+| Cell type | Pair wins out of four | AUC | EC5026 rank out of eight | Lowest EC5026 score across profiles |
+| --- | ---: | ---: | ---: | ---: |
+| Neuron | 2 | 0.625 | 1 | −0.011 |
+| Basal airway | 2 | 0.688 | 7 | −0.160 |
+| Osteoclast model | 3 | 0.750 | 2 | +0.015 |
+
+EC5026 rose from third to first in the neuronal disease comparison but still had a negative score in one profile. In the independent allele comparison its rank stayed third because no disease reference enters that score. Across the three separate neuronal contrasts the measured allele response gave cosines of +0.010 to +0.058 on 111–116 genes. On the much larger shared gene set, direct cosines stayed slightly negative. This sensitivity and the held-participant errors make the revised ordering unreliable.
+
+[Reference hashes](independent_inputs.csv) · [Measured allele and disease](independent_disease.csv) · [All projected scores](independent_projections.csv) · [Ordering](independent_ordering.csv) · [Ranks](independent_ranks.csv) · [Omissions](independent_omit.csv)
+
 ## Treatment consequences
 
 * **Alzheimer’s.** Replicate change over repeated trials with baseline performance, prespecified attrition handling and measured central engagement. In humans, establish the relation between active exposure, enzyme activity and neuronal function before inferring cognitive benefit. [Exposures and functional results](MOUSE.md)
@@ -46,5 +60,6 @@ python -B catalog.py "$DATA"
 python -B inference.py "$LUNG" "$BONE"
 python -B ranking.py
 python -B genotype.py "$DATA"
+python -B independent_scores.py "$LUNG" "$BONE" "$DATA"
 python -B -m unittest test_allele test_ranking test_mouse
 ```
