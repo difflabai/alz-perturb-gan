@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). In [human neuronal cultures](research/treatment/glia/p38/share.md), a change on one losmapimod score merits an exposure check. Clarify [CNR1 assay labels](research/treatment/plasma/secondary/share.md) and [PRI-002 exposure](research/treatment/pri002/clarification.md) before training on them. No result establishes better memory or independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md) and check [losmapimod exposure](research/treatment/glia/p38/share.md). In [198 people on rivastigmine](research/treatment/rivastigmine/README.md), 81 held one score while the other worsened. Baseline models missed the target for predicting preservation of both cognition and daily function. No new intervention has demonstrated benefit in people here. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
 
 Install [the current environment](requirements.txt) with Python 3.11 and `python -m pip install -r requirements.txt`. The [treatment comparison](research/treatment/current_v17/README.md) uses [ParticleGAN 0.18.0](https://pypi.org/project/particlegan/0.18.0/) with the explicitly selected [ALZ Unified v17 settings](research/treatment/formulation.json). The settings retain the original release as provenance. Current fits record 0.18.0 in every checkpoint. Separate [historical environments](envs/README.md) preserve the original checkpoint and smoke-test versions.
 
