@@ -1,10 +1,12 @@
 # Alzheimer’s treatment decisions
 
-**Ask whether people retained more everyday function.** In [21 placebo comparisons](trial_effects/README.md), five favored treatment on one specified endpoint. Galantamine and donanemab showed slower decline on both cognitive and activity measures in different populations. Rilapladib warrants checking a vascular hypothesis after a short, nominal cognitive finding. [The linked networks](transfer/README.md) picked it, as did the fingerprint baseline. The study did not establish an everyday benefit.
+**Ask whether people retained more everyday function.** In [21 placebo comparisons](trial_effects/README.md), five favored treatment on one specified endpoint. Galantamine and donanemab showed slower decline on both cognitive and activity measures in different populations. [The linked networks](transfer/README.md) and fingerprints both picked rilapladib. A [follow-up in brain tissue](vascular/README.md) gave little support for a local enzyme mechanism. An effect in the circulation remains possible. The trial did not establish an everyday benefit.
 
 [Trial results and serious event counts](trial_effects/TRIALS.md) · [Populations and exposures](trial_effects/populations.csv) · [Model comparison](transfer/comparison.csv)
 
 [Three additional human comparisons](human_use/README.md) found a cognitive result on sodium oligomannate with uncertain everyday benefit. Neither cilostazol nor the primary huperzine A comparison showed a clear benefit.
+
+[Earlier memory loss tracked three microglial genes](vascular/share.md) in Seattle. Accounting for neuropathology weakened that result. A high score in damaged tissue could reflect an attempt at protection.
 
 ## Earlier follow-up priorities
 
