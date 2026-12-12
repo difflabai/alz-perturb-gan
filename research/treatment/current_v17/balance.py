@@ -201,7 +201,11 @@ def run(seed, write, quick=False):
         out.to_csv(path, index=False, float_format="%.10g")
     else:
         pd.testing.assert_frame_equal(
-            out, pd.read_csv(path), check_dtype=False, rtol=1e-6, atol=1e-7
+            out,
+            pd.read_csv(path, keep_default_na=False, na_values=[""]),
+            check_dtype=False,
+            rtol=1e-6,
+            atol=1e-7,
         )
 
 

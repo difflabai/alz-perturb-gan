@@ -2,6 +2,8 @@
 
 **CellGemma distinguished saracatinib from other molecules in 27/27 comparisons, but matched the right concentration in just 9/27.** All three concentrations have the same number of repeats. Picking one concentration for every saracatinib run also gives 9/27. No RNA ranking separated all functional controls from the injury examples. Keep the [electrical question](../README.md) at 2 and 5 nM open.
 
+[Separate fits](SEPARATE.md) recovered the group difference. Direct means still did better in all three held folds. With longer outputs the new ranking put a neurite injury example first. [Training control and minimal reproducer](CONTROL.md)
+
 ## What the models learned
 
 We selected 32,860 cortical L2/3 excitatory neuron nuclei from 540 people in the [PsychAD dataset](https://cellxgene.cziscience.com/collections/84ce6837-548d-4a1f-919f-0bc0d9a3952f). Each held fold has 98 cases and 82 controls. Cells contribute to the donor's aggregate. Nested samples, prompts and random seeds never add donors. See the [study plan](PROTOCOL.md), [selection hash](receipt.json) and [splits](splits.csv).
