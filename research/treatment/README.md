@@ -4,6 +4,8 @@
 
 [Trial results and serious event counts](trial_effects/TRIALS.md) · [Populations and exposures](trial_effects/populations.csv) · [Model comparison](transfer/comparison.csv)
 
+[Three additional human comparisons](human_use/README.md) found a cognitive result on sodium oligomannate with uncertain everyday benefit. Neither cilostazol nor the primary huperzine A comparison showed a clear benefit.
+
 ## Earlier follow-up priorities
 
 **Prioritize independent replication of the EC5026 learning result.** In clinical research, assess cognition and daily function together. None of these models has shown a new way to preserve memory or independence in people.
