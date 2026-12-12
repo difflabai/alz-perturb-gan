@@ -49,7 +49,7 @@ def ranked(profile):
     )
 
 
-def batches(folder, model_dir):
+def batches(folder, model_dir, panel=None, seeds=SEEDS, cap=CAP):
     shift = pd.Series(
         json.loads((model_dir / "decoders/tahoe/mean_delta_global.json").read_text())
     )
@@ -60,7 +60,8 @@ def batches(folder, model_dir):
         float_precision="round_trip",
     )
     profiles = profiles.loc[profiles.index.intersection(shift.index)]
-    panel = json.loads((folder / "panel.json").read_text())
+    if panel is None:
+        panel = json.loads((folder / "panel.json").read_text())
     drugs = [
         (r["name"] + "@" + r["um"], r["name"], r["smiles"], r["um"]) for r in panel
     ]
@@ -69,7 +70,7 @@ def batches(folder, model_dir):
         ctrl = profiles[col]
         baseline = (ctrl + shift.loc[ctrl.index]).clip(lower=0)
         src, mean = ranked(ctrl), ranked(baseline)
-        for i, seed in enumerate(SEEDS):
+        for i, seed in enumerate(seeds):
             offset = (j + 3 * i) % len(drugs)
             rows = drugs[offset:] + drugs[:offset]
             prompts = [
@@ -82,7 +83,7 @@ def batches(folder, model_dir):
                 "profile": col,
                 "seed": seed,
                 "precision": "bfloat16",
-                "cap": CAP,
+                "cap": cap,
                 "temperature": 0.7,
                 "keys": [r[0] for r in rows],
                 "prompt_sha256": hashlib.sha256(
@@ -92,7 +93,7 @@ def batches(folder, model_dir):
             yield f"{col}-{seed}.json", config, prompts, baseline
 
 
-def run(folders, device):
+def run(folders, device, generate_batches=batches):
     model_dir = snapshot()
     tok = AutoTokenizer.from_pretrained(model_dir, padding_side="left")
     model = None
@@ -100,7 +101,7 @@ def run(folders, device):
     for folder in folders:
         out = folder / "draws"
         out.mkdir(exist_ok=True)
-        for name, cfg, prompts, _ in batches(folder, model_dir):
+        for name, cfg, prompts, _ in generate_batches(folder, model_dir):
             path = out / name
             if path.exists():
                 saved = json.loads(path.read_text())
@@ -119,7 +120,7 @@ def run(folders, device):
                     **x,
                     do_sample=True,
                     temperature=cfg["temperature"],
-                    max_new_tokens=CAP,
+                    max_new_tokens=cfg["cap"],
                     pad_token_id=tok.pad_token_id,
                     eos_token_id=stops,
                 )
@@ -130,7 +131,7 @@ def run(folders, device):
                     {
                         "text": tok.decode(ids[:finish], skip_special_tokens=True),
                         "tokens": finish,
-                        "truncated": finish == CAP,
+                        "truncated": finish == cfg["cap"],
                     }
                 )
             tmp = path.with_suffix(".tmp")

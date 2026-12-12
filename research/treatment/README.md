@@ -4,7 +4,7 @@
 
 ## What changed after inference
 
-**CellGemma could not choose a concentration.** We ran 60 new predictions on two microglia profiles, including 12 blanks. Responses ended naturally but contained a median of just four distinct recognized genes. The response matched the right exposure in 13 of 48 comparisons across seeds, including only 4 of 18 for the three saracatinib levels combined. None of the 48 changes exceeded the blank gap on both references. Even the injury comparator looked favorable in five of six batches.
+**CellGemma could not choose a concentration.** We ran 60 new predictions on two microglia profiles, including 12 blanks. Responses ended naturally but contained a median of just four distinct recognized genes. The response matched the right exposure in 13 of 48 comparisons across seeds, including only 4 of 18 for the three saracatinib levels combined. None of the 48 changes exceeded the blank gap on both references. Even the injury comparator looked favorable in five of six batches. [Rerunning at 8,192 tokens](length/README.md) reproduced every response exactly. Of 501 recognized signed gene mentions, only one was negative.
 
 | Exposure | Batches positive on both RNA references | Interpretation |
 | --- | ---: | --- |
