@@ -20,4 +20,4 @@ During [open-label patch treatment](rivastigmine/README.md), 82 of 198 people ma
 * [Separate ParticleGAN fits](current_v17/FULL_RNA.md) had 13.2% higher expression error than the strongest baseline. [Measuring supporting cells](glia/README.md) changed which compounds looked promising.
 * On 105 [compounds with RNA](lincs/README.md), the weakest first-run margin found two of five. Adding RNA to chemistry found zero. [Held donor ranks](cell_state/GENES.md) favor measured contrasts. We’re testing whether the [cell profile](cell_state/PROTOCOL.md) changes the drug choices.
 
-[Full evidence and replay](EVIDENCE.md) · [Earlier research PRs](previous.csv) · [Scoring rules](../PROTOCOL.md)
+[Full evidence and replay](EVIDENCE.md) · [Shared sources](EVIDENCE.md#where-the-evidence-overlaps) · [Earlier reports by commit](previous.csv) · [Scoring rules](../PROTOCOL.md)

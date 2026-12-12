@@ -94,4 +94,15 @@ To generate again, work in a copy of this directory with the relevant `draws/` d
 
 ## Earlier attempts
 
-The [index of 117 earlier research PRs](previous.csv) records the review links, head commits and base branches on 2026-12-11. These are historical experiments. Their open status carries no priority. This review starts from `main` and is independent of the earlier branches.
+The [index of 117 earlier research PRs](previous.csv) links to the report at each archived head commit as well as the original review. The branch snapshot is from 11 December 2026. This PR starts from `main`. Its inputs include earlier data, findings and hypotheses. Use the number of participants, trials or independent measurements as appropriate. Each can appear in multiple reports.
+
+### Where the evidence overlaps
+
+| Current question | Earlier reports | What overlaps |
+|---|---|---|
+| [Preserving both cognition and everyday function](rivastigmine/README.md) | [#90](https://github.com/difflabai/alz-perturb-gan/pull/90) [#91](https://github.com/difflabai/alz-perturb-gan/pull/91) [#101](https://github.com/difflabai/alz-perturb-gan/pull/101) [#158](https://github.com/difflabai/alz-perturb-gan/pull/158) [#162](https://github.com/difflabai/alz-perturb-gan/pull/162) | The same 198 Korean participants or subsets appear repeatedly. The [current release comparison](monitoring/PROTOCOL.md) starts with the exact development and test groups of PR 90. |
+| [Saracatinib and exposure](current_v17/README.md) | [#49](https://github.com/difflabai/alz-perturb-gan/pull/49) [#146](https://github.com/difflabai/alz-perturb-gan/pull/146) [#147](https://github.com/difflabai/alz-perturb-gan/pull/147) | The earlier screen and exposure work already motivated testing lower concentrations. Repeated use of the compound or the NCT02167256 trial does not supply additional measurements. |
+| [PRI-002 and memory](pri002/README.md) | [#155](https://github.com/difflabai/alz-perturb-gan/pull/155) [#156](https://github.com/difflabai/alz-perturb-gan/pull/156) | Both previous reports examined the same phase 1b source. Separate learning a list, delayed recall and drug exposure. |
+| [miR-132](mir132/README.md) | [#146](https://github.com/difflabai/alz-perturb-gan/pull/146) [#147](https://github.com/difflabai/alz-perturb-gan/pull/147) | The earlier reports also cite the associated screening study. A compound appearing in several screens can count only once within the same measured endpoint. |
+
+This is a guide to the main overlaps. A shared citation can supply background only. Different citations can also describe the same participants. Use the study methods and source identifiers before combining evidence.
