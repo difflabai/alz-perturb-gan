@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). Check the [CNR1 assay discrepancy](research/treatment/plasma/secondary/share.md), [human drug list](research/treatment/claims/clarification.md) and [GENIAL results](research/treatment/genistein/share.md) with their respective study teams. None of these findings establishes preserved memory or everyday independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). Ask the respective study teams about the [CNR1 assays](research/treatment/plasma/secondary/share.md), [PRI-002 exposure](research/treatment/pri002/clarification.md), [GENIAL results](research/treatment/genistein/share.md) and [drug associations](research/treatment/claims/clarification.md). None establishes preserved memory or everyday independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
 
 [Current treatment report and leaderboards](RESEARCH.md)
 
