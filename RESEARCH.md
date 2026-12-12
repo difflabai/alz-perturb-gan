@@ -60,6 +60,12 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 | Neighbors, amyloid only | 1 / 50 | 3 |
 | Ridge, amyloid only | 0 / 50 | 0 |
 
+### Alzheimer’s disease · retrieval of clinical development targets
+
+Direct clinical precedence at Phase 2 or later, including preapproval and approval. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-clinical-targets/picks.json)
+
+Awaiting outcomes.
+
 ### Do the same compounds preserve supporting cells?
 
 Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. [Source](research/treatment/glia/README.md) · [Registered lists](research/rounds/2026-12-12-glia/picks.json)
@@ -124,7 +130,16 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 
 Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-risk-genes/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Separate ParticleGAN | 2 / 20 | 0 |
+| Joint ParticleGAN | 2 / 20 | 0 |
+| Measured change | 2 / 20 | 0 |
+| Empirical reconstruction | 2 / 20 | 0 |
+| Reference expression | 2 / 20 | 0 |
+| CellGemma residual | 2 / 20 | 0 |
+| Number of drugs | 1 / 20 | 0 |
+| Separate ParticleGAN and CellGemma | 1 / 20 | 0 |
 
 <!-- end follow-ups -->
 
