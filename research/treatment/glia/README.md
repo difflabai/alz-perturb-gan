@@ -1,5 +1,7 @@
 # Five drugs retained neurons. All five missed the supporting-cell test.
 
+**[Follow-up in human neuronal cultures and a seven-person study](p38/README.md)** · The losmapimod result depends on how recovery is measured. Neflamapimod exposure predicted one of two inflammatory markers robustly in this small sample. [Two questions for investigators](p38/share.md)
+
 The five largest neuron-count responses from the first culture run repeated in at least two of three later runs. **None of those five** also retained both astrocytes and microglia by our screening rule. Learning from structure and known targets picked two of five that did. A simpler rule using the weakest observed cell-count margin tied it, with higher average precision.
 
 The treatment decision is to keep **losmapimod as a comparison compound** if testing preservation of neurons alongside glia. AZD1981 also passed all three later runs. Neither has a matched unbound human brain exposure and Alzheimer’s functional benefit here. These are findings from [Birkle and colleagues’ rat cerebellar cultures](https://doi.org/10.1016/j.isci.2024.109454), under inflammatory challenge at a single nominal 1 µM. They do not demonstrate neuroprotection in people. They are also a warning against screening on one type of cell alone.
