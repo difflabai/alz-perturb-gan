@@ -78,7 +78,20 @@ Neuron and glia thresholds met in at least two of three held repeats. Rat cell c
 
 All six margins met in at least two later runs. Retrospective comparison using 24-hour LINCS profiles. Complete chemical families are held out for prediction. The original endpoint measurements are known. [Source](research/treatment/lincs/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-lincs/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| First measured minimum margin | 2 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Three RNA neighbors | 0 / 5 | 0 |
+| Chemical kernel | 0 / 5 | 0 |
+| RNA kernel | 0 / 5 | 0 |
+| Chemistry plus RNA | 0 / 5 | 0 |
+| Cell line count and agreement | 0 / 5 | 0 |
+| Mixture with measured contrast | 0 / 5 | 0 |
+| Mixture with ParticleGAN | 0 / 5 | 0 |
+| Mixture with separate fits | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
 
 ### Transfer from the tau screen to miR-132
 
