@@ -60,6 +60,12 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 | Neighbors, amyloid only | 1 / 50 | 3 |
 | Ridge, amyloid only | 0 / 50 | 0 |
 
+### Neuron and glia preservation using CellGemma representations
+
+All six margins met in at least two later runs. Retrospective family-held ranking. Drug-only text, measured and generated states use the same pool. Previous assay outcomes are known. [Source](research/treatment/cell_state/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-cell-state/picks.json)
+
+Awaiting outcomes.
+
 ### Alzheimer’s disease · retrieval of clinical development targets
 
 Direct clinical precedence at Phase 2 or later, including preapproval and approval. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-clinical-targets/picks.json)

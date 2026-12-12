@@ -1722,6 +1722,629 @@
       }
     },
     {
+      "id": "2026-12-12-cell-state",
+      "status": "Awaiting outcomes",
+      "title": "Neuron and glia preservation using CellGemma representations",
+      "endpoint": "All six margins met in at least two later runs.",
+      "design": "Retrospective family-held ranking. Drug-only text, measured and generated states use the same pool. Previous assay outcomes are known.",
+      "source": "research/treatment/cell_state/PROTOCOL.md",
+      "results": [
+        {
+          "method": "Training mean",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2391541",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL34730",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL504585",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL418971",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Three chemical neighbors",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3672369",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3407899",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL429023",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL201885",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Chemical kernel",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL418971",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1200323",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2165620",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Drug text",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL710",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL566315",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3092562",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL691",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Model before cell input",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL717",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL225155",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL710",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL578",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1387347",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Reference input",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL2347651",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL691",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3040440",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Measured case input",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL2347651",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL691",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL285932",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Measured difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL710",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL717",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL598126",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Joint fit difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL458603",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL440084",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL593763",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL454910",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Separate fit difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL285932",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL598126",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL429023",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and drug text",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL566315",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL710",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3092562",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and model before cell input",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL225155",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL717",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1200323",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2323234",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL285932",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and reference input",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL691",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and measured case input",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL691",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and measured difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL429023",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3301601",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2165620",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and joint fit difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1200323",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL458603",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1088752",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL691",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Structure and separate fit difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3622372",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL429023",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2165620",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "First measured neuron rescue",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1451",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL603",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2204502",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1399",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL277535",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "First measured minimum margin",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL717",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1088752",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL36",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL577784",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL20042",
+              "hit": null
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-12-cell-state/round.json": "2c44e5c535e64138527ee60dc39da982e2e5333b897a379fc1104baabb91cd27",
+        "research/rounds/2026-12-12-cell-state/picks.json": "405b79e731efbdc7e1ae059e44d287466ebb3d501247d6f4764b9f1ae9ffcf15",
+        "research/treatment/cell_state/PROTOCOL.md": "157b2229f07485263cef215ae42b4a325717a37314b9d443d2288ae433d6855c"
+      }
+    },
+    {
       "id": "2026-12-12-clinical-targets",
       "status": "Scored",
       "title": "Alzheimer’s disease · retrieval of clinical development targets",
