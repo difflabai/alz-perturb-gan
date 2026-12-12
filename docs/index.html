@@ -18,7 +18,7 @@
 <main>
 <div class="intro"><div class="wrap hero">
 <div><p class="eyebrow">Research snapshot · 5 December 2026</p><h1>Alzheimer’s treatment research</h1><p><strong>Treatment decision · 12 December 2026</strong></p>
-<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/ephx2/share.md">EC5026 merits a replication of the learning curve in mice</a>. Ask the study team to <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/claims/clarification.md">clarify the human drug association list</a> separately. Keep saracatinib at 2–5 nM as a laboratory question after a negative trial. None of these findings demonstrates preserved memory or independence in people. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Treatment decisions and model results</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/previous.csv">Earlier research PRs</a></p>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/ephx2/share.md">Replicate the EC5026 mouse learning curve</a>. Check the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plasma/secondary/share.md">CNR1 assay discrepancy</a>, <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/claims/clarification.md">human drug list</a> and <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/genistein/share.md">GENIAL results</a> with their respective study teams. None of these findings establishes preserved memory or everyday independence in people. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Decisions and evidence</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/previous.csv">Earlier PRs</a></p>
 <p>A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/brain_exposure/README.md">model of central exposure</a> ranked five of five drugs above a human spinal-fluid threshold, but missed by more than threefold on 10 of 32. It cannot justify the concentration for a neuron study.</p>
 </div>
 <div class="count"><strong>1,258</strong><span>drug-library entries measured</span><a href="#benchmark-leaderboard">View benchmark ↓</a></div>
@@ -140,6 +140,91 @@
 <tr>
 <td>Ridge, amyloid only</td>
 <td style="text-align: right;">0 / 50</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="do-the-same-compounds-preserve-supporting-cells" class="level3">
+<h3>Do the same compounds preserve supporting cells?</h3>
+<p>Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/README.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-12-glia/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum margin</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>MAPK14 annotation</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Structure regression</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Target regression</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Equal kernel mixture</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Neuron response</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Tau and ATP networks</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="transfer-from-the-tau-screen-to-mir-132" class="level3">
+<h3>Transfer from the tau screen to miR-132</h3>
+<p>At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/mir132/README.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-12-mir132/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tau and ATP networks</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Nearest confirmed tau hit</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Five chemical neighbors</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemical ridge</td>
+<td style="text-align: right;">0 / 10</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>

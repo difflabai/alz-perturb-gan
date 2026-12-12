@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-[EC5026 merits a replication of the learning curve in mice](research/treatment/ephx2/share.md). Ask the study team to [clarify the human drug association list](research/treatment/claims/clarification.md) separately. Keep saracatinib at 2–5 nM as a laboratory question after a negative trial. None of these findings demonstrates preserved memory or independence in people. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). Check the [CNR1 assay discrepancy](research/treatment/plasma/secondary/share.md), [human drug list](research/treatment/claims/clarification.md) and [GENIAL results](research/treatment/genistein/share.md) with their respective study teams. None of these findings establishes preserved memory or everyday independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
 
 A [model of central exposure](research/treatment/brain_exposure/README.md) ranked five of five drugs above a human spinal-fluid threshold, but missed by more than threefold on 10 of 32. It cannot justify the concentration for a neuron study.
 
@@ -59,6 +59,31 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 | Ridge, amyloid and count | 2 / 50 | 1 |
 | Neighbors, amyloid only | 1 / 50 | 3 |
 | Ridge, amyloid only | 0 / 50 | 0 |
+
+### Do the same compounds preserve supporting cells?
+
+Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. [Source](research/treatment/glia/README.md) · [Registered lists](research/rounds/2026-12-12-glia/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Minimum margin | 2 / 5 | 0 |
+| MAPK14 annotation | 2 / 5 | 0 |
+| Structure regression | 2 / 5 | 0 |
+| Target regression | 2 / 5 | 0 |
+| Equal kernel mixture | 2 / 5 | 0 |
+| Neuron response | 0 / 5 | 0 |
+| Tau and ATP networks | 0 / 5 | 0 |
+
+### Transfer from the tau screen to miR-132
+
+At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. [Source](research/treatment/mir132/README.md) · [Registered lists](research/rounds/2026-12-12-mir132/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Tau and ATP networks | 0 / 10 | 0 |
+| Nearest confirmed tau hit | 0 / 10 | 0 |
+| Five chemical neighbors | 0 / 10 | 0 |
+| Chemical ridge | 0 / 10 | 0 |
 
 <!-- end follow-ups -->
 

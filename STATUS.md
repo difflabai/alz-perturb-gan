@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-[EC5026 merits a replication of the learning curve in mice](research/treatment/ephx2/share.md). Ask the study team to [clarify the human drug association list](research/treatment/claims/clarification.md) separately. Keep saracatinib at 2–5 nM as a laboratory question after a negative trial. None of these findings demonstrates preserved memory or independence in people. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). Check the [CNR1 assay discrepancy](research/treatment/plasma/secondary/share.md), [human drug list](research/treatment/claims/clarification.md) and [GENIAL results](research/treatment/genistein/share.md) with their respective study teams. None of these findings establishes preserved memory or everyday independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
 
 [Current treatment report and leaderboards](RESEARCH.md)
 
