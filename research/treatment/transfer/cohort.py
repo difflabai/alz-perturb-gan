@@ -10,7 +10,8 @@ import pandas as pd
 from rdkit import Chem
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / "trial_effects"), str(HERE.parent / "cell_state")]
+SHARED = Path(os.environ["LUNG"]).resolve() / "research/treatment"
+sys.path[:0] = [str(SHARED / "trial_effects"), str(SHARED / "cell_state")]
 from registry import PROJECTS, read, therapy
 from trial_rank import SMALL, structures
 

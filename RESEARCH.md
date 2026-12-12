@@ -169,19 +169,65 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 
 Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Other indications | 2 / 5 | 1 |
+| Study enrollment | 2 / 5 | 0 |
+| Reference abundance | 1 / 5 | 0 |
+| Number of drugs | 1 / 5 | 1 |
+| Separate ParticleGAN | 0 / 5 | 1 |
+| Joint ParticleGAN | 0 / 5 | 1 |
+| Measured change | 0 / 5 | 1 |
+| Empirical reconstruction | 0 / 5 | 1 |
 
 ### Alzheimer’s · placebo comparisons by small molecule
 
 Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo-molecules/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Other indications | 2 / 4 | 1 |
+| Joint ParticleGAN with CellGemma | 2 / 4 | 0 |
+| Measured state with CellGemma | 2 / 4 | 0 |
+| Separate ParticleGAN | 1 / 4 | 0 |
+| Joint ParticleGAN | 1 / 4 | 0 |
+| Measured change | 1 / 4 | 1 |
+| Empirical reconstruction | 1 / 4 | 0 |
+| Reference abundance | 1 / 4 | 0 |
+| Number of drugs | 1 / 4 | 1 |
+| Study enrollment | 1 / 4 | 0 |
+| Separate ParticleGAN with CellGemma | 1 / 4 | 0 |
 
 ### Alzheimer’s disease · transfer from two reference interventions
 
 Favorable primary contrast with placebo on a fixed endpoint with two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective transfer using representations of compounds and disease states. Same trials as the small molecule comparison. No credit for approval, trial phase or target annotation. [Source](research/treatment/transfer/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-pretrained/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Separate state with tau network only | 3 / 4 | 0 |
+| CellGemma on separate ParticleGAN | 3 / 4 | 0 |
+| CellGemma on joint ParticleGAN | 3 / 4 | 0 |
+| CellGemma on measured state | 3 / 4 | 0 |
+| CellGemma on reference state | 3 / 4 | 0 |
+| ParticleGAN with CellGemma, ChemBERTa and tau network | 2 / 4 | 1 |
+| Measured state with the same networks | 2 / 4 | 1 |
+| Joint ParticleGAN with the same networks | 2 / 4 | 0 |
+| Reference state with the same networks | 2 / 4 | 0 |
+| Morgan similarity | 2 / 4 | 0 |
+| Same target and action | 2 / 4 | 1 |
+| Shared mechanism target | 2 / 4 | 1 |
+| Measured state with CellGemma | 2 / 4 | 0 |
+| Other indications | 2 / 4 | 1 |
+| Before cell profile with the same networks | 1 / 4 | 0 |
+| ChemBERTa and tau network | 1 / 4 | 1 |
+| Separate state with ChemBERTa only | 1 / 4 | 1 |
+| CellGemma before cell profile | 1 / 4 | 1 |
+| Separate ParticleGAN with CellGemma | 1 / 4 | 0 |
+| Separate ParticleGAN | 1 / 4 | 0 |
+| Measured change | 1 / 4 | 1 |
+| Study enrollment | 1 / 4 | 0 |
+| ChemBERTa | 0 / 4 | 1 |
+| Tau and viability network | 0 / 4 | 1 |
 
 ### Alzheimer’s disease · retrieval of human genetic support
 

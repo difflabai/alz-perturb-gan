@@ -1,4 +1,4 @@
-"""Fetch archived US approval exports and the pinned chemical language model."""
+"""Fetch the chemical model. US listings are optional and never used as model inputs."""
 
 import argparse
 import hashlib
@@ -100,7 +100,7 @@ def exports(root):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("folder", type=Path)
-    ap.add_argument("--source", choices=["model", "fda", "all"], default="all")
+    ap.add_argument("--source", choices=["model", "fda", "all"], default="model")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
     bundle = []

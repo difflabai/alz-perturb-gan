@@ -1,5 +1,11 @@
 # Alzheimer’s treatment decisions
 
+**Ask whether people retained more everyday function.** In [21 placebo comparisons](trial_effects/README.md), five favored treatment on one specified endpoint. Galantamine and donanemab showed slower decline on both cognitive and activity measures in different populations. Rilapladib warrants checking a vascular hypothesis after a short, nominal cognitive finding. [The linked networks](transfer/README.md) picked it, as did the fingerprint baseline. The study did not establish an everyday benefit.
+
+[Trial results and serious event counts](trial_effects/TRIALS.md) · [Populations and exposures](trial_effects/populations.csv) · [Model comparison](transfer/comparison.csv)
+
+## Earlier follow-up priorities
+
 **Prioritize independent replication of the EC5026 learning result.** In clinical research, assess cognition and daily function together. None of these models has shown a new way to preserve memory or independence in people.
 
 [EC5026 figure and replication request](ephx2/share.md) · [Clinical analysis](rivastigmine/README.md) · [Questions about outcome labels](rivastigmine/clarification.md)
