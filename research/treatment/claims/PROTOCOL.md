@@ -10,6 +10,8 @@ Rank the compounds by the margin across predicted worst tau and ATP from the thr
 
 Test how many of the plotted Fig. 6c drugs each rule retrieves in ten choices among the remaining molecules. Give average precision, expected hits and the hypergeometric tail under uniform sampling. Include a sensitivity excluding all training connectivities and a descriptive table with the four known names. For the subset with at least four remaining positives, require at least three hits in ten, at least one more than each comparator, a one-sided tail ≤0.05 and higher average precision than every comparator to justify a fresh benchmark. Require a positive paired 95% lower bound for average precision against the best comparator using 10,000 whole chemical-group resamples. Do not promote a ranker from the smaller comparisons. No new training size is selected. The earlier assay's learning checks remain separate.
 
+**Identity amendment before scores or claims outcomes.** Two pairs shared connectivity across different labels, betamethasone with dexamethasone and levofloxacin with ofloxacin. Retain their identities and omit all four from rankings to avoid crediting the other member for an association.
+
 ## What could change a treatment decision?
 
 Check the overlap with measured repeat tau and ATP, amyloid and survival and independent neuronal injury where available. The observational report measured a diagnosis in claims. It did not measure a change in memory or independence. A four-way association can reuse the same follow-up and outcome. The four exposure definitions count as one cohort. In particular, exposure measured over follow-up cannot automatically be interpreted as treatment assignment at diagnosis.
