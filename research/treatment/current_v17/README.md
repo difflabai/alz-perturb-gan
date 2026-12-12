@@ -1,5 +1,7 @@
 # Neuronal responses identify a molecule more often than its useful dose
 
+[Full RNA reconstruction](FULL_RNA.md) · [Held-donor errors outside the fitted genes](recon_summary.csv)
+
 **CellGemma distinguished saracatinib from other molecules in 27/27 comparisons, but matched the right concentration in just 9/27.** All three concentrations have the same number of repeats. Picking one concentration for every saracatinib run also gives 9/27. No RNA ranking separated all functional controls from the injury examples. Keep the [electrical question](../README.md) at 2 and 5 nM open.
 
 [Separate fits](SEPARATE.md) recovered the group difference. Direct means still did better in all three held folds. With longer outputs the new ranking put a neurite injury example first. [Training control and minimal reproducer](CONTROL.md)
