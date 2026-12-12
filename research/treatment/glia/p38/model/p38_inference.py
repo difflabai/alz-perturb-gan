@@ -20,7 +20,8 @@ from score import decode, decoder
 from v17 import configuration
 
 FILES = {
-    "formulation.json": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a",
+    "formulation.source.json": "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a",
+    "formulation.json": "8072a4e4eeb8075373aa79114ff8456a736c337b524c388744348d8faeb747eb",
     "current_v17/profiles.csv.gz": "62b7458352517027a6071ea21d535f0b3835bc6217880233f0d1b526e0078a54",
     "current_v17/recon_vectors.csv.gz": "b699bb4b26f7ace0f87aebd64328ef64626825deb5df583840aaa61987270be2",
     "glia/chembl.csv": "7f0d0b85be5842b0fc9a51d193f87417f840ac56cc0b92df2a144b10482bcb31",

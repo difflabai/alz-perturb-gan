@@ -21,10 +21,20 @@ DIM = 8
 SEEDS = (22, 251)
 
 
-def configuration():
-    spec = (HERE.parent / "formulation.json").read_bytes()
-    if hashlib.sha256(spec).hexdigest() != SPEC_HASH:
-        raise ValueError("Expected the exact ALZ v17 formulation")
+# Saved models bind the exact archived ALZ settings and their own actual
+# training release. The active file differs only in release metadata.
+WHEEL_SHA256 = "78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8"
+
+
+def configuration(root=HERE.parent):
+    source = (root / "formulation.source.json").read_bytes()
+    if hashlib.sha256(source).hexdigest() != SPEC_HASH:
+        raise ValueError("Expected the archived ALZ v17 formulation")
+    spec = (root / "formulation.json").read_bytes()
+    expected = json.loads(source)
+    expected.update(release=VERSION, wheel_sha256=WHEEL_SHA256)
+    if spec != (json.dumps(expected, indent=2) + "\n").encode():
+        raise ValueError("Active settings must match ALZ v17 and the pinned PyPI wheel")
     if version("particlegan") != VERSION:
         raise RuntimeError("Install ParticleGAN " + VERSION)
     config = json.loads(spec)

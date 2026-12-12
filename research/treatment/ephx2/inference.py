@@ -29,6 +29,7 @@ def project_inputs(lung, bone):
     checks = []
     for kind, src in sources.items():
         other = src if kind == "osteoclast" else src.parent
+        configuration(other)
         assert (other / "formulation.json").read_bytes() == (
             ALZ / "formulation.json"
         ).read_bytes()
@@ -46,7 +47,8 @@ def project_inputs(lung, bone):
             ("profile", src / "profiles.csv.gz"),
             ("observed", ref),
             ("directions", dirs),
-            ("spec", other / "formulation.json"),
+            ("spec", other / "formulation.source.json"),
+            ("active_spec", other / "formulation.json"),
         ]:
             checks.append(
                 {

@@ -5,7 +5,6 @@ import json
 import os
 import sys
 from hashlib import sha256
-from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +14,10 @@ from particlegan.priors import NormalNoiseManipulator
 from participants import HERE, cache, digest, studies
 
 HARNESS = "1e531bdc62a6403d91597da1e9edc0fb6d41fdcc81fcf2f421927f5561544789"
-SPEC_HASH = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
+sys.path.insert(0, str(HERE.parent))
+from current_v17.v17 import SPEC_HASH, configuration
+
+sys.path.pop(0)
 STEPS = (300, 1000, 3000)
 VERSION = "0.18.0"
 RATES = {"generator": 0.014, "critic": 0.021, "particles": 0.0406}
@@ -40,14 +42,13 @@ sys.path.pop(0)
 
 
 def config():
-    raw = (HERE.parent / "formulation.json").read_bytes()
-    if sha256(raw).hexdigest() != SPEC_HASH or version("particlegan") != VERSION:
-        raise RuntimeError("Require the pinned settings and ParticleGAN 0.18.0")
+    settings = configuration(HERE.parent)
+    if settings["release"] != VERSION:
+        raise RuntimeError("Require ParticleGAN 0.18.0")
     for k in ["AD", "LUNG", "BONE"]:
-        file = Path(os.environ[k]) / "research/treatment/formulation.json"
-        if file.read_bytes() != raw:
+        if configuration(Path(os.environ[k]) / "research/treatment") != settings:
             raise ValueError("Formulations differ")
-    return json.loads(raw)
+    return settings
 
 
 def smooth(x, y, query):
