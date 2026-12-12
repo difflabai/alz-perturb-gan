@@ -6,7 +6,7 @@
 
 [Three additional human comparisons](human_use/README.md) found a cognitive result on sodium oligomannate with uncertain everyday benefit. Neither cilostazol nor the primary huperzine A comparison showed a clear benefit.
 
-[Earlier memory loss tracked three microglial genes](vascular/share.md) in Seattle. Accounting for neuropathology weakened that result. A high score in damaged tissue could reflect an attempt at protection.
+[Earlier memory loss tracked three microglial genes](vascular/share.md) in Seattle. Accounting for neuropathology weakened that result. In [13 immunized donors](vascular/immunization/README.md), the same genes in mixed tissue did not clearly track remaining plaques. There is no basis here for suppressing the signal.
 
 ## Earlier follow-up priorities
 

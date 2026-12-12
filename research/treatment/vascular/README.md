@@ -4,6 +4,8 @@
 
 The authors proposed an effect outside the brain. Our work tests a narrower question. Does high brain expression of the gene encoding the inhibited enzyme, Lp-PLA₂, accompany weaker vascular gene expression or faster memory loss? We found little evidence for this. A different microglial signal deserves independent testing.
 
+In a [separate immunization study](immunization/README.md), the three microglial markers of earlier memory loss showed little association with residual plaque in 13 treated brains. The direction to intervene remains unresolved.
+
 ![The three-gene mean tracks earlier memory loss more strongly than PLA2G7 or ParticleGAN. Accounting for pathology weakens the association.](memory.png)
 
 ## Three chances for the hypothesis to fail
