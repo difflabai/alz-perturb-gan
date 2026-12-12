@@ -64,7 +64,27 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 All six margins met in at least two later runs. Retrospective family-held ranking. Drug-only text, measured and generated states use the same pool. Previous assay outcomes are known. [Source](research/treatment/cell_state/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-cell-state/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| First measured minimum margin | 2 / 5 | 0 |
+| Model before cell input | 1 / 5 | 0 |
+| Measured difference | 1 / 5 | 0 |
+| Structure and model before cell input | 1 / 5 | 0 |
+| Structure and joint fit difference | 1 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Chemical kernel | 0 / 5 | 0 |
+| Drug text | 0 / 5 | 0 |
+| Reference input | 0 / 5 | 0 |
+| Measured case input | 0 / 5 | 0 |
+| Joint fit difference | 0 / 5 | 0 |
+| Separate fit difference | 0 / 5 | 0 |
+| Structure and drug text | 0 / 5 | 0 |
+| Structure and reference input | 0 / 5 | 0 |
+| Structure and measured case input | 0 / 5 | 0 |
+| Structure and measured difference | 0 / 5 | 0 |
+| Structure and separate fit difference | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
 
 ### Alzheimer’s disease · retrieval of clinical development targets
 
