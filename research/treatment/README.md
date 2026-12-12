@@ -1,0 +1,23 @@
+# Alzheimer’s treatment decisions
+
+**Prioritize independent replication of the EC5026 learning result.** In clinical research, assess cognition and daily function together. None of these models has shown a new way to preserve memory or independence in people.
+
+[EC5026 figure and replication request](ephx2/share.md) · [Clinical analysis](rivastigmine/README.md) · [Questions about outcome labels](rivastigmine/clarification.md)
+
+## Which compound is worth following?
+
+In [20 mice](ephx2/MOUSE.md), time to escape fell **4.24 seconds per day faster** with EC5026 than with vehicle. This was exploratory and partly depended on the last training day. None of the four planned behavioral tests survived adjustment. Ask an independent group to assess the learning rate alongside delayed retention, swim speed, missing observations and brain target engagement. Human central exposure remains unresolved.
+
+Two other compounds merit narrower questions. [Losmapimod](glia/p38/share.md) and [AZD1981](glia/azd1981/share.md) met the neuron and supporting-cell count thresholds in all three rat culture repeats. Human cell results depended on normalization or the presence of a challenge. Require neuronal function at credible unbound brain exposure. A [clinical drug interaction](glia/azd1981/README.md) adds a concern for AZD1981.
+
+## What could change care?
+
+During [open-label patch treatment](rivastigmine/README.md), 82 of 198 people maintained cognition and everyday function, 81 maintained only one measure and 35 maintained neither. These are the same people analyzed in [PR 90](https://github.com/difflabai/alz-perturb-gan/pull/90). The file omits 102 enrollees and lacks an untreated group. A model with 18 features missed 30 of the 116 participants whose scores worsened. Check the table labels before pooling trials. Keep monitoring both outcomes.
+
+## What did ML add?
+
+* [Longer CellGemma outputs](ephx2/EXTENDED.md) ordered 10 of 16 inhibitor-versus-weak pairs correctly on a measured neuronal RNA comparison, tying chemistry.
+* [Separate ParticleGAN fits](current_v17/FULL_RNA.md) had 13.2% higher expression error than the strongest baseline. [Measuring supporting cells](glia/README.md) changed which compounds looked promising.
+* [Measured drug RNA](lincs/PROTOCOL.md) and [CellGemma with different cell profiles](cell_state/PROTOCOL.md) are being checked against later culture runs using complete held-out drug families.
+
+[Full evidence and replay](EVIDENCE.md) · [Earlier research PRs](previous.csv) · [Scoring rules](../PROTOCOL.md)

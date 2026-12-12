@@ -17,7 +17,9 @@
 </div></header>
 <main>
 <div class="intro"><div class="wrap hero">
-<div><p class="eyebrow">Research snapshot · 5 December 2026</p><h1>Alzheimer’s treatment research</h1><p>Can a drug screen pick compounds that preserve human neurons and, eventually, memory and daily independence? Accounting for cell survival found seven amyloid-screen hits in 50 picks. The next test is whether the picks protect neuronal connections.</p>
+<div><p class="eyebrow">Research snapshot · 5 December 2026</p><h1>Alzheimer’s treatment research</h1><p><strong>Treatment decision · 12 December 2026</strong></p>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/ephx2/share.md">Replicate the EC5026 mouse learning curve</a> and check <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/p38/share.md">losmapimod exposure</a>. In <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/rivastigmine/README.md">198 people on rivastigmine</a>, 81 held one score while the other worsened. Baseline models missed the target for predicting preservation of both cognition and daily function. No new intervention has demonstrated benefit in people here. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Decisions and evidence</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/previous.csv">Earlier PRs</a></p>
+<p>A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/brain_exposure/README.md">model of central exposure</a> ranked five of five drugs above a human spinal-fluid threshold, but missed by more than threefold on 10 of 32. It cannot justify the concentration for a neuron study.</p>
 </div>
 <div class="count"><strong>1,258</strong><span>drug-library entries measured</span><a href="#benchmark-leaderboard">View benchmark ↓</a></div>
 </div></div>
@@ -30,6 +32,7 @@
 </section>
 <section id="candidate-leaderboard" class="level2">
 <h2>Candidate leaderboard</h2>
+<p><strong>Earlier screens.</strong> The tables preserve the original rankings and their endpoints. See the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Treatment decisions and model results</a> for which compounds merit follow-up now.</p>
 <p>The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid_model/identity_checked_market.csv">All 460 ranks</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid/model_supported.csv">Evidence for all 27</a></p>
 <table>
 <thead>
@@ -141,13 +144,158 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="do-the-same-compounds-preserve-supporting-cells" class="level3">
+<h3>Do the same compounds preserve supporting cells?</h3>
+<p>Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/README.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-12-glia/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum margin</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>MAPK14 annotation</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Structure regression</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Target regression</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Equal kernel mixture</td>
+<td style="text-align: right;">2 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Neuron response</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Tau and ATP networks</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="transfer-from-the-tau-screen-to-mir-132" class="level3">
+<h3>Transfer from the tau screen to miR-132</h3>
+<p>At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/mir132/README.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-12-mir132/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tau and ATP networks</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Nearest confirmed tau hit</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Five chemical neighbors</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemical ridge</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="neuron-and-glia-preservation-on-the-jump-overlap" class="level3">
+<h3>Neuron and glia preservation on the JUMP overlap</h3>
+<p>Two of three later repeats meet all six count thresholds. Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/morphology/PROTOCOL.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-12-morphology/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three image neighbors</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemical kernel</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First measured minimum margin</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Training mean</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Three chemical neighbors</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Image kernel</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Equal kernel mixture</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Image response length</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First measured neuron rescue</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
 <!-- end follow-ups -->
 
 </section>
 </section>
 <section id="next-experiment" class="level2">
 <h2>Next experiment</h2>
-<p>Test whether the survival-aware ranking can beat an evidence-based list on <strong>neuronal protection</strong>. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/DISCOVERY.md">Functional study and exposure decisions</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/neuronal_tolerance/README.md">Injury controls</a></p>
+<p>Compare saracatinib at 2, 5 and 10 nM under amyloid stress across independent neuronal donors. Check measured free drug, sodium current, firing, synaptic integrity and viability. Stop if the benefit disappears below 10 nM or harms accompany it. Include memantine as a functional reference and atorvastatin as an injury comparator. The human trial did not establish efficacy. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Treatment decisions and model results</a></p>
 </section>
 <section id="evidence-and-reproduction" class="level2">
 <h2>Evidence and reproduction</h2>

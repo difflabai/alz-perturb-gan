@@ -1,6 +1,10 @@
 # Alzheimer’s treatment research
 
-Can a drug screen pick compounds that preserve human neurons and, eventually, memory and daily independence? Accounting for cell survival found seven amyloid-screen hits in 50 picks. The next test is whether the picks protect neuronal connections.
+**Treatment decision · 12 December 2026**
+
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md) and check [losmapimod exposure](research/treatment/glia/p38/share.md). In [198 people on rivastigmine](research/treatment/rivastigmine/README.md), 81 held one score while the other worsened. Baseline models missed the target for predicting preservation of both cognition and daily function. No new intervention has demonstrated benefit in people here. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
+
+A [model of central exposure](research/treatment/brain_exposure/README.md) ranked five of five drugs above a human spinal-fluid threshold, but missed by more than threefold on 10 of 32. It cannot justify the concentration for a neuron study.
 
 ## Research approach
 
@@ -9,6 +13,8 @@ Start with effects measured in human neurons. Kondo and colleagues measured amyl
 Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
 
 ## Candidate leaderboard
+
+**Earlier screens.** The tables preserve the original rankings and their endpoints. See the [Treatment decisions and model results](research/treatment/README.md) for which compounds merit follow-up now.
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)
 
@@ -54,11 +60,52 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 | Neighbors, amyloid only | 1 / 50 | 3 |
 | Ridge, amyloid only | 0 / 50 | 0 |
 
+### Do the same compounds preserve supporting cells?
+
+Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. [Source](research/treatment/glia/README.md) · [Registered lists](research/rounds/2026-12-12-glia/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Minimum margin | 2 / 5 | 0 |
+| MAPK14 annotation | 2 / 5 | 0 |
+| Structure regression | 2 / 5 | 0 |
+| Target regression | 2 / 5 | 0 |
+| Equal kernel mixture | 2 / 5 | 0 |
+| Neuron response | 0 / 5 | 0 |
+| Tau and ATP networks | 0 / 5 | 0 |
+
+### Transfer from the tau screen to miR-132
+
+At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. [Source](research/treatment/mir132/README.md) · [Registered lists](research/rounds/2026-12-12-mir132/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Tau and ATP networks | 0 / 10 | 0 |
+| Nearest confirmed tau hit | 0 / 10 | 0 |
+| Five chemical neighbors | 0 / 10 | 0 |
+| Chemical ridge | 0 / 10 | 0 |
+
+### Neuron and glia preservation on the JUMP overlap
+
+Two of three later repeats meet all six count thresholds. Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures. [Source](research/treatment/morphology/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-morphology/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Three image neighbors | 1 / 5 | 0 |
+| Chemical kernel | 1 / 5 | 0 |
+| First measured minimum margin | 1 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Image kernel | 0 / 5 | 0 |
+| Equal kernel mixture | 0 / 5 | 0 |
+| Image response length | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
+
 <!-- end follow-ups -->
 
 ## Next experiment
 
-Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
+Compare saracatinib at 2, 5 and 10 nM under amyloid stress across independent neuronal donors. Check measured free drug, sodium current, firing, synaptic integrity and viability. Stop if the benefit disappears below 10 nM or harms accompany it. Include memantine as a functional reference and atorvastatin as an injury comparator. The human trial did not establish efficacy. [Treatment decisions and model results](research/treatment/README.md)
 
 ## Evidence and reproduction
 

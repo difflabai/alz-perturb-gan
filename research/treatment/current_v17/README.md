@@ -1,0 +1,68 @@
+# Neuronal responses identify a molecule more often than its useful dose
+
+[Full RNA reconstruction](FULL_RNA.md) · [Held-donor errors outside the fitted genes](recon_summary.csv)
+
+**CellGemma distinguished saracatinib from other molecules in 27/27 comparisons, but matched the right concentration in just 9/27.** All three concentrations have the same number of repeats. Picking one concentration for every saracatinib run also gives 9/27. No RNA ranking separated all functional controls from the injury examples. Keep the [electrical question](../README.md) at 2 and 5 nM open.
+
+[Separate fits](SEPARATE.md) recovered the group difference. Direct means still did better in all three held folds. With longer outputs the new ranking put a neurite injury example first. [Training control and minimal reproducer](CONTROL.md)
+
+## What the models learned
+
+We selected 32,860 cortical L2/3 excitatory neuron nuclei from 540 people in the [PsychAD dataset](https://cellxgene.cziscience.com/collections/84ce6837-548d-4a1f-919f-0bc0d9a3952f). Each held fold has 98 cases and 82 controls. Cells contribute to the donor's aggregate. Nested samples, prompts and random seeds never add donors. See the [study plan](PROTOCOL.md), [selection hash](receipt.json) and [splits](splits.csv).
+
+At 3,000 updates the six new ParticleGAN models predicted only 2.4% to 4.1% of the training case-control difference in standardized principal components. Seed agreement within fold ranged from −0.32 to +0.21. The empirical training direction had cosine 0.93 to 0.97 with the held-out difference. Strong agreement on diagnosis can reflect confounding as well as biology. These are observational tissue samples.
+
+| Approach | Updates | Held-out energy, lower is better | Mean gap error | Cosine with held-out gap |
+| --- | ---: | ---: | ---: | ---: |
+| Pool diagnoses | — | 1.897 | 1.030 | Undefined |
+| Direct training means and empirical distributions | — | 1.869 | 0.345 | 0.944 |
+| Unified v17 | 750 | 1.930 | 1.017 | 0.423 |
+| Unified v17 | 1,500 | 1.927 | 1.017 | 0.457 |
+| Unified v17 | 3,000 | 1.924 | 1.021 | 0.289 |
+
+[Learning curves](learning.csv) · [Held donor errors](diagnostics.csv) · [Separation before scaling](separation.csv) · [Seed comparisons](agreement.csv) · [Six trained generators](fit/)
+
+## Can the ranking separate the controls?
+
+We held out each prompt’s donors from its reference and compared 15 nominal drug exposures at a 320-token limit. Among 135 active outputs, 133 matched the same molecule across seeds and 107 the same molecule and dose. All 153 sequences including blanks reached the cap. The median active prediction contained 153 distinct recognized genes. These results use partial sequences.
+
+| Direction | Favorable vs adverse pairs ordered correctly | Highest-ranked adverse example |
+| --- | ---: | --- |
+| Raw donor mean | 6/12 | Ouabain at 5 µM |
+| Mean in training PCs | 8/12 | Atorvastatin at 20.2 nM |
+| Unified v17 | 6/12 | Atorvastatin at 20.2 nM |
+
+The three controls have different functional endpoints and the four adverse examples have different exposures, mechanisms and uncertainties. The [comparison](guardrails.csv) tests a proposed decision rule. This small panel cannot estimate a clinical effect or toxicity rate. No exposure beat both blanks across all folds, seeds and references.
+
+Nifuroxazide at 5 µM ranked first by v17 and second on both direct references. The same molecule previously passed the [tau confirmation](../../../paper_watch/treatment_harms/REPEAT_HITS.md) but missed the [amyloid and miR-132 rules](../mir132/README.md). A [mouse exposure study](https://pubmed.ncbi.nlm.nih.gov/36297506/) failed to support exposure in an intact brain. It has no demonstrated human neuronal benefit at an attainable free concentration here. Do not promote it on these projections.
+
+[All 15 decisions](decision.csv) · [Per-seed scores](drug_scores.csv) · [Blank adjustments](drug_pairs.csv) · [Identity test](retrieval.csv) · [Saved sequences](draws/)
+
+## Does letting CellGemma finish change the decision?
+
+At an 8,192-token allowance all 153 original prefixes were preserved. Another 68 outputs still hit the limit. The median number of distinct recognized genes per active response rose from 153 to 2,174. Across the full panel, exact exposure matches changed from 107/135 to 106/135. Same-molecule matches changed from 133 to 125.
+
+All 27 saracatinib responses again identified the molecule. The correct concentration was recovered 5/9 times at 2 nM, 4/9 at 5 nM and 5/9 at 10 nM. **None reached the required 6/9.** Together these give 14/27 versus 9/27 originally. As an exploratory check we permuted the three concentration labels separately within each fold and seed, fixing one seed's naming in each fold. We recomputed the best match against the full panel each time. Of 46,656 relative assignments, 2,520 gave at least 14 hits on the long outputs. The short-output count was 25,129 at or above nine. The draws have related prompts and the same human profiles. Treat these fractions as a check on label specificity.
+
+The longer predictions ordered 7/12 favorable versus adverse pairs using the observed direction, 6/12 on empirical components and 8/12 on v17. The top v17 exposure changed from nifuroxazide to memantine. The 10 nM saracatinib exposure ranked second by v17 and 12th on the raw direction. It cleared both blank predictions in only one of nine batches on v17. No dose or ranking rule qualified.
+
+[Prefix checks](prefix.csv) · [Exposure decisions](long_decision.csv) · [Favorable and adverse controls](long_guardrails.csv) · [Dose permutation](dose.csv) · [All assignments by number correct](dose_distribution.csv) · [Long draws](extended/draws/)
+
+## Replay
+
+Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements.txt), including ParticleGAN 0.18.0 and the [explicit ALZ v17 recipe](../formulation.json). The release identifier in that recipe is historical. The current runner checks 0.18.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B test_condition.py
+python -B inputs.py /path/to/data
+python -B v17.py /path/to/data
+python -B diagnose.py /path/to/data
+python -B separation.py /path/to/data
+python -B drugs.py
+python -B extend.py --check
+python -B drugs.py --long
+python -B dose.py
+```
+
+To fit from scratch, use `--force` on the training command in a separate checkout. The existing generators are loaded and replayed by default. For new GPU predictions run `python -B ../generate.py --device cuda:0 "$PWD"` with an empty draws directory. A longer generation check uses `python -B extend.py --device cuda:0` followed by `python -B drugs.py --long --write`. The original 320-token runs are retained for comparison.
