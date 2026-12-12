@@ -74,6 +74,12 @@ Neuron and glia thresholds met in at least two of three held repeats. Rat cell c
 | Neuron response | 0 / 5 | 0 |
 | Tau and ATP networks | 0 / 5 | 0 |
 
+### Neuron and glia counts using independent RNA profiles
+
+All six margins met in at least two later runs. Retrospective comparison using 24-hour LINCS profiles. Complete chemical families are held out for prediction. The original endpoint measurements are known. [Source](research/treatment/lincs/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-lincs/picks.json)
+
+Awaiting outcomes.
+
 ### Transfer from the tau screen to miR-132
 
 At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. [Source](research/treatment/mir132/README.md) · [Registered lists](research/rounds/2026-12-12-mir132/picks.json)

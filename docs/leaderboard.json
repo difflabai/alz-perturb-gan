@@ -1962,6 +1962,405 @@
       }
     },
     {
+      "id": "2026-12-12-lincs",
+      "status": "Awaiting outcomes",
+      "title": "Neuron and glia counts using independent RNA profiles",
+      "endpoint": "All six margins met in at least two later runs.",
+      "design": "Retrospective comparison using 24-hour LINCS profiles. Complete chemical families are held out for prediction. The original endpoint measurements are known.",
+      "source": "research/treatment/lincs/PROTOCOL.md",
+      "results": [
+        {
+          "method": "Training mean",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL504585",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL72365",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL328710",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL418971",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Three chemical neighbors",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL504585",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2385597",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1200323",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL679",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Three RNA neighbors",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL2177390",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL917",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL458767",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL431298",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2396661",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Chemical kernel",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL101326",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1453",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2177390",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL481611",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL418971",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "RNA kernel",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL578",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3040440",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL29292",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL310871",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1029",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Chemistry plus RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1029",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL679",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL310871",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL578",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3040440",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Cell line count and agreement",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL27759",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL553",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL124660",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1484",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Mixture with measured contrast",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL578",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1029",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL679",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL29292",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3040440",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Mixture with ParticleGAN",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL578",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL679",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL406",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL29292",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1029",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Mixture with separate fits",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1029",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL578",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL679",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL29292",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3040440",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "First measured neuron rescue",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1451",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL603",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL2204502",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1399",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL277535",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "First measured minimum margin",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 5,
+          "yield_bounds": [
+            0.0,
+            1.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL717",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1088752",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL36",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL577784",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1358",
+              "hit": null
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-12-lincs/round.json": "568668449812f63f95e42da358b3795e19e715138f949832696db8aba2211238",
+        "research/rounds/2026-12-12-lincs/picks.json": "cdf22c064a61e1a9397c87614f541c02605667488104cbf9a3ab7f9095cee192",
+        "research/treatment/lincs/PROTOCOL.md": "a73fd85506e513a158cddf6bfa13b0cf763cba1585add753ea5736d3706d361c"
+      }
+    },
+    {
       "id": "2026-12-12-mir132",
       "status": "Scored",
       "title": "Transfer from the tau screen to miR-132",
