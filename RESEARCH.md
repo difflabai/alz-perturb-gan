@@ -177,6 +177,12 @@ Favorable active versus placebo contrast on a specified primary measure with nom
 
 Awaiting outcomes.
 
+### Alzheimer’s disease · transfer from two reference interventions
+
+Favorable primary contrast with placebo on a fixed endpoint with two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective transfer using representations of compounds and disease states. Same trials as the small molecule comparison. No credit for approval, trial phase or target annotation. [Source](research/treatment/transfer/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-pretrained/picks.json)
+
+Awaiting outcomes.
+
 ### Alzheimer’s disease · retrieval of human genetic support
 
 Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-risk-genes/picks.json)
