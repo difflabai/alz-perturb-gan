@@ -13,6 +13,8 @@
 
 ## One mechanistic observation to follow up
 
+[Check the arm descriptions first](FIELDS.md). Outcome 8 of the rilapladib record conflicts with the other nine tables. Five probability fields need the published interpretation. Neither issue changes the selected outcome.
+
 **Rilapladib** is a hypothesis for people with evidence of vascular involvement. In [124 people with possible mild Alzheimer’s disease and cerebrovascular changes on imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC5975052/), a 24-week change in executive function and working memory favored treatment by 0.167 [0.021, 0.313], nominal P = 0.026. The analysis included 48 active and 56 placebo participants. The cerebrospinal amyloid beta 42 endpoint missed (P = 0.133). There is no demonstrated daily function benefit here. Serious events occurred in 8/61 versus 5/62. Adverse events led to withdrawal in seven versus two participants. These numbers are small.
 
 Our [original direction](measures.csv) for this test was wrong. The [result entry](https://clinicaltrials.gov/study/NCT01428453?tab=results) explicitly says positive treatment differences favor the drug. We used that direction, confirmed by the publication, as required by [the coding check](SCORING.md). We retained the initial coding in [the full review](adjudicated.csv). Under that coding the linked ranking gets one resolved hit instead of two. No claim of a successful program follows from a nominally favorable test among multiple endpoints.
