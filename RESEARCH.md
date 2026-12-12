@@ -120,6 +120,12 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 | Image response length | 0 / 5 | 0 |
 | First measured neuron rescue | 0 / 5 | 0 |
 
+### Alzheimer’s disease · retrieval of human genetic support
+
+Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-risk-genes/picks.json)
+
+Awaiting outcomes.
+
 <!-- end follow-ups -->
 
 ## Next experiment
