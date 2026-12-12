@@ -25,6 +25,10 @@
 
 The saved network missed the measured atorvastatin hit when its family was held out. Even the measured hit is an inadequate selection rule. Atorvastatin impaired neurite growth before cell counts fell in a separate assay. Efavirenz ranked sixth in its held-out fold but missed the tau threshold. Its metabolite injured rat neuronal spines at 10 nM. Keep the parent and metabolite together for safety assessment. [Atorvastatin counterexample](../../paper_watch/drug_screen/neuronal_tolerance/README.md) · [Efavirenz evidence](../../paper_watch/functional_rescue/EFAVIRENZ.md) · [Metabolite experiment](https://pubmed.ncbi.nlm.nih.gov/22984227/)
 
+## Did a second neuronal biomarker strengthen the case?
+
+The [independent human neuron comparison](mir132/README.md) found no qualifying RNA response among the tau network’s top ten new chemical structures. None of the five measured tau and ATP hits in the overlap also passed the miR-132 criterion. Digoxin and ouabain, previously known RNA hits, showed low ATP and low surviving-cell counts in the other screens. Keep function and survival ahead of agreement between biomarkers. The 10 µM saracatinib well cannot resolve the electrical question at low exposure.
+
 ## Where to spend one experiment
 
 Compare free saracatinib exposure at nominal 2, 5 and 10 nM in multiple independent human neuronal donors. Include injury alone, drug alone, vehicle and a functional reference. Use sodium current as the primary measurement and check synapses, firing and viability in parallel. Establish a useful effect against blinded control variability before reading treatment identities. Stop if a benefit requires 10 nM or if apparent recovery accompanies loss of cells or abnormal firing. A deliberate post-injury experiment would also need to show the initial deficit before treatment.

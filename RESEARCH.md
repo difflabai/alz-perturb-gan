@@ -1,8 +1,8 @@
 # Alzheimer’s treatment research
 
-**Treatment decision · 11 December 2026**
+**Treatment decision · 12 December 2026**
 
-Saracatinib has a specific unanswered question. Does neuronal electrical function improve at 2–5 nM? CellGemma could not resolve the dose, and our tau model missed the held-out atorvastatin hit. Keep the functional controls in the comparison. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
+Keep the electrical effect of saracatinib at 2–5 nM as an open laboratory question. The tau network found no miR-132 signals in its first ten picks on new chemistry. Two known signals failed separate viability checks in a [comparison across neuron assays](research/treatment/mir132/README.md). [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
 ## Research approach
 
