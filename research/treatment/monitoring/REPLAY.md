@@ -1,6 +1,6 @@
 # Reproduce the follow-up comparison
 
-Work in the Alzheimer’s project in `research/treatment/monitoring`. Use the [research environment](../requirements.txt) with the ALZ repository at this commit and the COPD and osteoporosis repositories on their respective treatment PRs. The loaders check the sources against recorded SHA-256 values. All three [formulation files](../formulation.json) must agree byte for byte. Their release metadata belongs to the archived model. Every new fit explicitly requires [ParticleGAN 0.18.0](https://pypi.org/project/particlegan/0.18.0/) and the ALZ `unified_v17` recipe. The wheel SHA-256 is `78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8`.
+Work in the Alzheimer’s project in `research/treatment/monitoring`. Use the [research environment](../requirements.txt) with the ALZ repository at this commit and the COPD and osteoporosis repositories on their respective treatment PRs. The loaders check the sources against recorded SHA-256 values. All three [formulation files](../formulation.json) must agree byte for byte. The [original ALZ source](../formulation.source.json) and its hash remain separate. The only changes allowed in the active file are the release and wheel digest. Every new fit explicitly requires [ParticleGAN 0.18.0](https://pypi.org/project/particlegan/0.18.0/) and the ALZ `unified_v17` recipe. The wheel SHA-256 is `78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8`.
 
 Set `AD`, `LUNG` and `BONE` to the three local repository roots. In this example they are sibling checkouts. Keep source data and all intermediate files private, outside the repositories.
 
@@ -23,6 +23,10 @@ python -B freeze.py --write
 git diff --exit-code -- fit_checks.csv freeze.csv
 python -B freeze.py
 python -B evaluate.py
+python -B secondary.py
+python -B why_same.py
+python -B plot_review.py
+python -B -m unittest test_secondary
 ```
 
 The training command can run in two processes with `--workers 2 --index 0` and `--workers 2 --index 1`. Finish both before freezing. Each fit saves numeric tensors, JSON prior settings and input signatures to the private cache. Resume replays every completed fit and recomputes incomplete ones. Strict replay checks scores and unrounded draws. Hardware and software differences may affect the final bits. Investigate discrepancies before scoring. The two training sizes use identical test groups.

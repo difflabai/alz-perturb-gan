@@ -14,6 +14,8 @@ Two other compounds merit narrower questions. [Losmapimod](glia/p38/share.md) an
 
 ## What could change care?
 
+[Simulating extra follow-up](monitoring/README.md), the ParticleGAN list included 11 of 35 people whose cognition and daily function both declined. The two-score baseline reached 19 with the same 66 slots. The model favored people with better daily function. Assess need separately from change. [Figure and discussion draft](monitoring/share.md)
+
 During [open-label patch treatment](rivastigmine/README.md), 82 of 198 people maintained cognition and everyday function, 81 maintained only one measure and 35 maintained neither. These are the same people analyzed in [PR 90](https://github.com/difflabai/alz-perturb-gan/pull/90). The file omits 102 enrollees and lacks an untreated group. A model with 18 features missed 30 of the 116 participants whose scores worsened. Check the table labels before pooling trials. Keep monitoring both outcomes.
 
 ## What did ML add?
