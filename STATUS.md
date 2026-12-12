@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). Ask the respective study teams about the [CNR1 assays](research/treatment/plasma/secondary/share.md), [PRI-002 exposure](research/treatment/pri002/clarification.md), [GENIAL results](research/treatment/genistein/share.md) and [drug associations](research/treatment/claims/clarification.md). None establishes preserved memory or everyday independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md). In [human neuronal cultures](research/treatment/glia/p38/share.md), a change on one losmapimod score merits an exposure check. Clarify [CNR1 assay labels](research/treatment/plasma/secondary/share.md) and [PRI-002 exposure](research/treatment/pri002/clarification.md) before training on them. No result establishes better memory or independence in people. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
 
 [Current treatment report and leaderboards](RESEARCH.md)
 
