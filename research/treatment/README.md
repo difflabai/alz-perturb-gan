@@ -4,6 +4,8 @@
 
 [EC5026 figure and replication request](ephx2/share.md) · [Clinical analysis](rivastigmine/README.md) · [Questions about outcome labels](rivastigmine/clarification.md)
 
+[Checking source phenotypes](human_targets/README.md) traced the strongest EPHX2 genetic match to a polygenic risk score. It adds no independent clinical support for EC5026.
+
 ## Which compound is worth following?
 
 In [20 mice](ephx2/MOUSE.md), time to escape fell **4.24 seconds per day faster** with EC5026 than with vehicle. This was exploratory and partly depended on the last training day. None of the four planned behavioral tests survived adjustment. Ask an independent group to assess the learning rate alongside delayed retention, swim speed, missing observations and brain target engagement. Human central exposure remains unresolved.

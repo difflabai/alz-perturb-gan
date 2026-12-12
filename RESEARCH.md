@@ -64,7 +64,20 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 Direct clinical precedence at Phase 2 or later, including preapproval and approval. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-clinical-targets/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Number of drugs | 13 / 20 | 0 |
+| Reference expression | 6 / 20 | 0 |
+| Joint ParticleGAN | 5 / 20 | 0 |
+| Separate ParticleGAN | 4 / 20 | 0 |
+| Measured change | 4 / 20 | 0 |
+| Empirical reconstruction | 4 / 20 | 0 |
+| Number of drugs and genetics | 4 / 20 | 0 |
+| CellGemma residual | 3 / 20 | 0 |
+| Separate ParticleGAN and CellGemma | 3 / 20 | 0 |
+| Human genetics | 2 / 20 | 0 |
+| Separate ParticleGAN and genetics | 2 / 20 | 0 |
+| Measured change and genetics | 1 / 20 | 0 |
 
 ### Do the same compounds preserve supporting cells?
 
