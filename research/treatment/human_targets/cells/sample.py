@@ -1,13 +1,13 @@
 """Make a matched-source astrocyte slice with the same Census selector as neurons."""
 
 import argparse
-from pathlib import Path
 import sys
+from pathlib import Path
 
 CORE = Path(__file__).resolve().parents[2] / "current_v17"
 sys.path.insert(0, str(CORE))
 
-import census_slice as source  # noqa: E402
+import census_slice as source
 
 
 def collect(data):

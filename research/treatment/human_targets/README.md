@@ -1,6 +1,6 @@
 # A genetic risk score and a fluid marker changed the Alzheimer’s interpretation
 
-**Two drug links survived the [two-release check](VINTAGES.md).** A human MME variant points away from the available inhibitors. EGFR deserves a [cell-type check](cells/PROTOCOL.md) before drawing conclusions from the neuron model. Neither observation warrants advancing a drug.
+**Two drug links survived the [two-release check](VINTAGES.md).** A human MME variant points away from the available inhibitors. The [538 matched donors](cells/README.md) showed higher astrocyte EGFR RNA in cases, with little neuronal change. Neither observation warrants advancing a drug.
 
 **Keep [the EC5026 learning study](../ephx2/share.md) at replication priority.** The strongest apparent EPHX2 match came from a comparison of genetic risk scores. It supplies no independent evidence of improved memory or everyday function.
 
