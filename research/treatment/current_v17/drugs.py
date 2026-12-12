@@ -72,7 +72,7 @@ def decision(frame, matches):
 
 
 @torch.inference_mode()
-def compute(cap):
+def compute(cap, return_matrices=False, references=references_for):
     configuration()
     torch.set_num_threads(1)
     sd = snapshot()
@@ -92,7 +92,7 @@ def compute(cap):
         profile, seed = cfg["profile"], cfg["seed"]
         vecs = matrices.setdefault(profile, {}).setdefault(seed, {})
         if profile not in loaded:
-            basis = references_for(profile, directions)
+            basis = references(profile, directions)
             loaded[profile] = (
                 baseline.index,
                 {
@@ -124,6 +124,8 @@ def compute(cap):
                 }
             )
     assert files == set((folder / "draws").glob("*.json"))
+    if return_matrices:
+        return matrices
     frame = pd.DataFrame(rows)
     matches = identify(matrices)
     matches["same_molecule"] = (

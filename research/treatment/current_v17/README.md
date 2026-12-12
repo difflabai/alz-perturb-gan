@@ -34,6 +34,16 @@ Nifuroxazide at 5 µM ranked first by v17 and second on both direct references. 
 
 [All 15 decisions](decision.csv) · [Per-seed scores](drug_scores.csv) · [Blank adjustments](drug_pairs.csv) · [Identity test](retrieval.csv) · [Saved sequences](draws/)
 
+## Does letting CellGemma finish change the decision?
+
+At an 8,192-token allowance all 153 original prefixes were preserved. Another 68 outputs still hit the limit. The median number of distinct recognized genes per active response rose from 153 to 2,174. Across the full panel, exact exposure matches changed from 107/135 to 106/135. Same-molecule matches changed from 133 to 125.
+
+All 27 saracatinib responses again identified the molecule. The correct concentration was recovered 5/9 times at 2 nM, 4/9 at 5 nM and 5/9 at 10 nM. **None reached the required 6/9.** Together these give 14/27 versus 9/27 originally. As an exploratory check we permuted the three concentration labels separately within each fold and seed, fixing one seed's naming in each fold. We recomputed the best match against the full panel each time. Of 46,656 relative assignments, 2,520 gave at least 14 hits on the long outputs. The short-output count was 25,129 at or above nine. The draws have related prompts and the same human profiles. Treat these fractions as a check on label specificity.
+
+The longer predictions ordered 7/12 favorable versus adverse pairs using the observed direction, 6/12 on empirical components and 8/12 on v17. The top v17 exposure changed from nifuroxazide to memantine. The 10 nM saracatinib exposure ranked second by v17 and 12th on the raw direction. It cleared both blank predictions in only one of nine batches on v17. No dose or ranking rule qualified.
+
+[Prefix checks](prefix.csv) · [Exposure decisions](long_decision.csv) · [Favorable and adverse controls](long_guardrails.csv) · [Dose permutation](dose.csv) · [All assignments by number correct](dose_distribution.csv) · [Long draws](extended/draws/)
+
 ## Replay
 
 Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements.txt), including ParticleGAN 0.18.0 and the [explicit ALZ v17 recipe](../formulation.json). The release identifier in that recipe is historical. The current runner checks 0.18.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
@@ -46,6 +56,9 @@ python -B v17.py /path/to/data
 python -B diagnose.py /path/to/data
 python -B separation.py /path/to/data
 python -B drugs.py
+python -B extend.py --check
+python -B drugs.py --long
+python -B dose.py
 ```
 
 To fit from scratch, use `--force` on the training command in a separate checkout. The existing generators are loaded and replayed by default. For new GPU predictions run `python -B ../generate.py --device cuda:0 "$PWD"` with an empty draws directory. A longer generation check uses `python -B extend.py --device cuda:0` followed by `python -B drugs.py --long --write`. The original 320-token runs are retained for comparison.
