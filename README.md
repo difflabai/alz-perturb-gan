@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-Keep the electrical effect of saracatinib at 2–5 nM as an open laboratory question. The tau network found no miR-132 signals in its first ten picks on new chemistry. Two known signals failed separate viability checks in a [comparison across neuron assays](research/treatment/mir132/README.md). [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
+[EC5026 merits a replication of the learning curve in mice](research/treatment/ephx2/share.md). Ask the study team to [clarify the human drug association list](research/treatment/claims/clarification.md) separately. Keep saracatinib at 2–5 nM as a laboratory question after a negative trial. None of these findings demonstrates preserved memory or independence in people. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
 Install [the current environment](requirements.txt) with Python 3.11 and `python -m pip install -r requirements.txt`. The [treatment comparison](research/treatment/current_v17/README.md) uses [ParticleGAN 0.18.0](https://pypi.org/project/particlegan/0.18.0/) with the explicitly selected [ALZ Unified v17 settings](research/treatment/formulation.json). The settings retain the original release as provenance. Current fits record 0.18.0 in every checkpoint. Separate [historical environments](envs/README.md) preserve the original checkpoint and smoke-test versions.
 

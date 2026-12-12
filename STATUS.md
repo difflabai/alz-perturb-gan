@@ -2,7 +2,7 @@
 
 **Treatment decision · 12 December 2026**
 
-Keep the electrical effect of saracatinib at 2–5 nM as an open laboratory question. The tau network found no miR-132 signals in its first ten picks on new chemistry. Two known signals failed separate viability checks in a [comparison across neuron assays](research/treatment/mir132/README.md). [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
+[EC5026 merits a replication of the learning curve in mice](research/treatment/ephx2/share.md). Ask the study team to [clarify the human drug association list](research/treatment/claims/clarification.md) separately. Keep saracatinib at 2–5 nM as a laboratory question after a negative trial. None of these findings demonstrates preserved memory or independence in people. [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
 [Current treatment report and leaderboards](RESEARCH.md)
 

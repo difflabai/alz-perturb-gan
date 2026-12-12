@@ -1,4 +1,8 @@
-# Alzheimer’s · Does the electrical effect survive at lower exposure?
+# Alzheimer’s · Which functional results merit replication?
+
+**Seek independent replication of the EC5026 learning curve.** In a [reanalysis of published mouse data](ephx2/MOUSE.md), time to escape fell 4.24 seconds per day faster with treatment. This was exploratory. The four planned behavioral tests were individually inconclusive after correction. Brain target engagement in people is unknown. [Figure and note for a replication group](ephx2/share.md)
+
+**Check the human drug list privately.** We reproduced the plotted survival curves, but the public values under one definition of adjusted significance select four of the twelve named drugs across all four analyses. Hold off using that list as treatment labels. [Analysis](claims/README.md) · [Draft for the study team](claims/clarification.md)
 
 **Keep saracatinib as a low-exposure laboratory question.** In one human cortical neuron line, 10 nM during amyloid challenge closed about 76% of the sodium-current gap to control. In the year-long Alzheimer’s trial, mean CSF concentration in 13 treated participants at week 52 was 4.3 nM. The randomized trial found no significant benefit on its primary metabolic endpoint or clinical measures. The unresolved question is whether the electrical effect survives at 2 or 5 nM. CSF is an imperfect proxy for drug at a synapse. [Electrical study](https://doi.org/10.1002/alz.14044) · [Trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC6646979/) · [Exposure analysis](https://github.com/difflabai/alz-perturb-gan/pull/147)
 
