@@ -1,6 +1,6 @@
 """Plain PyTorch training loop for the conditional GAN and the decision head.
 
-Optimizers and the critic penalty come from ParticleGAN 0.8's recipe API
+The active model uses ParticleGAN 0.18.0 with the ALZ Unified v17 recipe
 (`make_optimizers`, `make_critic_penalty`, `make_loss`, `scale_learning_rates`).
 The decision head is not a GAN network. It is trained on two labels:
 
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass, field
+from importlib.metadata import version
 
 import torch
 import torch.nn.functional as F
@@ -22,6 +23,11 @@ from particlegan import get_recipe, scale_learning_rates
 
 from .data import PerturbationSet
 from .models import ConditionalCritic, ConditionalGenerator, DecisionModel
+
+RELEASE = version("particlegan")
+# Reproduction only under the separately installed historical environment.
+LEGACY = RELEASE == "0.8.0"
+RECIPE = "gan" if LEGACY else "unified_v17"
 
 
 @dataclass
@@ -78,31 +84,34 @@ def train_gan_decision(
     data: PerturbationSet,
     *,
     steps: int = 40,
-    batch_size: int = 16,
+    batch_size: int = 16 if LEGACY else 64,
     hidden: int = 64,
     seed: int = 0,
     rec_weight: float = 1.0,
     generator_adv_weight: float = 0.1,
     decision_adv_weight: float = 1.0,
     n_particles: int = 64,
-    z_dim: int = 4,
-    lr: float = 1e-3,
+    z_dim: int = 4 if LEGACY else 16,
+    lr: float = 1e-3 if LEGACY else 0.014,
 ) -> GANDecision:
     """Fit the conditional GAN and the decision head on training cells only."""
     if steps < 1:
         raise ValueError("steps must be positive")
     if data.cell_control.shape[0] < 1:
         raise ValueError("dataset has no training cells")
+    if RELEASE not in {"0.8.0", "0.18.0"}:
+        raise RuntimeError("Use ParticleGAN 0.18.0 for the current ALZ model")
     torch.manual_seed(seed)
     recipe = get_recipe(
-        "gan",
+        RECIPE,
         total_steps=steps,
         batch_size=min(batch_size, data.cell_control.shape[0]),
         z_dim=z_dim,
         num_particles=n_particles,
         lr=lr,
-        d_lr_mult=1.0,
-        prior_lr_mult=1.0,
+        d_lr_mult=1.0 if LEGACY else 1.5,
+        prior_lr_mult=1.0 if LEGACY else 2.9,
+        **({} if LEGACY else {"prior_reg": 0.02, "rhbi_eps": 0.35, "rhbi_rho": 6.0}),
     )
     n_genes = data.n_genes
     emb_dim = data.embedding_dim
@@ -110,11 +119,16 @@ def train_gan_decision(
     generator = ConditionalGenerator(n_genes, emb_dim, recipe.z_dim, hidden=hidden)
     critic = ConditionalCritic(n_genes, condition_dim, hidden=hidden)
     decision = DecisionModel(n_genes, emb_dim, hidden=hidden)
-    prior = recipe.make_prior()
+    prior = recipe.make_prior() if LEGACY else recipe.make_prior(sigma=0.15)
     opt_g, opt_d = recipe.make_optimizers(generator, critic, prior, ema_critic=copy.deepcopy(critic))
     opt_j = torch.optim.Adam(decision.parameters(), lr=lr, betas=(0.0, 0.999))
     penalty = recipe.make_critic_penalty(opt_d)
     gan_loss = recipe.make_loss()
+    if not LEGACY:
+        from particlegan.training import bind_formulation_records
+
+        regularizer = recipe.make_prior_regularizer(weight=1.0, prior=prior, reference=prior)
+        bind_formulation_records(recipe, opt_d, gan_loss, regularizer, generator=generator)
     base_lrs = [[group["lr"] for group in opt.param_groups] for opt in (opt_g, opt_d)]
     train_names, train_profiles = data.train_profiles()
     batch_rng = torch.Generator().manual_seed(seed + 1)
@@ -133,7 +147,7 @@ def train_gan_decision(
         condition = torch.cat([control, embedding], dim=-1)
         real_label = _geometry_label(outcome, control, target)
 
-        z, _ = prior.sample(batch)
+        z, indices = prior.sample(batch)
         fake = generator(z, control, embedding)
 
         d_real = critic(outcome, condition)
@@ -147,9 +161,19 @@ def train_gan_decision(
         d_real_for_g = critic(outcome, condition)
         adversarial = gan_loss.g_loss(d_fake, d_real_for_g)
         reconstruction = F.mse_loss(fake, outcome)
-        g_loss = generator_adv_weight * adversarial + rec_weight * reconstruction
+        weighted_adv = generator_adv_weight * adversarial
+        g_loss = weighted_adv + rec_weight * reconstruction
         opt_g.zero_grad()
-        g_loss.backward()
+        if LEGACY:
+            g_loss.backward()
+        else:
+            # The released trainer binds the adversarial term before a v17
+            # optimizer step. Preserve both losses and their original weights.
+            from particlegan.optim.constraint_geometry import constraint_geometry_backward
+
+            opt_g.set_sampled_rows(prior.z, indices)
+            g_loss = g_loss + recipe.prior_reg * regularizer(prior.z)
+            constraint_geometry_backward(g_loss, opt_g, (weighted_adv,))
         opt_g.step()
 
         noul = decision(control, embedding, target).clamp(1e-6, 1.0 - 1e-6)

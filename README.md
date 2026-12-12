@@ -146,7 +146,7 @@ The screen retains 614 stable exploratory signals, 107 with primary ROSMAP suppo
 | Remaining `src/alz_perturb_gan/` modules, `results/smoke_results.json`, `pyproject.toml` | Earlier synthetic perturbation/decision-model experiment |
 | `runs/`, `artifacts/`, `data/` | Local only and git-ignored: fits and outputs, isolated ParticleGAN releases, raw cells |
 
-The original perturbation smoke experiment used PG 0.8.0, synthetic data, and a different objective. Its [archived README](docs/archive/early-perturbation-smoke.md) explains that experiment. **The root `pyproject.toml` still installs that legacy package; it is not the environment recipe for the current human-microglia model** (see [envs/README.md](envs/README.md)). The [earlier literature-only suggestions](docs/archive/early-literature-suggestions.md) are also archived rather than presented as outputs of the current model.
+The root package now uses ParticleGAN 0.18.0 with the Unified v17 recipe. Run `PYTHONPATH=src python -B research/treatment/test_package.py` to check the synthetic model and its training step. The [original 0.8.0 smoke study](docs/archive/early-perturbation-smoke.md) and the [older microglia experiments](envs/README.md) have separate reproduction environments. The [early literature suggestions](docs/archive/early-literature-suggestions.md) predate the current treatment tests.
 
 All versioned research history is preserved. Raw cell data, local environments, model checkpoints, and machine credentials are not included. Original research runners require their recorded data/environment setup; not every historical script is a portable command-line tool. The report itself is portable.
 
