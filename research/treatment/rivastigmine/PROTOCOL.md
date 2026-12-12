@@ -1,6 +1,8 @@
 # Can baseline assessments flag loss of daily function and cognition during patch treatment?
 
-Locked before reading participant values. This is an exploratory reanalysis of [the published Korean trial](https://doi.org/10.1371/journal.pone.0182123). We have seen the article, its tables, workbook headers, shape and the distribution of identifier formats and prefix counts. The authors report 20 centers. The first two characters form 20 blocks, a plausible center proxy. This needs confirmation. No random split of people across blocks.
+This plan preceded opening the participant values for the present reanalysis. This is an exploratory reanalysis of [the published Korean trial](https://doi.org/10.1371/journal.pone.0182123). We have seen the article, its tables, workbook headers, shape and the distribution of identifier formats and prefix counts. The authors report 20 centers. The first two characters form 20 blocks, a plausible center proxy. This needs confirmation. No random split of people across blocks.
+
+**Provenance note added after analysis.** [PR 90](https://github.com/difflabai/alz-perturb-gan/pull/90) and [PR 91](https://github.com/difflabai/alz-perturb-gan/pull/91) analyzed the same public cohort earlier. Its outcomes were already available in project history. All model checks here are internal.
 
 ## Decision
 

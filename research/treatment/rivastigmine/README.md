@@ -2,7 +2,9 @@
 
 **Keep measuring both cognition and everyday function.** In an open-label study of people with mild to moderate Alzheimer’s disease in South Korea, 81 of 198 participants had stable or better scores on one measure while the other worsened. More baseline features did little to identify who would maintain both. We would drop this prediction rule from consideration for targeting additional assessments.
 
-[Protocol locked before reading individual values](PROTOCOL.md) · [Study](https://doi.org/10.1371/journal.pone.0182123) · [Public workbook](https://doi.org/10.1371/journal.pone.0182123.s001) · [Private clarification draft](clarification.md)
+[Protocol for this reanalysis](PROTOCOL.md) · [Study](https://doi.org/10.1371/journal.pone.0182123) · [Public workbook](https://doi.org/10.1371/journal.pone.0182123.s001) · [Private clarification draft](clarification.md)
+
+**One cohort.** [PR 90](https://github.com/difflabai/alz-perturb-gan/pull/90) used this file for a split by identifier blocks. [PR 91](https://github.com/difflabai/alz-perturb-gan/pull/91) also reports Korean results and a separate randomized comparison. Here we check source labels and compare predictions across all 20 held blocks. The repeated counts come from the same people.
 
 ![81 people held one score while the other fell. None of the models reached the within-block ranking target.](joint.png)
 
