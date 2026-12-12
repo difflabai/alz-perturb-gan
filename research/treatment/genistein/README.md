@@ -1,5 +1,7 @@
 # Genistein and memory in prodromal Alzheimer’s disease
 
+[The cross-project model check](https://github.com/difflabai/osteoporosis-perturb-gan/blob/c49c502/research/treatment/genistein/model/README.md) gave no additional support for genistein. Both measured and ParticleGAN neuronal directions gave negative scores at 10 and 50 nM. The separate culture benchmark identified one concentration out of four. This does not resolve the clinical reporting questions.
+
 **Ask the investigators to clarify two cognitive outcomes and the assay change.** The [GENIAL paper](https://doi.org/10.1186/s13195-022-01097-2) contains a signal for slower cognitive decline worth checking in a larger trial. It does not establish a benefit in memory, independence or time to dementia. [Draft inquiry](share.md) · [Analysis plan](PROTOCOL.md)
 
 This question arose after a [COPD model comparison](https://github.com/difflabai/copd-perturb-gan/tree/96528d5/research/treatment/decline). Our calculations below use published summaries in people with prodromal Alzheimer’s disease. The airway model cannot predict an individual's cognitive response.
