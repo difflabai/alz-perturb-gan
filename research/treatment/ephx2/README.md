@@ -38,7 +38,7 @@ We kept all 216 short CellGemma responses fixed and replaced the disease directi
 | Basal airway | 2 | 0.688 | 7 | −0.160 |
 | Osteoclast model | 3 | 0.750 | 2 | +0.015 |
 
-EC5026 rose from third to first in the neuronal disease comparison but still had a negative score in one profile. In the independent allele comparison its rank stayed third because no disease reference enters that score. Across the three separate neuronal contrasts the measured allele response gave cosines of +0.010 to +0.058 on 111–116 genes. On the much larger shared gene set, direct cosines stayed slightly negative. This sensitivity and the held-participant errors make the revised ordering unreliable.
+EC5026 rose from [second](ranks.csv) to [first](independent_ranks.csv) in the neuronal disease comparison but still had a negative score in one profile. In the independent allele comparison its rank stayed [third](allele_ranks.csv) because no disease reference enters that score. Across the three separate neuronal contrasts the measured allele response gave cosines of +0.010 to +0.058 on 111–116 genes. On the much larger shared gene set, direct cosines stayed slightly negative. This sensitivity and the held-participant errors make the revised ordering unreliable.
 
 [Reference hashes](independent_inputs.csv) · [Measured allele and disease](independent_disease.csv) · [All projected scores](independent_projections.csv) · [Ordering](independent_ordering.csv) · [Ranks](independent_ranks.csv) · [Omissions](independent_omit.csv)
 
