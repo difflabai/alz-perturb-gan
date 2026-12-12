@@ -109,7 +109,20 @@ Direct clinical precedence at Phase 2 or later, including preapproval and approv
 
 Measured 24 h RNA opposition in NPC at 10 µM above 0.050385 (full precision in forecast.csv). Retrospective transfer to 78 reserved compounds after fitting to 384. One slot per compound. No evidence of functional benefit from RNA alone. [Source](research/treatment/mechanisms/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-family-transfer/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Linked with prefix | 3 / 10 | 0 |
+| Training mean | 2 / 10 | 0 |
+| Character counts | 2 / 10 | 0 |
+| ChemBERTa | 2 / 10 | 0 |
+| Assay networks | 2 / 10 | 0 |
+| Combined chemistry | 2 / 10 | 0 |
+| Linked with measured state | 2 / 10 | 0 |
+| Linked with ParticleGAN | 2 / 10 | 0 |
+| Fingerprint | 1 / 10 | 0 |
+| CellGemma with ParticleGAN | 1 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| CellGemma prefix | 0 / 10 | 0 |
 
 ### Do the same compounds preserve supporting cells?
 
@@ -175,7 +188,36 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 
 All six neuron and supporting-cell thresholds in two or more later runs. Retrospective with known assay results. Five distinct parents among 145 eligible compounds in 143 families. No functional retraining of the RNA rules. Prior rules use additional information. [Source](research/treatment/mechanisms/FUNCTION.md) · [Registered lists](research/rounds/2026-12-12-phenotype/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Measured six margins | 2 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Fresh uniform | 1 / 5 | 0 |
+| Development winner | 1 / 5 | 0 |
+| Fresh uniform (seed 251) | 1 / 5 | 0 |
+| Linked with ParticleGAN | 0 / 5 | 0 |
+| Fingerprint | 0 / 5 | 0 |
+| Combined chemistry | 0 / 5 | 0 |
+| Linked with measured state | 0 / 5 | 0 |
+| ParticleGAN 20 at 1200 | 0 / 5 | 0 |
+| Initial draw | 0 / 5 | 0 |
+| Elite mean | 0 / 5 | 0 |
+| Supervised ridge | 0 / 5 | 0 |
+| Gaussian | 0 / 5 | 0 |
+| Controller settings | 0 / 5 | 0 |
+| Restore variation | 0 / 5 | 0 |
+| ParticleGAN 20 at 1200 (seed 251) | 0 / 5 | 0 |
+| Initial draw (seed 251) | 0 / 5 | 0 |
+| Elite mean (seed 251) | 0 / 5 | 0 |
+| Supervised ridge (seed 251) | 0 / 5 | 0 |
+| Gaussian (seed 251) | 0 / 5 | 0 |
+| Controller settings (seed 251) | 0 / 5 | 0 |
+| Restore variation (seed 251) | 0 / 5 | 0 |
+| Development winner (seed 251) | 0 / 5 | 0 |
+| Prior chemical fit | 0 / 5 | 0 |
+| Prior linked fit | 0 / 5 | 0 |
+| Prior measured fit | 0 / 5 | 0 |
+| Prior reference state | 0 / 5 | 0 |
 
 ### Alzheimer’s · placebo comparisons by mapped target
 
@@ -260,7 +302,45 @@ Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospectiv
 
 Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at 10 µM. Full precision in forecast.csv. Retrospective. One fixed set of 16 preferences per rule. Ten slots among 78 reserved drugs. Identical family holdout to the RNA test, no independent replication. [Source](research/treatment/mechanisms/SEARCH.md) · [Registered lists](research/rounds/2026-12-12-search/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| ParticleGAN 20 at 750 | 3 / 10 | 0 |
+| ParticleGAN 20 at 1200 | 3 / 10 | 0 |
+| ParticleGAN 20 at 3000 | 3 / 10 | 0 |
+| Elite mean | 3 / 10 | 0 |
+| Controller settings | 3 / 10 | 0 |
+| State removed | 3 / 10 | 0 |
+| Measured state substitution | 3 / 10 | 0 |
+| Restore variation (seed 251) | 3 / 10 | 0 |
+| Linked with ParticleGAN | 2 / 10 | 0 |
+| Linked with measured state | 2 / 10 | 0 |
+| Combined chemistry | 2 / 10 | 0 |
+| ParticleGAN 24 at 750 | 2 / 10 | 0 |
+| ParticleGAN 24 at 1200 | 2 / 10 | 0 |
+| ParticleGAN 24 at 3000 | 2 / 10 | 0 |
+| Restore variation | 2 / 10 | 0 |
+| Initial draw (seed 251) | 2 / 10 | 0 |
+| Fingerprint | 1 / 10 | 0 |
+| Initial draw | 1 / 10 | 0 |
+| Fresh uniform | 1 / 10 | 0 |
+| Gaussian | 1 / 10 | 0 |
+| Supervised ridge | 1 / 10 | 0 |
+| Development winner | 1 / 10 | 0 |
+| Gaussian (seed 251) | 1 / 10 | 0 |
+| Supervised ridge (seed 251) | 1 / 10 | 0 |
+| Controller settings (seed 251) | 1 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| ParticleGAN 20 at 750 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 20 at 1200 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 20 at 3000 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 24 at 750 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 24 at 1200 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 24 at 3000 (seed 251) | 0 / 10 | 0 |
+| Fresh uniform (seed 251) | 0 / 10 | 0 |
+| Elite mean (seed 251) | 0 / 10 | 0 |
+| State removed (seed 251) | 0 / 10 | 0 |
+| Measured state substitution (seed 251) | 0 / 10 | 0 |
+| Development winner (seed 251) | 0 / 10 | 0 |
 
 <!-- end follow-ups -->
 
