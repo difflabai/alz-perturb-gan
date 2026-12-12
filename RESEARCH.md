@@ -139,6 +139,12 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 | Image response length | 0 / 5 | 0 |
 | First measured neuron rescue | 0 / 5 | 0 |
 
+### Alzheimer’s · placebo comparisons by mapped target
+
+Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo/picks.json)
+
+Awaiting outcomes.
+
 ### Alzheimer’s disease · retrieval of human genetic support
 
 Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-risk-genes/picks.json)
