@@ -1,6 +1,8 @@
 # Can we choose an sEH inhibitor from RNA predictions?
 
-**The [EC5026 mouse learning curve](share.md) merits replication. The RNA comparison gives no basis for selecting a different inhibitor.** In a test against independently measured human neuron RNA from one person's cell line, only AR9281 ranked above its matched weak comparator. EC5026 came third, one place behind its comparator. No model met the [advance rule](PROTOCOL.md). Keep human central target engagement, tolerability and neuronal function open. The [animal analysis](MOUSE.md) and the [human records study](../claims/README.md) answer separate questions.
+**The [EC5026 mouse learning curve](share.md) merits replication. The RNA comparison gives no basis for selecting a different inhibitor.** In the primary 320-token test against independently measured human neuron RNA from one person's cell line, only AR9281 ranked above its matched weak comparator. EC5026 came third, one place behind its comparator. No model met the [advance rule](PROTOCOL.md). Keep human central target engagement, tolerability and neuronal function open. The [animal analysis](MOUSE.md) and the [human records study](../claims/README.md) answer separate questions.
+
+In [270 longer outputs](EXTENDED.md) the measured allele comparison again ordered 10 of 16 inhibitor-versus-weak pairs correctly. EC5026 fell from third to fifth. One bone-cell comparison gave **15 of 16**, but this fell to 12 of 16 when all rules used the same genes. TPPU deserves a check against measured activity. No model choice was stable across the required profiles.
 
 The [human exposure calculation](WINDOW.md) puts the model’s 100 nM challenge in perspective. Even the higher of two structure-based estimates gives only 4.22 nM of free parent drug at the peak. Human central measurements would decide this question.
 
