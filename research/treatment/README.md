@@ -1,6 +1,6 @@
 # Alzheimer’s · Which functional results merit replication?
 
-**Seek independent replication of the EC5026 learning curve.** In a [reanalysis of published mouse data](ephx2/MOUSE.md), time to escape fell 4.24 seconds per day faster with treatment. This was exploratory. The four planned behavioral tests were individually inconclusive after correction. Brain target engagement in people is unknown. [Figure and note for a replication group](ephx2/share.md)
+**Seek independent replication of the EC5026 learning curve.** In a [reanalysis of published mouse data](ephx2/MOUSE.md), time to escape fell 4.24 seconds per day faster with treatment. This was exploratory. The four planned behavioral tests were individually inconclusive after correction. Brain target engagement in people is unknown. [Figure and note for a replication group](ephx2/share.md) The [270 longer CellGemma outputs](ephx2/EXTENDED.md) again gave 10 of 16 correct reference-versus-weak orderings on measured neuronal RNA, tied with chemistry.
 
 **Measure daily function as well as cognition.** During [open-label rivastigmine patch treatment](rivastigmine/README.md), 82 of 198 people maintained both scores, 81 maintained one and 35 maintained neither. Another 102 enrollees were absent from the file. The full baseline model missed 30 of the 116 people with worsening on either score. [Confirm three table labels with the authors](rivastigmine/clarification.md) before pooling results.
 
