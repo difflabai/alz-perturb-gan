@@ -89,7 +89,17 @@ At least 1.5 times the batch vehicle median and above every retained vehicle con
 
 Two of three later repeats meet all six count thresholds. Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures. [Source](research/treatment/morphology/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-morphology/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Three image neighbors | 1 / 5 | 0 |
+| Chemical kernel | 1 / 5 | 0 |
+| First measured minimum margin | 1 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Image kernel | 0 / 5 | 0 |
+| Equal kernel mixture | 0 / 5 | 0 |
+| Image response length | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 

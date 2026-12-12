@@ -2187,41 +2187,137 @@
     },
     {
       "id": "2026-12-12-morphology",
-      "status": "Awaiting outcomes",
+      "status": "Scored",
       "title": "Neuron and glia preservation on the JUMP overlap",
       "endpoint": "Two of three later repeats meet all six count thresholds.",
       "design": "Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures.",
       "source": "research/treatment/morphology/PROTOCOL.md",
       "results": [
         {
+          "method": "Three image neighbors",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL481611",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1910936",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL917",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL385517",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL1209714",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Chemical kernel",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1200323",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL418971",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL481611",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL3622372",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL385517",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "First measured minimum margin",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1088752",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL36",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL577784",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1358",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL146735",
+              "hit": false
+            }
+          ]
+        },
+        {
           "method": "Training mean",
           "hits": 0,
           "budget": 5,
-          "unresolved": 5,
+          "unresolved": 0,
           "yield_bounds": [
             0.0,
-            1.0
+            0.0
           ],
           "picks": [
             {
               "id": "CHEMBL418971",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL555654",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL100259",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL917",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL27759",
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2229,95 +2325,31 @@
           "method": "Three chemical neighbors",
           "hits": 0,
           "budget": 5,
-          "unresolved": 5,
+          "unresolved": 0,
           "yield_bounds": [
             0.0,
-            1.0
+            0.0
           ],
           "picks": [
             {
               "id": "CHEMBL3672369",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL418971",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL429023",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL492884",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL41",
-              "hit": null
-            }
-          ]
-        },
-        {
-          "method": "Three image neighbors",
-          "hits": 0,
-          "budget": 5,
-          "unresolved": 5,
-          "yield_bounds": [
-            0.0,
-            1.0
-          ],
-          "picks": [
-            {
-              "id": "CHEMBL481611",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL1910936",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL917",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL385517",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL1209714",
-              "hit": null
-            }
-          ]
-        },
-        {
-          "method": "Chemical kernel",
-          "hits": 0,
-          "budget": 5,
-          "unresolved": 5,
-          "yield_bounds": [
-            0.0,
-            1.0
-          ],
-          "picks": [
-            {
-              "id": "CHEMBL1200323",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL418971",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL481611",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL3622372",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL385517",
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2325,31 +2357,31 @@
           "method": "Image kernel",
           "hits": 0,
           "budget": 5,
-          "unresolved": 5,
+          "unresolved": 0,
           "yield_bounds": [
             0.0,
-            1.0
+            0.0
           ],
           "picks": [
             {
               "id": "CHEMBL778",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL431298",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL487253",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL21333",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL2347651",
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2357,31 +2389,31 @@
           "method": "Equal kernel mixture",
           "hits": 0,
           "budget": 5,
-          "unresolved": 5,
+          "unresolved": 0,
           "yield_bounds": [
             0.0,
-            1.0
+            0.0
           ],
           "picks": [
             {
               "id": "CHEMBL2204502",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL778",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL30008",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL2426364",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL2347651",
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2389,31 +2421,31 @@
           "method": "Image response length",
           "hits": 0,
           "budget": 5,
-          "unresolved": 5,
+          "unresolved": 0,
           "yield_bounds": [
             0.0,
-            1.0
+            0.0
           ],
           "picks": [
             {
               "id": "CHEMBL3408947",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL27759",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL1672571",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL310871",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL1231795",
-              "hit": null
+              "hit": false
             }
           ]
         },
@@ -2421,63 +2453,31 @@
           "method": "First measured neuron rescue",
           "hits": 0,
           "budget": 5,
-          "unresolved": 5,
+          "unresolved": 0,
           "yield_bounds": [
             0.0,
-            1.0
+            0.0
           ],
           "picks": [
             {
               "id": "CHEMBL1451",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL603",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL2204502",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL1399",
-              "hit": null
+              "hit": false
             },
             {
               "id": "CHEMBL277535",
-              "hit": null
-            }
-          ]
-        },
-        {
-          "method": "First measured minimum margin",
-          "hits": 0,
-          "budget": 5,
-          "unresolved": 5,
-          "yield_bounds": [
-            0.0,
-            1.0
-          ],
-          "picks": [
-            {
-              "id": "CHEMBL1088752",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL36",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL577784",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL1358",
-              "hit": null
-            },
-            {
-              "id": "CHEMBL146735",
-              "hit": null
+              "hit": false
             }
           ]
         }
@@ -2485,7 +2485,8 @@
       "sha256": {
         "research/rounds/2026-12-12-morphology/round.json": "ae5550d0109b1c2878ccba5ee9cc679e22d4b878651bb3cde7cf21a7d4db8a07",
         "research/rounds/2026-12-12-morphology/picks.json": "ad5c67e331925f174a455fa1920163465f4e60930bd00eee1d53cbffe880e0da",
-        "research/treatment/morphology/PROTOCOL.md": "27b8ab884d7c7fc3aa36894035c0f230fd2b40a23105efcb65b950149ce99414"
+        "research/treatment/morphology/PROTOCOL.md": "27b8ab884d7c7fc3aa36894035c0f230fd2b40a23105efcb65b950149ce99414",
+        "research/rounds/2026-12-12-morphology/outcomes.csv": "c16cc74d52f7bae6697eaf1753f024cbf07af6da5e7c08e06ebf1ddab2616e3a"
       }
     }
   ]
