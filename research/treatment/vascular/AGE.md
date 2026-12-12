@@ -1,0 +1,3 @@
+# Sensitivity to age imbalance
+
+12 December 2026, after seeing age distributions and before scoring the unpaired expression. The paired stratum has 46 of 104 controls under 65 and only six cases under 65. The unpaired stratum has 44 of 143 controls and seven cases under 65. The primary predeclared age adjustment remains unchanged. Also report the case contrast for those aged at least 65 and at least 80 separately. Include sex, log count and log depth, and the existing age terms when variable. Within these groups also add the two state covariates. Keep the same stratified bootstrap procedure. Never infer an age interaction from a difference in significance.
