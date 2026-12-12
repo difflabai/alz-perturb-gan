@@ -22,6 +22,6 @@ During [open-label patch treatment](rivastigmine/README.md), 82 of 198 people ma
 
 * [Longer CellGemma outputs](ephx2/EXTENDED.md) ordered 10 of 16 inhibitor-versus-weak pairs correctly on a measured neuronal RNA comparison, tying chemistry.
 * [Separate ParticleGAN fits](current_v17/FULL_RNA.md) had 13.2% higher expression error than the strongest baseline. [Measuring supporting cells](glia/README.md) changed which compounds looked promising.
-* On 105 [compounds with RNA](lincs/README.md), the weakest first-run margin found two of five. Adding RNA to chemistry found zero. [Held donor ranks](cell_state/GENES.md) favor measured contrasts. We’re testing whether the [cell profile](cell_state/PROTOCOL.md) changes the drug choices.
+* Across [225 compounds](cell_state/README.md), the weakest of six measurements on the first run identified two repeatable successes in five. The primary ParticleGAN and CellGemma ranking found none. [RNA comparison](lincs/README.md) · [Held donor ranks](cell_state/GENES.md)
 
 [Full evidence and replay](EVIDENCE.md) · [Shared sources](EVIDENCE.md#where-the-evidence-overlaps) · [Earlier reports by commit](previous.csv) · [Scoring rules](../PROTOCOL.md)
