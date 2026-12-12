@@ -4,7 +4,7 @@
 
 [Protocol for this reanalysis](PROTOCOL.md) · [Study](https://doi.org/10.1371/journal.pone.0182123) · [Public workbook](https://doi.org/10.1371/journal.pone.0182123.s001) · [Private clarification draft](clarification.md)
 
-**One cohort.** [PR 90](https://github.com/difflabai/alz-perturb-gan/pull/90) used this file for a split by identifier blocks. [PR 91](https://github.com/difflabai/alz-perturb-gan/pull/91) also reports Korean results and a separate randomized comparison. Here we check source labels and compare predictions across all 20 held blocks. The repeated counts come from the same people.
+**One cohort.** [PR 90](https://github.com/difflabai/alz-perturb-gan/pull/90) already reported that 82 of the 198 participants maintained both scores. [PR 91](https://github.com/difflabai/alz-perturb-gan/pull/91) included a separate randomized comparison. The Korean records also contributed to [exercise transfer](https://github.com/difflabai/alz-perturb-gan/pull/101), [caregiver follow-up](https://github.com/difflabai/alz-perturb-gan/pull/158) and [daily task forecasts](https://github.com/difflabai/alz-perturb-gan/pull/162). Here we check source labels and compare predictions across all 20 held identifier blocks. Count the Korean participants once.
 
 ![81 people held one score while the other fell. None of the models reached the within-block ranking target.](joint.png)
 
