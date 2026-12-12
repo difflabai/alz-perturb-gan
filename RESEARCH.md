@@ -85,6 +85,12 @@ At least 1.5 times the batch vehicle median and above every retained vehicle con
 | Five chemical neighbors | 0 / 10 | 0 |
 | Chemical ridge | 0 / 10 | 0 |
 
+### Neuron and glia preservation on the JUMP overlap
+
+Two of three later repeats meet all six count thresholds. Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures. [Source](research/treatment/morphology/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-morphology/picks.json)
+
+Awaiting outcomes.
+
 <!-- end follow-ups -->
 
 ## Next experiment
