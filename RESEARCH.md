@@ -105,6 +105,12 @@ Direct clinical precedence at Phase 2 or later, including preapproval and approv
 | Separate ParticleGAN and genetics | 2 / 20 | 0 |
 | Measured change and genetics | 1 / 20 | 0 |
 
+### Alzheimer’s · predict drug RNA across chemical families
+
+Measured 24 h RNA opposition in NPC at 10 µM above 0.050385 (full precision in forecast.csv). Retrospective transfer to 78 reserved compounds after fitting to 384. One slot per compound. No evidence of functional benefit from RNA alone. [Source](research/treatment/mechanisms/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-family-transfer/picks.json)
+
+Awaiting outcomes.
+
 ### Do the same compounds preserve supporting cells?
 
 Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. [Source](research/treatment/glia/README.md) · [Registered lists](research/rounds/2026-12-12-glia/picks.json)
@@ -164,6 +170,12 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 | Equal kernel mixture | 0 / 5 | 0 |
 | Image response length | 0 / 5 | 0 |
 | First measured neuron rescue | 0 / 5 | 0 |
+
+### Alzheimer’s · RNA rules applied to a cell experiment
+
+All six neuron and supporting-cell thresholds in two or more later runs. Retrospective with known assay results. Five distinct parents among 145 eligible compounds in 143 families. No functional retraining of the RNA rules. Prior rules use additional information. [Source](research/treatment/mechanisms/FUNCTION.md) · [Registered lists](research/rounds/2026-12-12-phenotype/picks.json)
+
+Awaiting outcomes.
 
 ### Alzheimer’s · placebo comparisons by mapped target
 
@@ -243,6 +255,12 @@ Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospectiv
 | CellGemma residual | 2 / 20 | 0 |
 | Number of drugs | 1 / 20 | 0 |
 | Separate ParticleGAN and CellGemma | 1 / 20 | 0 |
+
+### Alzheimer’s · ParticleGAN decision weights
+
+Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at 10 µM. Full precision in forecast.csv. Retrospective. One fixed set of 16 preferences per rule. Ten slots among 78 reserved drugs. Identical family holdout to the RNA test, no independent replication. [Source](research/treatment/mechanisms/SEARCH.md) · [Registered lists](research/rounds/2026-12-12-search/picks.json)
+
+Awaiting outcomes.
 
 <!-- end follow-ups -->
 
