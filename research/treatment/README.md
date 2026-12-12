@@ -4,6 +4,8 @@
 
 ## What changed after inference
 
+In [227 compounds tested in rat neuron and glia cultures](glia/README.md), the top five by neuron response all repeated for neurons alone. None passed the joint neuron, microglia and astrocyte rule. A model using chemistry and targets found two in five, tying a simple count-based rule. Losmapimod and AZD1981 passed in all three reserved repeats. The three US oral ingredient matches that passed in two repeats were tested at 13 to 544 times the label examples’ mean total parent plasma peaks. No new drug clears the human functional and exposure checks.
+
 In the [masked test of 225 compounds](kinases/README.md), dasatinib ranked first for Fyn and Src. It was the sole qualifying Fyn hit, shared with a simple family rule. Its whole-cell Fyn IC50 was 4.7 nM. The highest CSF measurement in the five-person combination study was 1.10 nM. That leaves human neuronal engagement unresolved and gives no reason to switch drugs. The same ranking found four of six reported Src hits in five picks, with an uncertain advantage over a family rule.
 
 In a [new neuronal comparison](current_v17/README.md) using 540 donors, CellGemma matched the saracatinib molecule 27/27 times and its concentration 9/27 times. The current v17 ranking correctly ordered 6 of 12 pairs of favorable and adverse exposures. The direct principal-component mean ordered 8 of 12. Neither qualified. Nifuroxazide led the generated ranking but still lacks evidence for useful exposure in an intact brain.
