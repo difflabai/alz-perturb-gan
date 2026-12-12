@@ -4,6 +4,8 @@
 
 Keep the electrical effect of saracatinib at 2–5 nM as an open laboratory question. The tau network found no miR-132 signals in its first ten picks on new chemistry. Two known signals failed separate viability checks in a [comparison across neuron assays](research/treatment/mir132/README.md). [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
+A [model of central exposure](research/treatment/brain_exposure/README.md) ranked five of five drugs above a human spinal-fluid threshold, but missed by more than threefold on 10 of 32. It cannot justify the concentration for a neuron study.
+
 ## Research approach
 
 Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)

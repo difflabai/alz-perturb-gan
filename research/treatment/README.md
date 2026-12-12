@@ -29,6 +29,10 @@ The saved network missed the measured atorvastatin hit when its family was held 
 
 The [independent human neuron comparison](mir132/README.md) found no qualifying RNA response among the tau network’s top ten new chemical structures. None of the five measured tau and ATP hits in the overlap also passed the miR-132 criterion. Digoxin and ouabain, previously known RNA hits, showed low ATP and low surviving-cell counts in the other screens. Keep function and survival ahead of agreement between biomarkers. The 10 µM saracatinib well cannot resolve the electrical question at low exposure.
 
+## Could we predict which drugs reach the brain?
+
+In a [whole-drug exposure test](brain_exposure/README.md), the structure model's first five picks all cleared a human spinal-fluid ratio threshold. Each comparator had three. Only 22 of the 32 estimates were within a factor of three. Use measured concentrations to choose the next functional experiment. Dichlorophene, the only initial hit shared by the amyloid and tau screens, failed a later tau and cell-health check.
+
 ## Where to spend one experiment
 
 Compare free saracatinib exposure at nominal 2, 5 and 10 nM in multiple independent human neuronal donors. Include injury alone, drug alone, vehicle and a functional reference. Use sodium current as the primary measurement and check synapses, firing and viability in parallel. Establish a useful effect against blinded control variability before reading treatment identities. Stop if a benefit requires 10 nM or if apparent recovery accompanies loss of cells or abnormal firing. A deliberate post-injury experiment would also need to show the initial deficit before treatment.
