@@ -24,7 +24,16 @@ from v17 import SEEDS, STEPS, configuration, fit, replay
 CELLS = ("neurons", "astrocytes")
 
 
-def groups(folder, cell):
+TYPES = {
+    "astrocytes": "astrocyte",
+    "microglia": "microglial cell",
+    "endothelium": "endothelial cell",
+}
+
+
+def groups(folder, cell, *, include_depth=False):
+    if cell not in TYPES and (cell != "neurons" or include_depth):
+        raise ValueError("Unsupported cell type or depth request")
     path = folder / f"psychad-{cell}.h5ad"
     info = json.loads(path.with_suffix(".json").read_text())
     assert info["dataset_version_id"] == "83bb53d2-7eb5-44e1-997e-4875050e104a"
@@ -52,8 +61,8 @@ def groups(folder, cell):
             len(np.unique(sel)) == len(ids) == len(sel)
             and hashlib.sha256(sel.tobytes()).hexdigest() == info["selection_sha256"]
         )
-        if cell == "astrocytes":
-            assert set(categorical(f["obs/cell_type"])) == {"astrocyte"}
+        if cell in TYPES:
+            assert set(categorical(f["obs/cell_type"])) == {TYPES[cell]}
             genes = categorical(f["var/feature_name"])
             raw = f["X"]
             x = sparse.csr_matrix(
@@ -76,7 +85,8 @@ def groups(folder, cell):
             assert np.array_equal(columns["diagnosis"] == "Alzheimer", y)
     assert len(matrix) == len(names)
     meta = pd.DataFrame(columns, index=names)
-    return matrix, meta, counts, info["selection_sha256"]
+    result = matrix, meta, counts, info["selection_sha256"]
+    return (*result, library.ravel()) if include_depth else result
 
 
 def align(left, right, fold):
@@ -167,7 +177,8 @@ def space_and_root(x, y, fold, receipt, cell, index):
 
 def predictions(space, root, seed, train=False):
     dest = root / "fit" / f"{space.name}-{seed}.npz"
-    if train and root == ROOT and not dest.exists():
+    can_train = train and root in (ROOT, CORE.parent / "vascular")
+    if can_train and not dest.exists():
         dest.parent.mkdir(exist_ok=True)
         values = fit(space, seed)
         replay(values)
@@ -182,7 +193,7 @@ def predictions(space, root, seed, train=False):
         )
         replay(state)
         joint = {s: state[f"support_{s}"].astype(float) for s in STEPS}
-    separate = retrieve(root, space, seed, train and root == ROOT)
+    separate = retrieve(root, space, seed, can_train)
     return {"conditional": joint, "separate": separate}
 
 
