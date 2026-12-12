@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from inputs import external, spaces
 from scipy.spatial.distance import cdist
 
+from inputs import external, spaces
 from v17 import HERE, SEEDS, STEPS, configuration, output, replay
 
 
