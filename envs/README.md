@@ -1,9 +1,11 @@
 # Environment recipes
 
-Three separate environments are used in this repository. They are not interchangeable.
+For current drug comparisons use Python 3.11 and `python -m pip install -r requirements.txt` at the project root. The historical experiments and the optional public data acquisition step use separate environments.
 
 | Recipe | Used for | ParticleGAN |
 | --- | --- | --- |
+| [Current treatment models](../research/treatment/requirements.txt) | [Held neuronal donors](../research/treatment/current_v17/README.md), CellGemma, exposure checks | 0.18.0, explicit Unified v17 |
+| [Census acquisition](../research/treatment/current_v17/census-requirements.txt) | Downloading the public neuronal slice only | None |
 | [`microglia-research-py311.txt`](microglia-research-py311.txt) | Human-microglia native EMPF default: `scripts/microglia.py`, `analysis/*_2026111*` | 0.10.0 at commit `952c3b6`, installed into `artifacts/native-releases/particlegan-0.10.0/site-packages`, not into the environment |
 | [`legacy-pg080.txt`](legacy-pg080.txt) | Older synthetic smoke study in `src/alz_perturb_gan` (tests marked `legacy_pg080`) | 0.8.0 from PyPI, as pinned in `pyproject.toml` |
 | [`paper-watch.txt`](paper-watch.txt) | `paper_watch/` tests and readouts | 0.10.0 at commit `952c3b6`, installed into the environment from git |

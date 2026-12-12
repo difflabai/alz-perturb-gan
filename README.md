@@ -4,6 +4,8 @@
 
 Keep the electrical effect of saracatinib at 2–5 nM as an open laboratory question. The tau network found no miR-132 signals in its first ten picks on new chemistry. Two known signals failed separate viability checks in a [comparison across neuron assays](research/treatment/mir132/README.md). [Treatment decisions and model results](research/treatment/README.md) · [Earlier research PRs](research/treatment/previous.csv)
 
+Install [the current environment](requirements.txt) with Python 3.11 and `python -m pip install -r requirements.txt`. The [treatment comparison](research/treatment/current_v17/README.md) uses [ParticleGAN 0.18.0](https://pypi.org/project/particlegan/0.18.0/) with the explicitly selected [ALZ Unified v17 settings](research/treatment/formulation.json). The settings retain the original release as provenance. Current fits record 0.18.0 in every checkpoint. Separate [historical environments](envs/README.md) preserve the original checkpoint and smoke-test versions.
+
 [Research overview](RESEARCH.md) · [Candidate leaderboard](RESEARCH.md#candidate-leaderboard) · [Benchmark leaderboard](RESEARCH.md#benchmark-leaderboard) · [Branded report](https://difflabai.github.io/alz-perturb-gan/)
 
 Our goal is to find treatments that help people at risk of or living with Alzheimer’s preserve memory and everyday independence, with harms they can tolerate. Preventing or slowing decline is the primary aim. Restoring function after damage has occurred is a stretch goal.
