@@ -1,16 +1,16 @@
 # Alzheimer’s treatment research
 
-**Treatment decision · 12 December 2026**
+**Look for preserved memory and everyday independence together.** [Galantamine and donanemab](research/treatment/trial_effects/README.md) each showed less decline in both domains in different patient populations. Missing follow-up limits the first comparison. The second showed excess brain swelling or fluid accumulation. Neither establishes recovery of lost function.
 
-[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md) and check [losmapimod exposure](research/treatment/glia/p38/share.md). In [198 people on rivastigmine](research/treatment/rivastigmine/README.md), 81 held one score while the other worsened. Baseline models missed the target for predicting preservation of both cognition and daily function. No new intervention has demonstrated benefit in people here. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
-
-A [model of central exposure](research/treatment/brain_exposure/README.md) ranked five of five drugs above a human spinal-fluid threshold, but missed by more than threefold on 10 of 32. It cannot justify the concentration for a neuron study.
+[All 21 placebo comparisons and harms](research/treatment/trial_effects/TRIALS.md) · [Other human studies](research/treatment/human_use/README.md) · [Memory and function in the same people](research/treatment/rivastigmine/README.md)
 
 ## Research approach
 
-Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
+Decide whether a treatment could protect neural function, improve symptoms or change an upstream cause. Connect the mechanism to human exposure and a realistic outcome. A [three-gene signal](research/treatment/vascular/share.md) tracked prior memory loss but weakened after accounting for pathology. [Immunized tissue](research/treatment/vascular/immunization/README.md) offered little support for using it to judge plaque clearance. An association with damage does not tell us whether to suppress that response.
 
-Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
+[CellGemma and the trained networks](research/treatment/transfer/README.md) chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit. [New RNA test with unrelated chemical families](research/treatment/mechanisms/PROTOCOL.md)
+
+**How the earlier screen worked.** A [human neuronal study](paper_watch/drug_screen/amyloid/README.md) measured amyloid secretion and survival for 1,258 entries in cells from one familial Alzheimer’s donor. We mapped 1,168 chemical parents and [held out whole families](paper_watch/drug_screen/amyloid_model/PROTOCOL.md). The [current search](research/PROTOCOL.md) also considers interventions outside neurons, existing medicines from any country, experimental agents and non-drug approaches.
 
 ## Candidate leaderboard
 
@@ -248,7 +248,7 @@ Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospectiv
 
 ## Next experiment
 
-Compare saracatinib at 2, 5 and 10 nM under amyloid stress across independent neuronal donors. Check measured free drug, sodium current, firing, synaptic integrity and viability. Stop if the benefit disappears below 10 nM or harms accompany it. Include memantine as a functional reference and atorvastatin as an injury comparator. The human trial did not establish efficacy. [Treatment decisions and model results](research/treatment/README.md)
+Verify whether the [losmapimod response](research/treatment/glia/p38/share.md) persists at measured human exposure in independent donors. Test a [marker of subsequent memory change](research/treatment/vascular/share.md) before using tissue associations to pick a treatment direction. Keep the [mouse learning comparison](research/treatment/ephx2/share.md) separate. [All treatment decisions](research/treatment/README.md)
 
 ## Evidence and reproduction
 
