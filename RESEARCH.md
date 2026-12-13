@@ -8,7 +8,9 @@
 
 Decide whether a treatment could protect neural function, improve symptoms or change an upstream cause. Connect the mechanism to human exposure and a realistic outcome. A [three-gene signal](research/treatment/vascular/share.md) tracked prior memory loss but weakened after accounting for pathology. [Immunized tissue](research/treatment/vascular/immunization/README.md) offered little support for using it to judge plaque clearance. An association with damage does not tell us whether to suppress that response.
 
-[CellGemma and the trained networks](research/treatment/transfer/README.md) chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit. [New RNA test with unrelated chemical families](research/treatment/mechanisms/PROTOCOL.md)
+[ParticleGAN, Google CellGemma and the trained networks](research/treatment/mechanisms/README.md) supplied inputs to [16 learned preferences](research/treatment/feedback/README.md). The first observation found as many later hits as the primary rule in the [additional 102 compounds](research/treatment/feedback/extension/README.md). A [dose forecast](research/treatment/glia/p38/model/README.md) often identified the drug and dose but failed to recover the measured ordering. [Human neuronal stimulation](research/treatment/plasticity/README.md) tests a second mechanism. Neither analysis establishes preservation of memory.
+
+[CellGemma and the trained networks](research/treatment/transfer/README.md) chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit.
 
 **How the earlier screen worked.** A [human neuronal study](paper_watch/drug_screen/amyloid/README.md) measured amyloid secretion and survival for 1,258 entries in cells from one familial Alzheimer’s donor. We mapped 1,168 chemical parents and [held out whole families](paper_watch/drug_screen/amyloid_model/PROTOCOL.md). The [current search](research/PROTOCOL.md) also considers interventions outside neurons, existing medicines from any country, experimental agents and non-drug approaches.
 
@@ -346,7 +348,29 @@ Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at
 
 Six neuron and glial thresholds in at least two of three later runs. Retrospective. Five of 123 parents in 121 families. Fit on two other assays without overlapping families. Known historical results. Numerical failures omitted and recorded. [Source](research/treatment/feedback/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-13-feedback/picks.json)
 
-Awaiting outcomes.
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 5 | 0 |
+| ParticleGAN | 1 / 5 | 0 |
+| Elite mean | 1 / 5 | 0 |
+| Supervised ridge | 1 / 5 | 0 |
+| Refit without generated profiles | 1 / 5 | 0 |
+| Elite mean (251) | 1 / 5 | 0 |
+| Initial draws (251) | 1 / 5 | 0 |
+| Supervised ridge (251) | 1 / 5 | 0 |
+| Refit without generated profiles (251) | 1 / 5 | 0 |
+| Fixed linked | 0 / 5 | 0 |
+| RNA preferences | 0 / 5 | 0 |
+| Initial draws | 0 / 5 | 0 |
+| Fresh uniform | 0 / 5 | 0 |
+| Gaussian | 0 / 5 | 0 |
+| ParticleGAN controller settings | 0 / 5 | 0 |
+| Refit without initial measurement | 0 / 5 | 0 |
+| RNA preferences (251) | 0 / 5 | 0 |
+| Fresh uniform (251) | 0 / 5 | 0 |
+| Gaussian (251) | 0 / 5 | 0 |
+| ParticleGAN controller settings (251) | 0 / 5 | 0 |
+| Refit without initial measurement (251) | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 
