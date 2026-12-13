@@ -12,6 +12,8 @@
 
 The [linked models](mechanisms/README.md) and a [search over 16 preferences](feedback/README.md) matched the first measurement on further neuron and glia hits. The pattern persisted in [102 additional compounds](feedback/extension/README.md). In a separate test, [CellGemma recognized drug and dose](glia/p38/model/README.md) more readily than it recovered the order of measured responses. [Human stimulation data](plasticity/README.md) favored the chemical model alone over the linked ranking.
 
+[Learning from the same screen](feedback/within/README.md) let one controller retain the single hit without the warning. Removing all neural forecasts preserved the hit. It passed in two of three later runs.
+
 The earlier [AZD1981](glia/azd1981/README.md) and [p38](glia/p38/README.md) results justify questions about challenge conditions, support cells and attainable exposure. We have no demonstration from these experiments of preserved memory or daily function.
 
 ## Earlier follow-up priorities

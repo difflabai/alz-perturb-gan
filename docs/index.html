@@ -28,6 +28,7 @@
 <h2>Research approach</h2>
 <p>Decide whether a treatment could protect neural function, improve symptoms or change an upstream cause. Connect the mechanism to human exposure and a realistic outcome. A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/vascular/share.md">three-gene signal</a> tracked prior memory loss but weakened after accounting for pathology. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/vascular/immunization/README.md">Immunized tissue</a> offered little support for using it to judge plaque clearance. An association with damage does not tell us whether to suppress that response.</p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/mechanisms/README.md">ParticleGAN, Google CellGemma and the trained networks</a> supplied inputs to <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/README.md">16 learned preferences</a>. The first observation found as many later hits as the primary rule in the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/extension/README.md">additional 102 compounds</a>. A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/p38/model/README.md">dose forecast</a> often identified the drug and dose but failed to recover the measured ordering. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plasticity/README.md">Human neuronal stimulation</a> tests a second mechanism. Neither analysis establishes preservation of memory.</p>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/within/README.md">Learning from the same screen</a> let one controller retain the single hit without the warning. Removing all neural forecasts preserved the hit. It passed in two of three later runs.</p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/transfer/README.md">CellGemma and the trained networks</a> chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit.</p>
 <p><strong>How the earlier screen worked.</strong> A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid/README.md">human neuronal study</a> measured amyloid secretion and survival for 1,258 entries in cells from one familial Alzheimer’s donor. We mapped 1,168 chemical parents and <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid_model/PROTOCOL.md">held out whole families</a>. The <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/PROTOCOL.md">current search</a> also considers interventions outside neurons, existing medicines from any country, experimental agents and non-drug approaches.</p>
 </section>
@@ -1296,6 +1297,156 @@
 </tbody>
 </table>
 </section>
+<section id="alzheimers--five-more-measurements" class="level3">
+<h3>Alzheimer’s · Five more measurements</h3>
+<p>Six neuron and glial thresholds in at least two of three later runs. Exploratory after seeing the five-slot results. Add a second list to the first five regression choices. Skip duplicates and fill to ten from the regression list. Same historical outcomes. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/within/COVERAGE.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-13-coverage/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial measurement</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Initial measurement</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Other assays, ParticleGAN</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Half initial families, Elite mean</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Initial draws (251)</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Half initial families, Elite mean (251)</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Game settings within assay (251)</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Game settings within assay (251) / no_state</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Supervised ridge</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Fixed linked</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Half initial families, Supervised ridge</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Other assays, ParticleGAN controller settings</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Elite mean</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Initial draws</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Fresh uniform</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Gaussian</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Game settings within assay</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Game settings within assay / no_state</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Game settings within assay / no_early</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Other assays, ParticleGAN controller settings (251)</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Elite mean (251)</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Fresh uniform (251)</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Gaussian (251)</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + ParticleGAN within assay (251)</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + ParticleGAN within assay (251) / no_state</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Ridge + ParticleGAN within assay (251) / no_early</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge + Game settings within assay (251) / no_early</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="alzheimers--follow-up-after-an-initial-assay" class="level3">
 <h3>Alzheimer’s · Follow-up after an initial assay</h3>
 <p>Six neuron and glial thresholds in at least two of three later runs. Retrospective. Five of 123 parents in 121 families. Fit on two other assays without overlapping families. Known historical results. Numerical failures omitted and recorded. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/PROTOCOL.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-13-feedback/picks.json">Registered lists</a></p>
@@ -1410,6 +1561,231 @@
 </tr>
 <tr>
 <td>Refit without initial measurement (251)</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--does-regression-need-the-neural-forecasts" class="level3">
+<h3>Alzheimer’s · Does regression need the neural forecasts?</h3>
+<p>Six neuron and glial thresholds in at least two of three later runs. Historical diagnostic. Refit ridge on the same families after removing forecast groups. Ten slots, including a pair of rankings trained on full and smaller development sets. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/within/INPUTS.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-13-inputs/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial measurement</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Smaller ridge / all forecasts</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Smaller ridge / no generated profiles</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Smaller ridge / no CellGemma</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Smaller ridge / no neural forecasts</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Paired ridge / no neural forecasts</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge / all forecasts</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Paired ridge / all forecasts</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge / no generated profiles</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Paired ridge / no generated profiles</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge / no CellGemma</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Paired ridge / no CellGemma</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge / no neural forecasts</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--learn-from-the-same-assay" class="level3">
+<h3>Alzheimer’s · Learn from the same assay</h3>
+<p>Six neuron and glial thresholds in at least two of three later runs. Historical outcomes known. Choose five from 123 held parents in 121 families. Fit on 69, select on 33 from the same assay. Failed fits recorded separately. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/within/DESIGN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-13-within/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Confirmed hits / slots</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial measurement</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other assays, ParticleGAN</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Half initial families, Elite mean</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Initial draws (251)</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Half initial families, Elite mean (251)</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Game settings within assay (251)</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Game settings within assay (251) / no_state</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fixed linked</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Supervised ridge</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Half initial families, Supervised ridge</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other assays, ParticleGAN controller settings</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Elite mean</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Initial draws</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fresh uniform</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Game settings within assay</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Game settings within assay / no_state</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Game settings within assay / no_early</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other assays, ParticleGAN controller settings (251)</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Elite mean (251)</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fresh uniform (251)</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian (251)</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN within assay (251)</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN within assay (251) / no_state</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN within assay (251) / no_early</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Game settings within assay (251) / no_early</td>
 <td style="text-align: right;">0 / 5</td>
 <td style="text-align: right;">0</td>
 </tr>

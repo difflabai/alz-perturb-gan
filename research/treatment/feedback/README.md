@@ -2,6 +2,8 @@
 
 **The first run recovered the same measured hit as the main ParticleGAN rule.** In this [rat screen](../glia/README.md), a parent needed to retain neurons and both supporting cell types under six thresholds in at least two of three later runs. Of 123 eligible parents, two passed, five gave neuron-only warnings and one remained unresolved. This is an inflammatory challenge. It cannot establish a treatment effect on memory or independence.
 
+[Learning from the same screen](within/README.md) let one controller retain the single hit without the warning. Removing all neural forecasts preserved the hit. It passed in two of three later runs.
+
 The [shared report and figure](https://github.com/difflabai/copd-perturb-gan/blob/research/treatment-focus/research/treatment/feedback/README.md) cover the 16 preference inputs, training on the two other assays, both ParticleGAN 0.18.0 configurations and family restrictions. The endpoints were known from previous work. No later rat response entered the reward for this ranking.
 
 | Rule | Population 22, hits / warnings | Population 251, hits / warnings |

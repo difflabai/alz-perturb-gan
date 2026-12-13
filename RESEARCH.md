@@ -10,6 +10,8 @@ Decide whether a treatment could protect neural function, improve symptoms or ch
 
 [ParticleGAN, Google CellGemma and the trained networks](research/treatment/mechanisms/README.md) supplied inputs to [16 learned preferences](research/treatment/feedback/README.md). The first observation found as many later hits as the primary rule in the [additional 102 compounds](research/treatment/feedback/extension/README.md). A [dose forecast](research/treatment/glia/p38/model/README.md) often identified the drug and dose but failed to recover the measured ordering. [Human neuronal stimulation](research/treatment/plasticity/README.md) tests a second mechanism. Neither analysis establishes preservation of memory.
 
+[Learning from the same screen](research/treatment/feedback/within/README.md) let one controller retain the single hit without the warning. Removing all neural forecasts preserved the hit. It passed in two of three later runs.
+
 [CellGemma and the trained networks](research/treatment/transfer/README.md) chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit.
 
 **How the earlier screen worked.** A [human neuronal study](paper_watch/drug_screen/amyloid/README.md) measured amyloid secretion and survival for 1,258 entries in cells from one familial Alzheimer’s donor. We mapped 1,168 chemical parents and [held out whole families](paper_watch/drug_screen/amyloid_model/PROTOCOL.md). The [current search](research/PROTOCOL.md) also considers interventions outside neurons, existing medicines from any country, experimental agents and non-drug approaches.
@@ -344,6 +346,40 @@ Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at
 | Measured state substitution (seed 251) | 0 / 10 | 0 |
 | Development winner (seed 251) | 0 / 10 | 0 |
 
+### Alzheimer’s · Five more measurements
+
+Six neuron and glial thresholds in at least two of three later runs. Exploratory after seeing the five-slot results. Add a second list to the first five regression choices. Skip duplicates and fill to ten from the regression list. Same historical outcomes. [Source](research/treatment/feedback/within/COVERAGE.md) · [Registered lists](research/rounds/2026-12-13-coverage/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 10 | 0 |
+| Ridge + Initial measurement | 1 / 10 | 0 |
+| Ridge + Other assays, ParticleGAN | 1 / 10 | 0 |
+| Ridge + Half initial families, Elite mean | 1 / 10 | 0 |
+| Ridge + Initial draws (251) | 1 / 10 | 0 |
+| Ridge + Half initial families, Elite mean (251) | 1 / 10 | 0 |
+| Ridge + Game settings within assay (251) | 1 / 10 | 0 |
+| Ridge + Game settings within assay (251) / no_state | 1 / 10 | 0 |
+| Supervised ridge | 0 / 10 | 0 |
+| Ridge + Fixed linked | 0 / 10 | 0 |
+| Ridge + Half initial families, Supervised ridge | 0 / 10 | 0 |
+| Ridge + Other assays, ParticleGAN controller settings | 0 / 10 | 0 |
+| Ridge + Elite mean | 0 / 10 | 0 |
+| Ridge + Initial draws | 0 / 10 | 0 |
+| Ridge + Fresh uniform | 0 / 10 | 0 |
+| Ridge + Gaussian | 0 / 10 | 0 |
+| Ridge + Game settings within assay | 0 / 10 | 0 |
+| Ridge + Game settings within assay / no_state | 0 / 10 | 0 |
+| Ridge + Game settings within assay / no_early | 0 / 10 | 0 |
+| Ridge + Other assays, ParticleGAN controller settings (251) | 0 / 10 | 0 |
+| Ridge + Elite mean (251) | 0 / 10 | 0 |
+| Ridge + Fresh uniform (251) | 0 / 10 | 0 |
+| Ridge + Gaussian (251) | 0 / 10 | 0 |
+| Ridge + ParticleGAN within assay (251) | 0 / 10 | 0 |
+| Ridge + ParticleGAN within assay (251) / no_state | 0 / 10 | 1 |
+| Ridge + ParticleGAN within assay (251) / no_early | 0 / 10 | 0 |
+| Ridge + Game settings within assay (251) / no_early | 0 / 10 | 0 |
+
 ### Alzheimer’s · Follow-up after an initial assay
 
 Six neuron and glial thresholds in at least two of three later runs. Retrospective. Five of 123 parents in 121 families. Fit on two other assays without overlapping families. Known historical results. Numerical failures omitted and recorded. [Source](research/treatment/feedback/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-13-feedback/picks.json)
@@ -371,6 +407,59 @@ Six neuron and glial thresholds in at least two of three later runs. Retrospecti
 | Gaussian (251) | 0 / 5 | 0 |
 | ParticleGAN controller settings (251) | 0 / 5 | 0 |
 | Refit without initial measurement (251) | 0 / 5 | 0 |
+
+### Alzheimer’s · Does regression need the neural forecasts?
+
+Six neuron and glial thresholds in at least two of three later runs. Historical diagnostic. Refit ridge on the same families after removing forecast groups. Ten slots, including a pair of rankings trained on full and smaller development sets. [Source](research/treatment/feedback/within/INPUTS.md) · [Registered lists](research/rounds/2026-12-13-inputs/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 10 | 0 |
+| Smaller ridge / all forecasts | 1 / 10 | 0 |
+| Smaller ridge / no generated profiles | 1 / 10 | 0 |
+| Smaller ridge / no CellGemma | 1 / 10 | 0 |
+| Smaller ridge / no neural forecasts | 1 / 10 | 0 |
+| Paired ridge / no neural forecasts | 1 / 10 | 0 |
+| Ridge / all forecasts | 0 / 10 | 0 |
+| Paired ridge / all forecasts | 0 / 10 | 0 |
+| Ridge / no generated profiles | 0 / 10 | 0 |
+| Paired ridge / no generated profiles | 0 / 10 | 0 |
+| Ridge / no CellGemma | 0 / 10 | 0 |
+| Paired ridge / no CellGemma | 0 / 10 | 0 |
+| Ridge / no neural forecasts | 0 / 10 | 0 |
+
+### Alzheimer’s · Learn from the same assay
+
+Six neuron and glial thresholds in at least two of three later runs. Historical outcomes known. Choose five from 123 held parents in 121 families. Fit on 69, select on 33 from the same assay. Failed fits recorded separately. [Source](research/treatment/feedback/within/DESIGN.md) · [Registered lists](research/rounds/2026-12-13-within/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 5 | 0 |
+| Other assays, ParticleGAN | 1 / 5 | 0 |
+| Half initial families, Elite mean | 1 / 5 | 0 |
+| Initial draws (251) | 1 / 5 | 0 |
+| Half initial families, Elite mean (251) | 1 / 5 | 0 |
+| Game settings within assay (251) | 1 / 5 | 0 |
+| Game settings within assay (251) / no_state | 1 / 5 | 0 |
+| Fixed linked | 0 / 5 | 0 |
+| Supervised ridge | 0 / 5 | 0 |
+| Half initial families, Supervised ridge | 0 / 5 | 0 |
+| Other assays, ParticleGAN controller settings | 0 / 5 | 0 |
+| Elite mean | 0 / 5 | 0 |
+| Initial draws | 0 / 5 | 0 |
+| Fresh uniform | 0 / 5 | 0 |
+| Gaussian | 0 / 5 | 0 |
+| Game settings within assay | 0 / 5 | 0 |
+| Game settings within assay / no_state | 0 / 5 | 0 |
+| Game settings within assay / no_early | 0 / 5 | 0 |
+| Other assays, ParticleGAN controller settings (251) | 0 / 5 | 0 |
+| Elite mean (251) | 0 / 5 | 0 |
+| Fresh uniform (251) | 0 / 5 | 0 |
+| Gaussian (251) | 0 / 5 | 0 |
+| ParticleGAN within assay (251) | 0 / 5 | 0 |
+| ParticleGAN within assay (251) / no_state | 0 / 5 | 1 |
+| ParticleGAN within assay (251) / no_early | 0 / 5 | 0 |
+| Game settings within assay (251) / no_early | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 
