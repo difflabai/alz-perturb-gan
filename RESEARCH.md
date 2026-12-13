@@ -342,6 +342,12 @@ Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at
 | Measured state substitution (seed 251) | 0 / 10 | 0 |
 | Development winner (seed 251) | 0 / 10 | 0 |
 
+### Alzheimer’s · Follow-up after an initial assay
+
+Six neuron and glial thresholds in at least two of three later runs. Retrospective. Five of 123 parents in 121 families. Fit on two other assays without overlapping families. Known historical results. Numerical failures omitted and recorded. [Source](research/treatment/feedback/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-13-feedback/picks.json)
+
+Awaiting outcomes.
+
 <!-- end follow-ups -->
 
 ## Next experiment
