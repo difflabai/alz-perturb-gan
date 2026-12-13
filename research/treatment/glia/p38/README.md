@@ -2,6 +2,8 @@
 
 **Keep losmapimod as a molecular comparator and ask for confirmation of the neflamapimod IL-8 measurements.** The [initial neuron–glia screen](../README.md) tested 227 compounds. These two retained both supporting cell types under the stricter rule in at least two of three reserved repeats. An independent set of human neuronal cultures and a small clinical biomarker study give different reasons to follow them up. Neither establishes preserved memory or day-to-day function. [Two short notes for investigators](share.md)
 
+**[New drug and dose test](model/README.md)**. CellGemma recovered 48/72 exact prompt settings. That improved to 62/72 at a common output length. Neither version matched the ordering in the rat study or showed positive agreement between predicted RNA at 20 µM and the human protein response at that concentration.
+
 ## Losmapimod in 3D human cultures
 
 ![One RNA-derived direction approaches the control value, but the full protein result differs by normalization.](response.png)
