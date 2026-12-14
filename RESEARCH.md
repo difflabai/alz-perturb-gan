@@ -1,10 +1,49 @@
-# Alzheimer’s treatment research
+# Preserving memory and independence in Alzheimer’s disease
+
+## In the lab
+
+### Two of 227 compounds passed all three repeats
+
+**Losmapimod and AZD1981** met our targets for nerve cells and both types of supporting cells. The five compounds that looked best on nerve cell counts alone all fell short on supporting cells.
+
+![Losmapimod and AZD1981 passed three of three later runs. Six other compounds passed two of three. The chart shows all eight.](docs/candidates.svg)
+
+We counted rat cells under stress. The counts cannot tell us whether the cells still worked or whether either drug protects memory in people.
+
+**Do human nerve cells keep working at drug levels that can safely reach the brain?**
+
+[All 227 results](research/treatment/glia/README.md) · [Original screen](https://doi.org/10.1016/j.isci.2024.109454) · [Stricter checks](research/treatment/glia/stability.csv)
+
+## In people
+
+### Thinking and daily skills can change separately
+
+In a study of people using **rivastigmine patches**, 39 of 198 had worse daily living scores even as their thinking scores held steady or improved. Another 42 showed the opposite pattern.
+
+![Of 198 people, 39 declined only on daily skills, 42 only on thinking, 82 on neither score and 35 on both.](docs/people.svg)
+
+We need to measure both outcomes. The study had no untreated group, so we cannot tell how much the patch helped. Only 198 of 300 participants had results in this analysis.
+
+**Which treatments preserve both thinking and independence in trials with a comparison group?**
+
+[How we paired scores](research/treatment/rivastigmine/README.md) · [Original study](https://doi.org/10.1371/journal.pone.0182123) · [21 placebo comparisons and harms](research/treatment/trial_effects/TRIALS.md)
+
+## What did the models add?
+
+The two leads came from repeat measurements. In a [separate test of ParticleGAN and CellGemma](research/treatment/feedback/within/README.md), one shortlist included L-838417, which passed twice. The first cell counts alone also identified it. No ParticleGAN shortlist in that comparison found a compound that passed all three times.
+
+## Next experiment
+
+- **Losmapimod.** [Check nerve cell function at a realistic exposure](research/treatment/glia/p38/share.md). In human cells, the result depended on how we compared protein measurements.
+- **AZD1981.** [Repeat the comparison in human cells](research/treatment/glia/azd1981/share.md). The direction of the response changed with stress. The drug level that reaches the human brain remains unknown.
+
+[All treatment decisions](research/treatment/README.md) · [Mouse learning study](research/treatment/ephx2/share.md) · [Tracking memory change](research/treatment/vascular/share.md)
+
+## Research approach
 
 **Look for preserved memory and everyday independence together.** [Galantamine and donanemab](research/treatment/trial_effects/README.md) each showed less decline in both domains in different patient populations. Missing follow-up limits the first comparison. The second showed excess brain swelling or fluid accumulation. Neither establishes recovery of lost function.
 
 [All 21 placebo comparisons and harms](research/treatment/trial_effects/TRIALS.md) · [Other human studies](research/treatment/human_use/README.md) · [Memory and function in the same people](research/treatment/rivastigmine/README.md)
-
-## Research approach
 
 Decide whether a treatment could protect neural function, improve symptoms or change an upstream cause. Connect the mechanism to human exposure and a realistic outcome. A [three-gene signal](research/treatment/vascular/share.md) tracked prior memory loss but weakened after accounting for pathology. [Immunized tissue](research/treatment/vascular/immunization/README.md) offered little support for using it to judge plaque clearance. An association with damage does not tell us whether to suppress that response.
 
@@ -18,7 +57,7 @@ Decide whether a treatment could protect neural function, improve symptoms or ch
 
 ## Candidate leaderboard
 
-**Earlier screens.** The tables preserve the original rankings and their endpoints. See the [Treatment decisions and model results](research/treatment/README.md) for which compounds merit follow-up now.
+**Earlier screens.** These are the original model rankings. [Current follow-up decisions](research/treatment/README.md) use the later measurements.
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)
 
@@ -462,10 +501,6 @@ Six neuron and glial thresholds in at least two of three later runs. Historical 
 | Game settings within assay (251) / no_early | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
-
-## Next experiment
-
-Verify whether the [losmapimod response](research/treatment/glia/p38/share.md) persists at measured human exposure in independent donors. Test a [marker of subsequent memory change](research/treatment/vascular/share.md) before using tissue associations to pick a treatment direction. Keep the [mouse learning comparison](research/treatment/ephx2/share.md) separate. [All treatment decisions](research/treatment/README.md)
 
 ## Evidence and reproduction
 

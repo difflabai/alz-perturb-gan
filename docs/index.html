@@ -3,38 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alzheimer’s treatment research · DiffLab</title>
+<title>Preserving memory and independence in Alzheimer’s disease · DiffLab</title>
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
 <link rel="stylesheet" href="research.css">
 </head>
 <body>
-<a class="skip" href="#research-approach">Skip to research</a>
-<header><div class="wrap mast">
-<a href="https://difflab.ai/" aria-label="DiffLab home"><img class="logo" src="brand/lockup-dark.png" alt="difflab.ai"></a>
-<nav class="programs" aria-label="Research programs"><a href="./" aria-current="page">Alzheimer’s</a><a href="https://difflabai.github.io/osteoporosis-perturb-gan/">Osteoporosis</a><a href="https://difflabai.github.io/copd-perturb-gan/">COPD</a></nav>
-</div></header>
-<main>
-<div class="intro"><div class="wrap hero">
-<div><p class="eyebrow">Research snapshot · 12 December 2026</p><h1>Alzheimer’s treatment research</h1><p><strong>Look for preserved memory and everyday independence together.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/trial_effects/README.md">Galantamine and donanemab</a> each showed less decline in both domains in different patient populations. Missing follow-up limits the first comparison. The second showed excess brain swelling or fluid accumulation. Neither establishes recovery of lost function.</p>
-<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/trial_effects/TRIALS.md">All 21 placebo comparisons and harms</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/human_use/README.md">Other human studies</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/rivastigmine/README.md">Memory and function in the same people</a></p>
+<a class="skip" href="#report-start">Skip to findings</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://difflab.ai/" aria-label="DiffLab home"><img src="brand/lockup-dark.png" alt="difflab.ai"></a>
+    <nav class="programs" aria-label="Research programs"><a href="./" aria-current="page">Alzheimer’s</a><a href="https://difflabai.github.io/osteoporosis-perturb-gan/">Osteoporosis</a><a href="https://difflabai.github.io/copd-perturb-gan/">COPD</a></nav>
+  </div>
+</header>
+<main id="report-start">
+  <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
+    <a href="#in-the-lab">In the lab</a><a href="#in-people">In people</a>
+    <a href="#next-experiment">Next tests</a>
+    <a href="#what-did-the-models-add">Models</a>
+    <a href="#archive">Archive</a>
+  </nav></div>
+
+<section class="feature lead" id="in-the-lab">
+  <div class="wrap comparison">
+    <div class="finding">
+      <p class="eyebrow">Alzheimer’s <span>/</span> In the lab</p>
+      <h1>Two of 227 compounds passed all three repeats</h1>
+      <p><strong>Losmapimod and AZD1981</strong> met our targets for nerve cells and both types of supporting cells. The five compounds that looked best on nerve cell counts alone all fell short on supporting cells.</p>
+
+    </div>
+    <figure>
+      <a class="enlarge" href="candidates.svg" aria-label="Open full-size chart. Losmapimod and AZD1981 passed three of three later runs. Six other compounds passed two of three. The chart shows all eight.">
+        <img src="candidates.svg" width="540" height="494" alt="Losmapimod and AZD1981 passed three of three later runs. Six other compounds passed two of three. The chart shows all eight.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Which results held up in rat cells?</caption><thead><tr><th scope="col">Compound</th><th scope="col">Run 2</th><th scope="col">Run 3</th><th scope="col">Run 4</th></tr></thead><tbody><tr><th scope="row">Losmapimod</th><td>Met</td><td>Met</td><td>Met</td></tr><tr><th scope="row">AZD1981</th><td>Met</td><td>Met</td><td>Met</td></tr><tr><th scope="row">Neflamapimod</th><td>Missed</td><td>Met</td><td>Met</td></tr><tr><th scope="row">CHEMBL3634312</th><td>Met</td><td>Met</td><td>Missed</td></tr><tr><th scope="row">L-838417</th><td>Missed</td><td>Met</td><td>Met</td></tr><tr><th scope="row">Saxagliptin</th><td>Missed</td><td>Met</td><td>Met</td></tr><tr><th scope="row">Alfuzosin</th><td>Met</td><td>Missed</td><td>Met</td></tr><tr><th scope="row">Medroxyprogesterone
+acetate</th><td>Met</td><td>Missed</td><td>Met</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/replicates.csv">Source data</a>
+      </figcaption>
+    </figure>
+    <div class="context">
+      <p>We counted rat cells under stress. The counts cannot tell us whether the cells still worked or whether either drug protects memory in people.</p>
+
+      <div class="question"><p><strong>Do human nerve cells keep working at drug levels that can safely reach the brain?</strong></p>
 </div>
-<div class="count"><strong>1,258</strong><span>drug-library entries measured</span><a href="#benchmark-leaderboard">View benchmark ↓</a></div>
-</div></div>
-<div class="wrap layout">
-<nav class="contents" aria-label="Report sections"><a href="#research-approach">Research approach</a><a href="#candidate-leaderboard">Candidate leaderboard</a><a href="#benchmark-leaderboard">Benchmark leaderboard</a><a href="#next-experiment">Next experiment</a><a href="#evidence-and-reproduction">Evidence and reproduction</a></nav>
-<article><section id="research-approach" class="level2">
-<h2>Research approach</h2>
+      <div class="sources"><p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/README.md">All 227 results</a> · <a href="https://doi.org/10.1016/j.isci.2024.109454">Original screen</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/stability.csv">Stricter checks</a></p>
+</div>
+    </div>
+  </div>
+</section>
+<section class="feature" id="in-people">
+  <div class="wrap comparison">
+    <div class="finding">
+      <p class="eyebrow">Alzheimer’s <span>/</span> In people</p>
+      <h2>Thinking and daily skills can change separately</h2>
+      <p>In a study of people using <strong>rivastigmine patches</strong>, 39 of 198 had worse daily living scores even as their thinking scores held steady or improved. Another 42 showed the opposite pattern.</p>
+
+    </div>
+    <figure>
+      <a class="enlarge" href="people.svg" aria-label="Open full-size chart. Of 198 people, 39 declined only on daily skills, 42 only on thinking, 82 on neither score and 35 on both.">
+        <img src="people.svg" width="540" height="348" alt="Of 198 people, 39 declined only on daily skills, 42 only on thinking, 82 on neither score and 35 on both.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Which scores declined?</caption><thead><tr><th scope="col">Decline</th><th scope="col">People</th></tr></thead><tbody><tr><th scope="row">Daily skills only</th><td>39</td></tr><tr><th scope="row">Thinking only</th><td>42</td></tr><tr><th scope="row">Neither score</th><td>82</td></tr><tr><th scope="row">Both scores</th><td>35</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/rivastigmine/outcomes.csv">Source data</a>
+      </figcaption>
+    </figure>
+    <div class="context">
+      <p>We need to measure both outcomes. The study had no untreated group, so we cannot tell how much the patch helped. Only 198 of 300 participants had results in this analysis.</p>
+
+      <div class="question"><p><strong>Which treatments preserve both thinking and independence in trials with a comparison group?</strong></p>
+</div>
+      <div class="sources"><p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/rivastigmine/README.md">How we paired scores</a> · <a href="https://doi.org/10.1371/journal.pone.0182123">Original study</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/trial_effects/TRIALS.md">21 placebo comparisons and harms</a></p>
+</div>
+    </div>
+  </div>
+</section>
+  <div class="wrap follow-up">
+    <section id="next-experiment">
+      <h2>What to test next</h2>
+      <ul>
+<li><strong>Losmapimod.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/p38/share.md">Check nerve cell function at a realistic exposure</a>. In human cells, the result depended on how we compared protein measurements.</li>
+<li><strong>AZD1981.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/azd1981/share.md">Repeat the comparison in human cells</a>. The direction of the response changed with stress. The drug level that reaches the human brain remains unknown.</li>
+</ul>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">All treatment decisions</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/ephx2/share.md">Mouse learning study</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/vascular/share.md">Tracking memory change</a></p>
+
+    </section>
+    <section id="what-did-the-models-add">
+      <h2>What did the models add?</h2>
+      <p>The two leads came from repeat measurements. In a <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/within/README.md">separate test of ParticleGAN and CellGemma</a>, one shortlist included L-838417, which passed twice. The first cell counts alone also identified it. No ParticleGAN shortlist in that comparison found a compound that passed all three times.</p>
+
+    </section>
+  </div>
+  <section class="wrap archive" id="archive">
+    <h2>Study archive</h2>
+    <p>Earlier rankings, model comparisons and methods. Each study defines its own measure of success.</p>
+    <details id="research-approach"><summary>How we chose what to test</summary><div class="record"><p><strong>Look for preserved memory and everyday independence together.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/trial_effects/README.md">Galantamine and donanemab</a> each showed less decline in both domains in different patient populations. Missing follow-up limits the first comparison. The second showed excess brain swelling or fluid accumulation. Neither establishes recovery of lost function.</p>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/trial_effects/TRIALS.md">All 21 placebo comparisons and harms</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/human_use/README.md">Other human studies</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/rivastigmine/README.md">Memory and function in the same people</a></p>
 <p>Decide whether a treatment could protect neural function, improve symptoms or change an upstream cause. Connect the mechanism to human exposure and a realistic outcome. A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/vascular/share.md">three-gene signal</a> tracked prior memory loss but weakened after accounting for pathology. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/vascular/immunization/README.md">Immunized tissue</a> offered little support for using it to judge plaque clearance. An association with damage does not tell us whether to suppress that response.</p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/mechanisms/README.md">ParticleGAN, Google CellGemma and the trained networks</a> supplied inputs to <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/README.md">16 learned preferences</a>. The first observation found as many later hits as the primary rule in the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/extension/README.md">additional 102 compounds</a>. A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/p38/model/README.md">dose forecast</a> often identified the drug and dose but failed to recover the measured ordering. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plasticity/README.md">Human neuronal stimulation</a> tests a second mechanism. Neither analysis establishes preservation of memory.</p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/feedback/within/README.md">Learning from the same screen</a> let one controller retain the single hit without the warning. Removing all neural forecasts preserved the hit. It passed in two of three later runs.</p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/transfer/README.md">CellGemma and the trained networks</a> chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit.</p>
 <p><strong>How the earlier screen worked.</strong> A <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid/README.md">human neuronal study</a> measured amyloid secretion and survival for 1,258 entries in cells from one familial Alzheimer’s donor. We mapped 1,168 chemical parents and <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid_model/PROTOCOL.md">held out whole families</a>. The <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/PROTOCOL.md">current search</a> also considers interventions outside neurons, existing medicines from any country, experimental agents and non-drug approaches.</p>
-</section>
-<section id="candidate-leaderboard" class="level2">
-<h2>Candidate leaderboard</h2>
-<p><strong>Earlier screens.</strong> The tables preserve the original rankings and their endpoints. See the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Treatment decisions and model results</a> for which compounds merit follow-up now.</p>
+</div></details>
+<details id="candidate-leaderboard"><summary>Earlier candidate rankings · 1,258 drug-library entries measured</summary><div class="record"><p><strong>Earlier screens.</strong> These are the original model rankings. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">Current follow-up decisions</a> use the later measurements.</p>
 <p>The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid_model/identity_checked_market.csv">All 460 ranks</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid/model_supported.csv">Evidence for all 27</a></p>
 <table>
 <thead>
@@ -70,10 +143,8 @@
 <li><strong>Supplement — alpha-tocopherol.</strong> In TEAM-AD, people with mild-to-moderate disease on a cholinesterase inhibitor assigned vitamin E lost 3.15 fewer daily-function points than placebo on average (95% CI 0.92–5.39). Record the studied formulation and concomitant medicines when assessing transfer and harms. DHA supplementation provides a negative trial comparator for cognitive decline. <a href="https://pubmed.ncbi.nlm.nih.gov/24381967/">TEAM-AD</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21045096/">DHA trial</a></li>
 </ul>
 </section>
-</section>
-<section id="benchmark-leaderboard" class="level2">
-<h2>Benchmark leaderboard</h2>
-<p>Each row replays the original ten selections per held-out fold. A hit required Aβ42 at most 80% of vehicle, an Aβ42/Aβ40 ratio no higher than vehicle, and surviving-cell count at least 90% of vehicle. The 50 slots span five folds. The tissue came from one person. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid_model/held_out.csv">Original selections and outcomes</a></p>
+</div></details>
+<details id="benchmark-leaderboard"><summary>All model comparisons</summary><div class="record"><p>Each row replays the original ten selections per held-out fold. A hit required Aβ42 at most 80% of vehicle, an Aβ42/Aβ40 ratio no higher than vehicle, and surviving-cell count at least 90% of vehicle. The 50 slots span five folds. The tissue came from one person. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/paper_watch/drug_screen/amyloid_model/held_out.csv">Original selections and outcomes</a></p>
 <!-- begin scored round -->
 
 <table>
@@ -1794,18 +1865,29 @@
 <!-- end follow-ups -->
 
 </section>
-</section>
-<section id="next-experiment" class="level2">
-<h2>Next experiment</h2>
-<p>Verify whether the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/glia/p38/share.md">losmapimod response</a> persists at measured human exposure in independent donors. Test a <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/vascular/share.md">marker of subsequent memory change</a> before using tissue associations to pick a treatment direction. Keep the <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/ephx2/share.md">mouse learning comparison</a> separate. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/README.md">All treatment decisions</a></p>
-</section>
-<section id="evidence-and-reproduction" class="level2">
-<h2>Evidence and reproduction</h2>
-<p>Run <code>python3 -B research/build.py --check</code> from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. <a href="leaderboard.json">Machine-readable leaderboard</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/round.py">Round adapter</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/PROTOCOL.md#replay-or-open-a-round">How to score the next round</a></p>
+</div></details>
+<details id="evidence-and-reproduction"><summary>Sources and reproduction</summary><div class="record"><p>Run <code>python3 -B research/build.py --check</code> from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. <a href="leaderboard.json">Machine-readable leaderboard</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/round.py">Round adapter</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/PROTOCOL.md#replay-or-open-a-round">How to score the next round</a></p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/STATUS.md#treatment-research">Evidence and open decisions</a> · <a href="microglia.html">SEA-AD gene explorer</a> · <a href="neuroko-40k/index.html">NeuroKO benchmark</a></p>
-</section>
-</article>
-</div></main>
-<footer><div class="wrap"><a href="https://github.com/difflabai/alz-perturb-gan">Project repository ↗</a><a href="https://branding.difflab.ai/">DiffLab brand guide ↗</a></div></footer>
+</div></details>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>Report updated · 14 December 2026</span>
+  <a href="https://github.com/difflabai/alz-perturb-gan">Project repository ↗</a>
+  <a href="#report-start">Back to top ↑</a>
+</div></footer>
+<script>
+// Open the right section for existing study bookmarks. The disclosures also work offline without JS.
+function revealRecord() {
+  const target = document.getElementById(location.hash.slice(1));
+  const section = target && target.closest('details');
+  if (section && !section.open) {
+    section.open = true;
+    target.scrollIntoView();
+  }
+}
+addEventListener('hashchange', revealRecord);
+revealRecord();
+</script>
 <script>function followStudyBookmark() { if (["detail-audit", "detail-caveat", "detail-chart", "detail-fit", "detail-gene", "detail-metrics", "detail-status", "detail-summary", "experiment", "explorer", "findings", "gene-count", "gene-detail", "gene-filter", "gene-rows", "gene-search", "gene-sort", "main", "method-notes", "methods", "next-page", "page-state", "previous-page", "quality", "report-data", "theme-toggle"].includes(location.hash.slice(1))) location.replace("microglia.html" + location.search + location.hash); } addEventListener('hashchange', followStudyBookmark); followStudyBookmark();</script>
 </body></html>

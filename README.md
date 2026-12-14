@@ -1,16 +1,29 @@
 # Preserving memory and independence in Alzheimer’s disease
 
-**A thinking test alone would have missed a drop in daily living scores for 39 of 198 people.**
+**Losmapimod and AZD1981 passed all three repeat tests in rat cells.** They were the only two of [227 compounds](research/treatment/glia/README.md) that met our targets for nerve cells and two types of supporting cells every time.
 
-We [reanalyzed a study of rivastigmine patches](research/treatment/rivastigmine/README.md). Those 39 people scored as well or better on the thinking test. Another 42 showed the opposite pattern. Their thinking scores fell while their daily living scores held steady or improved.
+![Eight compounds passed at least twice. Losmapimod and AZD1981 passed all three times. The other six each missed once.](docs/candidates.svg)
 
-That split in **81 people** is why we measure both outcomes. The study had no untreated group, so it can’t tell us how much the patch helped.
+## What to test next
 
-## Two compounds worth a closer look
+Do human nerve cells keep working at drug levels that can safely reach the brain? [Losmapimod](research/treatment/glia/p38/README.md) and [AZD1981](research/treatment/glia/azd1981/README.md) still need that check. Cell counts alone cannot establish a memory benefit.
 
-In a [study of 227 compounds in rat cells](research/treatment/glia/README.md), **losmapimod and AZD1981** met our targets for both nerve cells and supporting cells in all three repeat tests. The next question is whether human nerve cells keep working at drug levels that can safely reach the brain.
+## In people
 
-[What to test next](research/treatment/README.md) · [Explore the results](https://difflabai.github.io/alz-perturb-gan/) · [Research report](RESEARCH.md) · [Methods and models](STUDY_GUIDE.md)
+In a [rivastigmine patch study](research/treatment/rivastigmine/README.md), a thinking test alone would have missed a drop in daily living scores for 39 of 198 people. Everyone received the patch, so we cannot tell how much it helped.
+
+<details>
+<summary>Compare thinking and daily living scores</summary>
+
+![39 people declined only on daily living, 42 only on thinking, 82 on neither and 35 on both.](docs/people.svg)
+
+</details>
+
+## What did the models add?
+
+Repeat measurements revealed the two leads. A [ParticleGAN and CellGemma shortlist](research/treatment/feedback/within/README.md) included L-838417, which passed twice. The first cell counts alone also identified it.
+
+[Explore both charts](https://difflabai.github.io/alz-perturb-gan/) · [Treatment decisions](research/treatment/README.md) · [Full report](RESEARCH.md) · [Methods and models](STUDY_GUIDE.md)
 
 <details>
 <summary>For contributors</summary>

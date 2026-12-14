@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
+import figures
 import round as study
 from score import read_outcomes, score
 
@@ -125,6 +126,97 @@ def followups():
     return rounds, blocks
 
 
+def feature(name, body, path, chart, lead):
+    """Use the same caption, interpretation and sources in Markdown and HTML."""
+    blocks = body.split("\n\n")
+    if len(blocks) != 6:
+        raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
+    headline, opening, figure, context, question, links = blocks
+    if (
+        not headline.startswith("### ")
+        or not figure.startswith("![")
+        or not figure.endswith(f"](docs/{path})")
+    ):
+        raise ValueError(f"Expected a headline and docs/{path} in {name}")
+    alt = figure[2 : figure.rindex("](")]
+    if not alt.strip() or not chart.rows:
+        raise ValueError(f"Missing chart readings or alternative text in {name}")
+    tag = "h1" if lead else "h2"
+    anchor = name.lower().replace(" ", "-")
+    return f"""
+<section class="feature{" lead" if lead else ""}" id="{anchor}">
+  <div class="wrap comparison">
+    <div class="finding">
+      <p class="eyebrow">{escape(study.NAME)} <span>/</span> {name}</p>
+      <{tag}>{escape(headline[4:])}</{tag}>
+      {render(opening)}
+    </div>
+    <figure>
+      <a class="enlarge" href="{path}" aria-label="Open full-size chart. {escape(alt)}">
+        <img src="{path}" width="540" height="{chart.height}" alt="{escape(alt)}">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary>{chart.table()}</details>
+        <a href="{URL}/blob/main/research/treatment/{chart.source}">Source data</a>
+      </figcaption>
+    </figure>
+    <div class="context">
+      {render(context)}
+      <div class="question">{render(question)}</div>
+      <div class="sources">{render(links)}</div>
+    </div>
+  </div>
+</section>"""
+
+
+def report(md, charts):
+    title, *parts = md.strip().split("\n## ")
+    sections = [part.split("\n", 1) for part in parts]
+    names = [name for name, _ in sections]
+    history = {
+        "Research approach": "How we chose what to test",
+        "Candidate leaderboard": f"Earlier candidate rankings · {study.COUNT} {study.COUNT_LABEL}",
+        "Benchmark leaderboard": "All model comparisons",
+        "Evidence and reproduction": "Sources and reproduction",
+    }
+    if (
+        not title.startswith("# ")
+        or set(names[:2]) != set(charts)
+        or names[2:] != ["What did the models add?", "Next experiment", *history]
+    ):
+        raise ValueError("Use the common report title and section order")
+    programs = []
+    for slug, name in PROJECTS.items():
+        current = ' aria-current="page"' if slug == study.PROJECT else ""
+        url = "./" if current else f"https://difflabai.github.io/{slug}/"
+        programs.append(f'<a href="{url}"{current}>{name}</a>')
+    panels = [
+        feature(name, body.strip(), *charts[name], lead=(index == 0))
+        for index, (name, body) in enumerate(sections[:2])
+    ]
+    archive = []
+    for name, body in sections[4:]:
+        anchor = name.lower().replace(" ", "-")
+        archive.append(
+            f'<details id="{anchor}"><summary>{escape(history[name])}</summary>'
+            f'<div class="record">{render(body.strip())}</div></details>'
+        )
+    return Template((HERE / "page.html").read_text()).substitute(
+        title=escape(title.strip()[2:]),
+        repo=URL,
+        nav="".join(programs),
+        nav_sections="".join(
+            f'<a href="#{s.lower().replace(" ", "-")}">{s}</a>' for s in names[:2]
+        ),
+        snapshot=study.AS_OF,
+        panels="".join(panels),
+        models=render(sections[2][1].strip()),
+        decisions=render(sections[3][1].strip()),
+        archive="\n".join(archive),
+        legacy=legacy_bookmarks(),
+    )
+
+
 def build():
     picks, outcomes = study.evaluate(ROOT)
     rows = score(picks, outcomes)
@@ -154,39 +246,13 @@ def build():
         + "\n\n<!-- end follow-ups -->"
         + end
     )
-    hero, content = md.split("\n## ", 1)
-    title, summary = hero.strip().split("\n", 1)
-    sections = [
-        "Research approach",
-        "Candidate leaderboard",
-        "Benchmark leaderboard",
-        "Next experiment",
-        "Evidence and reproduction",
-    ]
-    names = [
-        line[3:] for line in ("## " + content).splitlines() if line.startswith("## ")
-    ]
-    if names != sections or not title.startswith("# "):
-        raise ValueError("Use the common report title and section order")
-    nav = []
-    for slug, name in PROJECTS.items():
-        current = ' aria-current="page"' if slug == study.PROJECT else ""
-        url = "./" if current else f"https://difflabai.github.io/{slug}/"
-        nav.append(f'<a href="{url}"{current}>{name}</a>')
-    toc = "".join(f'<a href="#{s.lower().replace(" ", "-")}">{s}</a>' for s in sections)
-    html = Template((HERE / "page.html").read_text()).substitute(
-        title=escape(title[2:]),
-        repo=URL,
-        nav="".join(nav),
-        toc=toc,
-        count=study.COUNT,
-        snapshot=study.AS_OF,
-        count_label=escape(study.COUNT_LABEL),
-        summary=render(summary.strip()),
-        body=render("## " + content),
-        legacy=legacy_bookmarks(),
-    )
+    charts = {
+        "In the lab": ("candidates.svg", figures.candidates()),
+        "In people": ("people.svg", figures.people()),
+    }
+    html = report(md, charts)
     return {
+        **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
         md_path: md,
         ROOT / "docs/leaderboard.json": json.dumps(
             receipt, indent=2, ensure_ascii=False

@@ -10,20 +10,54 @@
 <link rel="stylesheet" href="research.css">
 </head>
 <body>
-<a class="skip" href="#research-approach">Skip to research</a>
-<header><div class="wrap mast">
-<a href="https://difflab.ai/" aria-label="DiffLab home"><img class="logo" src="brand/lockup-dark.png" alt="difflab.ai"></a>
-<nav class="programs" aria-label="Research programs">$nav</nav>
-</div></header>
-<main>
-<div class="intro"><div class="wrap hero">
-<div><p class="eyebrow">Research snapshot · $snapshot</p><h1>$title</h1>$summary</div>
-<div class="count"><strong>$count</strong><span>$count_label</span><a href="#benchmark-leaderboard">View benchmark ↓</a></div>
-</div></div>
-<div class="wrap layout">
-<nav class="contents" aria-label="Report sections">$toc</nav>
-<article>$body</article>
-</div></main>
-<footer><div class="wrap"><a href="$repo">Project repository ↗</a><a href="https://branding.difflab.ai/">DiffLab brand guide ↗</a></div></footer>
+<a class="skip" href="#report-start">Skip to findings</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://difflab.ai/" aria-label="DiffLab home"><img src="brand/lockup-dark.png" alt="difflab.ai"></a>
+    <nav class="programs" aria-label="Research programs">$nav</nav>
+  </div>
+</header>
+<main id="report-start">
+  <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
+    $nav_sections
+    <a href="#next-experiment">Next tests</a>
+    <a href="#what-did-the-models-add">Models</a>
+    <a href="#archive">Archive</a>
+  </nav></div>
+$panels
+  <div class="wrap follow-up">
+    <section id="next-experiment">
+      <h2>What to test next</h2>
+      $decisions
+    </section>
+    <section id="what-did-the-models-add">
+      <h2>What did the models add?</h2>
+      $models
+    </section>
+  </div>
+  <section class="wrap archive" id="archive">
+    <h2>Study archive</h2>
+    <p>Earlier rankings, model comparisons and methods. Each study defines its own measure of success.</p>
+    $archive
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>Report updated · $snapshot</span>
+  <a href="$repo">Project repository ↗</a>
+  <a href="#report-start">Back to top ↑</a>
+</div></footer>
+<script>
+// Open the right section for existing study bookmarks. The disclosures also work offline without JS.
+function revealRecord() {
+  const target = document.getElementById(location.hash.slice(1));
+  const section = target && target.closest('details');
+  if (section && !section.open) {
+    section.open = true;
+    target.scrollIntoView();
+  }
+}
+addEventListener('hashchange', revealRecord);
+revealRecord();
+</script>
 $legacy
 </body></html>
