@@ -5,6 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import figures
+from build import Anchors, study
 from charts import bars
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,13 @@ class ReportTests(unittest.TestCase):
                 for row in cells:
                     for cell in row:
                         self.assertIn(cell, description)
+
+    def test_old_bookmarks_do_not_intercept_report_links(self):
+        if study.LEGACY_REPORT:
+            report, legacy = Anchors(), Anchors()
+            report.feed((ROOT / "docs/index.html").read_text())
+            legacy.feed((ROOT / "docs" / study.LEGACY_REPORT).read_text())
+            self.assertEqual(report.ids & legacy.ids, set())
 
     def test_lead_and_secondary_charts(self):
         root = (ROOT / "README.md").read_text()
