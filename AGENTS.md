@@ -11,3 +11,9 @@ Report what was actually measured. Distinguish RNA shifts, biomarkers, survival,
 Start with the [current evidence and open decisions](STATUS.md#treatment-research). The dated records under `analysis/` describe individual studies, including their historical objectives, budgets and stopping rules.
 
 Use [RESEARCH.md](RESEARCH.md) for the cross-project treatment report. Follow the [shared research format](research/PROTOCOL.md) when adding candidates or comparing a new ranking rule.
+
+## Treatment work
+
+Start with [the current treatment decisions](research/treatment/README.md). Keep each iteration tied to a named intervention, a relevant exposure and the functional observation that would change the decision. Use the saved disease models and CellGemma where their endpoints apply. Compare with a measured baseline and report control failures alongside apparent hits. Keep clinical forecasting and literature review secondary to the actual treatment question.
+
+For new ParticleGAN inference, check the latest stable release (0.18.0 for this review) and select the ALZ `unified_v17` formulation explicitly when using its checkpoints. Preserve the training version for historical reproduction. The [earlier PR index](research/treatment/previous.csv) preserves the experimental history. Start new independent reviews from `main`.

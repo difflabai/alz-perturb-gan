@@ -1,0 +1,5 @@
+# Does neuron context help predict retention of neurons and glia?
+
+Fit on [the first rat culture run](../glia/README.md) at 1 µM. Keep all unambiguously identified parents. Predict the six continuous outcomes and rank by the smallest margin. Require [all six thresholds in at least two later repeats](../lincs/PROTOCOL.md). Count insufficient observations explicitly. Compare with actually measuring the whole first run and repeat without losmapimod or neflamapimod. A joint hit in rat cells needs independent human functional and exposure evidence before further translation. The cell-state generator learned human neuronal profiles. It received no glial measurements.
+
+12 December 2026. Use the [shared cell-state experiment](https://github.com/difflabai/copd-perturb-gan/blob/fe8147b/research/treatment/cell_state/PROTOCOL.md), including all exclusion, comparison and advancement criteria. Prior outcomes have been examined. The specific representations and rankings are new. This is retrospective development.

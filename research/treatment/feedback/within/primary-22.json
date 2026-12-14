@@ -1,0 +1,17 @@
+{
+  "target": "alz",
+  "mode": "primary",
+  "population": 22,
+  "steps": 1200,
+  "examples_sha256": "2916737797d99b82d6d647f75f85b8cbf26d5966f22b7fcc9b706231547fd789",
+  "version": "0.18.0",
+  "recipe": "unified_v17",
+  "trainer": 22,
+  "minibatch": 33,
+  "sampler": 34,
+  "failures": [
+    "linalg.cholesky: (Batch element 41): The factorization could not be completed because the input is not positive-definite (the leading minor of order 16 is not positive-definite).",
+    "linalg.cholesky: (Batch element 31): The factorization could not be completed because the input is not positive-definite (the leading minor of order 16 is not positive-definite)."
+  ],
+  "draws": null
+}

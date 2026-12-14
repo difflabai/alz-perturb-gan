@@ -1,8 +1,12 @@
 # Project status
 
+**Treatment decision · 12 December 2026**
+
+[Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md) and check [losmapimod exposure](research/treatment/glia/p38/share.md). In [198 people on rivastigmine](research/treatment/rivastigmine/README.md), 81 held one score while the other worsened. Baseline models missed the target for predicting preservation of both cognition and daily function. No new intervention has demonstrated benefit in people here. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
+
 [Current treatment report and leaderboards](RESEARCH.md)
 
-Updated 2026-12-03. This page is the current project index. A dated
+Earlier project index from 2026-12-03. A dated
 handoff or `CAL_GPU0_V1_*` observation describes the run when it was
 written. Some older `TAKEOVER.txt` files still describe work as live.
 Use the study's completion or result receipt for its outcome. If a

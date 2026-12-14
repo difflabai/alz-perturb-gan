@@ -15,7 +15,7 @@ from . import __version__
 from .baselines import fit_baselines
 from .cell_eval_adapter import cell_eval_status
 from .data import load_virtual_cell_h5ad, make_synthetic
-from .gan import train_gan_decision
+from .gan import RECIPE, RELEASE, train_gan_decision
 from .harness import compare_all
 from .hypergan_bridge import RC2_FINDINGS, describe_hypergan, predict_conditions, train_condition_gan
 from .metrics import expression_report
@@ -83,6 +83,7 @@ def run_smoke(
             report["hypergan"]["train"] = trained
         except Exception as exc:
             report["hypergan"]["train"] = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
+    report["particlegan"] = {"version": RELEASE, "recipe": RECIPE, "steps": gan.steps_completed}
     report["metadata"] = data.metadata
     report["paired_cells"] = data.paired_cells
     report["n_train"] = len(data.named("train"))

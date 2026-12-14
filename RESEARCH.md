@@ -1,14 +1,24 @@
 # Alzheimer’s treatment research
 
-Can a drug screen pick compounds that preserve human neurons and, eventually, memory and daily independence? Accounting for cell survival found seven amyloid-screen hits in 50 picks. The next test is whether the picks protect neuronal connections.
+**Look for preserved memory and everyday independence together.** [Galantamine and donanemab](research/treatment/trial_effects/README.md) each showed less decline in both domains in different patient populations. Missing follow-up limits the first comparison. The second showed excess brain swelling or fluid accumulation. Neither establishes recovery of lost function.
+
+[All 21 placebo comparisons and harms](research/treatment/trial_effects/TRIALS.md) · [Other human studies](research/treatment/human_use/README.md) · [Memory and function in the same people](research/treatment/rivastigmine/README.md)
 
 ## Research approach
 
-Start with effects measured in human neurons. Kondo and colleagues measured amyloid secretion and surviving cells after 1,258 drug-library entries were applied to cortical neurons from one familial Alzheimer’s donor. We mapped the entries to 1,168 chemical parents, held out whole chemical families and compared four ranking rules at ten picks per fold. For new drug identities we searched marketed formulations for neighbors of measured hits. Cell counts, neurites, synapses and electrical activity each answer a different question. [Source data and selection rules](paper_watch/drug_screen/amyloid/README.md) · [Family-held-out design](paper_watch/drug_screen/amyloid_model/PROTOCOL.md)
+Decide whether a treatment could protect neural function, improve symptoms or change an upstream cause. Connect the mechanism to human exposure and a realistic outcome. A [three-gene signal](research/treatment/vascular/share.md) tracked prior memory loss but weakened after accounting for pathology. [Immunized tissue](research/treatment/vascular/immunization/README.md) offered little support for using it to judge plaque clearance. An association with damage does not tell us whether to suppress that response.
 
-Use a marketed formulation with a known brain-exposure profile as a clinical reference. Add a synthetic peptide through its published target or assay and a supplement through an exact ingredient or trial formulation. Register exposure, active metabolites, tolerability and donor identity before comparing them. [Shared candidate search and ranking protocol](research/PROTOCOL.md)
+[ParticleGAN, Google CellGemma and the trained networks](research/treatment/mechanisms/README.md) supplied inputs to [16 learned preferences](research/treatment/feedback/README.md). The first observation found as many later hits as the primary rule in the [additional 102 compounds](research/treatment/feedback/extension/README.md). A [dose forecast](research/treatment/glia/p38/model/README.md) often identified the drug and dose but failed to recover the measured ordering. [Human neuronal stimulation](research/treatment/plasticity/README.md) tests a second mechanism. Neither analysis establishes preservation of memory.
+
+[Learning from the same screen](research/treatment/feedback/within/README.md) let one controller retain the single hit without the warning. Removing all neural forecasts preserved the hit. It passed in two of three later runs.
+
+[CellGemma and the trained networks](research/treatment/transfer/README.md) chose the same compound as a chemical fingerprint rule. Its trial did not establish a daily function benefit.
+
+**How the earlier screen worked.** A [human neuronal study](paper_watch/drug_screen/amyloid/README.md) measured amyloid secretion and survival for 1,258 entries in cells from one familial Alzheimer’s donor. We mapped 1,168 chemical parents and [held out whole families](paper_watch/drug_screen/amyloid_model/PROTOCOL.md). The [current search](research/PROTOCOL.md) also considers interventions outside neurons, existing medicines from any country, experimental agents and non-drug approaches.
 
 ## Candidate leaderboard
+
+**Earlier screens.** The tables preserve the original rankings and their endpoints. See the [Treatment decisions and model results](research/treatment/README.md) for which compounds merit follow-up now.
 
 The marketed-drug queue has 460 previously untested, identity-checked parents. Twenty-seven had a measured joint hit among their five closest chemical neighbors. Each positive vote depended on one neighbor. These ranks prioritize a blinded experiment. [All 460 ranks](paper_watch/drug_screen/amyloid_model/identity_checked_market.csv) · [Evidence for all 27](paper_watch/drug_screen/amyloid/model_supported.csv)
 
@@ -54,11 +64,408 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 | Neighbors, amyloid only | 1 / 50 | 3 |
 | Ridge, amyloid only | 0 / 50 | 0 |
 
+### Neuron and glia preservation using CellGemma representations
+
+All six margins met in at least two later runs. Retrospective family-held ranking. Drug-only text, measured and generated states use the same pool. Previous assay outcomes are known. [Source](research/treatment/cell_state/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-cell-state/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| First measured minimum margin | 2 / 5 | 0 |
+| Model before cell input | 1 / 5 | 0 |
+| Measured difference | 1 / 5 | 0 |
+| Structure and model before cell input | 1 / 5 | 0 |
+| Structure and joint fit difference | 1 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Chemical kernel | 0 / 5 | 0 |
+| Drug text | 0 / 5 | 0 |
+| Reference input | 0 / 5 | 0 |
+| Measured case input | 0 / 5 | 0 |
+| Joint fit difference | 0 / 5 | 0 |
+| Separate fit difference | 0 / 5 | 0 |
+| Structure and drug text | 0 / 5 | 0 |
+| Structure and reference input | 0 / 5 | 0 |
+| Structure and measured case input | 0 / 5 | 0 |
+| Structure and measured difference | 0 / 5 | 0 |
+| Structure and separate fit difference | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
+
+### Alzheimer’s disease · retrieval of clinical development targets
+
+Direct clinical precedence at Phase 2 or later, including preapproval and approval. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-clinical-targets/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Number of drugs | 13 / 20 | 0 |
+| Reference expression | 6 / 20 | 0 |
+| Joint ParticleGAN | 5 / 20 | 0 |
+| Separate ParticleGAN | 4 / 20 | 0 |
+| Measured change | 4 / 20 | 0 |
+| Empirical reconstruction | 4 / 20 | 0 |
+| Number of drugs and genetics | 4 / 20 | 0 |
+| CellGemma residual | 3 / 20 | 0 |
+| Separate ParticleGAN and CellGemma | 3 / 20 | 0 |
+| Human genetics | 2 / 20 | 0 |
+| Separate ParticleGAN and genetics | 2 / 20 | 0 |
+| Measured change and genetics | 1 / 20 | 0 |
+
+### Alzheimer’s · predict drug RNA across chemical families
+
+Measured 24 h RNA opposition in NPC at 10 µM above 0.050385 (full precision in forecast.csv). Retrospective transfer to 78 reserved compounds after fitting to 384. One slot per compound. No evidence of functional benefit from RNA alone. [Source](research/treatment/mechanisms/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-family-transfer/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Linked with prefix | 3 / 10 | 0 |
+| Training mean | 2 / 10 | 0 |
+| Character counts | 2 / 10 | 0 |
+| ChemBERTa | 2 / 10 | 0 |
+| Assay networks | 2 / 10 | 0 |
+| Combined chemistry | 2 / 10 | 0 |
+| Linked with measured state | 2 / 10 | 0 |
+| Linked with ParticleGAN | 2 / 10 | 0 |
+| Fingerprint | 1 / 10 | 0 |
+| CellGemma with ParticleGAN | 1 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| CellGemma prefix | 0 / 10 | 0 |
+
+### Do the same compounds preserve supporting cells?
+
+Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. [Source](research/treatment/glia/README.md) · [Registered lists](research/rounds/2026-12-12-glia/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Minimum margin | 2 / 5 | 0 |
+| MAPK14 annotation | 2 / 5 | 0 |
+| Structure regression | 2 / 5 | 0 |
+| Target regression | 2 / 5 | 0 |
+| Equal kernel mixture | 2 / 5 | 0 |
+| Neuron response | 0 / 5 | 0 |
+| Tau and ATP networks | 0 / 5 | 0 |
+
+### Neuron and glia counts using independent RNA profiles
+
+All six margins met in at least two later runs. Retrospective comparison using 24-hour LINCS profiles. Complete chemical families are held out for prediction. The original endpoint measurements are known. [Source](research/treatment/lincs/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-lincs/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| First measured minimum margin | 2 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Three RNA neighbors | 0 / 5 | 0 |
+| Chemical kernel | 0 / 5 | 0 |
+| RNA kernel | 0 / 5 | 0 |
+| Chemistry plus RNA | 0 / 5 | 0 |
+| Cell line count and agreement | 0 / 5 | 0 |
+| Mixture with measured contrast | 0 / 5 | 0 |
+| Mixture with ParticleGAN | 0 / 5 | 0 |
+| Mixture with separate fits | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
+
+### Transfer from the tau screen to miR-132
+
+At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. [Source](research/treatment/mir132/README.md) · [Registered lists](research/rounds/2026-12-12-mir132/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Tau and ATP networks | 0 / 10 | 0 |
+| Nearest confirmed tau hit | 0 / 10 | 0 |
+| Five chemical neighbors | 0 / 10 | 0 |
+| Chemical ridge | 0 / 10 | 0 |
+
+### Neuron and glia preservation on the JUMP overlap
+
+Two of three later repeats meet all six count thresholds. Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures. [Source](research/treatment/morphology/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-morphology/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Three image neighbors | 1 / 5 | 0 |
+| Chemical kernel | 1 / 5 | 0 |
+| First measured minimum margin | 1 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
+| Three chemical neighbors | 0 / 5 | 0 |
+| Image kernel | 0 / 5 | 0 |
+| Equal kernel mixture | 0 / 5 | 0 |
+| Image response length | 0 / 5 | 0 |
+| First measured neuron rescue | 0 / 5 | 0 |
+
+### Alzheimer’s · RNA rules applied to a cell experiment
+
+All six neuron and supporting-cell thresholds in two or more later runs. Retrospective with known assay results. Five distinct parents among 145 eligible compounds in 143 families. No functional retraining of the RNA rules. Prior rules use additional information. [Source](research/treatment/mechanisms/FUNCTION.md) · [Registered lists](research/rounds/2026-12-12-phenotype/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Measured six margins | 2 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Fresh uniform | 1 / 5 | 0 |
+| Development winner | 1 / 5 | 0 |
+| Fresh uniform (seed 251) | 1 / 5 | 0 |
+| Linked with ParticleGAN | 0 / 5 | 0 |
+| Fingerprint | 0 / 5 | 0 |
+| Combined chemistry | 0 / 5 | 0 |
+| Linked with measured state | 0 / 5 | 0 |
+| ParticleGAN 20 at 1200 | 0 / 5 | 0 |
+| Initial draw | 0 / 5 | 0 |
+| Elite mean | 0 / 5 | 0 |
+| Supervised ridge | 0 / 5 | 0 |
+| Gaussian | 0 / 5 | 0 |
+| Controller settings | 0 / 5 | 0 |
+| Restore variation | 0 / 5 | 0 |
+| ParticleGAN 20 at 1200 (seed 251) | 0 / 5 | 0 |
+| Initial draw (seed 251) | 0 / 5 | 0 |
+| Elite mean (seed 251) | 0 / 5 | 0 |
+| Supervised ridge (seed 251) | 0 / 5 | 0 |
+| Gaussian (seed 251) | 0 / 5 | 0 |
+| Controller settings (seed 251) | 0 / 5 | 0 |
+| Restore variation (seed 251) | 0 / 5 | 0 |
+| Development winner (seed 251) | 0 / 5 | 0 |
+| Prior chemical fit | 0 / 5 | 0 |
+| Prior linked fit | 0 / 5 | 0 |
+| Prior measured fit | 0 / 5 | 0 |
+| Prior reference state | 0 / 5 | 0 |
+
+### Alzheimer’s · placebo comparisons by mapped target
+
+Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Other indications | 2 / 5 | 1 |
+| Study enrollment | 2 / 5 | 0 |
+| Reference abundance | 1 / 5 | 0 |
+| Number of drugs | 1 / 5 | 1 |
+| Separate ParticleGAN | 0 / 5 | 1 |
+| Joint ParticleGAN | 0 / 5 | 1 |
+| Measured change | 0 / 5 | 1 |
+| Empirical reconstruction | 0 / 5 | 1 |
+
+### Alzheimer’s · placebo comparisons by small molecule
+
+Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo-molecules/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Other indications | 2 / 4 | 1 |
+| Joint ParticleGAN with CellGemma | 2 / 4 | 0 |
+| Measured state with CellGemma | 2 / 4 | 0 |
+| Separate ParticleGAN | 1 / 4 | 0 |
+| Joint ParticleGAN | 1 / 4 | 0 |
+| Measured change | 1 / 4 | 1 |
+| Empirical reconstruction | 1 / 4 | 0 |
+| Reference abundance | 1 / 4 | 0 |
+| Number of drugs | 1 / 4 | 1 |
+| Study enrollment | 1 / 4 | 0 |
+| Separate ParticleGAN with CellGemma | 1 / 4 | 0 |
+
+### Alzheimer’s disease · transfer from two reference interventions
+
+Favorable primary contrast with placebo on a fixed endpoint with two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective transfer using representations of compounds and disease states. Same trials as the small molecule comparison. No credit for approval, trial phase or target annotation. [Source](research/treatment/transfer/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-pretrained/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Separate state with tau network only | 3 / 4 | 0 |
+| CellGemma on separate ParticleGAN | 3 / 4 | 0 |
+| CellGemma on joint ParticleGAN | 3 / 4 | 0 |
+| CellGemma on measured state | 3 / 4 | 0 |
+| CellGemma on reference state | 3 / 4 | 0 |
+| ParticleGAN with CellGemma, ChemBERTa and tau network | 2 / 4 | 1 |
+| Measured state with the same networks | 2 / 4 | 1 |
+| Joint ParticleGAN with the same networks | 2 / 4 | 0 |
+| Reference state with the same networks | 2 / 4 | 0 |
+| Morgan similarity | 2 / 4 | 0 |
+| Same target and action | 2 / 4 | 1 |
+| Shared mechanism target | 2 / 4 | 1 |
+| Measured state with CellGemma | 2 / 4 | 0 |
+| Other indications | 2 / 4 | 1 |
+| Before cell profile with the same networks | 1 / 4 | 0 |
+| ChemBERTa and tau network | 1 / 4 | 1 |
+| Separate state with ChemBERTa only | 1 / 4 | 1 |
+| CellGemma before cell profile | 1 / 4 | 1 |
+| Separate ParticleGAN with CellGemma | 1 / 4 | 0 |
+| Separate ParticleGAN | 1 / 4 | 0 |
+| Measured change | 1 / 4 | 1 |
+| Study enrollment | 1 / 4 | 0 |
+| ChemBERTa | 0 / 4 | 1 |
+| Tau and viability network | 0 / 4 | 1 |
+
+### Alzheimer’s disease · retrieval of human genetic support
+
+Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-risk-genes/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Separate ParticleGAN | 2 / 20 | 0 |
+| Joint ParticleGAN | 2 / 20 | 0 |
+| Measured change | 2 / 20 | 0 |
+| Empirical reconstruction | 2 / 20 | 0 |
+| Reference expression | 2 / 20 | 0 |
+| CellGemma residual | 2 / 20 | 0 |
+| Number of drugs | 1 / 20 | 0 |
+| Separate ParticleGAN and CellGemma | 1 / 20 | 0 |
+
+### Alzheimer’s · ParticleGAN decision weights
+
+Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at 10 µM. Full precision in forecast.csv. Retrospective. One fixed set of 16 preferences per rule. Ten slots among 78 reserved drugs. Identical family holdout to the RNA test, no independent replication. [Source](research/treatment/mechanisms/SEARCH.md) · [Registered lists](research/rounds/2026-12-12-search/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| ParticleGAN 20 at 750 | 3 / 10 | 0 |
+| ParticleGAN 20 at 1200 | 3 / 10 | 0 |
+| ParticleGAN 20 at 3000 | 3 / 10 | 0 |
+| Elite mean | 3 / 10 | 0 |
+| Controller settings | 3 / 10 | 0 |
+| State removed | 3 / 10 | 0 |
+| Measured state substitution | 3 / 10 | 0 |
+| Restore variation (seed 251) | 3 / 10 | 0 |
+| Linked with ParticleGAN | 2 / 10 | 0 |
+| Linked with measured state | 2 / 10 | 0 |
+| Combined chemistry | 2 / 10 | 0 |
+| ParticleGAN 24 at 750 | 2 / 10 | 0 |
+| ParticleGAN 24 at 1200 | 2 / 10 | 0 |
+| ParticleGAN 24 at 3000 | 2 / 10 | 0 |
+| Restore variation | 2 / 10 | 0 |
+| Initial draw (seed 251) | 2 / 10 | 0 |
+| Fingerprint | 1 / 10 | 0 |
+| Initial draw | 1 / 10 | 0 |
+| Fresh uniform | 1 / 10 | 0 |
+| Gaussian | 1 / 10 | 0 |
+| Supervised ridge | 1 / 10 | 0 |
+| Development winner | 1 / 10 | 0 |
+| Gaussian (seed 251) | 1 / 10 | 0 |
+| Supervised ridge (seed 251) | 1 / 10 | 0 |
+| Controller settings (seed 251) | 1 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| ParticleGAN 20 at 750 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 20 at 1200 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 20 at 3000 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 24 at 750 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 24 at 1200 (seed 251) | 0 / 10 | 0 |
+| ParticleGAN 24 at 3000 (seed 251) | 0 / 10 | 0 |
+| Fresh uniform (seed 251) | 0 / 10 | 0 |
+| Elite mean (seed 251) | 0 / 10 | 0 |
+| State removed (seed 251) | 0 / 10 | 0 |
+| Measured state substitution (seed 251) | 0 / 10 | 0 |
+| Development winner (seed 251) | 0 / 10 | 0 |
+
+### Alzheimer’s · Five more measurements
+
+Six neuron and glial thresholds in at least two of three later runs. Exploratory after seeing the five-slot results. Add a second list to the first five regression choices. Skip duplicates and fill to ten from the regression list. Same historical outcomes. [Source](research/treatment/feedback/within/COVERAGE.md) · [Registered lists](research/rounds/2026-12-13-coverage/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 10 | 0 |
+| Ridge + Initial measurement | 1 / 10 | 0 |
+| Ridge + Other assays, ParticleGAN | 1 / 10 | 0 |
+| Ridge + Half initial families, Elite mean | 1 / 10 | 0 |
+| Ridge + Initial draws (251) | 1 / 10 | 0 |
+| Ridge + Half initial families, Elite mean (251) | 1 / 10 | 0 |
+| Ridge + Game settings within assay (251) | 1 / 10 | 0 |
+| Ridge + Game settings within assay (251) / no_state | 1 / 10 | 0 |
+| Supervised ridge | 0 / 10 | 0 |
+| Ridge + Fixed linked | 0 / 10 | 0 |
+| Ridge + Half initial families, Supervised ridge | 0 / 10 | 0 |
+| Ridge + Other assays, ParticleGAN controller settings | 0 / 10 | 0 |
+| Ridge + Elite mean | 0 / 10 | 0 |
+| Ridge + Initial draws | 0 / 10 | 0 |
+| Ridge + Fresh uniform | 0 / 10 | 0 |
+| Ridge + Gaussian | 0 / 10 | 0 |
+| Ridge + Game settings within assay | 0 / 10 | 0 |
+| Ridge + Game settings within assay / no_state | 0 / 10 | 0 |
+| Ridge + Game settings within assay / no_early | 0 / 10 | 0 |
+| Ridge + Other assays, ParticleGAN controller settings (251) | 0 / 10 | 0 |
+| Ridge + Elite mean (251) | 0 / 10 | 0 |
+| Ridge + Fresh uniform (251) | 0 / 10 | 0 |
+| Ridge + Gaussian (251) | 0 / 10 | 0 |
+| Ridge + ParticleGAN within assay (251) | 0 / 10 | 0 |
+| Ridge + ParticleGAN within assay (251) / no_state | 0 / 10 | 1 |
+| Ridge + ParticleGAN within assay (251) / no_early | 0 / 10 | 0 |
+| Ridge + Game settings within assay (251) / no_early | 0 / 10 | 0 |
+
+### Alzheimer’s · Follow-up after an initial assay
+
+Six neuron and glial thresholds in at least two of three later runs. Retrospective. Five of 123 parents in 121 families. Fit on two other assays without overlapping families. Known historical results. Numerical failures omitted and recorded. [Source](research/treatment/feedback/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-13-feedback/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 5 | 0 |
+| ParticleGAN | 1 / 5 | 0 |
+| Elite mean | 1 / 5 | 0 |
+| Supervised ridge | 1 / 5 | 0 |
+| Refit without generated profiles | 1 / 5 | 0 |
+| Elite mean (251) | 1 / 5 | 0 |
+| Initial draws (251) | 1 / 5 | 0 |
+| Supervised ridge (251) | 1 / 5 | 0 |
+| Refit without generated profiles (251) | 1 / 5 | 0 |
+| Fixed linked | 0 / 5 | 0 |
+| RNA preferences | 0 / 5 | 0 |
+| Initial draws | 0 / 5 | 0 |
+| Fresh uniform | 0 / 5 | 0 |
+| Gaussian | 0 / 5 | 0 |
+| ParticleGAN controller settings | 0 / 5 | 0 |
+| Refit without initial measurement | 0 / 5 | 0 |
+| RNA preferences (251) | 0 / 5 | 0 |
+| Fresh uniform (251) | 0 / 5 | 0 |
+| Gaussian (251) | 0 / 5 | 0 |
+| ParticleGAN controller settings (251) | 0 / 5 | 0 |
+| Refit without initial measurement (251) | 0 / 5 | 0 |
+
+### Alzheimer’s · Does regression need the neural forecasts?
+
+Six neuron and glial thresholds in at least two of three later runs. Historical diagnostic. Refit ridge on the same families after removing forecast groups. Ten slots, including a pair of rankings trained on full and smaller development sets. [Source](research/treatment/feedback/within/INPUTS.md) · [Registered lists](research/rounds/2026-12-13-inputs/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 10 | 0 |
+| Smaller ridge / all forecasts | 1 / 10 | 0 |
+| Smaller ridge / no generated profiles | 1 / 10 | 0 |
+| Smaller ridge / no CellGemma | 1 / 10 | 0 |
+| Smaller ridge / no neural forecasts | 1 / 10 | 0 |
+| Paired ridge / no neural forecasts | 1 / 10 | 0 |
+| Ridge / all forecasts | 0 / 10 | 0 |
+| Paired ridge / all forecasts | 0 / 10 | 0 |
+| Ridge / no generated profiles | 0 / 10 | 0 |
+| Paired ridge / no generated profiles | 0 / 10 | 0 |
+| Ridge / no CellGemma | 0 / 10 | 0 |
+| Paired ridge / no CellGemma | 0 / 10 | 0 |
+| Ridge / no neural forecasts | 0 / 10 | 0 |
+
+### Alzheimer’s · Learn from the same assay
+
+Six neuron and glial thresholds in at least two of three later runs. Historical outcomes known. Choose five from 123 held parents in 121 families. Fit on 69, select on 33 from the same assay. Failed fits recorded separately. [Source](research/treatment/feedback/within/DESIGN.md) · [Registered lists](research/rounds/2026-12-13-within/picks.json)
+
+| Ranking method | Confirmed hits / slots | Unresolved |
+| --- | ---: | ---: |
+| Initial measurement | 1 / 5 | 0 |
+| Other assays, ParticleGAN | 1 / 5 | 0 |
+| Half initial families, Elite mean | 1 / 5 | 0 |
+| Initial draws (251) | 1 / 5 | 0 |
+| Half initial families, Elite mean (251) | 1 / 5 | 0 |
+| Game settings within assay (251) | 1 / 5 | 0 |
+| Game settings within assay (251) / no_state | 1 / 5 | 0 |
+| Fixed linked | 0 / 5 | 0 |
+| Supervised ridge | 0 / 5 | 0 |
+| Half initial families, Supervised ridge | 0 / 5 | 0 |
+| Other assays, ParticleGAN controller settings | 0 / 5 | 0 |
+| Elite mean | 0 / 5 | 0 |
+| Initial draws | 0 / 5 | 0 |
+| Fresh uniform | 0 / 5 | 0 |
+| Gaussian | 0 / 5 | 0 |
+| Game settings within assay | 0 / 5 | 0 |
+| Game settings within assay / no_state | 0 / 5 | 0 |
+| Game settings within assay / no_early | 0 / 5 | 0 |
+| Other assays, ParticleGAN controller settings (251) | 0 / 5 | 0 |
+| Elite mean (251) | 0 / 5 | 0 |
+| Fresh uniform (251) | 0 / 5 | 0 |
+| Gaussian (251) | 0 / 5 | 0 |
+| ParticleGAN within assay (251) | 0 / 5 | 0 |
+| ParticleGAN within assay (251) / no_state | 0 / 5 | 1 |
+| ParticleGAN within assay (251) / no_early | 0 / 5 | 0 |
+| Game settings within assay (251) / no_early | 0 / 5 | 0 |
+
 <!-- end follow-ups -->
 
 ## Next experiment
 
-Test whether the survival-aware ranking can beat an evidence-based list on **neuronal protection**. Freeze equally sized lists after adjudicating feasible free brain exposure for each active species. Use fluvastatin as a biomarker comparator, memantine as a functional reference and atorvastatin as an injury control. In blinded, independent donor cultures measure preserved neurite length and electrical activity alongside viable cells. Establish the minimum functional change from blinded control variability before opening drug identities. Drop a pick that lowers amyloid while impairing function. Advance a method only after its extra functional hits reproduce in new donors. A clinical study would measure cognition, daily function and harms over time. [Functional study and exposure decisions](paper_watch/drug_screen/DISCOVERY.md) · [Injury controls](paper_watch/drug_screen/neuronal_tolerance/README.md)
+Verify whether the [losmapimod response](research/treatment/glia/p38/share.md) persists at measured human exposure in independent donors. Test a [marker of subsequent memory change](research/treatment/vascular/share.md) before using tissue associations to pick a treatment direction. Keep the [mouse learning comparison](research/treatment/ephx2/share.md) separate. [All treatment decisions](research/treatment/README.md)
 
 ## Evidence and reproduction
 

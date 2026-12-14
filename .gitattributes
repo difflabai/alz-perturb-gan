@@ -1,2 +1,8 @@
 # Preserve official brand assets and font licenses exactly as downloaded.
 docs/brand/* -text whitespace=-blank-at-eol
+
+# Collapse machine-generated prediction dumps by default during review.
+research/treatment/**/draws/*.json linguist-generated=true
+research/treatment/**/directions.csv linguist-generated=true
+research/treatment/**/predictions.csv linguist-generated=true
+research/treatment/**/curve_predictions.csv linguist-generated=true

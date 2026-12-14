@@ -1,8 +1,8 @@
 """Guards for the legacy synthetic smoke tests (src/alz_perturb_gan).
 
 Those tests are marked ``legacy_pg080`` and deselected by default. When they
-are selected, they need torch and ParticleGAN 0.8.x, the version pinned in
-pyproject.toml. The native 0.10.0 release used by the microglia model is not a
+are selected, they need torch and ParticleGAN 0.8.x, as specified in
+envs/legacy-pg080.txt. The native 0.10.0 release used by the microglia model is not a
 substitute, so a different version is a skip with a reason, not a failure.
 """
 import pytest

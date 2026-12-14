@@ -1,0 +1,36 @@
+{
+  "release": "0.16.2",
+  "wheel_sha256": "5d5fe74b8c7f3c01897544f8018885e0a91a8e243bfc1c5ea2a017c58cef20a2",
+  "recipe": "unified_v17",
+  "settings": {
+    "z_dim": 16,
+    "num_particles": 64,
+    "batch_size": 64
+  },
+  "updates": 3000,
+  "seeds": [
+    22,
+    251
+  ],
+  "draw_jitter": 0.25,
+  "variants": {
+    "primary": {
+      "lr": 0.014,
+      "d_lr_mult": 1.5,
+      "prior_lr_mult": 2.9,
+      "prior_sigma": 0.15,
+      "prior_reg": 0.02,
+      "rhbi_eps": 0.35,
+      "rhbi_rho": 6.0
+    },
+    "challenger": {
+      "lr": 0.014,
+      "d_lr_mult": 1.5,
+      "prior_lr_mult": 2.9,
+      "prior_sigma": 0.15,
+      "prior_reg": 0.02,
+      "rhbi_eps": 0.45,
+      "rhbi_rho": 7.5
+    }
+  }
+}

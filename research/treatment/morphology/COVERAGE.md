@@ -1,0 +1,5 @@
+# Correction to the preliminary intersection
+
+Before fitting, replace the raw 135 with 133 mapped parents. A blank JUMP structure key accidentally matched both missing ChEMBL records in the initial count. Exclude both. Keep the six resolved structures flagged as connectivity overlaps with the historical tau training data in the broad analysis. Their first-repeat observations and JUMP IDs exist. Retain the original 127 mapped parents eligible for the tau score as a separate common pool. Require usable wells for both pools. Verify hits after filtering.
+
+Describe agreement between repeat images as the mean of all off-diagonal pairwise cosines within each compound after subtracting plate controls. Report both the number above zero and the number above the 95th percentile of cosines for different matched compounds in this panel. The latter comparison uses one average image signature per compound. These are descriptive checks of direction and specificity. They cannot establish a reproducible consequence for neurons. Neither affects eligibility or ranking.

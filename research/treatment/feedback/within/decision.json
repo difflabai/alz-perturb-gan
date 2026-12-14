@@ -1,0 +1,78 @@
+{
+  "control_max_possible": 1,
+  "controls": [
+    "Initial measurement",
+    "Fixed linked",
+    "Supervised ridge",
+    "Half initial families, Supervised ridge",
+    "Elite mean",
+    "Initial draws",
+    "Fresh uniform",
+    "Gaussian",
+    "Half initial families, Elite mean",
+    "Elite mean (251)",
+    "Initial draws (251)",
+    "Fresh uniform (251)",
+    "Gaussian (251)",
+    "Half initial families, Elite mean (251)"
+  ],
+  "methods": {
+    "ParticleGAN within assay": {
+      "populations": [
+        {
+          "seed": 22,
+          "fit": false,
+          "other_fit": true,
+          "qualifies": false,
+          "beats_other": false
+        },
+        {
+          "seed": 251,
+          "fit": true,
+          "other_fit": false,
+          "qualifies": false,
+          "beats_other": false,
+          "hits": 0,
+          "max_unknown_hits": 0,
+          "warning": 0,
+          "families": 0,
+          "min_advantage_after_one_family": 0
+        }
+      ],
+      "replicate": false,
+      "matching_helped": false
+    },
+    "Game settings within assay": {
+      "populations": [
+        {
+          "seed": 22,
+          "fit": true,
+          "other_fit": true,
+          "qualifies": false,
+          "beats_other": false,
+          "hits": 0,
+          "max_unknown_hits": 0,
+          "warning": 0,
+          "families": 0,
+          "min_advantage_after_one_family": 0,
+          "other_upper": 0
+        },
+        {
+          "seed": 251,
+          "fit": true,
+          "other_fit": true,
+          "qualifies": false,
+          "beats_other": true,
+          "hits": 1,
+          "max_unknown_hits": 1,
+          "warning": 0,
+          "families": 1,
+          "min_advantage_after_one_family": 0,
+          "other_upper": 0
+        }
+      ],
+      "replicate": false,
+      "matching_helped": false
+    }
+  }
+}
