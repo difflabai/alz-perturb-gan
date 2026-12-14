@@ -29,9 +29,20 @@ For each proposed peptide analogue, name the specific shortcoming in its parent 
 
 Use the candidate leaderboard to choose what to measure. Use the benchmark leaderboard to choose how to rank. Compare hit rates only within rounds sharing an endpoint, eligibility rules and test budget. Disease-specific study protocols take precedence for archived results.
 
+## Lead with the decision
+
+Open with the result that most changes what we would test next. Name the candidates, the comparison and the main limitation before describing the models. Give the laboratory evidence and observations in people separate charts. Put the more informative study first. Never put different outcomes on one scale or treat these charts as treatment recommendations. Say when the shortlist was chosen after seeing the results.
+
+- In `RESEARCH.md`, start with **In the lab** and **In people** in either order. Each section has six blocks separated by blank lines. Use a short level-three headline, the finding, the chart with meaningful alternative text, a limitation, a question for the next test and links to the study and its evidence.
+- Follow with **What did the models add?** and **Next experiment**. Include a credible simpler comparison, missed candidates and repeat results. Keep older screens and the original scoring tables in the study archive.
+- Put the same lead and chart first in the project README. Use the treatment README to explain what would advance or stop each lead. Update both when the lead changes.
+- Read the plotted values from the study records in `research/figures.py`. Show the comparison group, unit and sample size where relevant. Keep failed and missing observations distinct. State which compounds are shown and why. Link the underlying data. Check the chart and text table on a narrow screen, including with JavaScript off.
+
+Run `python3 -B research/build.py` to refresh the report and both charts, then `python3 -B research/build.py --check` to verify the tracked outputs. Run `python3 -B research/test_charts.py` to check the readings, labels and chart order. Review changes to the source data separately from presentation edits.
+
 ## Replay or open a round
 
-From the repository root, run `python3 -B research/build.py` with Pandoc 3.8 installed to replay the archived selections, refresh the table in `RESEARCH.md`, write the individual results and input hash to `docs/leaderboard.json`, and build the branded landing page. Run `python3 -B research/build.py --check` to detect stale outputs. The shared source comprises this protocol, the scorer, builder, page template, link filter and stylesheet. Keep these files in sync across the three projects when changing the format. The project-specific adapter is `research/round.py`.
+From the repository root, run `python3 -B research/build.py` with Pandoc 3.8 installed to replay the archived selections, refresh the table in `RESEARCH.md`, write the individual results and input hash to `docs/leaderboard.json`, and build the branded landing page. Run `python3 -B research/build.py --check` to detect stale outputs. The shared source comprises this protocol, the scorer, builder, chart renderer and tests, page template, link filter and stylesheet. Keep these files in sync across the three projects when changing the format. Each project keeps its own round in `research/round.py` and chart inputs in `research/figures.py`.
 
 For a fresh round, save method names and ordered intervention IDs in a JSON object such as `{"baseline":["a","b"],"challenger":["c","b"]}`. Commit this file and the protocol before reading outcomes. Record one independently adjudicated row per intervention in a CSV with columns `id,outcome` and values `pass`, `fail` or `unknown`. Missing IDs are join errors. Retain donor-level measurements alongside this adjudication. Register each follow-up in `research/rounds/<date-and-name>/` with `picks.json` and `round.json`. The latter stores the `title`, `endpoint`, `design`, and `source` (a repository-relative path to the protocol or source measurements). Rebuild to display the pending round. After adjudication, add `outcomes.csv` to the same directory and rebuild. The report appends the new table alongside prior rounds and records input hashes. Commit the freeze before adding outcomes. Label historical replays as retrospective.
 

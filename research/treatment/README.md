@@ -1,16 +1,20 @@
-# Which treatments could protect memory and everyday skills?
+# Which Alzheimer’s treatments deserve a closer look?
 
-**Checking the cells that support nerve cells changed which drugs we would test next.** In a [screen of 227 compounds in rat cells](glia/README.md), the five that looked best for nerve cells all fell short on supporting cells. Two other compounds passed our checks for all three cell types in every repeat.
+**Losmapimod and AZD1981** met all our cell count targets in three repeat tests. The [227-compound screen](glia/README.md) used rat cells. The five compounds that looked best on nerve cell counts alone all fell short on supporting cells.
 
-## What would make those results convincing?
+## In the lab
 
-- For [losmapimod](glia/p38/README.md), we need to know whether human neurons keep working at concentrations that reach the brain. A [CellGemma prediction](glia/p38/model/README.md) often identified the drug and dose but missed which conditions worked best in the lab.
-- For [AZD1981](glia/azd1981/README.md), results in human cells changed direction under stress. A separate group would need to reproduce the effect under the same conditions.
+- **[Losmapimod](glia/p38/README.md)** held up better when we raised the threshold for supporting cells. A [CellGemma prediction](glia/p38/model/README.md) often identified the drug and dose but missed which conditions worked best.
+- **[AZD1981](glia/azd1981/README.md)** gave opposite results in human cells depending on whether the cells were under stress. An independent group could check both conditions.
 
-In a separate [test of ParticleGAN and CellGemma](feedback/within/README.md), one run picked L-838417. The first cell counts alone also identified it. It passed two of three repeat tests.
+## In people
 
-## What should we measure in people?
+In a [study of rivastigmine patches](rivastigmine/README.md), 81 of 198 people held steady or improved on one measure while the other worsened. There was no untreated group to estimate the effect of the patch.
 
-We track thinking skills, everyday tasks and side effects in [trials with a placebo group](trial_effects/README.md). Our [rivastigmine analysis](rivastigmine/README.md) shows how often the first two measures can disagree.
+![Daily living declined alone in 39 people. Thinking declined alone in 42. Neither declined in 82 and both declined in 35.](../../docs/people.svg)
 
-[21 placebo comparisons](trial_effects/TRIALS.md) · [Study notes](NOTES.md) · [Data and methods](EVIDENCE.md)
+## What to test next
+
+Do human nerve cells keep working at drug levels that can safely reach the brain? In people, measure both thinking and everyday skills alongside side effects.
+
+[Full report](../../RESEARCH.md) · [21 placebo comparisons](trial_effects/TRIALS.md) · [Study notes](NOTES.md) · [Data and methods](EVIDENCE.md) · [Model comparison](feedback/within/README.md)
