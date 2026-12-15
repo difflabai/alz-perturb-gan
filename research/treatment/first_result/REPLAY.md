@@ -1,0 +1,22 @@
+# Reproduce the comparison
+
+Run in this folder with Python 3.11 and NumPy 1.26.4. No training or patient data are needed.
+
+```sh
+python3 -B first.py --check
+python3 -B -m unittest test_first
+```
+
+[Plan](PLAN.md) · [Frozen inputs](SHA256SUMS) · [Original blood and gene rules](../common_levels/REPLAY.md) · [Masked predictions](../levels/REPLAY.md) · [Original product rankings](../repurpose/REPLAY.md)
+
+## Files
+
+- [Pairs](pairs.csv) records every boundary in each accepted blood range. The first selected level may lie below the lowest peak. Use rows with `first=1` and `verdict=Fell short` for the cost comparison. Other rows check sensitivity. Repeat profiles, higher and lower first, and direct or ParticleGAN disease patterns are separate checks. A saved second reading counts one aggregate gene response at a fixed level. The original growth tests remain fixed.
+- [Partial](partial.csv) keeps the original label. The higher reading must stay the same across the accepted interval. A fixed miss prevents a pass only if we keep that reading and add a lower partner. Another estimate can change coverage. The high-level reading can itself change after a repeat. A single reading never establishes that a medicine is ineffective.
+- [Stages](stages.csv) contains the [previously chosen levels](../common_levels/measurements.csv) for each open comparison with two distinct growth tests. We verified that the pair would be selected at every accepted peak if both measurements were present. We did not infer either outcome. The first test is the lower level unless the lower result already exists. For two new readings the second is needed only if the first passes. For plans with one missing level, a repeat of the existing result would matter too. Columns ending in `_uM` give concentrations for lab comparisons. `both_references_uM` lists the proposed **missing** levels for the broader exposure range, highest first. A blank means no common choice. A single estimate provides no independent check.
+- [Choices](choices.csv) records the ordering when both doses have a listed, held-out prediction from the [original comparison](../levels/PROTOCOL.md). The prediction file was saved before the earlier scores were unmasked. We checked its original digest. A 10 µM response was an input and can never be a held-out target in this comparison. Rows used in training, guesses for queries, substitutions from another drug or merely nearby concentrations are excluded.
+- [Order](order.csv) shows how frequently each method would have avoided the second reading. Ties start with the lower one. The last five columns compare savings against lower first. For example, one additional save and one lost save give zero net change. Resampling uses whole chemical families within a project. The ranges are descriptive, conditional on this sample and the saved models. They do not capture variation between model training runs. The different projects share some medicines. A failed fit is never assigned a zero score.
+- [Bounds](bounds.csv) gives the full possible difference in **counts of two-level passes** between each ParticleGAN list and a comparison list. Every original list keeps all ten places. If a medicine appears in both, its answer cancels. The lower bound is minus the number of open medicines unique to the comparison. The upper bound is the number unique to ParticleGAN. These are worst-case limits given the verdicts, not confidence intervals. In the last comparison we additionally hold the higher reading fixed for partial cases. An uncertain study-dependent result stays open. The [original top tens](../../rounds/2026-12-15-products/picks.json) were designed for a different, one-level endpoint.
+- [Slots](slots.csv) reports which drugs appear on the lists. `unresolved_differences` counts ordered comparisons between each of the two ParticleGAN lists and all 33 lists in which this drug occurs on one side only and has no fixed final result. These are not independent contests or scores of promise. The presence of a plan does not establish that a drug is safe, clinically useful or appropriate to try.
+
+These analyses are retrospective and use published cell-line measurements. No new biological samples were obtained. To estimate typical savings on future compounds, apply the rule to a new set chosen before seeing results. Preserve a separate sample with both measurements regardless of the first outcome to check drift, uncertainty and agreement after repeats.
