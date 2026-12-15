@@ -1,0 +1,35 @@
+method,available,positives,expected,picks,first_plate,second_plate,original_supported,original_both,direct,separate,smaller_offset,leave_one_out_min,well_min,omit_min,omit_max
+Fingerprint,8,3,1.875,vorinostat|regorafenib|dabrafenib|cabozantinib|nilotinib,1,4,0,0,1,2,3,1,0,1,2
+Three neighbors,8,3,1.875,vorinostat|regorafenib|imatinib|dabrafenib|nilotinib,0,5,0,0,0,1,2,0,0,0,1
+ChemBERTa,8,3,1.875,regorafenib|dabrafenib|vorinostat|vandetanib|pazopanib,1,4,0,0,2,3,3,1,0,2,3
+Assay networks,8,3,1.875,nilotinib|pazopanib|imatinib|regorafenib|vorinostat,1,4,1,0,1,2,3,0,0,1,2
+CellGemma drug,8,3,1.875,vorinostat|pazopanib|imatinib|vandetanib|nilotinib,1,4,0,0,2,2,3,1,0,2,3
+CellGemma measured,8,3,1.875,vorinostat|regorafenib|vandetanib|pazopanib|nilotinib,1,4,1,0,2,3,4,1,0,1,2
+CellGemma generated,8,3,1.875,vorinostat|regorafenib|vandetanib|pazopanib|nilotinib,1,4,1,0,2,3,4,1,0,1,2
+Linked measured,8,3,1.875,vorinostat|regorafenib|vandetanib|pazopanib|nilotinib,1,4,2,0,2,3,4,1,0,1,2
+Linked generated,8,3,1.875,regorafenib|vorinostat|vandetanib|pazopanib|nilotinib,1,4,2,0,2,3,4,1,0,1,2
+PC3,8,3,1.875,vorinostat|nilotinib|dabrafenib|vandetanib|imatinib,0,5,1,0,1,1,2,1,0,0,1
+MCF7,8,3,1.875,vorinostat|nilotinib|vandetanib|dabrafenib|pazopanib,1,4,0,0,2,2,3,1,0,2,3
+PC3 transfer,8,3,1.875,imatinib|vorinostat|pazopanib|nilotinib|dabrafenib,1,4,0,0,1,1,2,0,0,1,2
+MCF7 transfer,8,3,1.875,vorinostat|nilotinib|dabrafenib|regorafenib|imatinib,0,5,0,0,0,1,2,0,0,0,1
+Joint transfer,8,3,1.875,vorinostat|imatinib|nilotinib|dabrafenib|pazopanib,1,4,1,0,1,1,2,0,0,0,1
+Full measured,8,3,1.875,vorinostat|regorafenib|pazopanib|vandetanib|dabrafenib,1,4,1,0,2,3,3,1,0,1,2
+Full generated,8,3,1.875,vorinostat|regorafenib|pazopanib|vandetanib|dabrafenib,1,4,1,0,2,3,3,1,0,1,2
+Other cells,8,3,1.875,vorinostat|nilotinib|vandetanib|dabrafenib|regorafenib,0,5,2,0,1,2,3,1,0,0,1
+Regression,8,3,1.875,vorinostat|vandetanib|nilotinib|regorafenib|dabrafenib,0,5,1,0,1,2,3,1,0,1,2
+Regression without ParticleGAN,8,3,1.875,vorinostat|vandetanib|nilotinib|regorafenib|dabrafenib,0,5,1,0,1,2,3,1,0,1,2
+Example mean,8,3,1.875,vorinostat|nilotinib|vandetanib|dabrafenib|pazopanib,1,4,1,0,2,2,3,1,0,1,2
+Gaussian search,8,3,1.875,vorinostat|nilotinib|dabrafenib|vandetanib|regorafenib,0,5,1,0,1,2,3,1,0,1,2
+Random search,8,3,1.875,nilotinib|dabrafenib|vorinostat|vandetanib|regorafenib,0,5,0,0,1,2,3,1,0,1,2
+ParticleGAN 300,8,3,1.875,vandetanib|regorafenib|dabrafenib|vorinostat|nilotinib,0,5,0,0,1,2,3,1,0,0,1
+ParticleGAN 750,8,3,1.875,vorinostat|nilotinib|dabrafenib|vandetanib|pazopanib,1,4,0,0,2,2,3,1,0,1,2
+ParticleGAN,8,3,1.875,vorinostat|nilotinib|vandetanib|pazopanib|dabrafenib,1,4,0,0,2,2,3,1,0,1,2
+Example mean repeat,8,3,1.875,vorinostat|nilotinib|dabrafenib|imatinib|vandetanib,0,5,1,0,1,1,2,1,0,1,2
+Gaussian search repeat,8,3,1.875,nilotinib|dabrafenib|imatinib|regorafenib|vorinostat,0,5,1,0,0,1,2,0,0,0,1
+Random search repeat,8,3,1.875,vorinostat|regorafenib|pazopanib|imatinib|nilotinib,1,4,0,0,1,2,3,0,0,1,2
+ParticleGAN 300 repeat,8,3,1.875,vorinostat|nilotinib|dabrafenib|imatinib|vandetanib,0,5,1,0,1,1,2,1,0,1,2
+ParticleGAN 750 repeat,8,3,1.875,vorinostat|nilotinib|dabrafenib|vandetanib|imatinib,0,5,2,0,1,1,2,1,0,1,2
+ParticleGAN repeat,8,3,1.875,vorinostat|nilotinib|dabrafenib|vandetanib|imatinib,0,5,2,0,1,1,2,1,0,0,1
+Measured substitute,8,3,1.875,vorinostat|nilotinib|vandetanib|pazopanib|dabrafenib,1,4,0,0,2,2,3,1,0,1,2
+Measured substitute repeat,8,3,1.875,vorinostat|nilotinib|dabrafenib|vandetanib|imatinib,0,5,2,0,1,1,2,1,0,0,1
+Earlier measurement,8,3,1.875,vorinostat|vandetanib|cabozantinib|pazopanib|nilotinib,2,3,,,3,3,4,2,0,2,3
