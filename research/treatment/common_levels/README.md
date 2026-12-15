@@ -2,7 +2,7 @@
 
 **34 medicines could get a fairer test at lower levels.** We have growth readings there. Every gene reading for those medicines was above our estimate of the free drug level in blood. All 34 still need two lower measurements.
 
-[Find a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [34 follow-ups with the exact missing levels](measurements.csv) · [All 193 decisions](current.csv) · [Methods and sources](REPLAY.md)
+[What the results in people tell us](../clinical_overlap/README.md) · [Find a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [34 follow-ups with the exact missing levels](measurements.csv) · [All 193 decisions](current.csv) · [Methods and sources](REPLAY.md)
 
 **141 of the 183 open cases lack two well-separated levels even if we ignore the blood limit.** That is why searching for more blood studies alone cannot solve this. [An independent neuron study](../extended/README.md) helped check a different question, whether a falling amyloid reading could be explained by loss of cells.
 

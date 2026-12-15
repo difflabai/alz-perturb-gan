@@ -4,7 +4,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**The biggest gap is lower drug levels.** For 152 medicines, even the lowest gene test was above the estimated blood level. We found 34 medicines where growth tests are already available for a new comparison. [What would help most?](common_levels/README.md)
+**Five of the 34 drugs we could test at lower levels already have trial records.** Riluzole showed a signal on brain scans. People in both groups lost some daily function. The study was too small to tell whether the drug helped. [What happened in people?](clinical_overlap/README.md)
 
 ## What’s worth testing next in the lab?
 
