@@ -4,6 +4,8 @@
 
 [Look up all 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Results with reasons](current.csv) · [How to reproduce this](REPLAY.md)
 
+This is the earlier comparison. [See which missing results we later resolved.](../bounds/README.md)
+
 ## We removed a requirement that was getting in the way
 
 Our original model needed a measurement at one fixed drug level (10 µM). Some experiments had tested lower levels only. We went back to the original archive and kept the same rules for drug identity, cells, timing and quality. That brought in **21 more listed medicines** without guessing any missing results.
@@ -37,7 +39,7 @@ We found [neuron measurements](neurons.csv) for 119 of 193 medicines, including 
 
 ## Where the gap remains
 
-Across all 193 listed medicines, 136 have no reading in the estimated range and 7 have just one. 42 lack a usable peak in the two reference databases. Even if the blood estimate were known, **none of the 4 additions without one** has an existing pair that could pass the gene check. See [all possible blood ranges](windows.csv).
+Across all 193 listed medicines, 136 have no reading in the estimated range and 7 lack a second reading far enough apart. 42 lack a usable peak in the two reference databases. Even if the blood estimate were known, **none of the 4 additions without one** has an existing pair that could pass the gene check. See [all possible blood ranges](windows.csv).
 
 ## Did the models change the answer?
 

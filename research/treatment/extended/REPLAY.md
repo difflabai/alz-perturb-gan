@@ -14,7 +14,7 @@ python -B ../../build.py --check
 python -B ../../test_charts.py
 ```
 
-The [frozen hashes](frozen.json) protect the pre-scoring inputs. The comparison checks the previously published measurements, exposure choices and thresholds before writing new files. The original [model panel](../repurpose/assays.csv) and [decisions](../coverage/current.csv) remain separate from [current.csv](current.csv), which includes the added medicines. The [website](../../../docs/index.html) and [public results](../../../docs/decisions.csv) come from the same builder. The azacitidine review uses the human studies from the osteoporosis project. A missing estimate in the two compiled sources is a separate question.
+The [frozen hashes](frozen.json) protect the pre-scoring inputs. The comparison checks the previously published measurements, exposure choices and thresholds before writing new files. The original [model panel](../repurpose/assays.csv) and [decisions](../coverage/current.csv) remain separate from [current.csv](current.csv), which includes the added medicines. The [website](../../../docs/index.html) and [public results](../../../docs/decisions.csv) now include the [exposure review](../bounds/README.md). This earlier snapshot remains available for replay. The azacitidine review uses the human studies from the osteoporosis project. A missing estimate in the two compiled sources is a separate question.
 
 ## From archived inputs
 

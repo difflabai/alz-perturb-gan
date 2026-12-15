@@ -6,6 +6,7 @@
     tr,
     ranks: tr.dataset.ranks ? tr.dataset.ranks.split(' ').map(Number) : [],
     added: !tr.dataset.ranks,
+    follow: tr.dataset.follow === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
     result: tr.querySelector('.result').textContent,
     main: tr.dataset.main === 'pass',

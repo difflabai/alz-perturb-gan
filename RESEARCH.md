@@ -4,16 +4,16 @@
 
 ### No drug passed both lab checks.
 
-We could assess **8 of 193 medicines**. All eight fell short. For the other **185**, we still need more data.
+We could assess **10 of 193 medicines**. All ten fell short. We still need more data for **183**.
 
-![Alzheimer’s. Of 193 medicines, 0 passed both checks, 8 fell short and 185 had too little data.](docs/decision.svg)
+![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-We found two more medicines we could assess by including tests at lower levels. Neither lamotrigine nor topiramate met our targets. We also checked both in a separate study of human brain cells. [What changed?](research/treatment/extended/README.md)
+**The biggest gap is lower drug levels.** For 147 medicines, even the lowest gene test was above the estimated blood level. We found 34 medicines where growth tests are already available for a new comparison. [What would help most?](research/treatment/bounds/README.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
 
-We checked medicines listed in the US or Canada. We needed a blood level estimate and two reliable lab readings within that range. These lab tests can’t tell us whether a drug preserves memory or everyday independence. Drug levels in blood can differ from those in the brain. [How we checked blood levels](research/treatment/coverage/README.md)
+We checked medicines listed in the US or Canada. We needed two reliable lab readings within the estimated blood range. The lower level had to be at most half the higher one. These lab tests can’t tell us whether a drug preserves memory or everyday independence. Drug levels in blood can differ from those in the brain. [How we compared medicines](research/treatment/bounds/REPLAY.md)
 
 ## Next experiment
 

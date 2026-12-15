@@ -79,9 +79,10 @@ class AdditionalMeasurements(unittest.TestCase):
             self.current.result.eq("Too little data").sum(), self.counts[5]
         )
         self.assertFalse(self.current.result.eq("Passed both checks").any())
+        # A later exposure audit publishes current decisions separately.
+        baseline = read(HERE.parent / "bounds/decisions.csv").set_index("key")
         self.assertEqual(
-            (HERE / "current.csv").read_bytes(),
-            (ROOT.parent.parent / "docs/decisions.csv").read_bytes(),
+            baseline.previous.to_dict(), self.current.set_index("key").result.to_dict()
         )
 
     def test_checks_are_separate(self):

@@ -178,6 +178,7 @@ def row(r):
     )
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'data-follow="{int(r.get("can_check", False))}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
         f'<th scope="row"><span class="ordinal" hidden></span>'
@@ -204,13 +205,14 @@ def panel(rows, url):
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
-  <p>See the result for each medicine and what it means. A missing result leaves the question open.</p>
+  <p>See why a medicine fell short or what evidence is missing. The growth data filter shows where a new gene test could help.</p>
   <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
       <label>Medicine name<input type="search" id="query" autocomplete="off" placeholder="Search all {len(rows)} names"></label>
       <label>Show<select id="subset">
         <option value="all">All medicines</option>
         <option value="added">Added medicines ({added})</option>
+        <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
         {groups}
         <optgroup label="Earlier tests">
           <option value="ten">Top ten in a ranking</option>
@@ -238,6 +240,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/extended/README.md">How we scored each drug</a> · <a href="{url}/blob/main/research/treatment/extended/results.csv">Results by concentration</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/bounds/README.md">Which measurements are missing?</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Results by blood estimate</a></p>
   </details>
 </section>"""

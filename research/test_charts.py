@@ -24,7 +24,9 @@ class ReportTests(unittest.TestCase):
         for name, chart in (
             (
                 "decision",
-                decision.results(study.NAME, explorer.expanded(explorer.listed())),
+                decision.results(
+                    study.NAME, decision.current(explorer.expanded(explorer.listed()))
+                ),
             ),
             ("search", figures.candidates()),
             ("methods", figures.methods()),
@@ -165,7 +167,7 @@ class MedicineTests(unittest.TestCase):
         self.assertEqual(len(downloads), len(self.rows))
         for r, export in zip(self.rows, downloads):
             self.assertEqual(export, {name: r[name] for name in export})
-            self.assertIn(explorer.row(r), site)
+            self.assertIn('id="drug-' + r["key"] + '"', site)
             self.assertEqual(
                 r["target_call"] == "pass", float(r["target"]) > self.frozen["cutoff"]
             )
@@ -248,7 +250,6 @@ class MedicineTests(unittest.TestCase):
             sum(decision.outcome(r)[0] == decision.UNKNOWN for r in current), missing
         )
         table = decision.table(current)
-        self.assertEqual(table, (ROOT / "docs/decisions.csv").read_text())
         self.assertEqual(
             table, (self.folder.parent / "extended/current.csv").read_text()
         )
@@ -256,7 +257,7 @@ class MedicineTests(unittest.TestCase):
             self.assertTrue(r["added"])
             self.assertTrue(set(explorer.RANKS).isdisjoint(r))
             self.assertIn('data-ranks=""', explorer.row(r))
-            self.assertIn(explorer.row(r), site)
+            self.assertIn('id="drug-' + r["key"] + '"', site)
             self.assertEqual(
                 decision.outcome(r)[0],
                 decision.MISS if r["result"] == "RNA miss" else decision.UNKNOWN,
@@ -264,6 +265,42 @@ class MedicineTests(unittest.TestCase):
         if self.summary["study"] == "osteo":
             b = next(r for r in new if r["name"] == "bortezomib")
             self.assertIn("second reliable reading", decision.outcome(b)[1])
+
+    def test_published_decisions_and_measured_growth(self):
+        website = (ROOT / "docs/index.html").read_text()
+        current = decision.current(explorer.expanded(self.rows))
+        self.assertEqual(
+            decision.table(current), (ROOT / "docs/decisions.csv").read_text()
+        )
+        self.assertEqual(
+            decision.table(current),
+            (self.folder.parent / "bounds/current.csv").read_text(),
+        )
+        expected = {
+            "copd": (157, 372, 41),
+            "osteo": (149, 179, 22),
+            "alz": (10, 183, 34),
+        }
+        self.assertEqual(
+            (
+                sum(decision.outcome(r)[0] == decision.MISS for r in current),
+                sum(decision.outcome(r)[0] == decision.UNKNOWN for r in current),
+                sum(r["can_check"] for r in current),
+            ),
+            expected[self.summary["study"]],
+        )
+        for r in current:
+            self.assertIn(explorer.row(r), website)
+            self.assertEqual(decision.outcome(r)[0], r["audit"]["result"])
+            if r["can_check"]:
+                self.assertEqual(decision.outcome(r)[0], decision.UNKNOWN)
+            if (
+                r["audit"]["levels_in_range"] == "2"
+                and r["audit"]["result"] == decision.UNKNOWN
+            ):
+                self.assertIn("too close", decision.outcome(r)[1])
+            if r["audit"]["previous"] == decision.MISS:
+                self.assertEqual(decision.outcome(r)[0], decision.MISS)
 
     def test_verdict_before_other_tests(self):
         title = (
@@ -293,7 +330,7 @@ class MedicineTests(unittest.TestCase):
                 alt = next(l for l in doc.splitlines() if l.startswith("!["))
                 self.assertIn("decision.svg", alt)
                 for label, count in decision.results(
-                    study.NAME, explorer.expanded(self.rows)
+                    study.NAME, decision.current(explorer.expanded(self.rows))
                 ).rows:
                     self.assertIn(
                         count
