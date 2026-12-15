@@ -183,7 +183,7 @@ def row(r):
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
         f'data-follow="{int(r.get("can_check", False))}" '
-        f'data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
+        f'data-needed="{r.get("needs", "")}" data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
         f'<th scope="row"><span class="ordinal" hidden></span>'
@@ -222,12 +222,25 @@ def panel(rows, url):
         r.get("audit", {}).get("source") in {"clinical study", "total upper bound"}
         for r in rows
     )
+    more = sum(r.get("needs") == "1" for r in rows)
+    cheapest = f'<option value="one">One more level ({more})</option>' if more else ""
     added = sum(bool(r.get("added")) for r in rows)
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. The growth data filter shows where a new gene test could help.</p>
+  <details id="compare">
+    <summary>Which 34 drugs could we check with more data?</summary>
+    <div class="data-plan">
+      <div>
+        <p>We have growth results for 34 medicines at lower levels. All 34 need two new gene readings in immature neural cells. These tests cannot establish whether a drug reaches the brain or preserves memory.</p>
+        <p>Across the three projects, we can choose from five levels to cover 96 comparisons. Each drug needs two readings per cell type. We still need the actual results.</p>
+        <p><a href="measurements.csv" download>Download the 34 follow-ups (CSV)</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Compare the three searches</a></p>
+      </div>
+      <img src="coverage.svg" alt="Two levels cover 92 of the 96 comparisons that need two readings. Five cover 96, with 81 reaching at least a quarter of the estimated blood peak." width="432" height="432">
+    </div>
+  </details>
   <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
       <label>Medicine name or ID<input type="search" id="query" autocomplete="off" placeholder="Name or ChEMBL ID"></label>
@@ -236,7 +249,7 @@ def panel(rows, url):
         <option value="added">Added medicines ({added})</option>
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
         <option value="reviewed">New blood studies ({reviewed})</option>
-        {groups}
+        {cheapest}{groups}
         <optgroup label="What’s missing?">{gaps}</optgroup>
         <optgroup label="Earlier tests">
           <option value="ten">Top ten in a ranking</option>
@@ -264,6 +277,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/README.md">Which measurements are missing?</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Which measurements are missing?</a> · <a href="measurements.csv" download>Follow-up measurements (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
   </details>
 </section>"""

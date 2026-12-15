@@ -49,9 +49,14 @@ class ClinicalReview(unittest.TestCase):
     def test_exact_release(self):
         for path, value in build().items():
             self.assertEqual((HERE / path).read_text(), value)
+        import hashlib
+
+        pin = (HERE.parent / "common_levels/SHA256SUMS").read_text().splitlines()
+        expected = next(
+            r.split()[0] for r in pin if r.endswith("../clinical_levels/current.csv")
+        )
         self.assertEqual(
-            (HERE / "current.csv").read_bytes(),
-            (HERE.parents[2] / "docs/decisions.csv").read_bytes(),
+            hashlib.sha256((HERE / "current.csv").read_bytes()).hexdigest(), expected
         )
         self.assertEqual(self.previous.keys(), self.site.keys())
         ns, nd, negative, gaps = EXPECTED[STUDY]

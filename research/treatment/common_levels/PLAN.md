@@ -1,0 +1,24 @@
+# Which comparisons can we make at the same drug levels?
+
+**15 December 2026.** This is a retrospective coverage study. We have already seen the profiles, some alternative pairs and the first secnidazole reading. The question is how to use scarce measurements better. We will not replace a missing result or change the original verdict.
+
+## Count only like with like
+
+1. Freeze the full three lists from the [last release](../clinical_levels/README.md). Match exact parent ID and full InChIKey. Compare the same 24-hour nominal concentrations. Keep each cell type, disease reference, threshold and growth condition separate. Never pool them as replicates. A shared comparison is useful for investigating differences, not for declaring a common treatment.
+2. For each disease pair and for all three together, intersect the actual measurement levels. Take the highest at or below the **lowest** applicable blood estimate across matched sources, then the highest at or below half that level. Record whether the original pair in each project agrees. Preserve the score at each of these same levels against its own threshold. Recheck using the frozen ParticleGAN 0.18.1 reference. Report growth at both levels, including any shared anchor. A match on the reference patterns alone is not replication.
+3. As a worst-case search for something we missed, inspect **every** pair of measurements at least twofold apart up to each medicine's **highest** reviewed blood estimate. Include skipped levels and show intervening misses. Report distinct growth anchors, replication counts and independent patterns from [the wider review](../extended/FOLLOWUP.md). This intentionally selects on outcomes. A selected pair cannot clear the original rule. Count cases needing a new gene measurement under every possible blood estimate separately from those lacking a reference.
+
+## Can a range still support a follow-up?
+
+Keep the [previous growth comparison](../bounds/REPLAY.md), now allowing an interval only when the **same** measured or proposed pair is selected everywhere. Check the lowest estimate and every existing concentration boundary through the highest. Require new levels, growth anchors and their measured ranges within the smallest ceiling and the 10 µM lab limit. Do not infer useful exposure from an upper bound alone. Minimize additional gene measurements, first choosing higher levels on ties. Check all previous plans unchanged. Preserve the original test even when another pair looks better.
+
+Give priority to a check that costs just one additional measurement. Compare the starting evidence for each such case in the raw archive, including every excluded record within range. Excluded records do not count. Report whether the original measurement had more than one sample, the high-quality flag, the ParticleGAN pattern and an independent bone pattern. These checks use the same drug input. They are not new donors.
+
+Count how many distinct medicine and level combinations would be needed together across the three projects. Reusing a concentration choice never removes the need to measure each cell type separately. For an equal two-level budget, enumerate all pairs on the observed growth grid. Maximize the number of already-supported plans that remain possible at the same two levels, retaining every tie. Keep one-reading plans separate. This comparison concerns coverage, not biological effect or recommended dosing.
+
+## Stress the assumptions
+
+- Check archived measurements at other time points in the same cells, quality threshold and concentration range. Never mix times. Only count a new pair if both readings exist at one time and fit the same blood estimate.
+- The laboratory reports the amount added. Some can bind in the dish. As a sensitivity analysis, compare every unresolved case at 100%, 75%, 50%, 25% and 10% available in the dish. Do not assume an exact culture formulation or scale growth across cell types. Find the largest available fraction that would admit any pair, a pair meeting the gene threshold and one meeting both checks. Use the existing nominal growth readings. These are hypothetical ceilings only. No change to exposure or evidence status.
+- Compare the calculation with all structure-matched **observed** free-to-nominal ratios from [Supplementary Tables S1, S2 and S4](https://doi.org/10.3390/toxics13060439). Exclude animal cells and use each matrix separately. Other media cannot supply the actual fraction in these experiments. Report a measured free-to-nominal ratio only where it exists. Exclude predicted values, unknown identity, and amount rather than fraction endpoints.
+- For fresh work, do not advance a drug based on a weaker rule. Require credible tissue exposure, growth evidence, and replication in relevant human cells measuring function, with tolerated harms. No patient dosing or treatment decision follows from the analysis.

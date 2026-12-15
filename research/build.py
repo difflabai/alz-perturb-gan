@@ -293,12 +293,21 @@ def build():
         ROOT / "docs/index.html": html,
         ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
+        ROOT / "docs/coverage.svg": (
+            HERE / "treatment/common_levels/coverage.svg"
+        ).read_text(),
+        ROOT / "docs/measurements.csv": (
+            HERE / "treatment/common_levels/measurements.csv"
+        ).read_text(),
         HERE / "treatment/coverage/current.csv": decision.table(original),
         HERE / "treatment/extended/current.csv": decision.table(extended),
         HERE / "treatment/bounds/current.csv": decision.table(
-            decision.current(extended, historical=True)
+            decision.current(extended, snapshot="bounds")
         ),
-        HERE / "treatment/clinical_levels/current.csv": decision.table(medicines),
+        HERE / "treatment/clinical_levels/current.csv": decision.table(
+            decision.current(extended, snapshot="clinical_levels")
+        ),
+        HERE / "treatment/common_levels/current.csv": decision.table(medicines),
     }
 
 

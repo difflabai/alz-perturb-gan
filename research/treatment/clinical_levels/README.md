@@ -1,5 +1,7 @@
 # What is still missing for Alzheimer’s?
 
+**Earlier report.** See the [comparison at the same drug levels](../common_levels/README.md).
+
 **We found blood data for five more drugs. All five need lower gene tests.** We can still compare only 10 of 193 medicines. Those ten fell short. The other 183 remain open.
 
 [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Every result](current.csv) · [New comparisons](updates.csv) · [Study sources](sources.csv)
