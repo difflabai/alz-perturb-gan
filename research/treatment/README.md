@@ -15,6 +15,8 @@ Only **4 of 172** medicines had two measurements within the estimated free blood
 - **Test function directly.** Trazodone’s RNA reading came at [about 28 times an estimated free plasma peak](repurpose/README.md#exposure-and-harm). Look for preserved activity in mature neurons at a credible brain exposure.
 - **Investigate why the screens disagree.** Trifluoperazine was the only joint amyloid and cell-count hit among 109 matches. It missed our RNA test and carries a [mortality warning for older people with dementia-related psychosis](repurpose/README.md#the-neuron-check). Keep it as a comparison only.
 
+**One miss worth understanding.** [Alfuzosin](repurpose/README.md#what-about-neurons-and-supporting-cells) ranked 167th and 164th. It passed two of three tests in rat cells. The result depended on which plates we counted, and the concentration was well above a measured blood peak.
+
 ## How the models compared
 
 Using measured responses in two other cell types found five RNA hits in ten picks. ParticleGAN found one, then two. Replacing generated profiles with measured profiles gave the same choices.

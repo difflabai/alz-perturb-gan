@@ -30,6 +30,7 @@ python -B measurements.py "$LINCS" "$BRIDGE" "$CACHE" --evaluate
 python -B evaluate.py "$CACHE" "$LUNG/research/treatment/reach"
 python -B followup.py "$SOURCE" "$BRIDGE" "$LUNG/research/treatment/reach"
 python -B consistency.py "$TARGETS" "$BRIDGE" "$LUNG/research/treatment/reach"
+python -B other_cells.py --check
 python -B -m unittest -q test_search.py
 ```
 

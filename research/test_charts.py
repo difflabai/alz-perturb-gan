@@ -2,6 +2,8 @@
 
 import csv
 import json
+import subprocess
+import sys
 import unittest
 from hashlib import sha256
 from pathlib import Path
@@ -108,6 +110,25 @@ class MedicineTests(unittest.TestCase):
         self.assertTrue(train)
         self.assertTrue(train.isdisjoint(targets))
         self.assertEqual({r["key"] for r in read("repurpose/views.csv.gz")}, ids)
+
+    def test_other_cells_replay(self):
+        subprocess.run(
+            [sys.executable, "-B", str(self.folder / "other_cells.py"), "--check"],
+            check=True,
+        )
+        rows = read("repurpose/other_cells.csv")
+        self.assertEqual(
+            len(rows), {"copd": 2, "osteo": 4, "alz": 7}[self.summary["study"]]
+        )
+        both = {
+            r["name"] for r in rows if r["target_call"] == r["earlier_call"] == "pass"
+        }
+        self.assertEqual(
+            both,
+            {"azacitidine", "decitabine"}
+            if self.summary["study"] == "osteo"
+            else set(),
+        )
 
     def test_locked_predictions_and_all_selections(self):
         self.assertEqual(

@@ -45,6 +45,16 @@ We compared nearby concentrations across experiment series. We required at least
 
 [Every concentration within the reference](in_range.csv) · [Nearby readings](nearby.csv) · [Individual series](series.csv.gz) · [Comparison rules](FOLLOWUP.md)
 
+## What about neurons and supporting cells?
+
+We matched the 172 listed medicines to the 225 compounds in our [earlier model comparison](../feedback/within/README.md). **Seven matched. None passed the main RNA test.** One of the seven, **alfuzosin**, met the neuron and supporting-cell count criteria in two of three later runs of a [rat cell screen](https://doi.org/10.1016/j.isci.2024.109454). Neither passing run held up when we required it to pass after leaving out each pair of plates in turn. The RNA lists put it 167th and 164th.
+
+In the separate human neuron test, alfuzosin reached 73.5% of control for Aβ42 and 89.2% for the ratio. The **cell count was 88.3%**, below the 90% minimum. The record uses the [synonym ALFLUZOSIN](https://pubchem.ncbi.nlm.nih.gov/compound/2092). We checked the [original mapping](../../../paper_watch/drug_screen/amyloid/identities.csv) and matched the full parent structure.
+
+Exposure also argues against advancing the drug. The 1 µM rat cell measurement was about 29 times the [mean total plasma peak for one labeled product](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fb9f3ab-45d1-405e-a14e-4cb4b1a28c55). Free brain exposure remains unknown. The different results are a reason to check cell function alongside RNA in future searches.
+
+[All seven matches](other_cells.csv) · [Plate results](../glia/stability.csv) · [Exposure calculation](../glia/exposure.csv) · [Earlier decisions](../feedback/within/development.csv)
+
 ## What would change the decision?
 
 Require a functional effect in viable mature neurons from more donors, at plausible unbound brain exposure, with a safety margin. Memory and everyday function require separate clinical evidence.
