@@ -9,6 +9,7 @@ The committed tables and [ordered lists](../../rounds/2026-12-15-products/picks.
 - The time-sensitive product step can be skipped with the [committed matches](products.csv) and [universe](universe.csv). To reproduce the exact historical join, put the 1 December 2026 [Health Canada marketed extract](https://www.canada.ca/content/dam/hc-sc/documents/services/drug-product-database/allfiles.zip) in `ca.zip` and the [openFDA NDC export](https://download.open.fda.gov/drug/ndc/drug-ndc-0001-of-0001.json.zip) dated 14 December, last updated 11 December, in `us.zip` in `CACHE`. The URLs change in place. [market.py](market.py) refuses changed snapshots. Keep a new snapshot in a separate study. Only a single human ingredient qualifies. We check package dates and categories in the US and current marketed status in Canada. The table lists one example product identifier per distinct ingredient, route and match type. We keep salt and formulation differences visible.
 - RNA comes from [LINCS L1000](https://pmc.ncbi.nlm.nih.gov/articles/PMC5990023/). We use the matched, quality-checked records with directly measured genes in the SigCom matrix. A shared signature across reports is one observation. Plasma estimates are from [Supplementary Data 2](https://www.nature.com/articles/s41467-023-40064-9), growth measurements from [PRISM](https://depmap.org/repurposing/). These are different measurements with different limitations.
 - For [the secondary checks](FOLLOWUP.md), use [the original concentration reconstruction](https://github.com/difflabai/copd-perturb-gan/blob/f06a5cf14af39a0809f879c407e8a0ed85d2da05/research/treatment/reach/REPLAY.md) to run `levels.py --source` with the same `BRIDGE`. This builds `$BRIDGE/reach-expression.npz` from the RNA matrix. The script checks the matrix content against the saved digest. The [human neuron table](../../../paper_watch/drug_screen/amyloid_model/held_out.csv) and [identity corrections](../../../paper_watch/drug_screen/amyloid_model/revised_assay_identities.csv) are tracked. Match flagged ingredient names as whole entries before joining parent structures.
+- For the [exploratory mechanism counts](target_counts.csv), set `TARGETS` to a folder with the complete `drug_molecule`, `target` and `drug_mechanism_of_action` parquet directories from [Open Targets 26.09](https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/output/). The [consistency check](consistency.py) verifies their file hashes. It joins children to parents and counts each parent once per gene and recorded action. The same drug can appear under multiple targets.
 
 ## Replay in order
 
@@ -28,6 +29,7 @@ python -B search.py alz "$CACHE" "$BRIDGE" --freeze
 python -B measurements.py "$LINCS" "$BRIDGE" "$CACHE" --evaluate
 python -B evaluate.py "$CACHE" "$LUNG/research/treatment/reach"
 python -B followup.py "$SOURCE" "$BRIDGE" "$LUNG/research/treatment/reach"
+python -B consistency.py "$TARGETS" "$BRIDGE" "$LUNG/research/treatment/reach"
 python -B -m unittest -q test_search.py
 ```
 

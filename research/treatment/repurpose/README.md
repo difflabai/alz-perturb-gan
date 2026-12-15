@@ -25,6 +25,8 @@ Of 172 listed medicines, 18 passed on RNA. We matched 109 of the 172 to [a diffe
 
 **[Trifluoperazine](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f789e8f4-7ed2-4cac-b1b1-5068690cd0ed)** was the only joint hit in 109 matches. It reached 65.7% Aβ42, 96.1% for the ratio and 96.9% on cell count. It failed the RNA test and ranked 48th and 133rd. Its label warns of increased mortality in older people with dementia-related psychosis. It is useful here as an example of disagreement between screens. This test also cannot assess established symptomatic effects such as [donepezil’s indication](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76bf638e-dbde-418e-8977-1caf009990bc).
 
+We found target and action records for 154 of 172 medicines in [Open Targets](https://platform-docs.opentargets.org/drug). Only 16 medicines had a lower RNA test. That left too little evidence to judge a shared mechanism at two concentrations. [All annotations](mechanisms.csv) · [Counts by target](target_counts.csv)
+
 ## Exposure and harm
 
 - **[Trazodone](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b617348c-cb19-45df-b313-4ea6af6f1dda)** had only a 10 µM measurement in this neural progenitor panel. That is about 28 times the [systemic unbound peak estimate](assays.csv) of 0.3542 µM. No brain concentration follows from that comparison. Fainting and low blood pressure on standing are relevant safety concerns.
@@ -32,6 +34,16 @@ Of 172 listed medicines, 18 passed on RNA. We matched 109 of the 172 to [a diffe
 - **[Pazopanib](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16c5df52-0031-034d-e063-6294a90a1717)** showed a similar intermediate-concentration pattern. This was the only other drug with a pair of RNA and growth passes among 142 adjacent pairs in 31 medicines. More than 99% plasma binding and serious liver toxicity argue against treating the cell readings as an actionable lead. [All series](series.csv.gz)
 
 Only 16 medicines had the 1–1.2 µM measurement. None passed there and at 10 µM. Only four had two observations within a known free plasma estimate. None passed both. Missing exposure or amyloid data leave open questions.
+
+## Do lower readings hold up?
+
+Only 11 medicines had any measurements within the free plasma reference. Of 25 such concentrations, three passed both RNA and growth checks. **Idelalisib** at 0.04 µM had only one series nearby. One of two series passed for **olaparib** at about 0.04 µM. One of three passed for **vorinostat** near 0.37 µM.
+
+The ParticleGAN reconstruction of the neuron pattern retained the first two readings. Vorinostat fell from 0.0583 to 0.0482, below the RNA threshold. ParticleGAN ranked it 13th and third, yet the main concentration raised a growth warning and the prespecified lower concentration missed. None of these three medicines had a matching amyloid result in the neuron comparison.
+
+We compared nearby concentrations across experiment series. We required at least two series, with every reading passing on RNA and growth. None qualified, using a factor of 1.10 or either sensitivity check at 1.05 and 1.20. A missing repeat leaves the result open. A conflicting repeat reduces confidence. These are exploratory checks.
+
+[Every concentration within the reference](in_range.csv) · [Nearby readings](nearby.csv) · [Individual series](series.csv.gz) · [Comparison rules](FOLLOWUP.md)
 
 ## What would change the decision?
 
