@@ -14,7 +14,7 @@ class Settings(unittest.TestCase):
         active = configuration()
         self.assertEqual(active["release"], version("particlegan"))
         self.assertEqual(active["wheel_sha256"], WHEEL_SHA256)
-        self.assertEqual(active["release"], "0.18.0")
+        self.assertEqual(active["release"], "0.18.1")
         pin = "particlegan==" + active["release"]
         self.assertIn(pin, (HERE.parent / "requirements.txt").read_text().splitlines())
         self.assertIn(

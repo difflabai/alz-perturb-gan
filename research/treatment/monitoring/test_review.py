@@ -1,6 +1,7 @@
 """Synthetic records and consistency tests, with no study workbook required."""
 
 import itertools
+import json
 import tempfile
 import unittest
 from dataclasses import replace
@@ -10,12 +11,27 @@ import numpy as np
 import torch
 
 from evaluate import budgets, captured, differences, draws, measure
-from fit import checkpoint, smooth
+from fit import ARCHIVE_RELEASE, VERSION, checkpoint, smooth, training_release
 from freeze import simple
 from participants import Study, standardize
 
 
 class TestStudy(unittest.TestCase):
+    def test_current_training_and_verified_releases(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            self.assertEqual(training_release(p, True), VERSION)
+            self.assertEqual(VERSION, "0.18.1")
+            for version in [ARCHIVE_RELEASE, VERSION]:
+                (p / "forecasts.json").write_text(json.dumps([{"release": version}]))
+                self.assertEqual(training_release(p, False), version)
+            for versions in [[], ["0.15.0"], [ARCHIVE_RELEASE, VERSION]]:
+                (p / "forecasts.json").write_text(
+                    json.dumps([{"release": v} for v in versions])
+                )
+                with self.assertRaises(ValueError):
+                    training_release(p, False)
+
     def setUp(self):
         self.study = Study(
             "copd",

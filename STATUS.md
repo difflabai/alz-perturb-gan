@@ -2,7 +2,7 @@
 
 **Existing medicines · 15 December 2026**
 
-**No drug passed both lab checks.** We could assess **6 of 172 medicines**, up from 4. Both added medicines fell short on gene activity. We still lack enough data for **166**. [What did the new data change?](research/treatment/coverage/README.md)
+**No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
 **Earlier work · 12 December 2026**
 

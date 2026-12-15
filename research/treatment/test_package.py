@@ -17,7 +17,7 @@ ROOT = TREATMENT.parents[1]
 
 class CurrentPackage(unittest.TestCase):
     def test_versions(self):
-        self.assertEqual(version("particlegan"), "0.18.0")
+        self.assertEqual(version("particlegan"), "0.18.1")
         self.assertEqual(RELEASE, version("particlegan"))
         pin = f"particlegan=={RELEASE}"
         package = tomllib.loads((ROOT / "pyproject.toml").read_text())
