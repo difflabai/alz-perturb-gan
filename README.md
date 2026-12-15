@@ -37,6 +37,8 @@ This comparison counted gene changes at a single level. Both runs picked trazodo
 
 **Can we predict what’s missing?** We hid 140 lower readings for 31 medicines. ParticleGAN and a simpler method each found three positive readings in ten picks. Only seven medicines had any hidden readings within the estimated blood range. [See the comparison](research/treatment/levels/README.md)
 
+**Can other cells fill the gap?** Only six medicines had enough data to check whether other cells could predict the result in neural progenitor cells. None gave us a positive case to test. [Check the evidence](research/treatment/paired_cells/README.md)
+
 [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did) · [All model results](research/treatment/repurpose/performance.csv)
 
 </details>

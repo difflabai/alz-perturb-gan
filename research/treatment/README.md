@@ -37,6 +37,8 @@ This comparison counted gene changes at a single level. Both runs picked trazodo
 
 ![Early gene changes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](../../docs/methods.svg)
 
+**Can other cells fill the gap?** Only six medicines had enough data to check whether other cells could predict the result in neural progenitor cells. None gave us a positive case to test. [Check the evidence](paired_cells/README.md)
+
 [How we combined the models](repurpose/README.md#what-particlegan-did) · [All model results](repurpose/performance.csv)
 
 </details>

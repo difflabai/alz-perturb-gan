@@ -31,6 +31,8 @@ For 154 of the 183, we have a specific estimate to use for planning. We checked 
 
 We then looked for separate growth tests already in the archive. **34 medicines** have enough growth data for a plausible comparison if we can obtain the missing gene readings. Each needs two new gene readings. Select **Growth data for follow-up** in the [lookup](https://difflabai.github.io/alz-perturb-gan/#medicines) to see them. This filter shows which questions cost fewer measurements to answer. It does not predict a benefit.
 
+**Can readings from other cells help?** Only six medicines had enough data to check whether other cells could predict the result in neural progenitor cells. None gave us a positive case to test. [See how we checked](../paired_cells/README.md)
+
 ## Where the 2 additional comparisons came from
 
 | Source | New comparisons |
