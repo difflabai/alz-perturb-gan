@@ -11,6 +11,10 @@
     one: tr.dataset.needed === '1',
     reviewed: tr.dataset.reviewed === '1',
     matched: tr.dataset.matched === '1',
+    repeated: tr.dataset.repeated === '1',
+    replaced: tr.dataset.replaced === '1',
+    recheck: tr.dataset.recheck === '1',
+    nearby: tr.dataset.nearby === '1',
     fixed: tr.dataset.fixed === '1',
     trial: tr.dataset.trial === '1',
     changes: tr.dataset.changes === '1',
@@ -77,7 +81,7 @@
     query.focus();
   });
   function locate() {
-    if (['#people', '#compare', '#first-result'].includes(location.hash)) {
+    if (['#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).open = true;
       return;
     }

@@ -183,6 +183,8 @@ footer a { color: inherit; }
 .medicines > p, .key { max-width: 78ch; }
 .medicines summary { padding-block: .5rem; color: var(--link, #075fa9); font-weight: 630; }
 .medicines summary:hover { text-decoration: underline; }
+.medicines > details[open] > summary { margin-bottom: .65rem; }
+.medicines > details > p { max-width: 76ch; }
 .medicines [hidden] { display: none !important; }
 .medicines .filters {
   display: grid;

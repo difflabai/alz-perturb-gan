@@ -61,6 +61,8 @@ Replacing the generated profiles with measured profiles kept all ten choices in 
 
 **Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](research/treatment/first_result/README.md)
 
+**Did the results hold up when we required repeat measurements?** All ten medicines still fell short. Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data. [Check the repeats](research/treatment/quality/README.md)
+
 ### What did we find beyond the product lists?
 
 Saracatinib and laduviglusib had conflicting repeat results. Neither establishes a benefit in memory or daily life. [Review all 2 compounds](research/treatment/other_exposures/README.md)

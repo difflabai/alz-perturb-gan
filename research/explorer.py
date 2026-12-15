@@ -210,6 +210,42 @@ def study_note(key, name):
     return f'<span class="human-note">{" ".join(links)}</span>' if links else ""
 
 
+QUALITY = {r["key"]: r for r in read("quality/quality.csv")}
+REPEATED = {
+    k
+    for k, r in QUALITY.items()
+    if r["repeat_check"] == "Same levels" and r["original"] == "Fell short"
+}
+OTHER_LEVELS = {
+    k for k, r in QUALITY.items() if r["repeat_check"] == "Other levels fell short"
+}
+RECHECK = {k for k, r in QUALITY.items() if r["repeat_check"] == "Needs more readings"}
+NEARBY = {k for k, r in QUALITY.items() if r["well_near_request"] == "1"}
+
+
+def plate_note(key):
+    r = QUALITY[key]
+    if key in REPEATED:
+        return "Two or more plates had a usable sample at each level."
+    if key in OTHER_LEVELS:
+        return "We checked again using other levels with repeats on two plates. This also fell short."
+    if key in RECHECK:
+        if r["fixed_repeated_miss"] == "1":
+            return "One level had a repeat and missed the target. The other level needs a repeat."
+        return "We couldn’t check this result again with two plates at each level."
+    if r["original"] == "Depends on the study":
+        return "Two samples out of three passed quality checks at each of the two promising levels."
+    if r["single_level"]:
+        if r["single_passing_plates"] == "1":
+            return "Only one plate had a passing sample for that reading. It needs a repeat."
+        return "At least two plates had a passing sample for the existing reading."
+    if key in NEARBY:
+        return "We found a single passing sample near a proposed level. It can’t replace the missing test."
+    if r["one_plate_each"] == "1":
+        return "Two levels had some usable samples, but there weren’t repeats at both. The gene result is still missing."
+    return ""
+
+
 PARTIAL = {r["key"]: r for r in read("first_result/partial.csv")}
 STAGES = {r["key"]: r for r in read("first_result/stages.csv")}
 FIXED = {k for k, r in PARTIAL.items() if r["current"] == "fixed miss"}
@@ -238,6 +274,9 @@ def measurement_note(key):
                 extra.append("Another blood estimate calls for lower levels.")
         if key in MATCHED:
             extra.append("At least one model picked this medicine in its first ten.")
+    note = plate_note(key)
+    if note:
+        extra.append(note)
     return f'<span class="human-note">{" ".join(extra)}</span>' if extra else ""
 
 
@@ -266,6 +305,8 @@ def row(r):
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
         f'data-follow="{int(r.get("can_check", False))}" '
         f'data-needed="{r.get("needs", "")}" data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
+        f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
+        f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
         f'data-trial="{int(link)}" data-changes="{int(key in CHANGES)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
@@ -312,6 +353,22 @@ def panel(rows, url):
         PARTIAL
     ) != {r["key"] for r in rows if decision.gap(r) in {"single", "close"}}:
         raise ValueError("Stale measurement plan")
+    if len(QUALITY) != len(rows) or any(
+        QUALITY[r["key"]]["original"] != decision.outcome(r)[0]
+        or QUALITY[r["key"]]["name"] != r["name"]
+        for r in rows
+    ):
+        raise ValueError("Outdated plate check")
+    quality_filters = "".join(
+        f'<option value="{code}">{text} ({len(ids)})</option>'
+        for code, text, ids in [
+            ("repeated", "Fell short with repeat samples", REPEATED),
+            ("replaced", "Rechecked at other levels", OTHER_LEVELS),
+            ("recheck", "Earlier miss needs repeats", RECHECK),
+            ("nearby", "One sample near a planned test", NEARBY),
+        ]
+        if ids
+    )
     added = sum(bool(r.get("added")) for r in rows)
     trials = sum(int(r["parallel_with_results"]) > 0 for r in TRIALS.values())
     changes = len(CHANGES)
@@ -337,6 +394,12 @@ def panel(rows, url):
       <img src="coverage.svg" alt="Two levels cover 92 of the 96 comparisons that need two readings. Five cover 96, with 81 reaching at least a quarter of the estimated blood peak." width="432" height="432">
     </div>
   </details>
+  <details id="repeats">
+    <summary>Which results had repeat measurements?</summary>
+    <p><strong>All ten medicines still fell short.</strong> Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data.</p>
+    <p>We looked for a usable sample on at least two separate lab plates at each level. A quality check can’t tell us whether the samples agreed. The main gap is still a lack of gene measurements at drug levels that might be reached in people.</p>
+    <p><a href="{url}/blob/main/research/treatment/quality/README.md">How we checked the repeats</a> · <a href="repeats.csv" download>Repeat counts (CSV)</a></p>
+  </details>
   <details id="first-result">
     <summary>Can one lab result save a second test?</summary>
     <p>Both levels must change gene activity enough. If one misses, we can stop for that pair.</p>
@@ -358,6 +421,7 @@ def panel(rows, url):
         <option value="changes">Blood source changes coverage ({changes})</option>
         <option value="reviewed">New blood studies ({reviewed})</option>
         {cheapest}{groups}
+        <optgroup label="Repeat measurements">{quality_filters}</optgroup>
         <optgroup label="What’s missing?">{gaps}</optgroup>
         <optgroup label="Earlier tests">
           <option value="ten">Top ten in a ranking</option>
