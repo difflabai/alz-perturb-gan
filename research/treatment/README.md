@@ -1,10 +1,10 @@
 # Did we find a drug worth trying for Alzheimer’s disease?
 
-**No drug passed both lab checks.** We could assess **6 of 172 medicines**, up from 4. Both added medicines fell short on gene activity. We still lack enough data for **166**.
+**No drug passed both lab checks.** We could assess **8 of 193 medicines**. All eight fell short. For the other **185**, we still need more data.
 
-![Alzheimer’s. Of 172 medicines, 0 passed both checks, 6 fell short and 166 had too little data.](../../docs/decision.svg)
+![Alzheimer’s. Of 193 medicines, 0 passed both checks, 8 fell short and 185 had too little data.](../../docs/decision.svg)
 
-These cell studies can’t tell us whether a drug would preserve memory or everyday independence. [What did the new data change?](coverage/README.md)
+We found two more medicines we could assess by including tests at lower levels. Neither lamotrigine nor topiramate met our targets. We also checked both in a separate study of human brain cells. [What changed?](extended/README.md)
 
 ## What’s worth testing next in the lab?
 

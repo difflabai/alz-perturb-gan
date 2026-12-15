@@ -4,7 +4,8 @@
   const body = root.querySelector('tbody');
   const rows = Array.from(body.rows, tr => ({
     tr,
-    ranks: tr.dataset.ranks.split(' ').map(Number),
+    ranks: tr.dataset.ranks ? tr.dataset.ranks.split(' ').map(Number) : [],
+    added: !tr.dataset.ranks,
     name: tr.querySelector('.drug').textContent.toLowerCase(),
     result: tr.querySelector('.result').textContent,
     main: tr.dataset.main === 'pass',
@@ -23,22 +24,25 @@
     const idx = Number(ranking.value);
     const term = normalize(query.value);
     const filter = subset.value;
-    rows.sort((a, b) => byName ? a.name.localeCompare(b.name, 'en') : a.ranks[idx] - b.ranks[idx]);
+    rows.sort((a, b) => {
+      if (byName || (a.added && b.added)) return a.name.localeCompare(b.name, 'en');
+      return (a.ranks[idx] ?? Infinity) - (b.ranks[idx] ?? Infinity);
+    });
     const fragment = document.createDocumentFragment();
     let shown = 0;
     for (const row of rows) {
       const rank = row.ranks[idx];
       const ordinal = row.tr.querySelector('.ordinal');
       ordinal.hidden = byName;
-      ordinal.textContent = byName ? '' : String(rank);
-      const keep = filter === 'all' || row.result === filter || (filter === 'ten' ? rank <= 10 : row[filter]);
+      ordinal.textContent = byName ? '' : row.added ? 'No rank ' : String(rank);
+      const keep = filter === 'all' || row.result === filter || (filter === 'ten' ? !row.added && rank <= 10 : row[filter]);
       row.tr.hidden = !(keep && normalize(row.name).includes(term));
       if (!row.tr.hidden) shown += 1;
       fragment.appendChild(row.tr);
     }
     body.replaceChildren(fragment);
     viewport.scrollTop = 0;
-    const notice = byName ? '' : ' Rank shows the model’s prediction. The result shows what we found.';
+    const notice = byName ? '' : ' Rank shows the model’s prediction. Added medicines have no rank and appear last.';
     status.textContent = shown ? 'Showing ' + shown + ' of ' + rows.length + ' medicines.' + notice :
       'No medicines match these filters. Try another name or show all medicines.';
   }

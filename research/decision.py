@@ -48,6 +48,14 @@ def updates(medicines):
 
 
 def outcome(row):
+    if row.get("added"):
+        if row["gap"] == "one in-range level, need another":
+            return (
+                UNKNOWN,
+                "One level met both targets. We lack a second reliable reading in range.",
+            )
+        if row["result"] != "no peak":
+            return OUTCOMES[row["result"]]
     previous = OUTCOMES[row["exposure"]]
     if row["exposure"] != "no peak":
         return previous
@@ -155,5 +163,5 @@ def results(name, medicines):
         rows,
         marks,
         336,
-        "coverage/current.csv",
+        "extended/current.csv",
     )

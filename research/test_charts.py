@@ -22,7 +22,10 @@ class ReportTests(unittest.TestCase):
     def test_all_chart_views_use_the_same_rows(self):
         site = (ROOT / "docs/index.html").read_text()
         for name, chart in (
-            ("decision", decision.results(study.NAME, explorer.listed())),
+            (
+                "decision",
+                decision.results(study.NAME, explorer.expanded(explorer.listed())),
+            ),
             ("search", figures.candidates()),
             ("methods", figures.methods()),
         ):
@@ -211,7 +214,6 @@ class MedicineTests(unittest.TestCase):
         n = {"copd": 18, "osteo": 11, "alz": 2}[self.summary["study"]]
         different = int(self.summary["study"] == "osteo")
         table = decision.table(self.rows)
-        self.assertEqual(table, (ROOT / "docs/decisions.csv").read_text())
         self.assertEqual(
             table, (self.folder.parent / "coverage/current.csv").read_text()
         )
@@ -229,6 +231,39 @@ class MedicineTests(unittest.TestCase):
             decision.results(study.NAME, [{"exposure": "both clear"}])
         with self.assertRaises(KeyError):
             decision.outcome({"exposure": "new category"})
+
+    def test_additions_leave_original_model_and_decisions_intact(self):
+        site = (ROOT / "docs/index.html").read_text()
+        current = explorer.expanded(self.rows)
+        expected = {"copd": (89, 27, 385), "osteo": (143, 58, 188), "alz": (21, 2, 185)}
+        count, extra_miss, missing = expected[self.summary["study"]]
+        new = current[len(self.rows) :]
+        self.assertEqual(len(new), count)
+        self.assertEqual(len(current), len({r["key"] for r in current}))
+        self.assertEqual(len(current), site.count('<tr id="drug-'))
+        self.assertEqual(
+            sum(decision.outcome(r)[0] == decision.MISS for r in new), extra_miss
+        )
+        self.assertEqual(
+            sum(decision.outcome(r)[0] == decision.UNKNOWN for r in current), missing
+        )
+        table = decision.table(current)
+        self.assertEqual(table, (ROOT / "docs/decisions.csv").read_text())
+        self.assertEqual(
+            table, (self.folder.parent / "extended/current.csv").read_text()
+        )
+        for r in new:
+            self.assertTrue(r["added"])
+            self.assertTrue(set(explorer.RANKS).isdisjoint(r))
+            self.assertIn('data-ranks=""', explorer.row(r))
+            self.assertIn(explorer.row(r), site)
+            self.assertEqual(
+                decision.outcome(r)[0],
+                decision.MISS if r["result"] == "RNA miss" else decision.UNKNOWN,
+            )
+        if self.summary["study"] == "osteo":
+            b = next(r for r in new if r["name"] == "bortezomib")
+            self.assertIn("second reliable reading", decision.outcome(b)[1])
 
     def test_verdict_before_other_tests(self):
         title = (
@@ -257,7 +292,9 @@ class MedicineTests(unittest.TestCase):
             if "repurpose/" not in path:
                 alt = next(l for l in doc.splitlines() if l.startswith("!["))
                 self.assertIn("decision.svg", alt)
-                for label, count in decision.results(study.NAME, self.rows).rows:
+                for label, count in decision.results(
+                    study.NAME, explorer.expanded(self.rows)
+                ).rows:
                     self.assertIn(
                         count
                         + " "

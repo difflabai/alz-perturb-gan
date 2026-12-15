@@ -4,16 +4,16 @@
 
 ### No drug passed both lab checks.
 
-We could assess **6 of 172 medicines**, up from 4. Both added medicines fell short on gene activity. We still lack enough data for **166**.
+We could assess **8 of 193 medicines**. All eight fell short. For the other **185**, we still need more data.
 
-![Alzheimer’s. Of 172 medicines, 0 passed both checks, 6 fell short and 166 had too little data.](docs/decision.svg)
+![Alzheimer’s. Of 193 medicines, 0 passed both checks, 8 fell short and 185 had too little data.](docs/decision.svg)
 
-These cell studies can’t tell us whether a drug would preserve memory or everyday independence. [What did the new data change?](research/treatment/coverage/README.md)
+We found two more medicines we could assess by including tests at lower levels. Neither lamotrigine nor topiramate met our targets. We also checked both in a separate study of human brain cells. [What changed?](research/treatment/extended/README.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
 
-A second source supplied 10 missing estimates of blood levels. Only 2 gave us two lab measurements in range. These estimates can vary across studies and products. We checked medicines listed in the US or Canada. We needed two lab readings and an estimate of the highest level of free drug in the blood. If either was missing, we couldn’t judge the drug. Levels in the brain may differ.
+We checked medicines listed in the US or Canada. We needed a blood level estimate and two reliable lab readings within that range. These lab tests can’t tell us whether a drug preserves memory or everyday independence. Drug levels in blood can differ from those in the brain. [How we checked blood levels](research/treatment/coverage/README.md)
 
 ## Next experiment
 
@@ -27,7 +27,7 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![Eight RNA hits also had human neuron measurements. None reduced Aβ42 to 80% of control. Trazodone reached 93.7% and irbesartan came closest at 82.6%.](docs/search.svg)
 
-[How we decided](research/treatment/repurpose/README.md#the-neuron-check) · [All measurements](research/treatment/repurpose/assays.csv)
+[How we decided](research/treatment/repurpose/README.md#the-neuron-check) · [Original measurements](research/treatment/repurpose/assays.csv)
 
 ## Model test
 

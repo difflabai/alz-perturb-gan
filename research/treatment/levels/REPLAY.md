@@ -3,7 +3,8 @@
 The [study plan](PROTOCOL.md) separates the model benchmark from the independent study. With Python 3.11, [the prior versions](../repurpose/requirements.txt), h5py 3.15.1 and scikit-learn 1.4.2, run the checks in this directory. They do not require a GPU, the external study or the large LINCS archive.
 
 ```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MKL_CBWR=COMPATIBLE
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+unset MKL_CBWR
 python -B evaluate_levels.py --check
 python -B study.py --check
 python -B test_levels.py
@@ -11,12 +12,14 @@ python -B test_levels.py
 
 ## Predicting concentrations
 
+Keep MKL_CBWR=COMPATIBLE local to prediction. Evaluation used the default CPU math mode. Exporting it throughout can change the last digits of paired.csv.
+
 Follow the [previous reconstruction](../repurpose/REPLAY.md) for the three project roots, `LINCS`, `BRIDGE`, chemistry and archived CellGemma vectors. `REACH` is [the COPD directory with all three projects’ measured levels](https://github.com/difflabai/copd-perturb-gan/tree/1d151864cdda8391b5b73205556d6a8444cf8142/research/treatment/reach). For a full rebuild, use a scratch checkout and an empty directory `CACHE`. The first command reads the original 36 GB LINCS matrix. Skip the first two commands to fit directly from the masked inputs.
 
 ```sh
 python -B extract.py "$LINCS" "$BRIDGE" "$CACHE"
 python -B prepare.py "$REACH" "$CACHE"
-python -B predict.py "$BRIDGE"
+MKL_CBWR=COMPATIBLE python -B predict.py "$BRIDGE"
 python -B evaluate_levels.py --check
 ```
 

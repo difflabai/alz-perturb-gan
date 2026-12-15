@@ -19,7 +19,7 @@ from measurements import opposition
 def build(cache):
     import hashlib
 
-    x, m = enroll()
+    _, m = enroll()
     d = read(ROOT / "repurpose/contrasts.csv.gz").set_index("gene")
     s = read(HERE / "signatures.csv.gz")
     levels = read(HERE / "concentrations.csv.gz")
