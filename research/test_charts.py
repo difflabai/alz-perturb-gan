@@ -193,6 +193,11 @@ class MedicineTests(unittest.TestCase):
             else:
                 expected = "Too little data"
                 missing += 1
+            self.assertEqual(decision.OUTCOMES[r["exposure"]][0], expected, r["name"])
+            if r["exposure"] == "no peak" and r["second_result"] == "RNA miss":
+                expected = decision.MISS
+            elif r["name"] == "azacitidine" and self.summary["study"] == "osteo":
+                expected = decision.MIXED
             self.assertEqual(decision.outcome(r)[0], expected, r["name"])
             self.assertIn(f'class="result">{expected}</td>', explorer.row(r))
         self.assertEqual(passed, self.summary["cleared_rna_and_growth_at_peak"])
@@ -203,13 +208,20 @@ class MedicineTests(unittest.TestCase):
                 self.summary["study"]
             ],
         )
+        n = {"copd": 18, "osteo": 11, "alz": 2}[self.summary["study"]]
+        different = int(self.summary["study"] == "osteo")
+        table = decision.table(self.rows)
+        self.assertEqual(table, (ROOT / "docs/decisions.csv").read_text())
+        self.assertEqual(
+            table, (self.folder.parent / "coverage/current.csv").read_text()
+        )
         chart = decision.results(study.NAME, self.rows)
         self.assertEqual(
             chart.rows,
             [
-                ("Passed both checks", str(passed)),
-                ("Fell short", str(missed)),
-                ("Too little data", str(missing)),
+                (decision.MIXED if different else decision.PASS, str(different)),
+                ("Fell short", str(missed + n)),
+                ("Too little data", str(missing - n - different)),
             ],
         )
         # A real pass would require a new headline, not a silent count change.
@@ -219,7 +231,11 @@ class MedicineTests(unittest.TestCase):
             decision.outcome({"exposure": "new category"})
 
     def test_verdict_before_other_tests(self):
-        title = "No drug passed both lab checks."
+        title = (
+            "No. One lab result needs a closer look."
+            if self.summary["study"] == "osteo"
+            else "No drug passed both lab checks."
+        )
         site = (ROOT / "docs/index.html").read_text()
         self.assertIn(f"<h1>{title}</h1>", site)
         self.assertLess(site.index(title), site.index('src="decision.svg"'))

@@ -2,7 +2,7 @@
 
 **Existing medicines · 15 December 2026**
 
-**No drug passed both lab checks.** Only **4 of 172 existing medicines** had enough data to judge. All four fell short on gene activity. That leaves **168** we couldn’t assess. These cell studies can’t tell us whether a drug would preserve memory or everyday independence. [See our decision](https://difflabai.github.io/alz-perturb-gan/).
+**No drug passed both lab checks.** We could assess **6 of 172 medicines**, up from 4. Both added medicines fell short on gene activity. We still lack enough data for **166**. [What did the new data change?](research/treatment/coverage/README.md)
 
 **Earlier work · 12 December 2026**
 

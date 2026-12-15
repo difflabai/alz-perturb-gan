@@ -68,7 +68,7 @@ def listed():
         not r["listing"] for r in rows
     ):
         raise ValueError("Nonunique or missing product")
-    return rows
+    return decision.updates(rows)
 
 
 def export(rows):
@@ -133,13 +133,14 @@ def panel(rows, url):
     counts = Counter(decision.outcome(r)[0] for r in rows)
     groups = "".join(
         f'<option value="{label}">{label} ({counts[label]})</option>'
-        for label in [decision.PASS, decision.MISS, decision.UNKNOWN]
+        for label in [decision.PASS, decision.MIXED, decision.MISS, decision.UNKNOWN]
+        if counts[label] or label == decision.PASS
     )
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
-  <p>Find out why a medicine fell short or what information we lacked. A missing result leaves the question open.</p>
+  <p>See the result for each medicine and what it means. A missing result leaves the question open.</p>
   <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
       <label>Medicine name<input type="search" id="query" autocomplete="off" placeholder="Search all {len(rows)} names"></label>
@@ -172,6 +173,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="medicines.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="{url}/blob/main/research/treatment/repurpose/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/repurpose/PROTOCOL.md">How we scored each drug</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/repurpose/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/repurpose/PROTOCOL.md">How we scored each drug</a></p>
   </details>
 </section>"""
