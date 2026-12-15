@@ -162,11 +162,54 @@ def export(rows):
     return out.getvalue()
 
 
+def evidence():
+    studies = {r["key"]: r for r in read("clinical_overlap/matched.csv")}
+    notes = {r["key"]: r["summary"] for r in read("clinical_overlap/notes.csv")}
+    changes = {
+        r["key"]: r
+        for r in read("clinical_overlap/alternatives.csv")
+        if r["pair_at"] in ("first", "second")
+    }
+    return studies, notes, changes
+
+
+TRIALS, NOTES, CHANGES = evidence()
+
+
+def study_note(key, name):
+    trial = TRIALS.get(key, {})
+    count = int(trial.get("parallel_with_results", 0))
+    other = CHANGES.get(key)
+    info = NOTES.get(key)
+    links = []
+    if info:
+        links.append(escape(info))
+    if other:
+        links.append(
+            "A second blood estimate puts one or both tests out of range."
+            if other["pair_at"] == "first"
+            else "A second blood estimate allows a comparison. The gene change falls short."
+        )
+    if count or info or other:
+        label = (
+            ("1 linked trial" if count == 1 else f"{count} linked trials")
+            if count
+            else "Review the evidence"
+        )
+        links.append(
+            f'<a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/clinical_overlap/LINKS.md#{key.lower()}" aria-label="{label} for {name}">{label}</a>'
+        )
+    return f'<span class="human-note">{" ".join(links)}</span>' if links else ""
+
+
 def row(r):
     ranks = "" if r.get("added") else " ".join(str(int(r[k])) for k in RANKS)
     places = escape(r["listing"].replace("|", " · "))
     name = escape(r["name"][:1].upper() + r["name"][1:])
     result, why = decision.outcome(r)
+    key = r["key"]
+    link = int(TRIALS.get(key, {}).get("parallel_with_results", 0)) > 0
+    text = study_note(key, name)
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "total upper bound",
@@ -184,12 +227,13 @@ def row(r):
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
         f'data-follow="{int(r.get("can_check", False))}" '
         f'data-needed="{r.get("needs", "")}" data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
+        f'data-trial="{int(link)}" data-changes="{int(key in CHANGES)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
         f'<th scope="row"><span class="ordinal" hidden></span>'
         f'<span class="drug">{name}</span> <small>{places}</small></th>'
         f'<td data-label="Result" class="result">{result}</td>'
-        f'<td data-label="Why" class="reason">{escape(why)}</td>'
+        f'<td data-label="Why" class="reason">{escape(why)}{text}</td>'
         f"{readings}</tr>"
     )
 
@@ -225,11 +269,19 @@ def panel(rows, url):
     more = sum(r.get("needs") == "1" for r in rows)
     cheapest = f'<option value="one">One more level ({more})</option>' if more else ""
     added = sum(bool(r.get("added")) for r in rows)
+    trials = sum(int(r["parallel_with_results"]) > 0 for r in TRIALS.values())
+    changes = len(CHANGES)
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
-  <p>See why a medicine fell short or what evidence is missing. The growth data filter shows where a new gene test could help.</p>
+  <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+  <details id="people">
+    <summary>Did any of the five help people stay independent?</summary>
+    <p>We found six trials for five of the proposed follow-ups. None gave us clear evidence of greater independence. Riluzole has the most directly relevant study. Daily activity scores fell in both groups.</p>
+    <p>The difference was less than one point on a 78-point scale. The study enrolled 50 people and focused on brain scans.</p>
+    <p><a href="{url}/blob/main/research/treatment/clinical_overlap/README.md">Read the patient results</a> · <a href="trials.csv" download>Trial links (CSV)</a></p>
+  </details>
   <details id="compare">
     <summary>Which 34 drugs could we check with more data?</summary>
     <div class="data-plan">
@@ -248,6 +300,8 @@ def panel(rows, url):
         <option value="all">All medicines</option>
         <option value="added">Added medicines ({added})</option>
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
+        <option value="trial">Linked randomized trials ({trials})</option>
+        <option value="changes">Blood source changes coverage ({changes})</option>
         <option value="reviewed">New blood studies ({reviewed})</option>
         {cheapest}{groups}
         <optgroup label="What’s missing?">{gaps}</optgroup>
@@ -277,6 +331,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Which measurements are missing?</a> · <a href="measurements.csv" download>Follow-up measurements (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Which measurements are missing?</a> · <a href="measurements.csv" download>Follow-up measurements (CSV)</a> · <a href="trials.csv" download>Trial links (CSV)</a> · <a href="estimates.csv" download>Compare blood estimates (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
   </details>
 </section>"""

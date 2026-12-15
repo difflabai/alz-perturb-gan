@@ -10,6 +10,8 @@
     gap: tr.dataset.gap,
     one: tr.dataset.needed === '1',
     reviewed: tr.dataset.reviewed === '1',
+    trial: tr.dataset.trial === '1',
+    changes: tr.dataset.changes === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
     result: tr.querySelector('.result').textContent,
     main: tr.dataset.main === 'pass',
