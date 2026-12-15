@@ -10,6 +10,8 @@
     gap: tr.dataset.gap,
     one: tr.dataset.needed === '1',
     reviewed: tr.dataset.reviewed === '1',
+    matched: tr.dataset.matched === '1',
+    fixed: tr.dataset.fixed === '1',
     trial: tr.dataset.trial === '1',
     changes: tr.dataset.changes === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
@@ -75,6 +77,10 @@
     query.focus();
   });
   function locate() {
+    if (['#people', '#compare', '#first-result'].includes(location.hash)) {
+      document.getElementById(location.hash.slice(1)).open = true;
+      return;
+    }
     if (location.hash === '#medicines' || location.hash === '#panel') {
       root.open = true;
       return;

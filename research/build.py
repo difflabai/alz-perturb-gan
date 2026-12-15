@@ -302,6 +302,12 @@ def build():
         ROOT / "docs/estimates.csv": (
             HERE / "treatment/clinical_overlap/alternatives.csv"
         ).read_text(),
+        ROOT / "docs/partial.csv": (
+            HERE / "treatment/first_result/partial.csv"
+        ).read_text(),
+        ROOT / "docs/first-result.csv": (
+            HERE / "treatment/first_result/stages.csv"
+        ).read_text(),
         ROOT / "docs/measurements.csv": (
             HERE / "treatment/common_levels/measurements.csv"
         ).read_text(),
