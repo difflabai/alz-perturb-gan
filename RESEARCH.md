@@ -49,6 +49,8 @@ ParticleGAN 0.18.1 helped us combine four clues about each drug. We used its che
 
 Replacing the generated profiles with measured profiles kept all ten choices in each run. Trazodone’s RNA signal also appeared in the unrelated cells, so it may reflect a more general response.
 
+**Can we predict what’s missing?** We hid 140 lower readings for 31 medicines. ParticleGAN and a simpler method each found three positive readings in ten picks. Only seven medicines had any hidden readings within the estimated blood range. [See the comparison](research/treatment/levels/README.md)
+
 [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did)
 
 ## Earlier results
@@ -543,6 +545,46 @@ Six neuron and glial thresholds in at least two of three later runs. Historical 
 | ParticleGAN within assay (251) / no_state | 0 / 5 | 1 |
 | ParticleGAN within assay (251) / no_early | 0 / 5 | 0 |
 | Game settings within assay (251) / no_early | 0 / 5 | 0 |
+
+### Alzheimer’s · predicting a missing concentration
+
+Measured 24-hour RNA opposition in NPC above 0.052280 at the available lower level nearest 1 µM. Full precision in the freeze. Retrospective masking of 31 listed drugs. Every method sees the same 10 µM reading and chooses ten drugs to measure. These are single laboratory readings. [Source](research/treatment/levels/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-15-levels/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| MCF7 | 4 / 10 | 0 |
+| Random search | 4 / 10 | 0 |
+| Gaussian search | 4 / 10 | 0 |
+| Random search repeat | 4 / 10 | 0 |
+| Mean | 3 / 10 | 0 |
+| Copy 10 µM | 3 / 10 | 0 |
+| Dose trend | 3 / 10 | 0 |
+| Other cells | 3 / 10 | 0 |
+| Trees | 3 / 10 | 0 |
+| CellGemma drug | 3 / 10 | 0 |
+| Best component | 3 / 10 | 0 |
+| Ridge stack | 3 / 10 | 0 |
+| Stack without generated cells | 3 / 10 | 0 |
+| Best initial | 3 / 10 | 0 |
+| Example mean | 3 / 10 | 0 |
+| ParticleGAN 300 | 3 / 10 | 0 |
+| ParticleGAN 750 | 3 / 10 | 0 |
+| ParticleGAN | 3 / 10 | 0 |
+| Best initial repeat | 3 / 10 | 0 |
+| Example mean repeat | 3 / 10 | 0 |
+| Gaussian search repeat | 3 / 10 | 0 |
+| ParticleGAN repeat 750 | 3 / 10 | 0 |
+| ParticleGAN repeat | 3 / 10 | 0 |
+| Change in other cells | 2 / 10 | 0 |
+| Regression | 2 / 10 | 0 |
+| Assay networks | 2 / 10 | 0 |
+| CellGemma measured | 2 / 10 | 0 |
+| CellGemma generated | 2 / 10 | 0 |
+| ParticleGAN repeat 300 | 2 / 10 | 0 |
+| PC3 | 1 / 10 | 0 |
+| Fingerprint | 1 / 10 | 0 |
+| ChemBERTa | 1 / 10 | 0 |
+| Combined neighbors | 1 / 10 | 0 |
 
 ### Alzheimer’s · finding listed medicines
 
