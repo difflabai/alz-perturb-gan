@@ -8,6 +8,7 @@
     added: !tr.dataset.ranks,
     follow: tr.dataset.follow === '1',
     gap: tr.dataset.gap,
+    one: tr.dataset.needed === '1',
     reviewed: tr.dataset.reviewed === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
     result: tr.querySelector('.result').textContent,

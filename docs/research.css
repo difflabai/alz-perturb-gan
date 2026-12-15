@@ -250,3 +250,13 @@ footer a { color: inherit; }
   .panel-scroll { overflow: visible; max-height: none; }
   .filters, .downloads { display: none; }
 }
+
+.data-plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: center;
+  gap: 1.25rem;
+  padding: .6rem 0 1.2rem;
+}
+.data-plan img { width: 100%; height: auto; max-width: 27rem; }
+.data-plan p { margin-bottom: .85rem; max-width: 50ch; }

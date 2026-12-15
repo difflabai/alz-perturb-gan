@@ -47,8 +47,12 @@ def updates(medicines):
     return medicines
 
 
-def current(rows, *, historical=False):
+def current(rows, *, snapshot="common_levels"):
     """Keep each older snapshot reproducible. Add the clinical review by parent ID."""
+    if snapshot not in {"bounds", "clinical_levels", "common_levels"}:
+        raise ValueError("Missing report version")
+    historical = snapshot == "bounds"
+    latest = snapshot == "common_levels"
     refs = read("bounds/decisions.csv")
     growth = read("bounds/opportunities.csv")
     by_key = {r["key"]: r for r in refs}
@@ -70,6 +74,14 @@ def current(rows, *, historical=False):
         r["key"] for r in refs if r["result"] == UNKNOWN and r["levels_in_range"]
     }:
         raise ValueError("Missing growth audit")
+    new_plans = {}
+    if latest:
+        review = read("common_levels/review.csv")
+        new_plans = {r["key"]: r for r in review}
+        if len(new_plans) != len(review) or set(new_plans) != {
+            r["key"] for r in refs if r["result"] == UNKNOWN
+        }:
+            raise ValueError("Incomplete measurement plan")
     result = []
     for row in rows:
         ref = by_key[row["key"]]
@@ -78,7 +90,22 @@ def current(rows, *, historical=False):
         pair = pairs.get(row["key"])
         if pair and (pair["name"] != row["name"] or ref["result"] != UNKNOWN):
             raise ValueError("Incorrect growth filter")
-        result.append(dict(row, audit=ref, can_check=bool(pair), historical=historical))
+        plan = new_plans.get(row["key"])
+        if plan and (
+            plan["name"] != row["name"] or bool(int(plan["earlier_plan"])) != bool(pair)
+        ):
+            raise ValueError("Previous plan mismatch")
+        needs = plan["additional_tests"] if plan else ""
+        result.append(
+            dict(
+                row,
+                audit=ref,
+                can_check=bool(needs) if latest else bool(pair),
+                needs=needs,
+                historical=historical,
+                latest=latest,
+            )
+        )
     return result
 
 
@@ -122,6 +149,11 @@ def revised(row):
         return (
             UNKNOWN,
             "Even the lowest gene test was above the highest blood estimate.",
+        )
+    if row["needs"] == "1" and r["priority"] == "one reading throughout range":
+        return (
+            UNKNOWN,
+            "One sample met the gene target. It missed a second bone check. We need a reliable repeat and a second level.",
         )
     if r["priority"] == "one reading throughout range":
         return (
@@ -257,6 +289,7 @@ def table(rows):
                 "missing_evidence",
                 "growth_for_follow_up",
                 *([] if rows[0]["historical"] else ["gap"]),
+                *(["additional_gene_levels"] if rows[0]["latest"] else []),
             ]
         )
         for row in sorted(rows, key=lambda r: r["name"]):
@@ -268,6 +301,7 @@ def table(rows):
                     *(row["audit"][f] for f in fields),
                     int(row["can_check"]),
                     *([] if row["historical"] else [gap(row)]),
+                    *([row["needs"]] if row["latest"] else []),
                 ]
             )
         return stream.getvalue()
@@ -337,5 +371,5 @@ def results(name, medicines):
         rows,
         marks,
         336,
-        "clinical_levels/current.csv",
+        "common_levels/current.csv",
     )
