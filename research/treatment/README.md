@@ -1,20 +1,30 @@
-# Which Alzheimer’s treatments deserve a closer look?
+# Can an existing medicine protect memory in Alzheimer’s disease?
 
-**Losmapimod and AZD1981** met all our cell count targets in three repeat tests. The [227-compound screen](glia/README.md) used rat cells. The five compounds that looked best on nerve cell counts alone all fell short on supporting cells.
+## Trazodone passed one test and missed the next
 
-## In the lab
+We screened **172 medicines listed in the US or Canada**. ParticleGAN ranked **trazodone** third, then first. In immature neural cells, it opposed an RNA pattern seen in Alzheimer’s disease. In a different test using human neurons, it fell short of our target for lowering amyloid.
 
-- **[Losmapimod](glia/p38/README.md)** held up better when we raised the threshold for supporting cells. A [CellGemma prediction](glia/p38/model/README.md) often identified the drug and dose but missed which conditions worked best.
-- **[AZD1981](glia/azd1981/README.md)** gave opposite results in human cells depending on whether the cells were under stress. An independent group could check both conditions.
+![Eight RNA hits also had human neuron measurements. None reduced Aβ42 to 80% of control. Trazodone reached 93.7% and irbesartan came closest at 82.6%.](../../docs/search.svg)
 
-## In people
+Of **18 RNA hits**, eight had a matching neuron test. None met the amyloid target. The neurons came from one donor. These measurements cannot tell us whether a medicine preserves memory or independence.
 
-In a [study of rivastigmine patches](rivastigmine/README.md), 81 of 198 people held steady or improved on one measure while the other worsened. There was no untreated group to estimate the effect of the patch.
-
-![Daily living declined alone in 39 people. Thinking declined alone in 42. Neither declined in 82 and both declined in 35.](../../docs/people.svg)
+Only **4 of 172** medicines had two measurements within the estimated free blood peak. None passed both. This leaves a large gap in the evidence about exposure.
 
 ## What to test next
 
-Do human nerve cells keep working at drug levels that can safely reach the brain? In people, measure both thinking and everyday skills alongside side effects.
+- **Test function directly.** Trazodone’s RNA reading came at [about 28 times an estimated free plasma peak](repurpose/README.md#exposure-and-harm). Look for preserved activity in mature neurons at a credible brain exposure.
+- **Investigate why the screens disagree.** Trifluoperazine was the only joint amyloid and cell-count hit among 109 matches. It missed our RNA test and carries a [mortality warning for older people with dementia-related psychosis](repurpose/README.md#the-neuron-check). Keep it as a comparison only.
+
+## How the models compared
+
+Using measured responses in two other cell types found five RNA hits in ten picks. ParticleGAN found one, then two. Replacing generated profiles with measured profiles gave the same choices.
+
+![RNA passes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](../../docs/methods.svg)
+
+Replacing the generated profiles with measured profiles kept all ten choices in each run. Trazodone’s RNA signal also appeared in the unrelated cells, so it may reflect a more general response.
+
+[How we searched](repurpose/PROTOCOL.md) · [Model scores](repurpose/performance.csv) · [Saved picks](../rounds/2026-12-15-products/picks.json)
+
+[Explore all medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Decisions and data](repurpose/README.md)
 
 [Full report](../../RESEARCH.md) · [21 placebo comparisons](trial_effects/TRIALS.md) · [Study notes](NOTES.md) · [Data and methods](EVIDENCE.md) · [Model comparison](feedback/within/README.md)

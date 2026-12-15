@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title · DiffLab</title>
+<meta name="description" content="See how we used ParticleGAN, CellGemma and measured drug responses to search US and Canadian product listings for leads. Explore the candidates, limits and data.">
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
@@ -21,7 +22,7 @@
   <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
     $nav_sections
     <a href="#next-experiment">Next tests</a>
-    <a href="#what-did-the-models-add">Models</a>
+    <a href="#medicines">Look up a drug</a>
     <a href="#archive">Archive</a>
   </nav></div>
 $panels
@@ -31,10 +32,11 @@ $panels
       $decisions
     </section>
     <section id="what-did-the-models-add">
-      <h2>What did the models add?</h2>
+      <h2>What did ParticleGAN add?</h2>
       $models
     </section>
   </div>
+$medicines
   <section class="wrap archive" id="archive">
     <h2>Study archive</h2>
     <p>Earlier rankings, model comparisons and methods. Each study defines its own measure of success.</p>
@@ -46,6 +48,7 @@ $panels
   <a href="$repo">Project repository ↗</a>
   <a href="#report-start">Back to top ↑</a>
 </div></footer>
+<script src="medicines.js"></script>
 <script>
 // Open the right section for existing study bookmarks. The disclosures also work offline without JS.
 function revealRecord() {

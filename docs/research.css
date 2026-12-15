@@ -166,3 +166,75 @@ footer a { color: inherit; }
   figure { max-width: 26rem; }
   h1, h2, h3 { break-after: avoid; }
 }
+
+/* Browse medicines from the same observations used by the charts. */
+.medicines {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--dl-border);
+}
+.medicines h2 { font-size: clamp(1.65rem, 2.5vw, 2rem); }
+.medicines > p, .key { max-width: 78ch; }
+.medicines summary { padding-block: .5rem; color: var(--link, #075fa9); font-weight: 630; }
+.medicines summary:hover { text-decoration: underline; }
+.medicines [hidden] { display: none !important; }
+.medicines .filters {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr auto;
+  gap: .85rem;
+  align-items: end;
+  margin: 1.2rem 0 .75rem;
+}
+.filters label { font-size: .92rem; font-weight: 600; min-width: 0; }
+.filters input, .filters select, .filters button {
+  display: block;
+  font: 400 .96rem/1.2 var(--dl-font-family-sans);
+  color: var(--dl-fg);
+  padding: .65rem;
+  min-height: 2.85rem;
+  border: 1px solid var(--dl-fg-muted);
+  border-radius: .45rem;
+  background: var(--dl-surface);
+}
+.filters input, .filters select { width: 100%; margin-top: .3rem; font-size: 1rem; }
+.filters button { cursor: pointer; padding-inline: 1.15rem; font-weight: 600; }
+.filters button:hover { background: var(--dl-bg); }
+#selection { margin: .65rem 0; font-weight: 620; }
+.key, .downloads { font-size: .925rem; }
+.panel-scroll {
+  max-height: min(65vh, 38rem);
+  overflow: auto;
+  border-radius: .6rem;
+  border: 1px solid var(--dl-border);
+  margin: 1.1rem 0 .8rem;
+}
+.panel-scroll table { display: table; width: 100%; margin: 0; font-size: .95rem; }
+.panel-scroll th[scope="col"] { position: sticky; z-index: 1; top: 0; }
+.panel-scroll th[scope="row"] { background: transparent; }
+.panel-scroll th:first-child { width: 31%; }
+.panel-scroll tr:target { outline: 3px solid var(--link, #075fa9); outline-offset: -3px; }
+.panel-scroll small { font-size: .75rem; font-weight: 500; color: var(--dl-fg-muted); white-space: nowrap; }
+.ordinal { display: inline-block; min-width: 2.25rem; color: var(--dl-fg-muted); font-variant-numeric: tabular-nums; }
+.call-pass { color: #00624d; font-weight: 650; }
+.call-warning { color: #8d3709; font-weight: 650; }
+.call-unknown { color: var(--dl-fg-muted); }
+.archive img { max-width: 100%; height: auto; }
+@media (prefers-color-scheme: dark) { .call-pass { color: #72e4c2; } .call-warning { color: #ffb382; } }
+@media (max-width: 59rem) {
+  .medicines .filters { grid-template-columns: 1fr auto; }
+  .filters label:nth-child(-n+2) { grid-column: 1/-1; }
+  .panel-scroll thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .panel-scroll tr { display: grid; grid-template-columns: repeat(3, 1fr); padding: .85rem; border-bottom: 1px solid var(--dl-border); }
+  .panel-scroll th:first-child { width: auto; grid-column: 1 / -1; }
+  .panel-scroll td:last-child { width: auto; grid-column: 2 / -1; }
+  .panel-scroll td, .panel-scroll th { padding: .3rem .2rem; border: 0; }
+  .panel-scroll th[scope="row"] { font-size: 1rem; }
+  .panel-scroll td::before { display: block; content: attr(data-label); color: var(--dl-fg-muted); font-weight: 500; font-size: .79rem; }
+}
+@media (max-width: 25rem) {
+  .medicines .filters { grid-template-columns: 1fr; gap: .6rem; }
+  .contents { justify-content: flex-start; gap: .05rem 1.2rem; }
+}
+@media print {
+  .panel-scroll { overflow: visible; max-height: none; }
+  .filters, .downloads { display: none; }
+}

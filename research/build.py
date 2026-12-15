@@ -10,7 +10,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
+import explorer
 import figures
+import previous_figures
 import round as study
 from score import read_outcomes, score
 
@@ -73,7 +75,7 @@ def legacy_bookmarks():
 
 def score_table(rows):
     table = [
-        "| Ranking method | Confirmed hits / slots | Unresolved |",
+        "| Ranking method | Passed / picks | Unresolved |",
         "| --- | ---: | ---: |",
     ]
     table.extend(
@@ -143,11 +145,12 @@ def feature(name, body, path, chart, lead):
         raise ValueError(f"Missing chart readings or alternative text in {name}")
     tag = "h1" if lead else "h2"
     anchor = name.lower().replace(" ", "-")
+    label = "Can an existing drug help?" if lead else name
     return f"""
 <section class="feature{" lead" if lead else ""}" id="{anchor}">
   <div class="wrap comparison">
     <div class="finding">
-      <p class="eyebrow">{escape(study.NAME)} <span>/</span> {name}</p>
+      <p class="eyebrow">{escape(study.NAME)} <span>/</span> {label}</p>
       <{tag}>{escape(headline[4:])}</{tag}>
       {render(opening)}
     </div>
@@ -169,11 +172,12 @@ def feature(name, body, path, chart, lead):
 </section>"""
 
 
-def report(md, charts):
+def report(md, charts, medicines):
     title, *parts = md.strip().split("\n## ")
     sections = [part.split("\n", 1) for part in parts]
     names = [name for name, _ in sections]
     history = {
+        "Earlier results": "Earlier cell studies and clinical comparisons",
         "Research approach": "How we chose what to test",
         "Candidate leaderboard": f"Earlier candidate rankings · {study.COUNT} {study.COUNT_LABEL}",
         "Benchmark leaderboard": "All model comparisons",
@@ -181,7 +185,7 @@ def report(md, charts):
     }
     if (
         not title.startswith("# ")
-        or set(names[:2]) != set(charts)
+        or names[:2] != list(charts)
         or names[2:] != ["What did the models add?", "Next experiment", *history]
     ):
         raise ValueError("Use the common report title and section order")
@@ -209,6 +213,7 @@ def report(md, charts):
             f'<a href="#{s.lower().replace(" ", "-")}">{s}</a>' for s in names[:2]
         ),
         snapshot=study.AS_OF,
+        medicines=explorer.panel(medicines, URL),
         panels="".join(panels),
         models=render(sections[2][1].strip()),
         decisions=render(sections[3][1].strip()),
@@ -247,18 +252,22 @@ def build():
         + end
     )
     charts = {
-        "In the lab": ("candidates.svg", figures.candidates()),
-        "In people": ("people.svg", figures.people()),
+        "Drug search": ("search.svg", figures.candidates()),
+        "Model test": ("methods.svg", figures.methods()),
     }
-    html = report(md, charts)
+    medicines = explorer.listed()
+    html = report(md, charts, medicines)
     return {
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
+        ROOT / "docs/people.svg": previous_figures.people().svg(),
+        ROOT / "docs/candidates.svg": previous_figures.candidates().svg(),
         md_path: md,
         ROOT / "docs/leaderboard.json": json.dumps(
             receipt, indent=2, ensure_ascii=False
         )
         + "\n",
         ROOT / "docs/index.html": html,
+        ROOT / "docs/medicines.csv": explorer.export(medicines),
     }
 
 
