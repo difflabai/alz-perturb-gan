@@ -9,6 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+import decision
 import explorer
 import figures
 from build import Anchors, study
@@ -21,6 +22,7 @@ class ReportTests(unittest.TestCase):
     def test_all_chart_views_use_the_same_rows(self):
         site = (ROOT / "docs/index.html").read_text()
         for name, chart in (
+            ("decision", decision.results(study.NAME, explorer.listed())),
             ("search", figures.candidates()),
             ("methods", figures.methods()),
         ):
@@ -54,15 +56,17 @@ class ReportTests(unittest.TestCase):
         study = (ROOT / "RESEARCH.md").read_text()
         treatments = (ROOT / "research/treatment/README.md").read_text()
         site = (ROOT / "docs/index.html").read_text()
-        names = ("search.svg", "methods.svg")
+        names = ("decision.svg", "search.svg", "methods.svg")
         for name in names:
             self.assertEqual(site.count(f'src="{name}"'), 1)
             for doc in (root, study):
                 self.assertEqual(doc.count(f"](docs/{name})"), 1)
         ordered = sorted(names, key=lambda name: site.index(f'src="{name}"'))
-        for doc in (root, study):
-            self.assertLess(doc.index(ordered[0]), doc.index(ordered[1]))
-        self.assertIn(f"](../../docs/{ordered[1]})", treatments)
+        self.assertEqual(tuple(ordered), names)
+        for doc in (root, study, treatments):
+            self.assertEqual(sorted(names, key=doc.index), ordered)
+        for name in names:
+            self.assertEqual(treatments.count(f"](../../docs/{name})"), 1)
 
     def test_signed_bars_start_at_zero_and_never_clip(self):
         def plot(value):
@@ -173,6 +177,79 @@ class MedicineTests(unittest.TestCase):
             self.assertEqual(
                 [r["key"] for r in ordered[:10]], self.picks[explorer.METHOD[field]]
             )
+
+    def test_decision_and_missing_information(self):
+        # Reconstruct the decision independently of the display labels.
+        passed = missed = missing = 0
+        for r in self.rows:
+            if r["pair"] == "fail" or (
+                r["pair"] == "pass" and r["pair_growth"] == "warning"
+            ):
+                expected = "Fell short"
+                missed += 1
+            elif r["pair"] == "pass" and r["pair_growth"] == "clear":
+                expected = "Passed both checks"
+                passed += 1
+            else:
+                expected = "Too little data"
+                missing += 1
+            self.assertEqual(decision.outcome(r)[0], expected, r["name"])
+            self.assertIn(f'class="result">{expected}</td>', explorer.row(r))
+        self.assertEqual(passed, self.summary["cleared_rna_and_growth_at_peak"])
+        self.assertEqual(missed, self.summary["two_levels_within_peak"])
+        self.assertEqual(
+            (passed, missed, missing),
+            {"copd": (0, 99, 341), "osteo": (0, 71, 115), "alz": (0, 4, 168)}[
+                self.summary["study"]
+            ],
+        )
+        chart = decision.results(study.NAME, self.rows)
+        self.assertEqual(
+            chart.rows,
+            [
+                ("Passed both checks", str(passed)),
+                ("Fell short", str(missed)),
+                ("Too little data", str(missing)),
+            ],
+        )
+        # A real pass would require a new headline, not a silent count change.
+        with self.assertRaises(ValueError):
+            decision.results(study.NAME, [{"exposure": "both clear"}])
+        with self.assertRaises(KeyError):
+            decision.outcome({"exposure": "new category"})
+
+    def test_verdict_before_other_tests(self):
+        title = "No drug passed both lab checks."
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertIn(f"<h1>{title}</h1>", site)
+        self.assertLess(site.index(title), site.index('src="decision.svg"'))
+        self.assertEqual(site.count('<details class="evidence">'), 2)
+        self.assertIn('<option value="name">Name (A–Z)</option>', site)
+        positions = [
+            site.index(f'id="drug-{r["key"]}"')
+            for r in sorted(self.rows, key=lambda r: r["name"].casefold())
+        ]
+        self.assertEqual(positions, sorted(positions))
+        for path in [
+            "README.md",
+            "RESEARCH.md",
+            "research/treatment/README.md",
+            "research/treatment/repurpose/README.md",
+        ]:
+            doc = (ROOT / path).read_text()
+            self.assertIn(title, doc[:220])
+            if "repurpose/" not in path:
+                alt = next(l for l in doc.splitlines() if l.startswith("!["))
+                self.assertIn("decision.svg", alt)
+                for label, count in decision.results(study.NAME, self.rows).rows:
+                    self.assertIn(
+                        count
+                        + " "
+                        + label.lower().replace(
+                            "too little data", "had too little data"
+                        ),
+                        alt,
+                    )
 
     def test_in_range_and_replicate_counts(self):
         expr = read("repurpose/in_range.csv")

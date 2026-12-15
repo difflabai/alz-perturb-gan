@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 
+import decision
 import explorer
 import figures
 import previous_figures
@@ -128,47 +129,67 @@ def followups():
     return rounds, blocks
 
 
-def feature(name, body, path, chart, lead):
-    """Use the same caption, interpretation and sources in Markdown and HTML."""
-    blocks = body.split("\n\n")
-    if len(blocks) != 6:
-        raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
-    headline, opening, figure, context, question, links = blocks
-    if (
-        not headline.startswith("### ")
-        or not figure.startswith("![")
-        or not figure.endswith(f"](docs/{path})")
-    ):
-        raise ValueError(f"Expected a headline and docs/{path} in {name}")
-    alt = figure[2 : figure.rindex("](")]
+def chart_html(markdown, path, chart):
+    if not markdown.startswith("![") or not markdown.endswith(f"](docs/{path})"):
+        raise ValueError(f"Expected docs/{path}")
+    alt = escape(markdown[2 : markdown.rindex("](")])
     if not alt.strip() or not chart.rows:
-        raise ValueError(f"Missing chart readings or alternative text in {name}")
-    tag = "h1" if lead else "h2"
-    anchor = name.lower().replace(" ", "-")
-    label = "Can an existing drug help?" if lead else name
+        raise ValueError(f"Missing data or alt text for {path}")
     return f"""
-<section class="feature{" lead" if lead else ""}" id="{anchor}">
-  <div class="wrap comparison">
-    <div class="finding">
-      <p class="eyebrow">{escape(study.NAME)} <span>/</span> {label}</p>
-      <{tag}>{escape(headline[4:])}</{tag}>
-      {render(opening)}
-    </div>
     <figure>
-      <a class="enlarge" href="{path}" aria-label="Open full-size chart. {escape(alt)}">
-        <img src="{path}" width="540" height="{chart.height}" alt="{escape(alt)}">
+      <a class="enlarge" href="{path}" aria-label="Open full-size chart. {alt}">
+        <img src="{path}" width="540" height="{chart.height}" alt="{alt}">
       </a>
       <figcaption>
         <details><summary>View as a table</summary>{chart.table()}</details>
         <a href="{URL}/blob/main/research/treatment/{chart.source}">Source data</a>
       </figcaption>
-    </figure>
+    </figure>"""
+
+
+def feature(name, body, path, chart, title, models):
+    blocks = body.split("\n\n")
+    if len(blocks) != 6 or not blocks[0].startswith("### "):
+        raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
+    headline = escape(blocks[0][4:])
+    if name == "Drug search":
+        _, opening, figure, meaning, checks, limit = blocks
+        return f"""
+<section class="lead" id="drug-search">
+  <div class="wrap comparison">
+    <div class="finding">
+      <p class="eyebrow">{escape(title)}</p>
+      <h1>{headline}</h1>
+      {render(opening)}
+    </div>
+{chart_html(figure, path, chart)}
     <div class="context">
-      {render(context)}
-      <div class="question">{render(question)}</div>
-      <div class="sources">{render(links)}</div>
+      {render(meaning)}
+      <details id="checks">
+        <summary>What were the two checks?</summary>
+        {render(checks)}
+        {render(limit)}
+      </details>
     </div>
   </div>
+</section>"""
+    _, opening, takeaway, detail, figure, links = blocks
+    anchor = name.lower().replace(" ", "-")
+    model = name == "Model test"
+    summary = "Compare model results" if model else "See the lab results"
+    extra = f'<div id="what-did-the-models-add">{render(models)}</div>' if model else ""
+    return f"""
+<section id="{anchor}">
+  <h2>{headline}</h2>
+  {render(opening)}
+  <div class="question">{render(takeaway)}</div>
+  <details class="evidence">
+    <summary>{summary}</summary>
+    {render(detail)}
+{chart_html(figure, path, chart)}
+{extra}
+    <div class="sources">{render(links)}</div>
+  </details>
 </section>"""
 
 
@@ -185,8 +206,8 @@ def report(md, charts, medicines):
     }
     if (
         not title.startswith("# ")
-        or names[:2] != list(charts)
-        or names[2:] != ["What did the models add?", "Next experiment", *history]
+        or names[:3] != list(charts)
+        or names[3:] != ["What did the models add?", *history]
     ):
         raise ValueError("Use the common report title and section order")
     programs = []
@@ -195,8 +216,10 @@ def report(md, charts, medicines):
         url = "./" if current else f"https://difflabai.github.io/{slug}/"
         programs.append(f'<a href="{url}"{current}>{name}</a>')
     panels = [
-        feature(name, body.strip(), *charts[name], lead=(index == 0))
-        for index, (name, body) in enumerate(sections[:2])
+        feature(
+            name, body.strip(), *charts[name], title.strip()[2:], sections[3][1].strip()
+        )
+        for name, body in sections[:3]
     ]
     archive = []
     for name, body in sections[4:]:
@@ -205,18 +228,16 @@ def report(md, charts, medicines):
             f'<details id="{anchor}"><summary>{escape(history[name])}</summary>'
             f'<div class="record">{render(body.strip())}</div></details>'
         )
+    verdict, opening, *_ = sections[0][1].strip().split("\n\n")
     return Template((HERE / "page.html").read_text()).substitute(
-        title=escape(title.strip()[2:]),
+        title=escape(f"{study.NAME} · {verdict[4:]}"),
         repo=URL,
         nav="".join(programs),
-        nav_sections="".join(
-            f'<a href="#{s.lower().replace(" ", "-")}">{s}</a>' for s in names[:2]
-        ),
         snapshot=study.AS_OF,
         medicines=explorer.panel(medicines, URL),
-        panels="".join(panels),
-        models=render(sections[2][1].strip()),
-        decisions=render(sections[3][1].strip()),
+        lead=panels[0],
+        followup="".join(panels[1:]),
+        description=escape(opening.replace("**", "")),
         archive="\n".join(archive),
         legacy=legacy_bookmarks(),
     )
@@ -251,11 +272,12 @@ def build():
         + "\n\n<!-- end follow-ups -->"
         + end
     )
+    medicines = explorer.listed()
     charts = {
-        "Drug search": ("search.svg", figures.candidates()),
+        "Drug search": ("decision.svg", decision.results(study.NAME, medicines)),
+        "Next experiment": ("search.svg", figures.candidates()),
         "Model test": ("methods.svg", figures.methods()),
     }
-    medicines = explorer.listed()
     html = report(md, charts, medicines)
     return {
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},

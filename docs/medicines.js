@@ -6,8 +6,9 @@
     tr,
     ranks: tr.dataset.ranks.split(' ').map(Number),
     name: tr.querySelector('.drug').textContent.toLowerCase(),
-    main: tr.cells[1].classList.contains('call-pass'),
-    growth: tr.cells[1].classList.contains('call-pass') && tr.cells[4].classList.contains('call-clear'),
+    result: tr.querySelector('.result').textContent,
+    main: tr.dataset.main === 'pass',
+    growth: tr.dataset.main === 'pass' && tr.dataset.growth === 'clear',
     dose: tr.dataset.dose === 'pass',
     peak: tr.dataset.peak === 'pass'
   }));
@@ -18,34 +19,45 @@
   const viewport = root.querySelector('.panel-scroll');
   const normalize = value => value.trim().toLowerCase().replace(/[\s-]+/g, '');
   function render() {
+    const byName = ranking.value === 'name';
     const idx = Number(ranking.value);
     const term = normalize(query.value);
     const filter = subset.value;
-    rows.sort((a, b) => a.ranks[idx] - b.ranks[idx]);
+    rows.sort((a, b) => byName ? a.name.localeCompare(b.name, 'en') : a.ranks[idx] - b.ranks[idx]);
     const fragment = document.createDocumentFragment();
     let shown = 0;
     for (const row of rows) {
       const rank = row.ranks[idx];
-      row.tr.querySelector('.ordinal').textContent = String(rank);
-      const keep = filter === 'all' || (filter === 'ten' ? rank <= 10 : row[filter]);
+      const ordinal = row.tr.querySelector('.ordinal');
+      ordinal.hidden = byName;
+      ordinal.textContent = byName ? '' : String(rank);
+      const keep = filter === 'all' || row.result === filter || (filter === 'ten' ? rank <= 10 : row[filter]);
       row.tr.hidden = !(keep && normalize(row.name).includes(term));
       if (!row.tr.hidden) shown += 1;
       fragment.appendChild(row.tr);
     }
     body.replaceChildren(fragment);
     viewport.scrollTop = 0;
-    status.textContent = shown ? 'Showing ' + shown + ' of ' + rows.length + ' medicines.' :
+    const notice = byName ? '' : ' Rank shows the model’s prediction. The result shows what we found.';
+    status.textContent = shown ? 'Showing ' + shown + ' of ' + rows.length + ' medicines.' + notice :
       'No medicines match these filters. Try another name or show all medicines.';
   }
   query.addEventListener('input', () => {
     if (query.value.trim()) subset.value = 'all';
     render();
   });
-  ranking.addEventListener('change', render);
-  subset.addEventListener('change', render);
+  ranking.addEventListener('change', () => {
+    if (ranking.value === 'name' && subset.value === 'ten') subset.value = 'all';
+    render();
+  });
+  subset.addEventListener('change', () => {
+    if (subset.value === 'ten' && ranking.value === 'name') ranking.value = '0';
+    render();
+  });
   root.querySelector('#reset-panel').addEventListener('click', () => {
     query.value = '';
     ranking.selectedIndex = subset.selectedIndex = 0;
+    root.querySelector('.key').open = false;
     render();
     query.focus();
   });

@@ -348,14 +348,18 @@ def methods():
                 weight=700,
             ),
             text(
-                24, 428, "Each filled dot is a measured RNA pass.", size=17, fill=MUTED
+                24,
+                428,
+                "Each dot filled in means a gene change at one level.",
+                size=17,
+                fill=MUTED,
             ),
         ]
     )
     return Chart(
-        "How many of ten picks passed?",
+        "Early gene changes in ten picks",
         f"Same {meta['listed']} listed medicines · 24 hours at 10 µM",
-        ("Ranking", "RNA passes"),
+        ("Ranking", "Early gene changes"),
         rows,
         marks,
         450,

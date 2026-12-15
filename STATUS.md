@@ -2,7 +2,7 @@
 
 **Existing medicines · 15 December 2026**
 
-We used ParticleGAN and other models to [rank 172 listed medicines](research/treatment/repurpose/README.md). Trazodone ranked third and first on the two ParticleGAN lists. None of eight RNA hits with matched neuron measurements reached our amyloid target. This comparison gives us no new lead for preserving memory or independence.
+**No drug passed both lab checks.** Only **4 of 172 existing medicines** had enough data to judge. All four fell short on gene activity. That leaves **168** we couldn’t assess. These cell studies can’t tell us whether a drug would preserve memory or everyday independence. [See our decision](https://difflabai.github.io/alz-perturb-gan/).
 
 **Earlier work · 12 December 2026**
 
