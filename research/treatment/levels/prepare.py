@@ -14,7 +14,7 @@ from extract import HERE, LINES
 
 from measurements import load_panel, opposition  # isort: skip
 
-META = "2d0b07227f31ea92230a0294623b1d9a8b2ec2e6d9cc475ccc2f836c808f6e5e"
+META = "9591684efa97bc8dad99a5cb29b70151a055571e7e2bfffb141acb15b83c53dd"
 VALUES = "bd60baa628df07f9acadc277431250d7a290c5607723c4bfdf6344e2a87fb648"
 LEVELS = "1c0c973f4b7d9c38616de0abc97743b60171aa057876a23a4943ae02b655c1ed"
 OLD = HERE.parent / "repurpose"
@@ -29,7 +29,12 @@ def packed(t):
 
 
 def other_cells(cache, u):
-    if hashlib.sha256((cache / "sigmeta.csv.gz").read_bytes()).hexdigest() != META:
+    if (
+        hashlib.sha256(
+            gzip.decompress((cache / "sigmeta.csv.gz").read_bytes())
+        ).hexdigest()
+        != META
+    ):
         raise ValueError("LINCS metadata changed")
     meta = pd.read_csv(cache / "sigmeta.csv.gz", low_memory=False)
     axis = pd.read_csv(
