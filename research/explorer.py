@@ -174,6 +174,10 @@ def evidence():
 
 
 TRIALS, NOTES, CHANGES = evidence()
+NEURAL = {
+    "CHEMBL1431": "In a separate brain cell study, readings labelled metformin went in opposite directions at our two chosen levels.",
+    "CHEMBL477772": "A second lab saw a change in the desired direction, but even its lowest test exceeded a revised blood estimate.",
+}
 
 
 def study_note(key, name):
@@ -198,6 +202,10 @@ def study_note(key, name):
         )
         links.append(
             f'<a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/clinical_overlap/LINKS.md#{key.lower()}" aria-label="{label} for {name}">{label}</a>'
+        )
+    if key in NEURAL:
+        links.append(
+            f'{NEURAL[key]} <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/neural/README.md" aria-label="Second lab results for {name}">Second lab results</a>'
         )
     return f'<span class="human-note">{" ".join(links)}</span>' if links else ""
 
