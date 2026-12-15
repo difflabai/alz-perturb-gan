@@ -8,12 +8,12 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**The biggest gap is lower drug levels.** For 147 medicines, even the lowest gene test was above the estimated blood level. We found 34 medicines where growth tests are already available for a new comparison. [What would help most?](research/treatment/bounds/README.md)
+**The biggest gap is lower drug levels.** For 152 medicines, even the lowest gene test was above the estimated blood level. We found 34 medicines where growth tests are already available for a new comparison. [What would help most?](research/treatment/clinical_levels/README.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
 
-We checked medicines listed in the US or Canada. We needed two reliable lab readings within the estimated blood range. The lower level had to be at most half the higher one. These lab tests can’t tell us whether a drug preserves memory or everyday independence. Drug levels in blood can differ from those in the brain. [How we compared medicines](research/treatment/bounds/REPLAY.md)
+We checked medicines listed in the US or Canada. We needed two reliable lab readings within the estimated blood range. The lower level had to be at most half the higher one. These lab tests can’t tell us whether a drug preserves memory or everyday independence. Drug levels in blood can differ from those in the brain. [How we compared medicines](research/treatment/clinical_levels/PLAN.md)
 
 ## Next experiment
 

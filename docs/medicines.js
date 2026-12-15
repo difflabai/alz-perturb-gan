@@ -7,6 +7,8 @@
     ranks: tr.dataset.ranks ? tr.dataset.ranks.split(' ').map(Number) : [],
     added: !tr.dataset.ranks,
     follow: tr.dataset.follow === '1',
+    gap: tr.dataset.gap,
+    reviewed: tr.dataset.reviewed === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
     result: tr.querySelector('.result').textContent,
     main: tr.dataset.main === 'pass',
@@ -36,8 +38,11 @@
       const ordinal = row.tr.querySelector('.ordinal');
       ordinal.hidden = byName;
       ordinal.textContent = byName ? '' : row.added ? 'No rank ' : String(rank);
-      const keep = filter === 'all' || row.result === filter || (filter === 'ten' ? !row.added && rank <= 10 : row[filter]);
-      row.tr.hidden = !(keep && normalize(row.name).includes(term));
+      const keep = filter === 'all' || row.result === filter || row.gap === filter || (filter === 'ten' ? !row.added && rank <= 10 : row[filter]);
+      const matches = term.startsWith('chembl')
+        ? normalize(row.tr.id.slice(5)) === term
+        : normalize(row.name).includes(term);
+      row.tr.hidden = !(keep && matches);
       if (!row.tr.hidden) shown += 1;
       fragment.appendChild(row.tr);
     }
