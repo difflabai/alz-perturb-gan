@@ -167,6 +167,10 @@ def row(r):
     places = escape(r["listing"].replace("|", " · "))
     name = escape(r["name"][:1].upper() + r["name"][1:])
     result, why = decision.outcome(r)
+    reviewed = r.get("audit", {}).get("source") in {
+        "clinical study",
+        "total upper bound",
+    }
     readings = (
         '<td class="early" data-label="Model test" colspan="4">Outside the original test</td>'
         if r.get("added")
@@ -179,6 +183,7 @@ def row(r):
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
         f'data-follow="{int(r.get("can_check", False))}" '
+        f'data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
         f'<th scope="row"><span class="ordinal" hidden></span>'
@@ -200,6 +205,23 @@ def panel(rows, url):
         for label in [decision.PASS, decision.MIXED, decision.MISS, decision.UNKNOWN]
         if counts[label] or label == decision.PASS
     )
+    reasons = {
+        "lower": "All tests too high",
+        "single": "One reading in range",
+        "close": "Readings too close",
+        "uncertain": "Uncertain range",
+        "blood": "No blood estimate",
+    }
+    missing = Counter(decision.gap(r) for r in rows)
+    gaps = "".join(
+        f'<option value="{reason}">{label} ({missing[reason]})</option>'
+        for reason, label in reasons.items()
+        if missing[reason]
+    )
+    reviewed = sum(
+        r.get("audit", {}).get("source") in {"clinical study", "total upper bound"}
+        for r in rows
+    )
     added = sum(bool(r.get("added")) for r in rows)
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
@@ -208,12 +230,14 @@ def panel(rows, url):
   <p>See why a medicine fell short or what evidence is missing. The growth data filter shows where a new gene test could help.</p>
   <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
-      <label>Medicine name<input type="search" id="query" autocomplete="off" placeholder="Search all {len(rows)} names"></label>
+      <label>Medicine name or ID<input type="search" id="query" autocomplete="off" placeholder="Name or ChEMBL ID"></label>
       <label>Show<select id="subset">
         <option value="all">All medicines</option>
         <option value="added">Added medicines ({added})</option>
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
+        <option value="reviewed">New blood studies ({reviewed})</option>
         {groups}
+        <optgroup label="What’s missing?">{gaps}</optgroup>
         <optgroup label="Earlier tests">
           <option value="ten">Top ten in a ranking</option>
           <option value="main">Gene change at 10 µM</option>
@@ -240,6 +264,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/bounds/README.md">Which measurements are missing?</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Results by blood estimate</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/README.md">Which measurements are missing?</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
   </details>
 </section>"""

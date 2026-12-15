@@ -161,9 +161,15 @@ class Comparison(unittest.TestCase):
             self.assertEqual(self.previous[k]["result"], UNKNOWN)
 
     def test_published_decisions(self):
+        import hashlib
+
+        # Keep checking the exact archived bytes after the clinical review.
+        pin = (HERE.parent / "clinical_levels/SHA256SUMS").read_text().splitlines()
+        expected = next(
+            s.split()[0] for s in pin if s.endswith("../bounds/current.csv")
+        )
         self.assertEqual(
-            (HERE / "current.csv").read_bytes(),
-            (HERE.parents[2] / "docs/decisions.csv").read_bytes(),
+            hashlib.sha256((HERE / "current.csv").read_bytes()).hexdigest(), expected
         )
         published = {r["key"]: r["result"] for r in audit.read(HERE / "current.csv")}
         self.assertEqual(published, {r["key"]: r["result"] for r in self.summary})

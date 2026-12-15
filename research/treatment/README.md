@@ -4,7 +4,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**The biggest gap is lower drug levels.** For 147 medicines, even the lowest gene test was above the estimated blood level. We found 34 medicines where growth tests are already available for a new comparison. [What would help most?](bounds/README.md)
+**The biggest gap is lower drug levels.** For 152 medicines, even the lowest gene test was above the estimated blood level. We found 34 medicines where growth tests are already available for a new comparison. [What would help most?](clinical_levels/README.md)
 
 ## What’s worth testing next in the lab?
 

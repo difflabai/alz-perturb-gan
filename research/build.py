@@ -295,7 +295,10 @@ def build():
         ROOT / "docs/decisions.csv": decision.table(medicines),
         HERE / "treatment/coverage/current.csv": decision.table(original),
         HERE / "treatment/extended/current.csv": decision.table(extended),
-        HERE / "treatment/bounds/current.csv": decision.table(medicines),
+        HERE / "treatment/bounds/current.csv": decision.table(
+            decision.current(extended, historical=True)
+        ),
+        HERE / "treatment/clinical_levels/current.csv": decision.table(medicines),
     }
 
 
