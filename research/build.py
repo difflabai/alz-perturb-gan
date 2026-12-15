@@ -290,6 +290,8 @@ def build():
         + "\n",
         ROOT / "docs/index.html": html,
         ROOT / "docs/medicines.csv": explorer.export(medicines),
+        ROOT / "docs/decisions.csv": decision.table(medicines),
+        HERE / "treatment/coverage/current.csv": decision.table(medicines),
     }
 
 

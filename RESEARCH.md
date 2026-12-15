@@ -4,16 +4,16 @@
 
 ### No drug passed both lab checks.
 
-Only **4 of 172 existing medicines** had enough data to judge. All four fell short on gene activity. That leaves **168** we couldn’t assess.
+We could assess **6 of 172 medicines**, up from 4. Both added medicines fell short on gene activity. We still lack enough data for **166**.
 
-![Alzheimer’s disease. Of 172 medicines, 0 passed both checks, 4 fell short and 168 had too little data.](docs/decision.svg)
+![Alzheimer’s. Of 172 medicines, 0 passed both checks, 6 fell short and 166 had too little data.](docs/decision.svg)
 
-These cell studies can’t tell us whether a drug would preserve memory or everyday independence. **We found no reason to change treatment based on these results.**
+These cell studies can’t tell us whether a drug would preserve memory or everyday independence. [What did the new data change?](research/treatment/coverage/README.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
 
-We checked medicines listed in the US or Canada. We needed two lab readings and an estimate of the highest level of free drug in the blood. If either was missing, we couldn’t judge the drug. Levels in the brain may differ.
+A second source supplied 10 missing estimates of blood levels. Only 2 gave us two lab measurements in range. These estimates can vary across studies and products. We checked medicines listed in the US or Canada. We needed two lab readings and an estimate of the highest level of free drug in the blood. If either was missing, we couldn’t judge the drug. Levels in the brain may differ.
 
 ## Next experiment
 
