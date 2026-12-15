@@ -1,51 +1,55 @@
-# Can an existing medicine protect memory in Alzheimer’s disease?
+# Did we find a drug worth trying for Alzheimer’s disease?
 
 ## Drug search
 
-### Trazodone passed one test and missed the next
+### No drug passed both lab checks.
 
-We screened **172 medicines listed in the US or Canada**. ParticleGAN ranked **trazodone** third, then first. In immature neural cells, it opposed an RNA pattern seen in Alzheimer’s disease. In a different test using human neurons, it fell short of our target for lowering amyloid.
+Only **4 of 172 existing medicines** had enough data to judge. All four fell short on gene activity. That leaves **168** we couldn’t assess.
+
+![Alzheimer’s disease. Of 172 medicines, 0 passed both checks, 4 fell short and 168 had too little data.](docs/decision.svg)
+
+These cell studies can’t tell us whether a drug would preserve memory or everyday independence. **We found no reason to change treatment based on these results.**
+
+1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
+2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
+
+We checked medicines listed in the US or Canada. We needed two lab readings and an estimate of the highest level of free drug in the blood. If either was missing, we couldn’t judge the drug. Levels in the brain may differ.
+
+## Next experiment
+
+### Why did we set trazodone aside?
+
+Trazodone ranked near the top twice. In a separate test in brain cells, it lowered a form of amyloid by about **6%**. We had set a target of **20%**. Those cells came from just one person.
+
+**What’s worth testing next?** Can a medicine keep mature brain cells working at drug levels that could reach the brain?
+
+We found 18 medicines that changed gene activity in an initial test. Eight also had results from the brain cell study. None of the eight lowered amyloid (Aβ42) by 20%. Trazodone’s earlier gene result came at a level far above the [estimated blood level](research/treatment/repurpose/README.md#exposure-and-harm).
 
 ![Eight RNA hits also had human neuron measurements. None reduced Aβ42 to 80% of control. Trazodone reached 93.7% and irbesartan came closest at 82.6%.](docs/search.svg)
 
-Of **18 RNA hits**, eight had a matching neuron test. None met the amyloid target. The neurons came from one donor. These measurements cannot tell us whether a medicine preserves memory or independence.
-
-**This screen gives us too little evidence to pursue trazodone for preserving memory.**
-
-[Eight matched drugs](research/treatment/repurpose/README.md#the-neuron-check) · [Neuron measurements](paper_watch/drug_screen/amyloid_model/held_out.csv) · [Exposure and harm](research/treatment/repurpose/README.md#exposure-and-harm)
+[How we decided](research/treatment/repurpose/README.md#the-neuron-check) · [All measurements](research/treatment/repurpose/assays.csv)
 
 ## Model test
 
-### Two other cell types helped us rank medicines
+### Did ParticleGAN improve the search?
 
-Using measured drug responses in two other cell types found **five RNA hits in ten picks**. ParticleGAN found **one** in the first run and **two** in the repeat.
+**No.** We asked each method to pick ten drugs. ParticleGAN picked **one** with the gene change we wanted in an early test, then **two** on a second try. A simpler model using two other cell types picked **five**.
 
-![RNA passes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](docs/methods.svg)
+We scored the models at **one drug level**. None of their picks passed both lab checks.
 
-Trazodone passed in both lists. The repeat also picked vorinostat. Its lower readings [varied across experiments](research/treatment/repurpose/README.md#do-lower-readings-hold-up). Only 16 medicines had a lower-dose reading in the neural screen.
+Both runs picked trazodone. Its gene changes also appeared in unrelated cells, so they may have little to do with Alzheimer’s disease.
 
-**Use the other cell measurements to choose RNA tests. Require a second kind of evidence before choosing a treatment lead.**
+![Early gene changes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](docs/methods.svg)
 
 [How we searched](research/treatment/repurpose/PROTOCOL.md) · [Model scores](research/treatment/repurpose/performance.csv) · [Saved picks](research/rounds/2026-12-15-products/picks.json)
 
 ## What did the models add?
 
-We compared how drugs look to a chemistry model, our trained assay networks and Google’s CellGemma. We also used gene activity measured in other cells. ParticleGAN 0.18.1 generated cell profiles for CellGemma and learned how to combine those signals. We saved each method’s ten picks before checking them against published measurements.
+ParticleGAN 0.18.1 helped us combine four clues about each drug. We used its chemical structure, predictions from our trained models, Google’s CellGemma results and measurements in other cells. ParticleGAN also generated cell profiles for CellGemma. We saved each method’s ten choices before checking them against the lab results.
 
 Replacing the generated profiles with measured profiles kept all ten choices in each run. Trazodone’s RNA signal also appeared in the unrelated cells, so it may reflect a more general response.
 
-[How the drug representations fit together](research/treatment/repurpose/README.md#what-particlegan-did)
-
-## Next experiment
-
-- **Test function directly.** Trazodone’s RNA reading came at [about 28 times an estimated free plasma peak](research/treatment/repurpose/README.md#exposure-and-harm). Look for preserved activity in mature neurons at a credible brain exposure.
-- **Investigate why the screens disagree.** Trifluoperazine was the only joint amyloid and cell-count hit among 109 matches. It missed our RNA test and carries a [mortality warning for older people with dementia-related psychosis](research/treatment/repurpose/README.md#the-neuron-check). Keep it as a comparison only.
-
-**One miss worth understanding.** [Alfuzosin](research/treatment/repurpose/README.md#what-about-neurons-and-supporting-cells) ranked 167th and 164th. It passed two of three tests in rat cells. The result depended on which plates we counted, and the concentration was well above a measured blood peak.
-
-Only **4 of 172** medicines had two measurements within the estimated free blood peak. None passed both. This leaves a large gap in the evidence about exposure.
-
-[Lower-dose checks](research/treatment/repurpose/README.md#do-lower-readings-hold-up) · [Search decisions](research/treatment/repurpose/README.md) · [Treatment notes](research/treatment/README.md)
+[How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did)
 
 ## Earlier results
 

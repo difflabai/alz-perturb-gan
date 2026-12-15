@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title · DiffLab</title>
-<meta name="description" content="See how we used ParticleGAN, CellGemma and measured drug responses to search US and Canadian product listings for leads. Explore the candidates, limits and data.">
+<meta name="description" content="$description">
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
@@ -20,26 +20,20 @@
 </header>
 <main id="report-start">
   <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
-    $nav_sections
-    <a href="#next-experiment">Next tests</a>
-    <a href="#medicines">Look up a drug</a>
+    <a href="#drug-search">Result</a>
+    <a href="#next-experiment">What’s next</a>
+    <a href="#model-test">Models</a>
+    <a href="#medicines">Find a drug</a>
     <a href="#archive">Archive</a>
   </nav></div>
-$panels
+$lead
   <div class="wrap follow-up">
-    <section id="next-experiment">
-      <h2>What to test next</h2>
-      $decisions
-    </section>
-    <section id="what-did-the-models-add">
-      <h2>What did ParticleGAN add?</h2>
-      $models
-    </section>
+$followup
   </div>
 $medicines
   <section class="wrap archive" id="archive">
     <h2>Study archive</h2>
-    <p>Earlier rankings, model comparisons and methods. Each study defines its own measure of success.</p>
+    <p>Each earlier study used its own test. A drug could pass one of those tests and still fall short in this search.</p>
     $archive
   </section>
 </main>

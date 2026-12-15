@@ -3,22 +3,14 @@
 import csv
 import io
 import math
+from collections import Counter
 from html import escape
 
+import decision
 from charts import read
 
-PEAK = {
-    "no peak": "No panel estimate",
-    "no level": "No dose in range",
-    "one level": "One dose in range",
-    "incomplete": "Incomplete data",
-    "RNA miss": "Missed at one or both doses",
-    "growth warning": "Growth warning",
-    "growth missing": "Growth data missing",
-    "both clear": "Passed both checks",
-}
 GROWTH = {"clear": "At least 80%", "warning": "Below 80%", "unknown": "No data"}
-ROLES = {"pass": "Pass", "fail": "Miss", "unknown": "No data"}
+ROLES = {"pass": "Yes", "fail": "No", "unknown": "No data"}
 RANKS = {
     "pg_rank": "ParticleGAN",
     "repeat_rank": "ParticleGAN repeat",
@@ -48,8 +40,8 @@ METHOD = {
     "simple_rank": "Regression without ParticleGAN",
 }
 MEASURES = {
-    "target_call": "Main test",
-    "lower_call": "Lower dose",
+    "target_call": "Gene change",
+    "lower_call": "Lower level",
     "early_call": "Earlier",
 }
 
@@ -116,17 +108,20 @@ def row(r):
     ranks = " ".join(str(int(r[k])) for k in RANKS)
     places = escape(r["listing"].replace("|", " · "))
     name = escape(r["name"][:1].upper() + r["name"][1:])
+    result, why = decision.outcome(r)
     readings = "".join(
-        f'<td data-label="{label}" class="call-{r[k]}">{ROLES[r[k]]}</td>'
+        f'<td data-label="{label}" class="early">{ROLES[r[k]]}</td>'
         for k, label in MEASURES.items()
     )
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
-        f'<th scope="row"><span class="ordinal">{r["pg_rank"]}</span> '
+        f'<th scope="row"><span class="ordinal" hidden></span>'
         f'<span class="drug">{name}</span> <small>{places}</small></th>'
-        f'{readings}<td data-label="Cell growth" class="call-{r["growth_10"]}">'
-        f'{GROWTH[r["growth_10"]]}</td><td data-label="Within peak">{PEAK[r["exposure"]]}</td></tr>'
+        f'<td data-label="Result" class="result">{result}</td>'
+        f'<td data-label="Why" class="reason">{escape(why)}</td>'
+        f'{readings}<td data-label="Growth" class="early">{GROWTH[r["growth_10"]]}</td></tr>'
     )
 
 
@@ -135,37 +130,46 @@ def panel(rows, url):
         f'<option value="{i}">{label}</option>'
         for i, label in enumerate(RANKS.values())
     )
+    counts = Counter(decision.outcome(r)[0] for r in rows)
+    groups = "".join(
+        f'<option value="{label}">{label} ({counts[label]})</option>'
+        for label in [decision.PASS, decision.MISS, decision.UNKNOWN]
+    )
+    ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
-  <p>Compare each model’s picks with the measurements. A pass means we saw the RNA change we looked for. Patient benefit remains unknown.</p>
-  <details id="panel"><summary>Explore all {len(rows)} listed medicines</summary>
+  <p>Find out why a medicine fell short or what information we lacked. A missing result leaves the question open.</p>
+  <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
       <label>Medicine name<input type="search" id="query" autocomplete="off" placeholder="Search all {len(rows)} names"></label>
-      <label>Rank by<select id="ranking">{choices}</select></label>
       <label>Show<select id="subset">
-        <option value="ten">First ten picks</option>
         <option value="all">All medicines</option>
-        <option value="main">Passed the main test</option>
-        <option value="growth">Main pass + growth ≥80%</option>
-        <option value="dose">Passed at both doses</option>
-        <option value="peak">Two RNA passes within peak</option>
+        {groups}
+        <optgroup label="Earlier tests">
+          <option value="ten">Top ten in a ranking</option>
+          <option value="main">Gene change at 10 µM</option>
+          <option value="growth">Gene change and growth ≥80% at 10 µM</option>
+          <option value="dose">Gene change at both fixed levels</option>
+          <option value="peak">Gene change twice within blood range</option>
+        </optgroup>
       </select></label>
+      <label>Sort by<select id="ranking"><option value="name">Name (A–Z)</option><optgroup label="Model rankings">{choices}</optgroup></select></label>
       <button id="reset-panel" type="button">Reset</button>
     </div>
-    <p id="selection" role="status">All {len(rows)} ingredients in ParticleGAN rank order.</p>
+    <p id="selection" role="status">All {len(rows)} medicines in alphabetical order.</p>
     <details class="key">
-      <summary>How to read the tests</summary>
-      <p><strong>Main test</strong> at 10 µM after 24 hours. <strong>Lower dose</strong> at 1–1.2 µM after 24 hours. <strong>Earlier</strong> at 10 µM after six hours.</p>
-      <p><strong>Cell growth</strong> compares treated cells with controls in a separate cancer cell screen near 10 µM. We flag growth below 80% in the median cell line or, for COPD, in A549 lung cells. Higher growth cannot establish safety.</p>
-      <p><strong>Within peak</strong> checks two concentrations against a common dataset of free drug levels in blood. If both pass on RNA we also check growth. Tissue exposure can differ. “No panel estimate” means this dataset lacks a value. Individual labels may have more information.</p>
-      <p>We matched single-ingredient products in Canada and the US. Availability and formulation can vary.</p>
+      <summary>Show early lab readings</summary>
+      <p>We used these early tests to compare models. A high rank or a gene change in one test was never enough to select a drug.</p>
+      <p><strong>Gene change</strong> shows whether the change met our target. We compared 10 µM and a lower level (1–1.2 µM) after 24 hours. The earlier reading used 10 µM after six hours.</p>
+      <p><strong>Growth</strong> compares cancer cells exposed to the drug near 10 µM with untreated cells. We used the middle result across cell lines and, for COPD, also checked lung cancer cells. Growth above 80% cannot establish safety.</p>
+      <p>The final result uses two levels within the estimated blood range. These may differ from the fixed levels in this early test.</p>
     </details>
     <div class="panel-scroll" tabindex="0" role="region" aria-label="Medicine results">
       <table id="drug-data">
-        <caption>Product listings · CA for Canada, US for United States</caption>
-        <thead><tr><th scope="col">Rank and medicine</th><th scope="col">Main test</th><th scope="col">Lower dose</th><th scope="col">Earlier</th><th scope="col">Cell growth</th><th scope="col">Within peak</th></tr></thead>
-        <tbody>{"".join(row(r) for r in rows)}</tbody>
+        <caption>Product listings · CA for Canada and US for the United States</caption>
+        <thead><tr><th scope="col">Medicine</th><th scope="col">Result</th><th scope="col">Why</th><th scope="col" class="early">Gene change</th><th scope="col" class="early">Lower level</th><th scope="col" class="early">Earlier</th><th scope="col" class="early">Growth</th></tr></thead>
+        <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
     <p class="downloads"><a href="medicines.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="{url}/blob/main/research/treatment/repurpose/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/repurpose/PROTOCOL.md">How we scored each drug</a></p>

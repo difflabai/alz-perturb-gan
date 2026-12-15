@@ -1,6 +1,6 @@
 # What our Alzheimer’s search found
 
-**Trazodone appeared near the top twice. The signal did not carry over to our amyloid criterion.** The useful result is that the two tests chose different drugs. We cannot infer preserved memory or independence from either test.
+**No drug passed both lab checks.** Only **4 of 172 existing medicines** had enough data to judge. All four fell short on gene activity. That leaves **168** we couldn’t assess. These cell studies can’t tell us whether a drug would preserve memory or everyday independence.
 
 [Search all 172 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Product IDs and routes](products.csv) · [All measurements and ranks](assays.csv)
 
