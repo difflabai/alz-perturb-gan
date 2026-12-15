@@ -1,29 +1,33 @@
-# Preserving memory and independence in Alzheimer’s disease
+# Can an existing medicine protect memory in Alzheimer’s disease?
 
-**Losmapimod and AZD1981 passed all three repeat tests in rat cells.** They were the only two of [227 compounds](research/treatment/glia/README.md) that met our targets for nerve cells and two types of supporting cells every time.
+## Trazodone passed one test and missed the next
 
-![Eight compounds passed at least twice. Losmapimod and AZD1981 passed all three times. The other six each missed once.](docs/candidates.svg)
+We screened **172 medicines listed in the US or Canada**. ParticleGAN ranked **trazodone** third, then first. In immature neural cells, it opposed an RNA pattern seen in Alzheimer’s disease. In a different test using human neurons, it fell short of our target for lowering amyloid.
 
-## What to test next
+![Eight RNA hits also had human neuron measurements. None reduced Aβ42 to 80% of control. Trazodone reached 93.7% and irbesartan came closest at 82.6%.](docs/search.svg)
 
-Do human nerve cells keep working at drug levels that can safely reach the brain? [Losmapimod](research/treatment/glia/p38/README.md) and [AZD1981](research/treatment/glia/azd1981/README.md) still need that check. Cell counts alone cannot establish a memory benefit.
+Of **18 RNA hits**, eight had a matching neuron test. None met the amyloid target. The neurons came from one donor. These measurements cannot tell us whether a medicine preserves memory or independence.
 
-## In people
+## What did ParticleGAN add?
 
-In a [rivastigmine patch study](research/treatment/rivastigmine/README.md), a thinking test alone would have missed a drop in daily living scores for 39 of 198 people. Everyone received the patch, so we cannot tell how much it helped.
+Using measured responses in two other cell types found five RNA hits in ten picks. ParticleGAN found one, then two. Replacing generated profiles with measured profiles gave the same choices.
 
 <details>
-<summary>Compare thinking and daily living scores</summary>
+<summary>Compare the ten-pick lists</summary>
 
-![39 people declined only on daily living, 42 only on thinking, 82 on neither and 35 on both.](docs/people.svg)
+![RNA passes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](docs/methods.svg)
+
+We compared how drugs look to a chemistry model, our trained assay networks and Google’s CellGemma. We also used gene activity measured in other cells. ParticleGAN 0.18.1 generated cell profiles for CellGemma and learned how to combine those signals. We saved each method’s ten picks before checking them against published measurements.
 
 </details>
 
-## What did the models add?
+## What to test next
 
-Repeat measurements revealed the two leads. A [ParticleGAN and CellGemma shortlist](research/treatment/feedback/within/README.md) included L-838417, which passed twice. The first cell counts alone also identified it.
+Which candidates preserve activity in mature neurons at concentrations that could reach the brain? Trazodone has too little support here to advance.
 
-[Explore both charts](https://difflabai.github.io/alz-perturb-gan/) · [Treatment decisions](research/treatment/README.md) · [Full report](RESEARCH.md) · [Methods and models](STUDY_GUIDE.md)
+[Explore all 172 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Search results](research/treatment/repurpose/README.md) · [Full report](RESEARCH.md) · [Methods and models](STUDY_GUIDE.md)
+
+[Treatment decisions](research/treatment/README.md) · [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did)
 
 <details>
 <summary>For contributors</summary>

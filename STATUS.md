@@ -1,6 +1,10 @@
 # Project status
 
-**Treatment decision · 12 December 2026**
+**Existing medicines · 15 December 2026**
+
+We used ParticleGAN and other models to [rank 172 listed medicines](research/treatment/repurpose/README.md). Trazodone ranked third and first on the two ParticleGAN lists. None of eight RNA hits with matched neuron measurements reached our amyloid target. This comparison gives us no new lead for preserving memory or independence.
+
+**Earlier work · 12 December 2026**
 
 [Replicate the EC5026 mouse learning curve](research/treatment/ephx2/share.md) and check [losmapimod exposure](research/treatment/glia/p38/share.md). In [198 people on rivastigmine](research/treatment/rivastigmine/README.md), 81 held one score while the other worsened. Baseline models missed the target for predicting preservation of both cognition and daily function. No new intervention has demonstrated benefit in people here. [Decisions and evidence](research/treatment/README.md) · [Earlier PRs](research/treatment/previous.csv)
 

@@ -8,3 +8,10 @@ function Link(el)
   end
   return el
 end
+
+function Image(el)
+  if el.src:match("^docs/") then
+    el.src = el.src:sub(6)
+  end
+  return el
+end

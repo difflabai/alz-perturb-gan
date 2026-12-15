@@ -1,6 +1,7 @@
 """Static figures for GitHub and Pages. The same rows supply the HTML data tables."""
 
 import csv
+import gzip
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
@@ -15,7 +16,8 @@ ACCENT = "#99500b"
 
 
 def read(path):
-    with (HERE / path).open(encoding="utf-8", newline="") as source:
+    reader = gzip.open if path.endswith(".gz") else open
+    with reader(HERE / path, "rt", encoding="utf-8", newline="") as source:
         return list(csv.DictReader(source))
 
 

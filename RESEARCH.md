@@ -1,8 +1,59 @@
-# Preserving memory and independence in Alzheimer’s disease
+# Can an existing medicine protect memory in Alzheimer’s disease?
 
-## In the lab
+## Drug search
 
-### Two of 227 compounds passed all three repeats
+### Trazodone passed one test and missed the next
+
+We screened **172 medicines listed in the US or Canada**. ParticleGAN ranked **trazodone** third, then first. In immature neural cells, it opposed an RNA pattern seen in Alzheimer’s disease. In a different test using human neurons, it fell short of our target for lowering amyloid.
+
+![Eight RNA hits also had human neuron measurements. None reduced Aβ42 to 80% of control. Trazodone reached 93.7% and irbesartan came closest at 82.6%.](docs/search.svg)
+
+Of **18 RNA hits**, eight had a matching neuron test. None met the amyloid target. The neurons came from one donor. These measurements cannot tell us whether a medicine preserves memory or independence.
+
+**This screen gives us too little evidence to pursue trazodone for preserving memory.**
+
+[Eight matched drugs](research/treatment/repurpose/README.md#the-neuron-check) · [Neuron measurements](paper_watch/drug_screen/amyloid_model/held_out.csv) · [Exposure and harm](research/treatment/repurpose/README.md#exposure-and-harm)
+
+## Model test
+
+### Two other cell types helped us rank medicines
+
+Using measured drug responses in two other cell types found **five RNA hits in ten picks**. ParticleGAN found **one** in the first run and **two** in the repeat.
+
+![RNA passes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](docs/methods.svg)
+
+Trazodone passed in both lists. The repeat also picked vorinostat. Its lower readings [varied across experiments](research/treatment/repurpose/README.md#do-lower-readings-hold-up). Only 16 medicines had a lower-dose reading in the neural screen.
+
+**Use the other cell measurements to choose RNA tests. Require a second kind of evidence before choosing a treatment lead.**
+
+[How we searched](research/treatment/repurpose/PROTOCOL.md) · [Model scores](research/treatment/repurpose/performance.csv) · [Saved picks](research/rounds/2026-12-15-products/picks.json)
+
+## What did the models add?
+
+We compared how drugs look to a chemistry model, our trained assay networks and Google’s CellGemma. We also used gene activity measured in other cells. ParticleGAN 0.18.1 generated cell profiles for CellGemma and learned how to combine those signals. We saved each method’s ten picks before checking them against published measurements.
+
+Replacing the generated profiles with measured profiles kept all ten choices in each run. Trazodone’s RNA signal also appeared in the unrelated cells, so it may reflect a more general response.
+
+[How the drug representations fit together](research/treatment/repurpose/README.md#what-particlegan-did)
+
+## Next experiment
+
+- **Test function directly.** Trazodone’s RNA reading came at [about 28 times an estimated free plasma peak](research/treatment/repurpose/README.md#exposure-and-harm). Look for preserved activity in mature neurons at a credible brain exposure.
+- **Investigate why the screens disagree.** Trifluoperazine was the only joint amyloid and cell-count hit among 109 matches. It missed our RNA test and carries a [mortality warning for older people with dementia-related psychosis](research/treatment/repurpose/README.md#the-neuron-check). Keep it as a comparison only.
+
+**One miss worth understanding.** [Alfuzosin](research/treatment/repurpose/README.md#what-about-neurons-and-supporting-cells) ranked 167th and 164th. It passed two of three tests in rat cells. The result depended on which plates we counted, and the concentration was well above a measured blood peak.
+
+Only **4 of 172** medicines had two measurements within the estimated free blood peak. None passed both. This leaves a large gap in the evidence about exposure.
+
+[Lower-dose checks](research/treatment/repurpose/README.md#do-lower-readings-hold-up) · [Search decisions](research/treatment/repurpose/README.md) · [Treatment notes](research/treatment/README.md)
+
+## Earlier results
+
+These earlier analyses used different outcomes and candidate sets. Their results did not determine the order of medicines in the current search.
+
+### In the lab
+
+**Two of 227 compounds passed all three repeats**
 
 **Losmapimod and AZD1981** met our targets for nerve cells and both types of supporting cells. The five compounds that looked best on nerve cell counts alone all fell short on supporting cells.
 
@@ -14,9 +65,9 @@ We counted rat cells under stress. The counts cannot tell us whether the cells s
 
 [All 227 results](research/treatment/glia/README.md) · [Original screen](https://doi.org/10.1016/j.isci.2024.109454) · [Stricter checks](research/treatment/glia/stability.csv)
 
-## In people
+### In people
 
-### Thinking and daily skills can change separately
+**Thinking and daily skills can change separately**
 
 In a study of people using **rivastigmine patches**, 39 of 198 had worse daily living scores even as their thinking scores held steady or improved. Another 42 showed the opposite pattern.
 
@@ -27,17 +78,6 @@ We need to measure both outcomes. The study had no untreated group, so we cannot
 **Which treatments preserve both thinking and independence in trials with a comparison group?**
 
 [How we paired scores](research/treatment/rivastigmine/README.md) · [Original study](https://doi.org/10.1371/journal.pone.0182123) · [21 placebo comparisons and harms](research/treatment/trial_effects/TRIALS.md)
-
-## What did the models add?
-
-The two leads came from repeat measurements. In a [separate test of ParticleGAN and CellGemma](research/treatment/feedback/within/README.md), one shortlist included L-838417, which passed twice. The first cell counts alone also identified it. No ParticleGAN shortlist in that comparison found a compound that passed all three times.
-
-## Next experiment
-
-- **Losmapimod.** [Check nerve cell function at a realistic exposure](research/treatment/glia/p38/share.md). In human cells, the result depended on how we compared protein measurements.
-- **AZD1981.** [Repeat the comparison in human cells](research/treatment/glia/azd1981/share.md). The direction of the response changed with stress. The drug level that reaches the human brain remains unknown.
-
-[All treatment decisions](research/treatment/README.md) · [Mouse learning study](research/treatment/ephx2/share.md) · [Tracking memory change](research/treatment/vascular/share.md)
 
 ## Research approach
 
@@ -79,7 +119,7 @@ Each row replays the original ten selections per held-out fold. A hit required A
 
 <!-- begin scored round -->
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Neighbors, amyloid and count | 7 / 50 | 0 |
 | Neighbors, amyloid only | 4 / 50 | 0 |
@@ -96,7 +136,7 @@ At this budget random selection averaged 0.77 hits. The family-resampled 95% int
 
 Pass the original joint screen and the 1 µM amyloid retest. The same frozen selections face a second concentration. The original investigators retested selected compounds and used a second clone from the same person. Survival was measured only in the first screen. Unresolved slots are primary hits without retest outcomes. [Source](paper_watch/drug_screen/amyloid/held_out_followup.csv) · [Registered lists](research/rounds/2026-12-05-amyloid-retest/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Neighbors, amyloid and count | 4 / 50 | 2 |
 | Ridge, amyloid and count | 2 / 50 | 1 |
@@ -107,7 +147,7 @@ Pass the original joint screen and the 1 µM amyloid retest. The same frozen sel
 
 All six margins met in at least two later runs. Retrospective family-held ranking. Drug-only text, measured and generated states use the same pool. Previous assay outcomes are known. [Source](research/treatment/cell_state/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-cell-state/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | First measured minimum margin | 2 / 5 | 0 |
 | Model before cell input | 1 / 5 | 0 |
@@ -133,7 +173,7 @@ All six margins met in at least two later runs. Retrospective family-held rankin
 
 Direct clinical precedence at Phase 2 or later, including preapproval and approval. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-clinical-targets/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Number of drugs | 13 / 20 | 0 |
 | Reference expression | 6 / 20 | 0 |
@@ -152,7 +192,7 @@ Direct clinical precedence at Phase 2 or later, including preapproval and approv
 
 Measured 24 h RNA opposition in NPC at 10 µM above 0.050385 (full precision in forecast.csv). Retrospective transfer to 78 reserved compounds after fitting to 384. One slot per compound. No evidence of functional benefit from RNA alone. [Source](research/treatment/mechanisms/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-family-transfer/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Linked with prefix | 3 / 10 | 0 |
 | Training mean | 2 / 10 | 0 |
@@ -171,7 +211,7 @@ Measured 24 h RNA opposition in NPC at 10 µM above 0.050385 (full precision in 
 
 Neuron and glia thresholds met in at least two of three held repeats. Rat cell counts. Some examples from the study were known. These results do not measure memory. Retrospective export of ordered choices committed at 09472f4 before scoring. [Source](research/treatment/glia/README.md) · [Registered lists](research/rounds/2026-12-12-glia/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Minimum margin | 2 / 5 | 0 |
 | MAPK14 annotation | 2 / 5 | 0 |
@@ -185,7 +225,7 @@ Neuron and glia thresholds met in at least two of three held repeats. Rat cell c
 
 All six margins met in at least two later runs. Retrospective comparison using 24-hour LINCS profiles. Complete chemical families are held out for prediction. The original endpoint measurements are known. [Source](research/treatment/lincs/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-lincs/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | First measured minimum margin | 2 / 5 | 0 |
 | Training mean | 0 / 5 | 0 |
@@ -204,7 +244,7 @@ All six margins met in at least two later runs. Retrospective comparison using 2
 
 At least 1.5 times the batch vehicle median and above every retained vehicle control. Primary analysis of new chemical structures. This is a reporter of RNA abundance. Retrospective export of ordered choices committed at c77fdb4 before scoring. [Source](research/treatment/mir132/README.md) · [Registered lists](research/rounds/2026-12-12-mir132/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Tau and ATP networks | 0 / 10 | 0 |
 | Nearest confirmed tau hit | 0 / 10 | 0 |
@@ -215,7 +255,7 @@ At least 1.5 times the batch vehicle median and above every retained vehicle con
 
 Two of three later repeats meet all six count thresholds. Retrospective family-held predictions. The two observed rules require screening the entire library. This measures counts in rat cell cultures. [Source](research/treatment/morphology/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-morphology/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Three image neighbors | 1 / 5 | 0 |
 | Chemical kernel | 1 / 5 | 0 |
@@ -231,7 +271,7 @@ Two of three later repeats meet all six count thresholds. Retrospective family-h
 
 All six neuron and supporting-cell thresholds in two or more later runs. Retrospective with known assay results. Five distinct parents among 145 eligible compounds in 143 families. No functional retraining of the RNA rules. Prior rules use additional information. [Source](research/treatment/mechanisms/FUNCTION.md) · [Registered lists](research/rounds/2026-12-12-phenotype/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Measured six margins | 2 / 5 | 0 |
 | Three neighbors | 1 / 5 | 0 |
@@ -266,7 +306,7 @@ All six neuron and supporting-cell thresholds in two or more later runs. Retrosp
 
 Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Other indications | 2 / 5 | 1 |
 | Study enrollment | 2 / 5 | 0 |
@@ -281,7 +321,7 @@ Favorable active versus placebo contrast on a specified primary measure with nom
 
 Favorable active versus placebo contrast on a specified primary measure with nominal two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective. ClinicalTrials.gov protocol snapshot processed 11 December 2026. One study per parent. A pass on one measure does not establish an overall benefit or tolerable safety. [Source](research/treatment/trial_effects/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-placebo-molecules/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Other indications | 2 / 4 | 1 |
 | Joint ParticleGAN with CellGemma | 2 / 4 | 0 |
@@ -299,7 +339,7 @@ Favorable active versus placebo contrast on a specified primary measure with nom
 
 Favorable primary contrast with placebo on a fixed endpoint with two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective transfer using representations of compounds and disease states. Same trials as the small molecule comparison. No credit for approval, trial phase or target annotation. [Source](research/treatment/transfer/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-pretrained/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Separate state with tau network only | 3 / 4 | 0 |
 | CellGemma on separate ParticleGAN | 3 / 4 | 0 |
@@ -330,7 +370,7 @@ Favorable primary contrast with placebo on a fixed endpoint with two-sided P bel
 
 Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospective target prioritization on Open Targets 26.09. No qualifying record counts as a retrieval miss. A hit cannot establish therapeutic benefit. [Source](research/treatment/human_targets/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-12-risk-genes/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Separate ParticleGAN | 2 / 20 | 0 |
 | Joint ParticleGAN | 2 / 20 | 0 |
@@ -345,7 +385,7 @@ Direct disease GWAS evidence with Locus-to-Gene score at least 0.5. Retrospectiv
 
 Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at 10 µM. Full precision in forecast.csv. Retrospective. One fixed set of 16 preferences per rule. Ten slots among 78 reserved drugs. Identical family holdout to the RNA test, no independent replication. [Source](research/treatment/mechanisms/SEARCH.md) · [Registered lists](research/rounds/2026-12-12-search/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | ParticleGAN 20 at 750 | 3 / 10 | 0 |
 | ParticleGAN 20 at 1200 | 3 / 10 | 0 |
@@ -389,7 +429,7 @@ Same RNA outcome as the family test. Opposition above 0.050385 at 24 h in NPC at
 
 Six neuron and glial thresholds in at least two of three later runs. Exploratory after seeing the five-slot results. Add a second list to the first five regression choices. Skip duplicates and fill to ten from the regression list. Same historical outcomes. [Source](research/treatment/feedback/within/COVERAGE.md) · [Registered lists](research/rounds/2026-12-13-coverage/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Initial measurement | 1 / 10 | 0 |
 | Ridge + Initial measurement | 1 / 10 | 0 |
@@ -423,7 +463,7 @@ Six neuron and glial thresholds in at least two of three later runs. Exploratory
 
 Six neuron and glial thresholds in at least two of three later runs. Retrospective. Five of 123 parents in 121 families. Fit on two other assays without overlapping families. Known historical results. Numerical failures omitted and recorded. [Source](research/treatment/feedback/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-13-feedback/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Initial measurement | 1 / 5 | 0 |
 | ParticleGAN | 1 / 5 | 0 |
@@ -451,7 +491,7 @@ Six neuron and glial thresholds in at least two of three later runs. Retrospecti
 
 Six neuron and glial thresholds in at least two of three later runs. Historical diagnostic. Refit ridge on the same families after removing forecast groups. Ten slots, including a pair of rankings trained on full and smaller development sets. [Source](research/treatment/feedback/within/INPUTS.md) · [Registered lists](research/rounds/2026-12-13-inputs/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Initial measurement | 1 / 10 | 0 |
 | Smaller ridge / all forecasts | 1 / 10 | 0 |
@@ -471,7 +511,7 @@ Six neuron and glial thresholds in at least two of three later runs. Historical 
 
 Six neuron and glial thresholds in at least two of three later runs. Historical outcomes known. Choose five from 123 held parents in 121 families. Fit on 69, select on 33 from the same assay. Failed fits recorded separately. [Source](research/treatment/feedback/within/DESIGN.md) · [Registered lists](research/rounds/2026-12-13-within/picks.json)
 
-| Ranking method | Confirmed hits / slots | Unresolved |
+| Ranking method | Passed / picks | Unresolved |
 | --- | ---: | ---: |
 | Initial measurement | 1 / 5 | 0 |
 | Other assays, ParticleGAN | 1 / 5 | 0 |
@@ -499,6 +539,46 @@ Six neuron and glial thresholds in at least two of three later runs. Historical 
 | ParticleGAN within assay (251) / no_state | 0 / 5 | 1 |
 | ParticleGAN within assay (251) / no_early | 0 / 5 | 0 |
 | Game settings within assay (251) / no_early | 0 / 5 | 0 |
+
+### Alzheimer’s · finding listed medicines
+
+Measured RNA opposition above 0.052280 at 24 hours in NPC at 10 µM. Full precision in freeze.json. Retrospective ranking of 172 listed drugs. All listed families excluded from fitting. Each method chooses ten. An RNA change alone cannot establish benefit. [Source](research/treatment/repurpose/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-15-products/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Joint transfer | 5 / 10 | 0 |
+| Linked measured | 4 / 10 | 0 |
+| Linked generated | 4 / 10 | 0 |
+| PC3 | 4 / 10 | 0 |
+| PC3 transfer | 4 / 10 | 0 |
+| Other cells | 4 / 10 | 0 |
+| ChemBERTa | 2 / 10 | 0 |
+| CellGemma measured | 2 / 10 | 0 |
+| MCF7 transfer | 2 / 10 | 0 |
+| Full measured | 2 / 10 | 0 |
+| Full generated | 2 / 10 | 0 |
+| Regression | 2 / 10 | 0 |
+| Regression without ParticleGAN | 2 / 10 | 0 |
+| Example mean | 2 / 10 | 0 |
+| Gaussian search | 2 / 10 | 0 |
+| Example mean repeat | 2 / 10 | 0 |
+| ParticleGAN 300 repeat | 2 / 10 | 0 |
+| ParticleGAN 750 repeat | 2 / 10 | 0 |
+| ParticleGAN repeat | 2 / 10 | 0 |
+| Measured substitute repeat | 2 / 10 | 0 |
+| Three neighbors | 1 / 10 | 0 |
+| Assay networks | 1 / 10 | 0 |
+| CellGemma generated | 1 / 10 | 0 |
+| MCF7 | 1 / 10 | 0 |
+| Random search | 1 / 10 | 0 |
+| ParticleGAN 300 | 1 / 10 | 0 |
+| ParticleGAN 750 | 1 / 10 | 0 |
+| ParticleGAN | 1 / 10 | 0 |
+| Gaussian search repeat | 1 / 10 | 0 |
+| Measured substitute | 1 / 10 | 0 |
+| Fingerprint | 0 / 10 | 0 |
+| CellGemma drug | 0 / 10 | 0 |
+| Random search repeat | 0 / 10 | 0 |
 
 <!-- end follow-ups -->
 
