@@ -272,7 +272,8 @@ def build():
         + "\n\n<!-- end follow-ups -->"
         + end
     )
-    medicines = explorer.listed()
+    original = explorer.listed()
+    medicines = explorer.expanded(original)
     charts = {
         "Drug search": ("decision.svg", decision.results(study.NAME, medicines)),
         "Next experiment": ("search.svg", figures.candidates()),
@@ -289,9 +290,10 @@ def build():
         )
         + "\n",
         ROOT / "docs/index.html": html,
-        ROOT / "docs/medicines.csv": explorer.export(medicines),
+        ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
-        HERE / "treatment/coverage/current.csv": decision.table(medicines),
+        HERE / "treatment/coverage/current.csv": decision.table(original),
+        HERE / "treatment/extended/current.csv": decision.table(medicines),
     }
 
 

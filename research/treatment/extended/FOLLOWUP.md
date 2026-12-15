@@ -1,0 +1,5 @@
+# Can a second comparison explain the closest results?
+
+Exploratory follow-up after seeing the first results. Keep the original calls and all measured levels. In the enlarged panel, pyrimethamine came closest for COPD. Bortezomib had one bone reading, and lamotrigine had three intermediate neural readings. We also examined hydroxyurea’s inconsistent signal. Retain all other compounds so that these examples can be compared against the whole panel.
+
+Apply the [previous checks](../repurpose/FOLLOWUP.md) to every measured level including the [ParticleGAN 0.18.1 profile direction](../repurpose/contrasts.csv.gz), the six smoking-stratified contrasts for COPD, the separate osteoclast contrast for bone and the independent neuron screen for Alzheimer’s. Count growth and gene activity together at each concentration. Examine individual signatures when there are several. Keep differences of measurement platform, type of cell and biological sample explicit. Use the same conservative material identity exclusions. No extra donors, test molecules or clinical events come from a second representation of the same measurements.

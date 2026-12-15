@@ -1,8 +1,10 @@
 # What our Alzheimer’s search found
 
-**No drug passed both lab checks.** We could assess **6 of 172 medicines**, up from 4. Both added medicines fell short on gene activity. We still lack enough data for **166**. [What did the new data change?](../coverage/README.md)
+**No drug passed both lab checks.** We could assess **8 of 193 medicines**. All eight fell short. For the other **185**, we still need more data. [Expanded results](../extended/README.md)
 
-[Search all 172 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Product IDs and routes](products.csv) · [All measurements and ranks](assays.csv)
+[Search all 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Product IDs and routes](products.csv) · [Original measurements and ranks](assays.csv)
+
+This page describes the original 172-medicine model test. The wider search includes 21 more medicines that lacked a result at the level needed for ranking.
 
 ## The neuron check
 

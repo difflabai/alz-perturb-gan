@@ -71,6 +71,64 @@ def listed():
     return decision.updates(rows)
 
 
+def expanded(original):
+    """Add directly measured medicines without inventing model features or ranks."""
+    reference = {r["key"]: r for r in original}
+    rows = read("extended/enrolled.csv")
+    by_key = {r["key"]: r for r in rows}
+    results = read("extended/results.csv")
+    if (
+        len(rows) != len(by_key)
+        or len(rows) != len(results)
+        or set(by_key) != {r["key"] for r in results}
+        or {r["key"] for r in rows if r["group"] == "original"} != set(reference)
+    ):
+        raise ValueError("Missing or duplicated comparison")
+    added = []
+    for r in results:
+        q = by_key[r["key"]]
+        if any(q[k] != r[k] for k in ("key", "group", "name", "listing")):
+            raise ValueError("Inconsistent medicine")
+        if r["group"] == "original":
+            o = reference[r["key"]]
+            if (
+                o["exposure"] != r["result_1"]
+                or o["name"] != r["name"]
+                or (o["second_result"] and o["second_result"] != r["result_2"])
+            ):
+                raise ValueError("Original comparison changed")
+            continue
+        if r["group"] != "added":
+            if r["listing"] or r["group"] not in {"history", "other"}:
+                raise ValueError("Review product record")
+            continue
+        if not q["listing"] or q["has_10"] != "False":
+            raise ValueError("Review added medicine")
+        result = r["result_1"] if q["peak_1"] else r["result_2"]
+        if r["result"] != result or result not in {
+            "no peak",
+            "no level",
+            "one level",
+            "RNA miss",
+        }:
+            raise ValueError("Review additional results before publishing")
+        added.append(
+            dict(
+                r,
+                added=True,
+                exposure=r["result_1"],
+                second_peak=q["peak_2"],
+                second_result=r["result_2"] if q["peak_2"] else "",
+                references=[],
+                target_call="unknown",
+                growth_10="unknown",
+                two_doses="unknown",
+                pair="fail" if result == "RNA miss" else "unknown",
+            )
+        )
+    return [*original, *added]
+
+
 def export(rows):
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
@@ -105,13 +163,18 @@ def export(rows):
 
 
 def row(r):
-    ranks = " ".join(str(int(r[k])) for k in RANKS)
+    ranks = "" if r.get("added") else " ".join(str(int(r[k])) for k in RANKS)
     places = escape(r["listing"].replace("|", " · "))
     name = escape(r["name"][:1].upper() + r["name"][1:])
     result, why = decision.outcome(r)
-    readings = "".join(
-        f'<td data-label="{label}" class="early">{ROLES[r[k]]}</td>'
-        for k, label in MEASURES.items()
+    readings = (
+        '<td class="early" data-label="Model test" colspan="4">Outside the original test</td>'
+        if r.get("added")
+        else "".join(
+            f'<td data-label="{label}" class="early">{ROLES[r[k]]}</td>'
+            for k, label in MEASURES.items()
+        )
+        + f'<td data-label="Growth" class="early">{GROWTH[r["growth_10"]]}</td>'
     )
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
@@ -121,7 +184,7 @@ def row(r):
         f'<span class="drug">{name}</span> <small>{places}</small></th>'
         f'<td data-label="Result" class="result">{result}</td>'
         f'<td data-label="Why" class="reason">{escape(why)}</td>'
-        f'{readings}<td data-label="Growth" class="early">{GROWTH[r["growth_10"]]}</td></tr>'
+        f"{readings}</tr>"
     )
 
 
@@ -136,6 +199,7 @@ def panel(rows, url):
         for label in [decision.PASS, decision.MIXED, decision.MISS, decision.UNKNOWN]
         if counts[label] or label == decision.PASS
     )
+    added = sum(bool(r.get("added")) for r in rows)
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
@@ -146,6 +210,7 @@ def panel(rows, url):
       <label>Medicine name<input type="search" id="query" autocomplete="off" placeholder="Search all {len(rows)} names"></label>
       <label>Show<select id="subset">
         <option value="all">All medicines</option>
+        <option value="added">Added medicines ({added})</option>
         {groups}
         <optgroup label="Earlier tests">
           <option value="ten">Top ten in a ranking</option>
@@ -161,7 +226,7 @@ def panel(rows, url):
     <p id="selection" role="status">All {len(rows)} medicines in alphabetical order.</p>
     <details class="key">
       <summary>Show early lab readings</summary>
-      <p>We used these early tests to compare models. A high rank or a gene change in one test was never enough to select a drug.</p>
+      <p>We compared models on {len(rows) - added} medicines. The {added} additions lacked a measurement at 10 µM, so they have no model rank. A high rank or a gene change in one test was never enough to select a drug.</p>
       <p><strong>Gene change</strong> shows whether the change met our target. We compared 10 µM and a lower level (1–1.2 µM) after 24 hours. The earlier reading used 10 µM after six hours.</p>
       <p><strong>Growth</strong> compares cancer cells exposed to the drug near 10 µM with untreated cells. We used the middle result across cell lines and, for COPD, also checked lung cancer cells. Growth above 80% cannot establish safety.</p>
       <p>The final result uses two levels within the estimated blood range. These may differ from the fixed levels in this early test.</p>
@@ -173,6 +238,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/repurpose/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/repurpose/PROTOCOL.md">How we scored each drug</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/extended/README.md">How we scored each drug</a> · <a href="{url}/blob/main/research/treatment/extended/results.csv">Results by concentration</a></p>
   </details>
 </section>"""
