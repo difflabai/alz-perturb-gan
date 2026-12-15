@@ -47,7 +47,100 @@ def updates(medicines):
     return medicines
 
 
+def current(rows):
+    """Keep the two older snapshots immutable and attach the exposure audit."""
+    refs = read("bounds/decisions.csv")
+    growth = read("bounds/opportunities.csv")
+    by_key = {r["key"]: r for r in refs}
+    pairs = {r["key"]: r for r in growth if r["missing_profiles_at_anchors"]}
+    if len(refs) != len(by_key) or set(by_key) != {r["key"] for r in rows}:
+        raise ValueError("Incorrect exposure panel")
+    if {r["key"] for r in growth} != {
+        r["key"] for r in refs if r["result"] == UNKNOWN and r["levels_in_range"]
+    }:
+        raise ValueError("Missing growth audit")
+    result = []
+    for row in rows:
+        ref = by_key[row["key"]]
+        if ref["name"] != row["name"] or ref["previous"] != outcome(row)[0]:
+            raise ValueError("Earlier decision changed")
+        pair = pairs.get(row["key"])
+        if pair and (pair["name"] != row["name"] or ref["result"] != UNKNOWN):
+            raise ValueError("Incorrect growth filter")
+        result.append(dict(row, audit=ref, can_check=bool(pair)))
+    return result
+
+
+def revised(row):
+    r = row["audit"]
+    status = r["result"]
+    reason = r["possible_results"]
+    if status == MISS:
+        if reason not in {"RNA miss", "growth warning"}:
+            raise ValueError("Unexpected failure")
+        if reason == "growth warning":
+            return (
+                MISS,
+                "Gene activity met the target twice. Growth fell below 80% in a separate test.",
+            )
+        return OUTCOMES[reason]
+    if status == MIXED and r["previous"] == MIXED:
+        return (
+            MIXED,
+            "A brief blood peak in one study put both readings in range. Other studies gave different results.",
+        )
+    if status != UNKNOWN:
+        raise ValueError("Review a new result")
+    if r["priority"] == "one lower":
+        return (
+            UNKNOWN,
+            "One level met both targets. A lower level has growth data but needs a reliable gene test.",
+        )
+    if r["alternative_pair"] == "1":
+        a = (
+            "Two readings were too close together."
+            if r["levels_in_range"] == "2"
+            else "Only one reading was in range."
+        )
+        return UNKNOWN, a + " With another blood estimate the gene change fell short."
+    if r["levels_in_range"] in {"1", "2"}:
+        reason = (
+            "We have just one gene reading in range."
+            if r["levels_in_range"] == "1"
+            else "Two readings are too close together to count as separate levels."
+        )
+        return UNKNOWN, reason + (
+            " Growth data cover two other levels." if row["can_check"] else ""
+        )
+    if r["levels_in_range"] == "0":
+        return UNKNOWN, (
+            "All gene tests were above the estimated blood level. Growth data cover two lower levels."
+            if row["can_check"]
+            else "All gene tests were above the estimated blood level."
+        )
+    if r["priority"] == "below every match":
+        return (
+            UNKNOWN,
+            "The reported blood levels were too low to reach a possible match.",
+        )
+    if r["source"] != "none":
+        return (
+            UNKNOWN,
+            "The blood estimate is a range. It might not cover two lab readings.",
+        )
+    if r["priority"] == "missing levels and peak":
+        return UNKNOWN, "We need a blood estimate and more gene readings."
+    if r["priority"] == "no qualifying window":
+        return (
+            UNKNOWN,
+            "We lack a blood estimate. No choice of blood level would make the existing tests pass.",
+        )
+    raise ValueError("Review unexpected gap")
+
+
 def outcome(row):
+    if "audit" in row:
+        return revised(row)
     if row.get("added"):
         if row["gap"] == "one in-range level, need another":
             return (
@@ -97,6 +190,43 @@ def outcome(row):
 
 
 def table(rows):
+    if rows and "audit" in rows[0]:
+        fields = [
+            "source",
+            "peak_min",
+            "peak_max",
+            "levels_in_range",
+            "possible_results",
+            "priority",
+        ]
+        stream = io.StringIO()
+        current_rows = csv.writer(stream, lineterminator="\n")
+        current_rows.writerow(
+            [
+                "name",
+                "key",
+                "result",
+                "reason",
+                "reference",
+                "free_peak_min_uM",
+                "free_peak_max_uM",
+                "levels_in_range",
+                "test_result",
+                "missing_evidence",
+                "growth_for_follow_up",
+            ]
+        )
+        for row in sorted(rows, key=lambda r: r["name"]):
+            current_rows.writerow(
+                [
+                    row["name"],
+                    row["key"],
+                    *outcome(row),
+                    *(row["audit"][f] for f in fields),
+                    int(row["can_check"]),
+                ]
+            )
+        return stream.getvalue()
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(
@@ -163,5 +293,5 @@ def results(name, medicines):
         rows,
         marks,
         336,
-        "extended/current.csv",
+        "bounds/current.csv",
     )

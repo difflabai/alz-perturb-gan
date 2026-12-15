@@ -1,6 +1,6 @@
 # What our Alzheimer’s search found
 
-**No drug passed both lab checks.** We could assess **8 of 193 medicines**. All eight fell short. For the other **185**, we still need more data. [Expanded results](../extended/README.md)
+**No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. We still need more data for **183**. [Current results](../bounds/README.md)
 
 [Search all 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Product IDs and routes](products.csv) · [Original measurements and ranks](assays.csv)
 
