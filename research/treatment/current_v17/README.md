@@ -1,6 +1,6 @@
 # Neuronal responses identify a molecule more often than its useful dose
 
-[Full RNA reconstruction](FULL_RNA.md) · [Held-donor errors outside the fitted genes](recon_summary.csv)
+[ParticleGAN 0.18.1 refit](RELEASE.md) · [Full RNA reconstruction](FULL_RNA.md) · [Held-donor errors outside the fitted genes](recon_summary.csv)
 
 **CellGemma distinguished saracatinib from other molecules in 27/27 comparisons, but matched the right concentration in just 9/27.** All three concentrations have the same number of repeats. Picking one concentration for every saracatinib run also gives 9/27. No RNA ranking separated all functional controls from the injury examples. Keep the [electrical question](../README.md) at 2 and 5 nM open.
 
@@ -50,7 +50,7 @@ The longer predictions ordered 7/12 favorable versus adverse pairs using the obs
 
 ## Replay
 
-Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements.txt), including ParticleGAN 0.18.0 and the [explicit ALZ v17 recipe](../formulation.json). The release identifier in that recipe is historical. The current runner checks 0.18.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
+Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements.txt), including ParticleGAN 0.18.1 and the [explicit ALZ v17 recipe](../formulation.json). The [archived recipe](../formulation.source.json) retains the original release. The current runner checks 0.18.1 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

@@ -10,7 +10,7 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 
-from fit import STEPS, config, fit, setup
+from fit import ARCHIVE_RELEASE, STEPS, VERSION, config, fit, setup
 from participants import HERE, cache, digest, standardize, studies
 
 FINAL = "primary_3000"
@@ -154,6 +154,29 @@ def baseline_control(study, fold, split):
     np.testing.assert_allclose(old, tuned_six(split), rtol=2e-8, atol=1e-9)
 
 
+def verify_fits(rows, write):
+    releases = set(rows.release)
+    if releases == {ARCHIVE_RELEASE}:
+        table("fit_checks", rows, False)
+        return
+    if releases != {VERSION}:
+        raise ValueError("Mixed or unrecognized releases")
+    old = pd.read_csv(HERE / "fit_checks.csv", dtype=str, keep_default_na=False)
+    from io import StringIO
+
+    now = pd.read_csv(
+        StringIO(rows.to_csv(index=False, float_format="%.12g")),
+        dtype=str,
+        keep_default_na=False,
+    )
+    if set(old.release) != {ARCHIVE_RELEASE}:
+        raise ValueError("Unexpected reference release")
+    pd.testing.assert_frame_equal(
+        now.drop(columns="release"), old.drop(columns="release")
+    )
+    table("fit_checks_181", rows, write)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
@@ -191,8 +214,8 @@ def main():
         return
     if len(models) != 162:
         raise ValueError("Expected three checks per fit")
-    table("fit_checks", pd.DataFrame(models), args.write)
-    table("freeze", pd.DataFrame(totals), args.write)
+    table("freeze", pd.DataFrame(totals), False)
+    verify_fits(pd.DataFrame(models), args.write)
 
 
 if __name__ == "__main__":

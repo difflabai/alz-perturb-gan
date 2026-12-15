@@ -1,4 +1,4 @@
-"""Fit or replay the original ALZ participant model with ParticleGAN 0.18.0."""
+"""Train on the current release or verify a signed participant forecast archive."""
 
 import argparse
 import json
@@ -15,11 +15,11 @@ from participants import HERE, cache, digest, studies
 
 HARNESS = "1e531bdc62a6403d91597da1e9edc0fb6d41fdcc81fcf2f421927f5561544789"
 sys.path.insert(0, str(HERE.parent))
-from current_v17.v17 import SPEC_HASH, configuration
+from current_v17.v17 import SPEC_HASH, VERSION, configuration
 
 sys.path.pop(0)
 STEPS = (300, 1000, 3000)
-VERSION = "0.18.0"
+ARCHIVE_RELEASE = "0.18.0"
 RATES = {"generator": 0.014, "critic": 0.021, "particles": 0.0406}
 ARCHIVE = {
     22: "373e4f4b63c6e1b3ff1946e0c96897e35cc81df37c20b623f5aeda70b643fc8f",
@@ -44,7 +44,7 @@ sys.path.pop(0)
 def config():
     settings = configuration(HERE.parent)
     if settings["release"] != VERSION:
-        raise RuntimeError("Require ParticleGAN 0.18.0")
+        raise RuntimeError("Require ParticleGAN " + VERSION)
     for k in ["AD", "LUNG", "BONE"]:
         if configuration(Path(os.environ[k]) / "research/treatment") != settings:
             raise ValueError("Formulations differ")
@@ -123,6 +123,18 @@ def checkpoint(model, folder, step, identity, train):
                 )
 
 
+def training_release(folder, train):
+    # Verify a fitted state against its original release and exact inputs. New training
+    # always uses the pin from current_v17. Do not relabel historical receipts.
+    if train:
+        return VERSION
+    lines = json.loads((folder / "forecasts.json").read_text())
+    versions = {row["release"] for row in lines}
+    if len(versions) != 1 or not versions <= {VERSION, ARCHIVE_RELEASE}:
+        raise ValueError("Unsupported training release")
+    return versions.pop()
+
+
 def fit(data, fold, size, variant, seed, train=False):
     cfg = config()
     split = data.inputs(fold, size)
@@ -130,6 +142,10 @@ def fit(data, fold, size, variant, seed, train=False):
     tag = f"{data.disease}-{fold}-{size}-{variant}-{seed}"
     folder = cache() / tag
     if train:
+        if (folder / "forecasts.json").exists() and training_release(
+            folder, False
+        ) != VERSION:
+            raise ValueError("Use a new REVIEW directory for the current release")
         folder.mkdir(exist_ok=True, mode=0o700)
     opts = cfg["variants"][variant].copy()
     lr = opts.pop("lr")
@@ -143,7 +159,7 @@ def fit(data, fold, size, variant, seed, train=False):
         "train": len(joint),
         "test": len(q),
         "recipe": cfg["recipe"],
-        "release": VERSION,
+        "release": training_release(folder, train),
         "training_hash": digest(joint),
     }
     signature = sha256(

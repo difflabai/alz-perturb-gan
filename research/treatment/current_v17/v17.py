@@ -15,7 +15,7 @@ from torch import nn
 
 HERE = Path(__file__).resolve().parent
 SPEC_HASH = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
-VERSION = "0.18.0"
+VERSION = "0.18.1"
 STEPS = (750, 1500, 3000)
 DIM = 8
 SEEDS = (22, 251)
@@ -23,7 +23,7 @@ SEEDS = (22, 251)
 
 # Saved models bind the exact archived ALZ settings and their own actual
 # training release. The active file differs only in release metadata.
-WHEEL_SHA256 = "78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8"
+WHEEL_SHA256 = "6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385"
 
 
 def configuration(root=HERE.parent):
