@@ -80,8 +80,14 @@ def followup(study, reach, t, cut):
     if not coverage.key.is_unique:
         raise ValueError("Repeated plasma reference")
     t = t.merge(coverage, on="key", validate="1:1", how="left")
-    if not t.full.equals(t.inchikey):
+    # A standardized plasma parent can differ from the deposited structure.
+    # Never attribute an exposure to a different identity or silently lose a row.
+    if t.full.isna().any():
+        raise ValueError("Missing exposure record")
+    different = t.full.ne(t.inchikey)
+    if (different & (t.unbound.notna() | t.total.notna() | t.role.eq("listed"))).any():
         raise ValueError("Different exposure identity")
+    t.loc[different, "status"] = "different parent, no exposure assigned"
     levels = source(reach, "levels")
     levels = levels.loc[
         levels.study.eq(study) & levels.key.isin(t.key),
