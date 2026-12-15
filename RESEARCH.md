@@ -55,6 +55,10 @@ Replacing the generated profiles with measured profiles kept all ten choices in 
 
 [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did)
 
+### What did we find beyond the product lists?
+
+Saracatinib and laduviglusib had conflicting repeat results. Neither establishes a benefit in memory or daily life. [Review all 2 compounds](research/treatment/other_exposures/README.md)
+
 ## Earlier results
 
 These earlier analyses used different outcomes and candidate sets. Their results did not determine the order of medicines in the current search.
