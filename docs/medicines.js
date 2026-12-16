@@ -84,7 +84,7 @@
     query.focus();
   });
   function locate() {
-    if (['#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
+    if (['#binding', '#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).open = true;
       return;
     }
