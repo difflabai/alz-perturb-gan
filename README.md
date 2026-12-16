@@ -65,6 +65,8 @@ Two drugs still need a match between the forms in lab and blood records. [Check 
 
 **Can we use the rejected measurements?** No flagged brain cell sample filled a missing comparison. We found just one usable match to check this kind of measurement error. [Check the evidence](research/treatment/flagged_samples/README.md)
 
+**Laduviglusib looked promising on average. Most plates missed.** Six of 13 met the gene target at the higher level and five of 15 at the lower level. [What changed beyond the product lists](research/treatment/wider_plates/README.md)
+
 [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did) · [All model results](research/treatment/repurpose/performance.csv)
 
 </details>

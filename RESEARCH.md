@@ -83,7 +83,7 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 
 ### What did we find beyond the product lists?
 
-Saracatinib and laduviglusib had conflicting repeat results. Neither establishes a benefit in memory or daily life. [Review all 2 compounds](research/treatment/other_exposures/README.md)
+**Laduviglusib looked promising on average. Most plates missed.** Six of 13 met the gene target at the higher level and five of 15 at the lower level. Only rucaparib had repeat readings at two levels within a blood estimate. It fell short. We still lack that comparison for the other 1,389 compounds. [See the repeat measurements](research/treatment/wider_plates/README.md)
 
 ## Earlier results
 
@@ -911,6 +911,46 @@ A hit means the other lab’s median signal was below 80% of control when the pr
 | Best component | 3 / 10 | 0 |
 | Lowest PRISM median | 3 / 10 | 0 |
 | Prevalence | 0 / 10 | 0 |
+
+### Alzheimer’s · beyond two product directories
+
+First and remaining plates both exceed the gene cutoff at 10 µM after 24 hours in NPC. Missing or held repeats remain unknown. Retrospective. Ten picks per method among 93 previously ranked compounds with a catalog approval history but no product match in the two databases. This does not test current supply or clinical benefit. [Source](research/treatment/wider_plates/PLAN.md) · [Registered lists](research/rounds/2026-12-16-wider/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Fingerprint | 0 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| ChemBERTa | 0 / 10 | 0 |
+| Assay networks | 0 / 10 | 0 |
+| CellGemma drug | 0 / 10 | 0 |
+| CellGemma measured | 0 / 10 | 0 |
+| CellGemma generated | 0 / 10 | 0 |
+| Linked measured | 0 / 10 | 0 |
+| Linked generated | 0 / 10 | 0 |
+| PC3 | 0 / 10 | 0 |
+| MCF7 | 0 / 10 | 0 |
+| PC3 transfer | 0 / 10 | 0 |
+| MCF7 transfer | 0 / 10 | 0 |
+| Joint transfer | 0 / 10 | 0 |
+| Full measured | 0 / 10 | 0 |
+| Full generated | 0 / 10 | 0 |
+| Other cells | 0 / 10 | 0 |
+| Regression | 0 / 10 | 0 |
+| Regression without ParticleGAN | 0 / 10 | 0 |
+| Example mean | 0 / 10 | 0 |
+| Gaussian search | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| ParticleGAN 300 | 0 / 10 | 0 |
+| ParticleGAN 750 | 0 / 10 | 0 |
+| ParticleGAN | 0 / 10 | 0 |
+| Example mean repeat | 0 / 10 | 0 |
+| Gaussian search repeat | 0 / 10 | 0 |
+| Random search repeat | 0 / 10 | 0 |
+| ParticleGAN 300 repeat | 0 / 10 | 0 |
+| ParticleGAN 750 repeat | 0 / 10 | 0 |
+| ParticleGAN repeat | 0 / 10 | 0 |
+| Measured substitute | 0 / 10 | 0 |
+| Measured substitute repeat | 0 / 10 | 0 |
 
 <!-- end follow-ups -->
 
