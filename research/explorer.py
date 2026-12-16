@@ -10,6 +10,7 @@ import decision
 import figures
 from charts import read
 from treatment.other_trials import publish
+from treatment.outside_growth import paired_chart
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -402,13 +403,7 @@ LOWER_PAIRS = {k for k, r in NEW_PAIRS.items() if r["changed"] == "1"}
 def measurement_note(key):
     extra = []
     if key in NEW_PAIRS:
-        plan = NEW_PAIRS[key]
-        extra.append(
-            "We can reuse growth data at two lower levels. Both gene readings are missing."
-            if key in LOWER_PAIRS
-            else "We could use the existing growth data if we measured gene activity at two levels."
-        )
-        if plan["nearby_warning_at_old_pair"] == "1":
+        if NEW_PAIRS[key]["nearby_warning_at_old_pair"] == "1":
             extra.append("The earlier, higher pair had a growth warning nearby.")
     elif key in LEVEL_GAPS and LEVEL_GAPS[key]["question"] == "top reading fixed":
         extra.append("The high reading is already at the top of the lab range.")
@@ -478,7 +473,7 @@ def row(r):
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
     text += cell_tests.note(key)
-    text = donor_note(key) + text
+    text = paired_chart.note(key) + donor_note(key) + text
     if key in SOURCE_CHECK:
         caution = SOURCE_MESSAGES[SOURCE_CHECK[key]]
         text = (
@@ -530,6 +525,7 @@ def row(r):
         f'data-firsttrial="{int(key in FIRST_GAP)}" data-wider="{int(key in ADDITIONAL)}" '
         f'data-seriousterms="{int(key in SERIOUS_TERMS)}" '
         f'data-comparable="{int(key in COMPARABLE)}" data-open-pair="{int(key in OPEN_COMPARABLE)}" '
+        f'data-paired="{int(key in paired_chart.BEST)}" '
         f'data-donors="{int(key in DONORS)}" '
         f'data-sourcecheck="{int(key in SOURCE_CHECK)}" '
         f'data-trial="{int(link)}" data-changes="{int(key in CHANGES)}" '
@@ -594,6 +590,7 @@ def panel(rows, url):
         raise ValueError("Outdated plate check")
     if (
         LEVEL_GAPS.keys() != {r["key"] for r in rows if decision.outcome(r)[0] == "Too little data"}
+        or not NEW_PAIRS.keys() <= paired_chart.ALL.keys()
         or (len(NEW_PAIRS), len(LOWER_PAIRS)) != (25, 7)
         or (NEW_PAIRS.keys() - LEVEL_GAPS.keys())
         or {k for k, r in LEVEL_GAPS.items() if r["higher_miss"] == "1"} != FIXED
@@ -637,9 +634,10 @@ def panel(rows, url):
 {follow.section()}
 {exams.section()}
 {cell_tests.section(url).lstrip(chr(10))}
+{paired_chart.section(url).lstrip(chr(10))}
   <details id="needed">
     <summary>Which missing measurements could change the answer?</summary>
-    <p><strong>Growth data cover two levels we could use for {len(NEW_PAIRS)} medicines.</strong> We still need {len(NEW_PAIRS)*2} gene readings before repeats. Those levels fit both versions of the lab data, even with a lower blood limit. We don’t yet know whether any would help people.</p>
+    <p><strong>Our first search found growth data for {len(NEW_PAIRS)} possible experiments.</strong> Each still needs two gene readings. We checked them again against new blood studies and a second lab. <a href="#paired-checks">See which proposals held up</a></p>
     <p>For seven medicines the higher reading missed, so adding a lower one cannot make the pair pass. Imatinib, temozolomide and thalidomide each have two growth tests at a usable pair of levels. Neither test measured memory.</p>
     <p><a href="#next-pairs">See the {len(NEW_PAIRS)} medicines</a> · <a href="{url}/blob/main/research/treatment/missing_levels/README.md">How we checked the gaps</a> · <a href="next-pairs.csv" download>Lab levels (CSV)</a> · <a href="gaps.csv" download>All {len(LEVEL_GAPS)} gaps (CSV)</a></p>
   </details>
@@ -786,7 +784,8 @@ def panel(rows, url):
         <option value="added">Added medicines ({added})</option>
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
         <option value="matched">Follow-ups from a top ten ({len(MATCHED)})</option>
-        <option value="nextpairs">Could reuse growth data ({len(NEW_PAIRS)})</option>
+        <option value="paired">Two labs, gene results missing ({len(paired_chart.BEST)})</option>
+        <option value="nextpairs">Earlier growth plans ({len(NEW_PAIRS)})</option>
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
         <optgroup label="Trials across conditions">
