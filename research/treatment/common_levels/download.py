@@ -6,15 +6,17 @@ from collections import defaultdict
 from compare_levels import HERE, STUDY, audit, grid, read_inputs, write
 
 
-def build():
-    rows, data, roster = read_inputs()
-    bank = grid()
-    choices = audit.read(HERE / "all_choices.csv")
+def build(inputs=None, bank=None, choices=None, selected=None):
+    rows, data, roster = inputs if inputs is not None else read_inputs()
+    bank = bank if bank is not None else grid()
+    if choices is None:
+        choices = audit.read(HERE / "all_choices.csv")
     plans = [r for r in choices if r["choice"] == "1"]
     together = defaultdict(list)
     for row in plans:
         together[row["key"]].append(row["study"])
-    selected = audit.read(HERE / "selected.csv")
+    if selected is None:
+        selected = audit.read(HERE / "selected.csv")
 
     def assignment(n, kind):
         return {

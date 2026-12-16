@@ -1,7 +1,7 @@
 name,key,result,reason,reference,free_peak_min_uM,free_peak_max_uM,levels_in_range,test_result,missing_evidence,growth_for_follow_up,gap,additional_gene_levels
 acamprosate,CHEMBL1201293,Too little data,All gene tests were above the estimated blood level.,first reference,2.97445,2.97445,0,no level,two levels,0,lower,
 acitretin,CHEMBL1131,Too little data,All gene tests were above the estimated blood level.,first reference,0.0012799999999999272,0.0012799999999999272,0,no level,two levels,0,lower,
-adapalene,CHEMBL1265,Too little data,We need a blood estimate and more gene readings.,none,,,,,missing levels and peak,0,blood,
+adapalene,CHEMBL1265,Too little data,Even the total drug level in blood was below every gene test we found.,total upper bound,0.0,0.0004363329608342686,0,no level,all readings above range,0,lower,
 albendazole,CHEMBL1483,Too little data,All gene tests were above the estimated blood level. Growth data cover two lower levels.,first reference,1.2833999999999999,1.2833999999999999,0,no level,two levels,1,lower,2
 alectinib,CHEMBL1738797,Too little data,All gene tests were above the estimated blood level. Growth data cover two lower levels.,first reference,0.004829999999999921,0.004829999999999921,0,no level,two levels,1,lower,2
 alendronic acid,CHEMBL870,Too little data,All gene tests were above the estimated blood level.,first reference,0.03388,0.03388,0,no level,two levels,0,lower,
@@ -69,7 +69,7 @@ duloxetine,CHEMBL1175,Too little data,All gene tests were above the estimated bl
 entecavir anhydrous,CHEMBL713,Too little data,All gene tests were above the estimated blood level.,first reference,0.036018,0.036018,0,no level,two levels,0,lower,
 erythromycin,CHEMBL532,Too little data,All gene tests were above the estimated blood level.,first reference,8.5,8.5,0,no level,two levels,0,lower,
 estradiol,CHEMBL135,Too little data,All gene tests were above the estimated blood level.,first reference,1.1999999999999999e-05,1.1999999999999999e-05,0,no level,two levels,0,lower,
-estriol,CHEMBL193482,Too little data,We need a blood estimate and more gene readings.,none,,,,,missing levels and peak,0,blood,
+estriol,CHEMBL193482,Too little data,Even the total drug level in blood was below every gene test we found.,total upper bound,0.0,0.00036236030056833356,0,no level,all readings above range,0,lower,
 estrone,CHEMBL1405,Too little data,We need a blood estimate and more gene readings.,none,,,,,missing levels and peak,0,blood,
 etodolac,CHEMBL622,Too little data,All gene tests were above the estimated blood level.,first reference,1.28,1.28,0,no level,two levels,0,lower,
 everolimus,CHEMBL1908360,Too little data,All gene tests were above the estimated blood level. Growth data cover two lower levels.,product table,0.016551522614848362,0.016551522614848362,0,no level,two levels,1,lower,2
@@ -180,7 +180,7 @@ trazodone,CHEMBL621,Too little data,All gene tests were above the estimated bloo
 tretinoin,CHEMBL38,Too little data,All gene tests were above the estimated blood level.,second reference,0.0655,0.0655,0,no level,two levels,0,lower,
 trifluoperazine,CHEMBL422,Too little data,All gene tests were above the estimated blood level.,first reference,0.0022789999999999998,0.0022789999999999998,0,no level,two levels,0,lower,
 trifluridine,CHEMBL1129,Too little data,We need a blood estimate and more gene readings.,none,,,,,missing levels and peak,0,blood,
-trimethobenzamide,CHEMBL1201256,Too little data,We need a blood estimate and more gene readings.,none,,,,,missing levels and peak,0,blood,
+trimethobenzamide,CHEMBL1201256,Too little data,At most one gene reading fits the blood levels we found.,total upper bound,0.0,13.414370443593228,,no level | one level,no pair within range,0,uncertain,
 tripelennamine,CHEMBL1241,Too little data,We need a blood estimate and more gene readings.,none,,,,,missing levels and peak,0,blood,
 valproic acid,CHEMBL109,Too little data,We have just one gene reading in range.,first reference,48.510000000000005,48.510000000000005,1,one level,two levels,0,single,
 vandetanib,CHEMBL24828,Too little data,Only one reading was in range. With another blood estimate the gene change fell short.,first reference,0.056999999999999995,0.056999999999999995,1,one level,two levels,0,single,

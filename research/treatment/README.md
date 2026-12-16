@@ -6,6 +6,8 @@
 
 **We found patient comparisons for 20 of the 183 medicines missing lab data.** In a small study of people with early memory problems, one recall test favored metformin. A broader thinking test didn’t show a clear benefit. We still don’t know whether it helps people stay independent. [What the trials tell us](direct_trials/README.md)
 
+We found blood measurements for three more medicines. All three still need another lab reading before we can compare them. [What changed](exposure_gaps/README.md)
+
 ## What’s worth testing next in the lab?
 
 Trazodone ranked high twice. In a separate study it missed our target for lowering amyloid in brain cells from one person. The next question is whether any drug can keep mature brain cells working at levels that could reach the brain.
@@ -41,9 +43,9 @@ This comparison counted gene changes at a single level. Both runs picked trazodo
 
 **Can other cells fill the gap?** Only six medicines had enough data to check whether other cells could predict the result in neural progenitor cells. None gave us a positive case to test. [Check the evidence](paired_cells/README.md)
 
-**Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](first_result/README.md)
+**Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](exposure_gaps/README.md#which-level-first)
 
-**Did the results hold up when we required repeat measurements?** All ten medicines still fell short. Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data. [Check the repeats](quality/README.md)
+**Did the results hold up when we required repeat measurements?** All ten medicines still fell short. Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data. [Check the repeats](exposure_gaps/README.md#repeat-measurements)
 
 [How we combined the models](repurpose/README.md#what-particlegan-did) · [All model results](repurpose/performance.csv)
 

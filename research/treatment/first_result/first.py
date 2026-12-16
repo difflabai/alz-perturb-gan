@@ -179,9 +179,9 @@ def replay(rows, data):
     return primary, partials, variants
 
 
-def schedule(rows, data, partials):
+def schedule(rows, data, partials, folder=OLD):
     out = []
-    for k, r in index(audit.read(OLD / "measurements.csv")).items():
+    for k, r in index(audit.read(folder / "measurements.csv")).items():
         if (
             rows[k]["result"] != UNKNOWN
             or r["name"] != rows[k]["name"]

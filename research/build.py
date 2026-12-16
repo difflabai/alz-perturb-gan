@@ -149,6 +149,8 @@ def chart_html(markdown, path, chart):
 
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
+    if name == "Drug search" and len(blocks) == 7:
+        blocks[3:5] = ["\n\n".join(blocks[3:5])]
     if len(blocks) != 6 or not blocks[0].startswith("### "):
         raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
     headline = escape(blocks[0][4:])
@@ -293,8 +295,11 @@ def build():
         ROOT / "docs/index.html": html,
         ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
+        ROOT / "docs/blood.csv": (
+            HERE / "treatment/exposure_gaps/thresholds.csv"
+        ).read_text(),
         ROOT / "docs/coverage.svg": (
-            HERE / "treatment/common_levels/coverage.svg"
+            HERE / "treatment/exposure_gaps/coverage.svg"
         ).read_text(),
         ROOT / "docs/comparisons.csv": (
             HERE / "treatment/direct_trials/comparisons.csv"
@@ -305,15 +310,17 @@ def build():
         ROOT / "docs/estimates.csv": (
             HERE / "treatment/clinical_overlap/alternatives.csv"
         ).read_text(),
-        ROOT / "docs/repeats.csv": (HERE / "treatment/quality/quality.csv").read_text(),
+        ROOT / "docs/repeats.csv": (
+            HERE / "treatment/exposure_gaps/quality.csv"
+        ).read_text(),
         ROOT / "docs/partial.csv": (
-            HERE / "treatment/first_result/partial.csv"
+            HERE / "treatment/exposure_gaps/partial.csv"
         ).read_text(),
         ROOT / "docs/first-result.csv": (
-            HERE / "treatment/first_result/stages.csv"
+            HERE / "treatment/exposure_gaps/stages.csv"
         ).read_text(),
         ROOT / "docs/measurements.csv": (
-            HERE / "treatment/common_levels/measurements.csv"
+            HERE / "treatment/exposure_gaps/measurements.csv"
         ).read_text(),
         HERE / "treatment/coverage/current.csv": decision.table(original),
         HERE / "treatment/extended/current.csv": decision.table(extended),
@@ -323,7 +330,10 @@ def build():
         HERE / "treatment/clinical_levels/current.csv": decision.table(
             decision.current(extended, snapshot="clinical_levels")
         ),
-        HERE / "treatment/common_levels/current.csv": decision.table(medicines),
+        HERE / "treatment/common_levels/current.csv": decision.table(
+            decision.current(extended, snapshot="common_levels")
+        ),
+        HERE / "treatment/exposure_gaps/current.csv": decision.table(medicines),
     }
 
 

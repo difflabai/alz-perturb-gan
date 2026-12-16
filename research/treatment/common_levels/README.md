@@ -1,5 +1,7 @@
 # What can we compare next for Alzheimer’s?
 
+**Earlier lab counts.** [See the updated blood measurements and lab decisions](../exposure_gaps/README.md).
+
 **34 medicines could get a fairer test at lower levels.** We have growth readings there. Every gene reading for those medicines was above our estimate of the free drug level in blood. All 34 still need two lower measurements.
 
 [What the results in people tell us](../clinical_overlap/README.md) · [Find a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [34 follow-ups with the exact missing levels](measurements.csv) · [All 193 decisions](current.csv) · [Methods and sources](REPLAY.md)
