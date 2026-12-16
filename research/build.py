@@ -295,6 +295,8 @@ def build():
         ROOT / "docs/index.html": html,
         ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
+        ROOT / "docs/flags.csv": (HERE / "treatment/flagged_samples/impact.csv").read_text(),
+        ROOT / "docs/flag-checks.csv": (HERE / "treatment/flagged_samples/comparison.csv").read_text(),
         ROOT / "docs/plates.svg": figures.plates().svg(),
         ROOT / "docs/individual.csv": (HERE / "treatment/individual_wells/review.csv").read_text(),
         ROOT / "docs/individual-levels.csv": (HERE / "treatment/individual_wells/open_levels.csv").read_text(),

@@ -55,6 +55,8 @@ This comparison counted gene changes at a single level. Both runs picked trazodo
 
 **Did the individual plates agree?** At the original levels, eight of the ten medicines still missed on repeated plates. Two had mixed readings. The original study still counts all ten as misses. This time we recalculated the gene change on each plate. [Compare the readings](research/treatment/individual_wells/README.md)
 
+**Can we use the rejected measurements?** No flagged brain cell sample filled a missing comparison. We found just one usable match to check this kind of measurement error. [Check the evidence](research/treatment/flagged_samples/README.md)
+
 [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did) · [All model results](research/treatment/repurpose/performance.csv)
 
 </details>

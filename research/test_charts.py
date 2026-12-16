@@ -19,6 +19,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_flags_do_not_change_original_verdicts(self):
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual(site.count('id="flags"'), 1)
+        self.assertIn("#flags", (ROOT / "docs/medicines.js").read_text())
+        self.assertEqual(site.count('data-flagged="1"'), 0)
+        self.assertEqual(site.count('data-flagpair="1"'), 0)
+        self.assertEqual(set(explorer.FLAGS), {
+            k for k,row in explorer.WELLS.items() if row["original"] == "Too little data"
+        })
+        self.assertTrue(explorer.FLAGGED_PAIRS <= explorer.FLAGGED)
+        self.assertFalse(explorer.FLAGGED_PAIRS & explorer.WITH_PAIR)
+        self.assertEqual((ROOT / "docs/flags.csv").read_bytes(),
+                         (ROOT / "research/treatment/flagged_samples/impact.csv").read_bytes())
+
     def test_all_chart_views_use_the_same_rows(self):
         site = (ROOT / "docs/index.html").read_text()
         for name, chart in (

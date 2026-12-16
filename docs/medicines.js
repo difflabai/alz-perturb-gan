@@ -9,6 +9,8 @@
     follow: tr.dataset.follow === '1',
     gap: tr.dataset.gap,
     one: tr.dataset.needed === '1',
+    flagged: tr.dataset.flagged === '1',
+    flagpair: tr.dataset.flagpair === '1',
     recovered: tr.dataset.recovered === '1',
     twoadded: tr.dataset.twoadded === '1',
     newtests: tr.dataset.newtests === '1',
@@ -89,7 +91,7 @@
     query.focus();
   });
   function locate() {
-    if (['#individual', '#growth-model', '#growth-data', '#binding', '#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
+    if (['#flags', '#individual', '#growth-model', '#growth-data', '#binding', '#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).open = true;
       return;
     }
