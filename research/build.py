@@ -319,6 +319,8 @@ def build():
         )
         + "\n",
         ROOT / "docs/index.html": html,
+        ROOT / "docs/follow.html": explorer.follow.page(URL),
+        ROOT / "docs/follow.csv": (HERE / "treatment/daily_function/results.csv").read_text(),
         ROOT / "docs/exams.html": explorer.exams.page(URL),
         ROOT / "docs/exams.csv": (HERE / "treatment/survey_exams/results.csv").read_text(),
         ROOT / "docs/trials.html": explorer.publish.page(
