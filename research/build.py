@@ -25,6 +25,7 @@ from treatment.paired_trials import display as more_trials
 from treatment.original_screens import display as screens
 from treatment.cell_functions import display as cell_growth
 from treatment.lower_dose import display as dose
+from treatment.target_check import display as protein
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -403,6 +404,10 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/protein.svg": protein.svg(),
+        ROOT / "docs/protein-counts.csv": (HERE / "treatment/target_check/reach.csv").read_text(),
+        ROOT / "docs/protein-medicines.csv": (HERE / "treatment/target_check/coverage.csv").read_text(),
+        ROOT / "docs/protein-rankings.csv": (HERE / "treatment/target_check/completed.csv").read_text(),
         ROOT / "docs/lower-dose.svg": dose.svg(),
         ROOT / "docs/dose-overlap.csv": (HERE / "treatment/lower_dose/overlap.csv").read_text(),
         ROOT / "docs/dose-levels.csv": (HERE / "treatment/lower_dose/cases.csv").read_text(),

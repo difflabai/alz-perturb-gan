@@ -28,6 +28,8 @@
 
 </details>
 
+**Did knowing the proteins a drug acts on help?** We found no new lead for preserving memory. Imatinib looked plausible in blood. In a small leukemia study, every spinal fluid reading was below our higher proposed level. [See the protein check](target_check/README.md)
+
 **Could we skip a lower drug level?** We could check just 27 of 169 drugs. The shortcut saved zero tests. [See the repeat check](lower_dose/README.md)
 
 **Can we use a six-hour test to fill a gap?** It missed all eight later gene changes. The two early signals fell short at 24 hours. [Compare the same drug levels](other_times/README.md)
