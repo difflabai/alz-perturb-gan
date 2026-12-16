@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](#donor-check)
+**For 139 of the 183, we have only one reliable drug level.** We need gene readings at two levels to compare them. For 38 others, every pair missed the target. [See what’s missing](#missing-tests)
 
 **We can plan better tests for 9 medicines.** They include domperidone and nilutamide, which CellGemma picked. Both still need two gene readings. [See the 9 medicines](#paired-checks)
 
@@ -53,13 +53,17 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
 
+**Could more data show that ParticleGAN chose better medicines?** Using measured cells instead of generated ones gave exactly the same ten picks in both runs. Across all 172 medicines, one other cell type predicted the gene changes better. [Compare all rankings](research/treatment/what_changes/MODELS.md)
+
+**Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](#donor-check)
+
 ParticleGAN 0.18.1 helped us combine four clues about each drug. We used its chemical structure, predictions from our trained models, Google’s CellGemma results and measurements in other cells. ParticleGAN also generated cell profiles for CellGemma. We saved each method’s ten choices before checking them against the lab results.
 
 The earlier test counted a single gene result. The model using two other cell types found five in ten. ParticleGAN found one, then two. [Original scores](research/treatment/repurpose/performance.csv)
 
 Using measured cell profiles in place of the generated ones left the repeat counts unchanged. [See the runs](research/treatment/shared_tests/methods.csv)
 
-**How much testing could we save?** We can reuse growth data for 25 pairs. Just 5 pairs would check at least one drug on every side of a model disagreement those 25 could reach. Even all 25 would leave too many missing results to settle a new comparison. [See the minimum set](research/treatment/shared_tests/README.md#which-gaps-should-we-close-first)
+**What could we settle with one complete result?** Sorafenib is the last unknown in three comparisons. We’d need new gene and growth measurements. [Which comparisons?](research/treatment/what_changes/README.md)
 
 **Can we predict what’s missing?** We hid 140 lower readings for 31 medicines. ParticleGAN and a simpler method each found three positive readings in ten picks. Only seven medicines had any hidden readings within the estimated blood range. [See the comparison](research/treatment/levels/README.md)
 
