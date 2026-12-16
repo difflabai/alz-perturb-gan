@@ -16,6 +16,8 @@
     recheck: tr.dataset.recheck === '1',
     nearby: tr.dataset.nearby === '1',
     fixed: tr.dataset.fixed === '1',
+    comparable: tr.dataset.comparable === '1',
+    openPair: tr.dataset.openPair === '1',
     trial: tr.dataset.trial === '1',
     changes: tr.dataset.changes === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),

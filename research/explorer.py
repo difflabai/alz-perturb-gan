@@ -163,8 +163,9 @@ def export(rows):
 
 
 def evidence():
-    studies = {r["key"]: r for r in read("clinical_overlap/matched.csv")}
+    studies = {r["key"]: r for r in read("direct_trials/medicines.csv")}
     notes = {r["key"]: r["summary"] for r in read("clinical_overlap/notes.csv")}
+    notes.update({r["key"]: r["summary"] for r in read("direct_trials/notes.csv")})
     changes = {
         r["key"]: r
         for r in read("clinical_overlap/alternatives.csv")
@@ -182,7 +183,7 @@ NEURAL = {
 
 def study_note(key, name):
     trial = TRIALS.get(key, {})
-    count = int(trial.get("parallel_with_results", 0))
+    count = int(trial.get("records", 0))
     other = CHANGES.get(key)
     info = NOTES.get(key)
     links = []
@@ -194,22 +195,30 @@ def study_note(key, name):
             if other["pair_at"] == "first"
             else "A second blood estimate allows a comparison. The gene change falls short."
         )
-    if count or info or other:
-        label = (
-            ("1 linked trial" if count == 1 else f"{count} linked trials")
-            if count
-            else "Review the evidence"
-        )
+    if count:
+        usable = int(trial["with_comparison"])
+        if usable:
+            label = f"Comparable groups in {usable} of {count} " + (
+                "trial" if count == 1 else "trials"
+            )
+        else:
+            label = (
+                "Why we set this study aside"
+                if count == 1
+                else f"Why we set {count} studies aside"
+            )
         links.append(
-            f'<a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/clinical_overlap/LINKS.md#{key.lower()}" aria-label="{label} for {name}">{label}</a>'
+            f'<a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/direct_trials/GUIDE.md#{key.lower()}" aria-label="{label} for {name}">{label}</a>'
         )
-    if key in NEURAL:
+    if other or (info and not count):
         links.append(
-            f'{NEURAL[key]} <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/neural/README.md" aria-label="Second lab results for {name}">Second lab results</a>'
+            f'<a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/clinical_overlap/LINKS.md#{key.lower()}" aria-label="Review the evidence for {name}">Review the evidence</a>'
         )
     return f'<span class="human-note">{" ".join(links)}</span>' if links else ""
 
 
+COMPARABLE = {k for k, r in TRIALS.items() if int(r["with_comparison"])}
+OPEN_COMPARABLE = {k for k in COMPARABLE if TRIALS[k]["lab"] == "Too little data"}
 QUALITY = {r["key"]: r for r in read("quality/quality.csv")}
 REPEATED = {
     k
@@ -286,7 +295,7 @@ def row(r):
     name = escape(r["name"][:1].upper() + r["name"][1:])
     result, why = decision.outcome(r)
     key = r["key"]
-    link = int(TRIALS.get(key, {}).get("parallel_with_results", 0)) > 0
+    link = int(TRIALS.get(key, {}).get("records", 0)) > 0
     text = study_note(key, name) + measurement_note(key)
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
@@ -308,6 +317,7 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-comparable="{int(key in COMPARABLE)}" data-open-pair="{int(key in OPEN_COMPARABLE)}" '
         f'data-trial="{int(link)}" data-changes="{int(key in CHANGES)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
@@ -370,7 +380,14 @@ def panel(rows, url):
         if ids
     )
     added = sum(bool(r.get("added")) for r in rows)
-    trials = sum(int(r["parallel_with_results"]) > 0 for r in TRIALS.values())
+    if any(
+        k not in QUALITY
+        or QUALITY[k]["original"] != v["lab"]
+        or QUALITY[k]["name"] != v["name"]
+        for k, v in TRIALS.items()
+    ):
+        raise ValueError("Outdated study links")
+    trials = len(TRIALS)
     changes = len(CHANGES)
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
@@ -378,10 +395,12 @@ def panel(rows, url):
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
   <details id="people">
-    <summary>Did any of the five help people stay independent?</summary>
-    <p>We found six trials for five of the proposed follow-ups. None gave us clear evidence of greater independence. Riluzole has the most directly relevant study. Daily activity scores fell in both groups.</p>
-    <p>The difference was less than one point on a 78-point scale. The study enrolled 50 people and focused on brain scans.</p>
-    <p><a href="{url}/blob/main/research/treatment/clinical_overlap/README.md">Read the patient results</a> · <a href="trials.csv" download>Trial links (CSV)</a></p>
+    <summary>Could trials help with the 183 gaps?</summary>
+    <p>Trials mentioned 26 medicines. We could compare groups for 20. Some measured symptoms or changes on scans instead of memory and daily life.</p>
+    <p><strong>Metformin.</strong> One recall test looked promising in people with early memory problems. The study didn’t show a clear benefit on the broader thinking test.</p>
+    <p><strong>Riluzole.</strong> Daily activity scores fell in both groups. Three trials of <strong>prazosin</strong> focused on agitation. These results don’t establish that either drug protects independence.</p>
+    <p>Trial results don’t fill the missing lab measurements. We checked the groups and summarized records from ClinicalTrials.gov, processed 15 December 2026.</p>
+    <p><a href="{url}/blob/main/research/treatment/direct_trials/README.md">Read the findings</a> · <a href="{url}/blob/main/research/treatment/direct_trials/GUIDE.md">Check each trial</a> · <a href="comparisons.csv" download>All comparisons (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_overlap/README.md">Earlier review</a></p>
   </details>
   <details id="compare">
     <summary>Which 34 drugs could we check with more data?</summary>
@@ -417,7 +436,11 @@ def panel(rows, url):
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
         <option value="matched">Follow-ups from a top ten ({len(MATCHED)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
-        <option value="trial">Linked randomized trials ({trials})</option>
+        <optgroup label="Trial evidence">
+          <option value="openPair">Lab gap with trial comparison ({len(OPEN_COMPARABLE)})</option>
+          <option value="comparable">Comparable trial groups ({len(COMPARABLE)})</option>
+          <option value="trial">All trial mentions ({trials})</option>
+        </optgroup>
         <option value="changes">Blood source changes coverage ({changes})</option>
         <option value="reviewed">New blood studies ({reviewed})</option>
         {cheapest}{groups}
@@ -449,6 +472,6 @@ def panel(rows, url):
         <tbody>{"".join(row(r) for r in ordered)}</tbody>
       </table>
     </div>
-    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Which measurements are missing?</a> · <a href="measurements.csv" download>Follow-up measurements (CSV)</a> · <a href="trials.csv" download>Trial links (CSV)</a> · <a href="estimates.csv" download>Compare blood estimates (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
+    <p class="downloads"><a href="decisions.csv" download>Download all {len(rows)} results (CSV)</a> · <a href="medicines.csv" download>Original lab data and rankings</a> · <a href="{url}/blob/main/research/treatment/extended/products.csv">Product IDs and routes</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Which measurements are missing?</a> · <a href="measurements.csv" download>Follow-up measurements (CSV)</a> · <a href="comparisons.csv" download>Trial comparisons (CSV)</a> · <a href="trials.csv" download>Earlier trial links (CSV)</a> · <a href="estimates.csv" download>Compare blood estimates (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_levels/sources.csv">New blood studies</a> · <a href="{url}/blob/main/research/treatment/bounds/ranges.csv">Earlier estimates</a></p>
   </details>
 </section>"""
