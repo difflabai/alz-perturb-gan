@@ -9,6 +9,8 @@
     follow: tr.dataset.follow === '1',
     gap: tr.dataset.gap,
     one: tr.dataset.needed === '1',
+    nextpairs: tr.dataset.nextpairs === '1',
+    lowerpairs: tr.dataset.lowerpairs === '1',
     flagged: tr.dataset.flagged === '1',
     flagpair: tr.dataset.flagpair === '1',
     recovered: tr.dataset.recovered === '1',
@@ -96,6 +98,19 @@
     query.focus();
   });
   function locate() {
+    if (location.hash === '#needed') {
+      document.getElementById('needed').open = true;
+      return;
+    }
+    if (location.hash === '#next-pairs') {
+      root.open = true;
+      query.value = '';
+      ranking.value = 'name';
+      subset.value = 'nextpairs';
+      render();
+      root.scrollIntoView({block: 'start'});
+      return;
+    }
     if (['#drug-form', '#flags', '#individual', '#growth-model', '#growth-data', '#binding', '#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).open = true;
       return;

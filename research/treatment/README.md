@@ -6,7 +6,7 @@
 
 **We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Earlier trials](direct_trials/README.md)
 
-**Only 3 of 24 promising first readings held up on the other plates.** We still lack two usable levels for 183 medicines. [Why we still need two levels](individual_wells/README.md)
+**We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](missing_levels/README.md)
 
 Two drugs still need a match between the forms in lab and blood records. [Check drug identities](available_peaks/README.md)
 
