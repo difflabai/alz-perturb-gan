@@ -91,26 +91,28 @@
 </section>
 <section id="model-test">
   <h2>Did ParticleGAN improve the search?</h2>
-  <p><strong>No.</strong> We asked each method to pick ten drugs. ParticleGAN picked <strong>one</strong> with the gene change we wanted in an early test, then <strong>two</strong> on a second try. A simpler model using two other cell types picked <strong>five</strong>.</p>
+  <p><strong>Neither ParticleGAN run found a repeat gene change in ten picks.</strong> Models using other cells found one, belinostat. Cell growth was low and the change didn’t hold up at a lower level.</p>
 
-  <div class="question"><p>We scored the models at <strong>one drug level</strong>. None of their picks passed both lab checks.</p>
+  <div class="question"><p>We could compare 169 medicines at one high lab level. Only eight had repeat measurements at two levels within the blood estimates. None passed. Eight is too few to compare lists of ten.</p>
 </div>
   <details class="evidence">
     <summary>Compare model results</summary>
-    <p>Both runs picked trazodone. Its gene changes also appeared in unrelated cells, so they may have little to do with Alzheimer’s disease.</p>
+    <p>Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate.</p>
 
 
     <figure>
-      <a class="enlarge" href="methods.svg" aria-label="Open full-size chart. Early gene changes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.">
-        <img src="methods.svg" width="540" height="450" alt="Early gene changes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.">
+      <a class="enlarge" href="methods.svg" aria-label="Open full-size chart. Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.">
+        <img src="methods.svg" width="540" height="455" alt="Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>Early gene changes in ten picks</caption><thead><tr><th scope="col">Ranking</th><th scope="col">Early gene changes</th></tr></thead><tbody><tr><th scope="row">Two other cell types</th><td>5 of 10</td></tr><tr><th scope="row">CellGemma · measured</th><td>2 of 10</td></tr><tr><th scope="row">CellGemma · generated</th><td>1 of 10</td></tr><tr><th scope="row">Average weights</th><td>2 of 10</td></tr><tr><th scope="row">ParticleGAN</th><td>1 of 10</td></tr><tr><th scope="row">Repeat run</th><td>2 of 10</td></tr></tbody></table></details>
-        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/repurpose/performance.csv">Source data</a>
+        <details><summary>View as a table</summary><table><caption>Which gene changes repeated?</caption><thead><tr><th scope="col">Ranking</th><th scope="col">Repeated gene changes</th><th scope="col">Of those, growth warnings</th></tr></thead><tbody><tr><th scope="row">ParticleGAN</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">ParticleGAN again</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">Chemical neighbors</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">CellGemma · drug</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">One other cell type</th><td>1 of 10</td><td>1</td></tr><tr><th scope="row">Two other cell types</th><td>1 of 10</td><td>1</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/methods.csv">Source data</a>
       </figcaption>
     </figure>
 <div id="what-did-the-models-add"><p>ParticleGAN 0.18.1 helped us combine four clues about each drug. We used its chemical structure, predictions from our trained models, Google’s CellGemma results and measurements in other cells. ParticleGAN also generated cell profiles for CellGemma. We saved each method’s ten choices before checking them against the lab results.</p>
-<p>Replacing the generated profiles with measured profiles kept all ten choices in each run. Trazodone’s RNA signal also appeared in the unrelated cells, so it may reflect a more general response.</p>
+<p>The earlier test counted a single gene result. The model using two other cell types found five in ten. ParticleGAN found one, then two. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/repurpose/performance.csv">Original scores</a></p>
+<p>Using measured cell profiles in place of the generated ones left the repeat counts unchanged. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/methods.csv">See the runs</a></p>
+<p><strong>How much testing could we save?</strong> We can reuse growth data for 25 pairs. Just 5 pairs would check at least one drug on every side of a model disagreement those 25 could reach. Even all 25 would leave too many missing results to settle a new comparison. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/README.md#which-gaps-should-we-close-first">See the minimum set</a></p>
 <p><strong>Can we predict what’s missing?</strong> We hid 140 lower readings for 31 medicines. ParticleGAN and a simpler method each found three positive readings in ten picks. Only seven medicines had any hidden readings within the estimated blood range. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/levels/README.md">See the comparison</a></p>
 <p><strong>Did a second lab help?</strong> Metformin gave conflicting results. Pazopanib looked promising on average, but dropping one repeat could reverse the result. Even the lowest test was above a revised estimate of free pazopanib in blood. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/neural/README.md">What the new measurements show</a></p>
 <p><strong>Can we catch a bad growth reading?</strong> Across the three searches, ParticleGAN and a simpler model each caught six warnings in ten checks. Picking by one reading caught two. In another lab only two medicines raised warnings and both models caught them. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/growth_transfer/README.md">How we checked the models</a></p>
@@ -131,7 +133,7 @@
 <p>Saracatinib and laduviglusib had conflicting repeat results. Neither establishes a benefit in memory or daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/other_exposures/README.md">Review all 2 compounds</a></p>
 </section>
 </div>
-    <div class="sources"><p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/repurpose/PROTOCOL.md">How we searched</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/repurpose/performance.csv">Model scores</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-15-products/picks.json">Saved picks</a></p>
+    <div class="sources"><p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/README.md">Check all 33 methods</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/original.svg">Earlier single-reading chart</a></p>
 </div>
   </details>
 </section>
@@ -3210,6 +3212,186 @@
 </tr>
 <tr>
 <td>Prevalence</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--did-the-gene-response-repeat" class="level3">
+<h3>Alzheimer’s · did the gene response repeat?</h3>
+<p>At 10 µM in NPC after 24 hours, the first plate and the remaining plates together must each clear the gene threshold. Retrospective comparison of 169 medicines with at least two usable plates. Frozen scores from the listed-drug search. Repeats in the same lab do not establish benefit in people. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-16-repeat/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC3</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>PC3 transfer</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Joint transfer</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other cells</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fingerprint</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Three neighbors</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ChemBERTa</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Assay networks</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma drug</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma measured</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma generated</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Linked measured</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Linked generated</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>MCF7</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>MCF7 transfer</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Full measured</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Full generated</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Regression without ParticleGAN</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Example mean</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian search</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Random search</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 300</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 750</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Example mean repeat</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian search repeat</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Random search repeat</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 300 repeat</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 750 repeat</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN repeat</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Measured substitute</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Measured substitute repeat</td>
 <td style="text-align: right;">0 / 10</td>
 <td style="text-align: right;">0</td>
 </tr>

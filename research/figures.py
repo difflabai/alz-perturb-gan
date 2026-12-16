@@ -287,85 +287,60 @@ def neurons():
 
 
 def methods():
-    meta = study()
-    source = "repurpose/performance.csv"
-    data = {r["method"]: r for r in read(source)}
-    first, label = {
-        "copd": ("Three neighbors", "Chemical neighbors"),
-        "osteo": ("PC3 transfer", "One other cell type"),
-        "alz": ("Joint transfer", "Two other cell types"),
-    }[meta["study"]]
+    source = "shared_tests/methods.csv"
+    data = {r["method"]: r for r in read(source) if r["scope"] == "10 µM"}
+    summary = {r["scope"]: r for r in read("shared_tests/summary.csv")}
+    main = summary["10 µM"]
+    low = summary["Two in range"]
+    if len(data) != 33 or any(
+        r["budget"] != "10" or r["eligible"] != main["drugs"] for r in data.values()
+    ):
+        raise ValueError("Not the same ten-place test")
     comparisons = [
-        (first, label),
-        ("CellGemma measured", "CellGemma · measured"),
-        ("CellGemma generated", "CellGemma · generated"),
-        ("Example mean", "Average weights"),
         ("ParticleGAN", "ParticleGAN"),
-        ("ParticleGAN repeat", "Repeat run"),
+        ("ParticleGAN repeat", "ParticleGAN again"),
+        ("Three neighbors", "Chemical neighbors"),
+        ("CellGemma drug", "CellGemma · drug"),
+        ("PC3 transfer", "One other cell type"),
+        ("Joint transfer", "Two other cell types"),
     ]
-    if meta["comparison_methods"] != [first]:
-        raise ValueError("Show the strongest comparator")
-    rows = []
-    marks = []
+    rows, marks = [], []
     for i, (name, label) in enumerate(comparisons):
         rec = data[name]
-        score = int(rec["hits"])
-        if int(rec["budget"]) != 10 or int(rec["unknown"]) or not 0 <= score <= 10:
-            raise ValueError("Unresolved or changed budget")
-        y = 109 + i * 45 + (12 if i >= 4 else 0)
-        color = BLUE if i >= 4 else TEAL if not i else INK
-        rows.append((label, f"{score} of 10"))
-        marks.append(
-            text(
-                24,
-                y + 6,
-                label,
-                size=18,
-                fill=color,
-                weight=700 if i in (0, 4) else 500,
-            )
-        )
+        hits = int(rec["pass"])
+        warnings = int(rec["warning_hits"])
+        if not 0 <= warnings <= hits <= 10:
+            raise ValueError("Inconsistent growth or repeat counts")
+        y = 128 + 42 * i + (12 if i >= 2 else 0)
+        color = BLUE if i < 2 else INK
+        rows.append((label, f"{hits} of 10", str(warnings)))
+        marks.append(text(24, y + 6, label, size=18, fill=color, weight=700 if i < 2 else 500))
         for j in range(10):
             marks.append(
-                dot(239 + j * 23, y, 7.5, color)
-                if j < score
-                else dot(239 + j * 23, y, 7, "none", "#97a9bb")
+                dot(225 + j * 18, y, 6.5, color)
+                if j < hits
+                else dot(225 + j * 18, y, 6, "none", "#9aaec2")
             )
-        marks.append(
-            text(
-                516, y + 6, f"{score}/10", size=18, anchor="end", weight=700, fill=color
-            )
-        )
-    marks.extend(
-        [
-            line(24, 273, 516, 273),
-            line(24, 375, 516, 375),
-            text(
-                24,
-                402,
-                f"The two runs shared {meta['common_picks']} of 10 picks.",
-                size=18,
-                weight=700,
-            ),
-            text(
-                24,
-                428,
-                "Each dot filled in means a gene change at one level.",
-                size=17,
-                fill=MUTED,
-            ),
-        ]
-    )
+        marks.append(text(418, y + 6, hits, size=20, anchor="middle", weight=700, fill=color))
+        marks.append(text(487, y + 6, warnings, size=20, anchor="middle", weight=700, fill=AMBER if warnings else MUTED))
+    marks.extend([
+        text(24,100,"Ten picks per method",size=17,weight=700,fill=MUTED),
+        text(435,100,"Repeated",size=16,weight=700,anchor="end",fill=MUTED),
+        text(516,100,"Flags",size=16,weight=700,anchor="end",fill=AMBER),
+        line(24,197,516,197),
+        line(24,375,516,375),
+        text(24,402,"Flags count repeats with a growth warning.",size=18,fill=AMBER),
+        text(24,434,f"At two levels in range, {low['pass']} of {low['drugs']} repeated.",size=19,weight=700),
+    ])
     return Chart(
-        "Early gene changes in ten picks",
-        f"Same {meta['listed']} listed medicines · 24 hours at 10 µM",
-        ("Ranking", "Early gene changes"),
+        "Which gene changes repeated?",
+        f"Same {main['drugs']} medicines · 24 hours at 10 µM",
+        ("Ranking", "Repeated gene changes", "Of those, growth warnings"),
         rows,
         marks,
-        450,
+        455,
         source,
     )
-
 
 
 def plates():

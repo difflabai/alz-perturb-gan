@@ -33,11 +33,15 @@ In the first search, only 4 medicines had enough data for us to decide. All 4 fe
 <details>
 <summary>Did ParticleGAN improve the search?</summary>
 
-**No.** We asked each method to pick ten drugs. ParticleGAN picked **one** with the gene change we wanted in an early test, then **two** on a second try. A simpler model using two other cell types picked **five**.
+**Neither ParticleGAN run found a repeat gene change in ten picks.** Models using other cells found one, belinostat. Cell growth was low and the change didn’t hold up at a lower level.
 
-This comparison counted gene changes at a single level. Both runs picked trazodone. Its gene changes also appeared in unrelated cells, so they may have little to do with Alzheimer’s disease.
+We could compare 169 medicines at one high lab level. Only eight had repeat measurements at two levels within the blood estimates. None passed. Eight is too few to compare lists of ten.
 
-![Early gene changes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](../../docs/methods.svg)
+Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate.
+
+![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](../../docs/methods.svg)
+
+[Check all 33 methods](shared_tests/README.md) · [Earlier single-reading chart](shared_tests/original.svg)
 
 **Did a second lab help?** Metformin gave conflicting results. Pazopanib looked promising on average, but dropping one repeat could reverse the result. Even the lowest test was above a revised estimate of free pazopanib in blood. [What the new measurements show](neural/README.md)
 
