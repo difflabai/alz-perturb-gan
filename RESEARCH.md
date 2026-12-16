@@ -63,6 +63,8 @@ Replacing the generated profiles with measured profiles kept all ten choices in 
 
 ### Could one reading save a second test?
 
+**Did the lab test the same drug?** Two drugs still need a match between the forms in lab and blood records. [Check drug identities](#drug-form)
+
 **Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](research/treatment/exposure_gaps/README.md#which-level-first)
 
 **We found two levels to test for 9 more medicines.** Another growth test raised concerns about 4 earlier plans. [Which tests are still worth doing?](#growth-data) · [Blood levels](research/treatment/exposure_gaps/README.md) · [Drug binding](research/treatment/media_limits/README.md)

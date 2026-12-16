@@ -282,6 +282,16 @@ def page(url):
     if not set(s["tips"]).issubset(lookup):
         raise ValueError("Missing story")
     gap = next(x for x in load("coverage.csv") if x["group"] == "Too little data")
+    # Drug-form corrections are a second pass. Keep the trial ledger frozen.
+    forms = {r["key"]: r for r in read("available_peaks/adjustments.csv")}
+    gaps_now = sum(r["current"] == "Too little data" for r in forms.values())
+    for drug in meds:
+        f = forms[drug["key"]]
+        if f["old"] != drug["lab"] or (f["changed"] == "1" and any(
+            int(drug[stage]) for stage in ("prior", "titles", "eligible_events")
+        )):
+            raise ValueError("Review trials against new lab results")
+
     view = "#" + s["key"].lower()
     if s["key"] == "CHEMBL121":
         view = base + "/other_trials/SOURCE_CHECKS.md"
@@ -317,7 +327,7 @@ def page(url):
 </section>
 <p class="lesson">{e(s["after"])} <a href="{view}">{e(s["keyLink"])}</a></p>
 <section id="find" class="find"><h2>Find a medicine</h2>
-<p>We searched 40,812 trials across all conditions. For the {gap["medicines"]} medicines missing lab data, we found comparisons in people for <strong>{gap["combined"]}, up from {gap["prior"]}</strong>. Those comparisons don’t replace missing lab tests.</p>
+<p>We searched 40,812 trials across all conditions. For the {gaps_now} medicines missing lab data, we found comparisons in people for <strong>{gap["combined"]}, up from {gap["prior"]}</strong>. Those comparisons don’t replace missing lab tests.</p>
 <p>This list includes medicines from the rest of our screen and studies with safety reports only. Open a name to check who took part and which treatment changed.</p>
 <details class="help"><summary>How to read the comparisons</summary>
 <p><strong>Wider search.</strong> We looked for relevant measurements in trials of any condition. We compared groups within the same trial that differed by one ingredient. Each table keeps the drug first, even if the registry listed placebo first.</p>

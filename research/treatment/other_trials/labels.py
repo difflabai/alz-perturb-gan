@@ -10,6 +10,7 @@ from search import (
     BASE,
     HERE,
     classify,
+    expansion,
     pack,
     read_protocols,
     rows,
@@ -89,9 +90,9 @@ def trial_info(matches, ps, rs):
     return out
 
 
-def collect(cache):
+def collect(cache, check=False):
     study, _, _, terms, _ = setup()
-    for row in rows(HERE / "aliases.csv"):
+    for row in expansion(check):
         terms[row["key"]].add(row["term"])
     match = scan_terms(terms)
     drugs = {r["key"]: r for r in rows(BASE / "exposure_gaps/current.csv")}
@@ -182,7 +183,7 @@ def main():
     p.add_argument("cache", type=Path)
     p.add_argument("--check", action="store_true")
     args = p.parse_args()
-    idx, labels, cards = collect(args.cache)
+    idx, labels, cards = collect(args.cache, args.check)
     for n, rs, cols in [
         ("index", idx, ["trial"]),
         ("groups", labels, ["trial", "key"]),
