@@ -141,25 +141,47 @@ def fit(task, train, cols, layout, plates, propose):
             np.random.default_rng(seed + 14).uniform(-1, 1, size=(24, 16)),
             seed,
         )
-        try:
-            for step, options in propose(elite, seed):
-                name = label if step == 1200 else label + " " + str(step)
-                screen(name, options, seed)
-        except RuntimeError as error:
-            if "Numerical failure at step" not in str(error):
-                raise
-            failures.append({"task": task, "seed": seed, "reason": str(error)})
-            continue
-        v = weights[label]
-        weights["Pair measured substitute" + suffix] = replace_weights(task, v)
-        weights["Pair without other cells" + suffix] = remove_other_cells(task, v)
-        if not np.allclose(
-            features @ replace_weights(task, v),
-            transformations(task, features.T).T @ v,
-            rtol=1e-13,
-            atol=1e-13,
-        ):
-            raise ValueError("Swapped input")
+        existing = {tuple(v) for v in elite}
+        draw_order = np.stack([v for v in start if tuple(v) in existing])
+        if draw_order.shape != elite.shape:
+            raise ValueError("Different training examples")
+        print(e.STUDY, task, seed, flush=True)
+        for key, sample in [
+            ("", elite),
+            (" reversed", elite[::-1].copy()),
+            (" draw order", draw_order),
+        ]:
+            try:
+                for step, options in propose(sample, seed):
+                    name = label + key + ("" if step == 1200 else " " + str(step))
+                    screen(name, options, seed)
+            except RuntimeError as error:
+                if "Numerical failure at step" not in str(error):
+                    raise
+                failures.append(
+                    {
+                        "task": task,
+                        "seed": seed,
+                        "order": key.strip() or "original",
+                        "reason": str(error),
+                    }
+                )
+                continue
+            v = weights[label + key]
+            weights["Pair measured substitute" + suffix + key] = replace_weights(
+                task, v
+            )
+            weights["Pair without other cells" + suffix + key] = remove_other_cells(
+                task, v
+            )
+            if not np.allclose(
+                features @ replace_weights(task, v),
+                transformations(task, features.T).T @ v,
+                rtol=1e-13,
+                atol=1e-13,
+            ):
+                raise ValueError("Swapped input")
+            break
     rows = []
     for method, v in weights.items():
         rows.append(
