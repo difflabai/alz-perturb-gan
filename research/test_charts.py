@@ -30,6 +30,7 @@ class ReportTests(unittest.TestCase):
             ),
             ("search", figures.candidates()),
             ("methods", figures.methods()),
+            ("warnings", figures.warnings()),
         ):
             with self.subTest(name=name):
                 self.assertTrue((ROOT / "research/treatment" / chart.source).is_file())
