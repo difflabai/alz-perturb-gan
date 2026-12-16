@@ -71,6 +71,11 @@ def read_args():
         action="store_true",
         help="Fetch absent XPT files subject to the NCHS data user agreement",
     )
+    p.add_argument(
+        "--second-reader",
+        action="store_true",
+        help="With verify.py only, compare the entire selection against pyreadstat",
+    )
     args = p.parse_args()
     args.cache = args.cache.resolve()
     if args.cache.is_relative_to(HERE.parents[2]):
@@ -112,6 +117,12 @@ def sources(args):
     )
 
 
+def transport_zeros(f):
+    # Some readers map an IBM-format XPORT zero to 2**-260.
+    # No selected field uses measurements this small. Preserve true missing values.
+    return f.replace(2.0**-260, 0.0)
+
+
 def read_module(cache, name):
     cols = ["SEQN"] + MODULES[name].split()
     frames = []
@@ -121,7 +132,7 @@ def read_module(cache, name):
             warnings.simplefilter("ignore", pd.errors.PerformanceWarning)
             f = pd.read_sas(BytesIO(raw), format="xport", encoding="latin-1")
         f.columns = f.columns.str.upper()
-        frames.append(f[cols].assign(cycle=cycle))
+        frames.append(transport_zeros(f[cols]).assign(cycle=cycle))
     frame = pd.concat(frames, ignore_index=True)
     if frame.SEQN.isna().any() or (name != "RXQ_RX" and frame.duplicated(KEYS).any()):
         raise ValueError(f"Invalid cycle and person keys in {name}")

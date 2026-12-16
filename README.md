@@ -8,6 +8,8 @@
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](research/treatment/missing_levels/README.md)
 
+**One memory comparison is worth checking again.** In a survey, people taking pantoprazole recalled 1.4 more words out of ten than those taking omeprazole. We can’t tell whether either medicine helped. The survey was open to older adults regardless of diagnosis. [See the comparisons](https://difflabai.github.io/alz-perturb-gan/exams.html) · [Methods and limits](research/treatment/survey_exams/README.md)
+
 ## What’s worth testing next in the lab?
 
 Trazodone ranked high twice. In a separate study it missed our target for lowering amyloid in brain cells from one person. The next question is whether any drug can keep mature brain cells working at levels that could reach the brain.

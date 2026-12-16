@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory and medicines · DiffLab</title>
+<link rel="icon" href="brand/favicon-32.png"><link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="brand/fonts.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9fb;color:#1b2b43;font:1.04rem/1.5 var(--dl-font-family-sans,system-ui,sans-serif)}
+a{color:#0a5694;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #bc6a00;outline-offset:4px}
+.wrap{max-width:70rem;margin:auto;padding:0 clamp(1rem,4vw,2.8rem)}
+header{background:#1a2b44;color:#fff;margin:0 0 2rem;padding:1.2rem 0 1.8rem}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.98rem}
+nav a{color:#fff}h1,h2,h3{font-family:var(--dl-font-family-display,system-ui);line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.6vw,3.3rem);max-width:29ch;margin:1.6rem 0 .7rem;letter-spacing:-.024em}
+header p{font-size:1.15rem;color:#e4eef8;margin:.6rem 0;max-width:64ch}
+h2{font-size:clamp(1.38rem,3vw,1.96rem);margin:1.4rem 0 .6rem}
+p{max-width:72ch;margin:.65rem 0}
+.intro{display:grid;grid-template-columns:1.28fr 1fr;gap:2.1rem;align-items:start}
+.note{border-left:4px solid #b9710c;background:#fff3d7;padding:.85rem 1rem}
+figure{margin:1.5rem 0;background:white;border:1px solid #c9d5df;border-radius:.6rem;padding:.8rem 1.2rem}
+figcaption h2{margin:.5rem 0}figcaption p{font-size:.99rem;color:#455a72}
+ul{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:1fr 1.34fr .64fr;gap:1rem;align-items:center;border-top:1px solid #dbe3eb;padding:.8rem 0}
+.axis{padding:.5rem 0;font-size:.85rem;color:#42526a;border-top:none}
+.axis>div:nth-child(2){position:relative;display:flex;justify-content:space-between;text-align:center;gap:.4rem}
+.number{text-align:right;font-variant-numeric:tabular-nums}
+small{display:block;font-size:.88rem;color:#465a73}
+.drug span{display:block;font-size:.82rem;font-weight:700;color:#845108}
+.plot{position:relative;height:2.35rem;background:linear-gradient(to right,#f5f8fb 49.85%,#637589 49.85% 50.15%,#f5f8fb 50.15%)}
+.bar,i{position:absolute;top:50%;background:#145c90}
+.bar{height:3px;transform:translateY(-50%)}
+i{width:.88rem;height:.88rem;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+details{border-top:1px solid #c0cddc;padding:.9rem 0}
+summary{font-weight:650;cursor:pointer;color:#124e7d}
+#omitted li{display:inline-block;font-size:.93rem;margin:0 .65rem .45rem 0}
+#omitted h3{font-size:1.04rem;margin-bottom:.6rem}
+footer{padding:1.2rem 0 3.5rem;color:#425269;border-top:1px solid #c0cddc;margin-top:1rem;font-size:.96rem}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+:target{scroll-margin:1rem;background:#fff6df}
+@media(max-width:850px){.intro{display:block}figure{padding:1rem}
+.row{grid-template-columns:1fr auto;gap:.65rem}.plot,.axis>div:nth-child(2){grid-column:1/-1;grid-row:2}
+.axis>div:first-child,.axis>div:last-child{display:none}.number,.drug{font-size:.95rem}small{font-size:.82rem}}
+@media(max-width:490px){body{font-size:1rem}header p{font-size:1.05rem}figure{padding:.8rem}.row{display:block}
+.axis>div:nth-child(2){font-size:.78rem}.number{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;text-align:left;flex-wrap:wrap}
+.plot{height:1.75rem;margin:.6rem 0}nav{font-size:.92rem;gap:.5rem}.drug{font-size:1rem}}
+@media print{.row{break-inside:avoid}header{color:black;background:white}header p{color:black}nav{display:none}*{print-color-adjust:exact}}
+</style></head>
+<body><header><div class="wrap"><nav><a href="index.html#medicines">← Alzheimer’s report</a><a href="trials.html">Randomized trials</a></nav>
+<h1>One difference in memory scores is worth checking again.</h1><p>People taking pantoprazole remembered 1.4 more words out of ten, on average, than people taking omeprazole. Both medicines reduce stomach acid.</p></div></header>
+<main class="wrap"><div class="intro"><div><strong>Who took part?</strong><p>US adults aged 60 or older, 2011–14. They practiced a list of ten words three times and tried to recall them later.</p><p>We compared 62 pantoprazole users with 310 omeprazole users. We don’t know their memory scores before treatment. Fewer than ten of the 62 reported being limited by memory problems or confusion.</p></div>
+<p class="note"><strong>What we can learn</strong><br>We compared people already taking different medicines at one visit. We can’t tell whether a drug changed their health. These results give no reason to start, stop or switch a medicine.</p></div>
+<figure><figcaption><h2>Words remembered later out of ten</h2>
+<p>Each dot is the difference between the two groups after adjustment. The line shows a 95% interval. If the line crosses zero, the data fit no difference too. We subtract the second group’s average from the first.</p></figcaption>
+<div class="row axis" aria-hidden="true"><div>First group vs second</div><div><span>← Fewer words</span><b style="position:absolute;left:50%;transform:translateX(-50%)">0</b><span>More words →</span></div><div>Difference</div></div>
+<ul><li id="pantoprazole" class="row">
+    <div class="drug"><div><span>Repeat this comparison</span></div><b>Pantoprazole</b> vs omeprazole
+    <small>62 vs 310 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:62.6472%;width:30.8338%" class="bar"></div><i style="left:78.0641%"></i></div>
+    <div class="number"><b>+1.40 words</b><small><span class="sr">95% interval </span>+0.63 to +2.17</small></div></li><li id="metoprolol" class="row">
+    <div class="drug"><div><span>First question</span></div><b>Metoprolol</b> vs atenolol
+    <small>326 vs 150 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:42.2288%;width:20.8095%" class="bar"></div><i style="left:52.6335%"></i></div>
+    <div class="number"><b>+0.13 words</b><small><span class="sr">95% interval </span>−0.39 to +0.65</small></div></li><li id="carvedilol" class="row">
+    <div class="drug"><div></div><b>Carvedilol</b> vs atenolol
+    <small>106 vs 150 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:46.5349%;width:27.6969%" class="bar"></div><i style="left:60.3834%"></i></div>
+    <div class="number"><b>+0.52 words</b><small><span class="sr">95% interval </span>−0.17 to +1.21</small></div></li><li id="glyburide" class="row">
+    <div class="drug"><div></div><b>Glyburide</b> vs glipizide
+    <small>51 vs 110 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:34.4395%;width:20.1807%" class="bar"></div><i style="left:44.5299%"></i></div>
+    <div class="number"><b>−0.27 words</b><small><span class="sr">95% interval </span>−0.78 to +0.23</small></div></li><li id="citalopram" class="row">
+    <div class="drug"><div></div><b>Citalopram</b> vs sertraline
+    <small>77 vs 71 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:36.3589%;width:28.5560%" class="bar"></div><i style="left:50.6369%"></i></div>
+    <div class="number"><b>+0.03 words</b><small><span class="sr">95% interval </span>−0.68 to +0.75</small></div></li><li id="atorvastatin" class="row">
+    <div class="drug"><div></div><b>Atorvastatin</b> vs simvastatin
+    <small>238 vs 379 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:36.5846%;width:14.1753%" class="bar"></div><i style="left:43.6723%"></i></div>
+    <div class="number"><b>−0.32 words</b><small><span class="sr">95% interval </span>−0.67 to +0.04</small></div></li><li id="lovastatin" class="row">
+    <div class="drug"><div></div><b>Lovastatin</b> vs simvastatin
+    <small>83 vs 379 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:16.1167%;width:30.8188%" class="bar"></div><i style="left:31.5261%"></i></div>
+    <div class="number"><b>−0.92 words</b><small><span class="sr">95% interval </span>−1.69 to −0.15</small></div></li><li id="pravastatin" class="row">
+    <div class="drug"><div></div><b>Pravastatin</b> vs simvastatin
+    <small>125 vs 379 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:42.9280%;width:15.8968%" class="bar"></div><i style="left:50.8763%"></i></div>
+    <div class="number"><b>+0.04 words</b><small><span class="sr">95% interval </span>−0.35 to +0.44</small></div></li><li id="rosuvastatin" class="row">
+    <div class="drug"><div></div><b>Rosuvastatin</b> vs simvastatin
+    <small>114 vs 379 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:50.8343%;width:18.4330%" class="bar"></div><i style="left:60.0508%"></i></div>
+    <div class="number"><b>+0.50 words</b><small><span class="sr">95% interval </span>+0.04 to +0.96</small></div></li></ul>
+</figure>
+<h2>What would settle it?</h2><p>The groups differed in both survey periods, though the earlier estimate was imprecise. Why someone took a particular drug or which people stayed on it could explain this. Our first comparison, metoprolol versus atenolol, showed no clear difference.</p><p><strong>Check whether people with similar memory scores at the start decline at different rates. This result gives no reason to take or switch either medicine for Alzheimer’s.</strong></p><p>The survey brought this pair to our attention. Pantoprazole missed both of ParticleGAN’s top ten lists in our first drug screen. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10527011/">study following older adults</a> grouped medicines like these together and found no clear link to memory decline or dementia. It didn’t answer our question about these two drugs.</p>
+<details id="omitted"><summary>Why we left out 13 of 22 comparisons</summary>
+<p>We only report the first reason each pair failed our checks. A missing comparison says nothing about which medicine is better.</p><h3>Fewer than 50 users in one group</h3><ul><li id="fenofibrate"><b>Fenofibrate</b> vs gemfibrozil</li><li id="irbesartan"><b>Irbesartan</b> vs valsartan</li><li id="rosiglitazone"><b>Rosiglitazone</b> vs pioglitazone</li><li id="ranitidine"><b>Ranitidine</b> vs famotidine</li><li id="cimetidine"><b>Cimetidine</b> vs famotidine</li><li id="paroxetine"><b>Paroxetine</b> vs sertraline</li><li id="escitalopram"><b>Escitalopram</b> vs sertraline</li><li id="duloxetine"><b>Duloxetine</b> vs venlafaxine</li><li id="lorazepam"><b>Lorazepam</b> vs alprazolam</li><li id="clonazepam"><b>Clonazepam</b> vs alprazolam</li><li id="celecoxib"><b>Celecoxib</b> vs naproxen</li></ul><h3>Too few similar people after weighting</h3><ul><li id="glimepiride"><b>Glimepiride</b> vs glipizide</li><li id="fluoxetine"><b>Fluoxetine</b> vs sertraline</li></ul></details>
+<details id="method"><summary>How we compared people</summary>
+<p>We used US health exam surveys. People reported a prescription in the last month and at least 180 days of use. We compared medicines used for similar reasons. We rarely know why an individual took one.</p>
+<p>We gave more weight to people with similar ages, health histories and other measured characteristics. Some people appear in more than one comparison. Access to care, other illnesses and who stayed on treatment could still explain a difference.</p>
+<p>The intervals describe each comparison separately. For follow-up we allowed for all 22 planned comparisons and required the direction to hold across survey periods, at least a year of use, another measure and assumptions about missing results. One comparison met our rule for a follow-up.</p>
+<p>These exams can’t replace the gene and cell tests in our drug search. The lab counts stay the same.</p></details>
+<footer><p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/survey_exams/README.md">Research notes</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/survey_exams/PLAN.md">Plan</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/survey_exams/sources.csv">CDC survey files</a> · <a href="exams.csv" download>All comparisons (CSV)</a></p>
+<a href="index.html#medicines">Look up a medicine</a></footer></main></body></html>
