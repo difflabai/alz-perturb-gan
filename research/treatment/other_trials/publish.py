@@ -246,7 +246,7 @@ def entry(base, med, prior, results, events, excluded):
     {note}{warning}{more}{earlier(base, key, prior)}{safety}</section>"""
 
 
-def page(url):
+def page(url, lab_now=None):
     base = url + "/blob/main/research/treatment"
     meds = load("medicines.csv")
     old = group(
@@ -284,10 +284,14 @@ def page(url):
     gap = next(x for x in load("coverage.csv") if x["group"] == "Too little data")
     # Drug-form corrections are a second pass. Keep the trial ledger frozen.
     forms = {r["key"]: r for r in read("available_peaks/adjustments.csv")}
-    gaps_now = sum(r["current"] == "Too little data" for r in forms.values())
+    if lab_now is None:
+        lab_now = {k: f["current"] for k,f in forms.items()}
+    if lab_now.keys() != forms.keys():
+        raise ValueError("Missing current lab results")
+    gaps_now = sum(v == "Too little data" for v in lab_now.values())
     for drug in meds:
         f = forms[drug["key"]]
-        if f["old"] != drug["lab"] or (f["changed"] == "1" and any(
+        if f["old"] != drug["lab"] or (lab_now[drug["key"]] != drug["lab"] and any(
             int(drug[stage]) for stage in ("prior", "titles", "eligible_events")
         )):
             raise ValueError("Review trials against new lab results")

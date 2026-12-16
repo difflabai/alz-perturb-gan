@@ -313,7 +313,9 @@ def build():
         )
         + "\n",
         ROOT / "docs/index.html": html,
-        ROOT / "docs/trials.html": explorer.publish.page(URL),
+        ROOT / "docs/trials.html": explorer.publish.page(
+            URL, {r["key"]: decision.outcome(r)[0] for r in medicines}
+        ),
         ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
         ROOT / "docs/flags.csv": (HERE / "treatment/flagged_samples/impact.csv").read_text(),
@@ -341,8 +343,8 @@ def build():
         ROOT / "docs/estimates.csv": (
             HERE / "treatment/clinical_overlap/alternatives.csv"
         ).read_text(),
-        ROOT / "docs/repeats.csv": reviewed_table(medicines, "exposure_gaps/quality.csv"),
-        ROOT / "docs/partial.csv": reviewed_table(medicines, "exposure_gaps/partial.csv"),
+        ROOT / "docs/repeats.csv": (HERE / "treatment/plasma_review/repeat_status.csv").read_text(),
+        ROOT / "docs/partial.csv": (HERE / "treatment/plasma_review/single_status.csv").read_text(),
         ROOT / "docs/first-result.csv": (
             HERE / "treatment/exposure_gaps/stages.csv"
         ).read_text(),
@@ -363,9 +365,14 @@ def build():
         HERE / "treatment/exposure_gaps/current.csv": decision.table(
             decision.current(extended, snapshot="exposure_gaps")
         ),
-        HERE / "treatment/available_peaks/current.csv": decision.table(medicines),
+        HERE / "treatment/available_peaks/current.csv": decision.table(
+            decision.current(extended, snapshot="available_peaks")
+        ),
+        HERE / "treatment/plasma_review/current.csv": decision.table(medicines),
+        ROOT / "docs/blood-studies.csv": (HERE / "treatment/plasma_review/bounds.csv").read_text(),
+        ROOT / "docs/blood-sources.csv": (HERE / "treatment/plasma_review/agreement.csv").read_text(),
         ROOT / "docs/next-pairs.csv": (HERE / "treatment/missing_levels/comparisons.csv").read_text(),
-        ROOT / "docs/gaps.csv": (HERE / "treatment/missing_levels/gaps.csv").read_text(),
+        ROOT / "docs/gaps.csv": (HERE / "treatment/plasma_review/gaps.csv").read_text(),
         ROOT / "docs/material.csv": (HERE / "treatment/available_peaks/adjustments.csv").read_text(),
     }
 

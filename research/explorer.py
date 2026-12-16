@@ -229,7 +229,8 @@ COMPARABLE = {k for k, r in TRIALS.items() if int(r["with_comparison"])}
 OPEN_COMPARABLE = {k for k in COMPARABLE if TRIALS[k]["lab"] == "Too little data"}
 FORMS = {r["key"]: r for r in read("available_peaks/adjustments.csv")}
 HELD = {k for k, r in FORMS.items() if r["review"]}
-ADDED_BLOOD = {r["key"] for r in read("exposure_gaps/updates.csv")}
+PLASMA = {r["key"]: r for r in read("plasma_review/updates.csv")}
+ADDED_BLOOD = set(PLASMA) | {r["key"] for r in read("exposure_gaps/updates.csv")}
 QUALITY = {r["key"]: r for r in read("exposure_gaps/quality.csv")}
 REPEATED = {
     k
@@ -239,7 +240,7 @@ REPEATED = {
 OTHER_LEVELS = {
     k for k, r in QUALITY.items() if r["repeat_check"] == "Other levels fell short"
 }
-RECHECK = {k for k, r in QUALITY.items() if r["repeat_check"] == "Needs more readings"}
+RECHECK = {r["key"] for r in read("plasma_review/repeat_status.csv") if r["repeat_check"] == "Needs more readings"}
 NEARBY = {k for k, r in QUALITY.items() if r["well_near_request"] == "1"}
 
 
@@ -290,6 +291,10 @@ def individual_note(key):
 
 def plate_note(key):
     r = QUALITY[key]
+    if key in PLASMA:
+        if PLASMA[key]["priority"] == "one reading throughout range":
+            return "The one reading in range came from two plates."
+        return ""
     if key in REPEATED:
         return "Two or more plates had a usable sample at each level."
     if key in OTHER_LEVELS:
@@ -311,7 +316,7 @@ def plate_note(key):
     return ""
 
 
-PARTIAL = {r["key"]: r for r in read("exposure_gaps/partial.csv")}
+PARTIAL = {r["key"]: r for r in read("plasma_review/single_status.csv")}
 STAGES = {r["key"]: r for r in read("exposure_gaps/stages.csv")}
 FIXED = {k for k, r in PARTIAL.items() if k not in HELD and r["current"] == "fixed miss"}
 MATCHED = {k for k, r in STAGES.items() if int(r["early_lists"]) > 0}
@@ -372,7 +377,7 @@ def external_note(key):
     return f'<span class="human-note">{escape(msg)} <a href="#growth-data">Growth checks</a></span>' + lab_note(key)
 
 
-LEVEL_GAPS = {r["key"]: r for r in read("missing_levels/gaps.csv")}
+LEVEL_GAPS = {r["key"]: r for r in read("plasma_review/gaps.csv")}
 NEW_PAIRS = {r["key"]: r for r in read("missing_levels/comparisons.csv")}
 LOWER_PAIRS = {k for k, r in NEW_PAIRS.items() if r["changed"] == "1"}
 
@@ -427,6 +432,8 @@ def row(r):
     link = int(TRIALS.get(key, {}).get("records", 0)) > 0
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
+    if key in PLASMA:
+        text += '<span class="human-note"><a href="#blood-studies">What the new blood study tells us</a></span>'
     if key in HELD:
         text = '<span class="human-note"><a href="#drug-form">Why we set the readings aside</a></span>'
     if key in RECOVERED:
@@ -572,6 +579,12 @@ def panel(rows, url):
     <p>For seven medicines the higher reading missed, so adding a lower one cannot make the pair pass. Imatinib, temozolomide and thalidomide each have two growth tests at a usable pair of levels. Neither test measured memory.</p>
     <p><a href="#next-pairs">See the {len(NEW_PAIRS)} medicines</a> · <a href="{url}/blob/main/research/treatment/missing_levels/README.md">How we checked the gaps</a> · <a href="next-pairs.csv" download>Lab levels (CSV)</a> · <a href="gaps.csv" download>All {len(LEVEL_GAPS)} gaps (CSV)</a></p>
   </details>
+  <details id="blood-studies">
+    <summary>Did human blood studies fill the gaps?</summary>
+    <p>We found how much alitretinoin reached the blood. Even the total measured after oral use was below the only gene test we have. We need two tests at lower levels and a more precise estimate of how much drug was free.</p>
+    <p>Two sources covered the same 46 medicines. Only vandetanib gained a comparison with the second source. Both its gene readings needed to meet the target. They didn’t.</p>
+    <p><a href="{url}/blob/main/research/treatment/plasma_review/README.md">See the studies and limits</a> · <a href="blood-studies.csv" download>Peak levels (CSV)</a> · <a href="blood-sources.csv" download>Compare the two sources (CSV)</a></p>
+  </details>
   <details id="drug-form">
     <summary>Did the lab test the same drug?</summary>
     <p>Ranitidine and nizatidine still need data. We couldn’t verify the same drug form across the lab and blood records.</p>
@@ -624,7 +637,7 @@ def panel(rows, url):
     <p><a href="{url}/blob/main/research/treatment/growth_transfer/README.md">Which tests could change?</a> · <a href="{url}/blob/main/research/treatment/growth_transfer/scores.csv">Source data</a> · <a href="warning-data.csv" download>All scores (CSV)</a></p>
   </details>
   <details id="blood-data">
-    <summary>What did the new blood measurements tell us?</summary>
+    <summary>What did the earlier blood studies tell us?</summary>
     <p>For adapalene and estriol, the lab used more drug than the total measured in blood. For trimethobenzamide, we still need a second gene reading and the amount of drug that was free in blood. All three comparisons stay open.</p>
     <p>Some studies measured all of the drug in blood. Only part may be free. If even the total is below the lowest lab level, we know to look for a lower test. That still counts as missing data.</p>
     <p><a href="{url}/blob/main/research/treatment/exposure_gaps/README.md">What changed for each medicine</a> · <a href="blood.csv" download>Measurements and sources (CSV)</a></p>
@@ -700,7 +713,7 @@ def panel(rows, url):
         <option value="newtests">New pairs to test ({len(EXTRA_TESTS)})</option>
         <option value="caution">Growth warnings on earlier plans ({len(CONFLICTS)})</option>
         <option value="backed">Earlier plans with growth data in two screens ({len(COVERED)})</option>
-        <option value="recent">Latest blood measurements ({len(ADDED_BLOOD)})</option>
+        <option value="recent">Both blood study searches ({len(ADDED_BLOOD)})</option>
         <option value="reviewed">Blood studies we added ({reviewed})</option>
         {cheapest}{groups}
         <optgroup label="Repeat measurements">{quality_filters}</optgroup>
