@@ -39,6 +39,7 @@
     comparable: tr.dataset.comparable === '1',
     openPair: tr.dataset.openPair === '1',
     trial: tr.dataset.trial === '1',
+    sourcecheck: tr.dataset.sourcecheck === '1',
     changes: tr.dataset.changes === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
     result: tr.querySelector('.result').textContent,

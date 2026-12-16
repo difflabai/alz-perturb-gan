@@ -233,6 +233,16 @@ OPEN_COMPARABLE = {k for k in COMPARABLE if TRIALS[k]["lab"] == "Too little data
 FORMS = {r["key"]: r for r in read("available_peaks/adjustments.csv")}
 HELD = {k for k, r in FORMS.items() if r["review"]}
 PLASMA = {r["key"]: r for r in read("plasma_review/updates.csv")}
+SOURCE_CHECK = {
+    r["key"]: r["result_in_groups"]
+    for r in read("source_check/summary.csv")
+    if int(r["flagged"])
+}
+SOURCE_MESSAGES = {
+    "pair across studies": "Two lab readings fit in every group we checked.",
+    "depends on study or binding": "Whether two readings fit depends on the study or the amount of free drug.",
+    "no pair in checked studies": "The blood levels we checked were too low for two readings. The earlier result uses a higher estimate.",
+}
 PARENT = {r["key"]: r for r in read("parent_levels/updates.csv")}
 ALTERNATIVES = {r["key"] for r in read("parent_levels/alternatives.csv") if r["some_pair"] == "1"}
 ADDED_BLOOD = set(PARENT) | set(PLASMA) | {r["key"] for r in read("exposure_gaps/updates.csv")}
@@ -440,6 +450,12 @@ def row(r):
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
     text += cell_tests.note(key)
+    if key in SOURCE_CHECK:
+        caution = SOURCE_MESSAGES[SOURCE_CHECK[key]]
+        text = (
+            f'<span class="human-note">{caution} '
+            '<a href="#source-check">Check the blood estimates</a></span>' + text
+        )
     if key in PARENT:
         text += '<span class="human-note"><a href="#parent-levels">What the blood study showed</a></span>'
     elif key in ALTERNATIVES:
@@ -485,6 +501,7 @@ def row(r):
         f'data-firsttrial="{int(key in FIRST_GAP)}" data-wider="{int(key in ADDITIONAL)}" '
         f'data-seriousterms="{int(key in SERIOUS_TERMS)}" '
         f'data-comparable="{int(key in COMPARABLE)}" data-open-pair="{int(key in OPEN_COMPARABLE)}" '
+        f'data-sourcecheck="{int(key in SOURCE_CHECK)}" '
         f'data-trial="{int(link)}" data-changes="{int(key in CHANGES)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
@@ -595,6 +612,13 @@ def panel(rows, url):
     <p><strong>Growth data cover two levels we could use for {len(NEW_PAIRS)} medicines.</strong> We still need {len(NEW_PAIRS)*2} gene readings before repeats. Those levels fit both versions of the lab data, even with a lower blood limit. We don’t yet know whether any would help people.</p>
     <p>For seven medicines the higher reading missed, so adding a lower one cannot make the pair pass. Imatinib, temozolomide and thalidomide each have two growth tests at a usable pair of levels. Neither test measured memory.</p>
     <p><a href="#next-pairs">See the {len(NEW_PAIRS)} medicines</a> · <a href="{url}/blob/main/research/treatment/missing_levels/README.md">How we checked the gaps</a> · <a href="next-pairs.csv" download>Lab levels (CSV)</a> · <a href="gaps.csv" download>All {len(LEVEL_GAPS)} gaps (CSV)</a></p>
+  </details>
+  <details id="source-check">
+    <summary>Would a different blood study change the answer?</summary>
+    <p><strong>For 139 medicines, we found just one level in the main gene data.</strong> A better blood estimate alone can’t give us a second reading. For 38 others, we would need more than twice the earlier lower blood estimate to compare the readings we have.</p>
+    <p>Azacitidine was the only completed comparison we flagged. We checked eight study summaries. Two readings fit in all eight and the gene changes fell short every time.</p>
+    <p>At half the earlier estimate for free drug in blood, we would still have two readings for 10 of 10 medicines. At one tenth, we would have 5. These are hypothetical comparisons. We found no new lead.</p>
+    <p><a href="{url}/blob/main/research/treatment/source_check/README.md">Which readings count and why</a> · <a href="pair-limits.csv" download>Limits by medicine (CSV)</a> · <a href="checked-groups.csv" download>Study results (CSV)</a></p>
   </details>
   <details id="parent-levels">
     <summary>Did more blood studies help us compare medicines?</summary>
@@ -735,7 +759,8 @@ def panel(rows, url):
           <option value="comparable">Earlier comparable groups ({len(COMPARABLE)})</option>
           <option value="trial">Earlier trial mentions ({trials})</option>
         </optgroup>
-        <option value="changes">Blood source changes coverage ({changes})</option>
+        <option value="sourcecheck">Blood studies we checked ({len(SOURCE_CHECK)})</option>
+        <option value="changes">Earlier blood estimates disagree ({changes})</option>
         <option value="newtests">New pairs to test ({len(EXTRA_TESTS)})</option>
         <option value="caution">Growth warnings on earlier plans ({len(CONFLICTS)})</option>
         <option value="backed">Earlier plans with growth data in two screens ({len(COVERED)})</option>
