@@ -20,6 +20,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_every_follow_up_is_accounted_for(self):
+        html = (ROOT / "docs/follow.html").read_text()
+        self.assertEqual(html, explorer.follow.page("https://github.com/difflabai/alz-perturb-gan"))
+        good, skipped = explorer.follow.panels()
+        self.assertEqual((len(good), len(skipped)), (19, 3))
+        self.assertEqual(html.count('class="bar"'), len(good))
+        for r in good + skipped:
+            self.assertIn(f'id="{r["first"]}"', html)
+        self.assertIn('href="follow.html"', (ROOT / "docs/index.html").read_text())
+        self.assertEqual((ROOT / "docs/follow.csv").read_bytes(),
+                         (ROOT / "research/treatment/daily_function/results.csv").read_bytes())
+
     def test_surveys_show_all_pairs(self):
         html = (ROOT / "docs/exams.html").read_text()
         self.assertEqual(html, explorer.exams.page("https://github.com/difflabai/alz-perturb-gan"))

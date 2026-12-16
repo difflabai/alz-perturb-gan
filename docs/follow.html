@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A newly reported cognitive limitation · DiffLab</title><link rel="icon" href="brand/favicon-32.png">
+<link rel="stylesheet" href="brand/tokens.css"><link rel="stylesheet" href="brand/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9fb;color:#1b2b43;font:1.04rem/1.5 var(--dl-font-family-sans,system-ui,sans-serif)}
+a{color:#0a5694;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #bc6a00;outline-offset:4px}
+.wrap{max-width:70rem;margin:auto;padding:0 clamp(1rem,4vw,2.8rem)}
+header{background:#1a2b44;color:#fff;margin:0 0 2rem;padding:1.2rem 0 1.8rem}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.98rem}
+nav a{color:#fff}h1,h2,h3{font-family:var(--dl-font-family-display,system-ui);line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.6vw,3.3rem);max-width:29ch;margin:1.6rem 0 .7rem;letter-spacing:-.024em}
+header p{font-size:1.15rem;color:#e4eef8;margin:.6rem 0;max-width:64ch}
+h2{font-size:clamp(1.38rem,3vw,1.96rem);margin:1.4rem 0 .6rem}
+p{max-width:72ch;margin:.65rem 0}
+.intro{display:grid;grid-template-columns:1.28fr 1fr;gap:2.1rem;align-items:start}
+.note{border-left:4px solid #b9710c;background:#fff3d7;padding:.85rem 1rem}
+figure{margin:1.5rem 0;background:white;border:1px solid #c9d5df;border-radius:.6rem;padding:.8rem 1.2rem}
+figcaption h2{margin:.5rem 0}figcaption p{font-size:.99rem;color:#455a72}
+ul{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:1fr 1.34fr .64fr;gap:1rem;align-items:center;border-top:1px solid #dbe3eb;padding:.8rem 0}
+.axis{padding:.5rem 0;font-size:.85rem;color:#42526a;border-top:none}
+.axis>div:nth-child(2){position:relative;display:flex;justify-content:space-between;text-align:center;gap:.4rem}
+.number{text-align:right;font-variant-numeric:tabular-nums}
+small{display:block;font-size:.88rem;color:#465a73}
+.drug span{display:block;font-size:.82rem;font-weight:700;color:#845108}
+.plot{position:relative;height:2.35rem;background:linear-gradient(to right,#f5f8fb 49.85%,#637589 49.85% 50.15%,#f5f8fb 50.15%)}
+.bar,i{position:absolute;top:50%;background:#145c90}
+.bar{height:3px;transform:translateY(-50%)}
+i{width:.88rem;height:.88rem;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+details{border-top:1px solid #c0cddc;padding:.9rem 0}
+summary{font-weight:650;cursor:pointer;color:#124e7d}
+#omitted li{display:inline-block;font-size:.93rem;margin:0 .65rem .45rem 0}
+#omitted h3{font-size:1.04rem;margin-bottom:.6rem}
+footer{padding:1.2rem 0 3.5rem;color:#425269;border-top:1px solid #c0cddc;margin-top:1rem;font-size:.96rem}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+:target{scroll-margin:1rem;background:#fff6df}
+@media(max-width:850px){.intro{display:block}figure{padding:1rem}
+.row{grid-template-columns:1fr auto;gap:.65rem}.plot,.axis>div:nth-child(2){grid-column:1/-1;grid-row:2}
+.axis>div:first-child,.axis>div:last-child{display:none}.number,.drug{font-size:.95rem}small{font-size:.82rem}}
+@media(max-width:490px){body{font-size:1rem}header p{font-size:1.05rem}figure{padding:.8rem}.row{display:block}
+.axis>div:nth-child(2){font-size:.78rem}.number{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;text-align:left;flex-wrap:wrap}
+.plot{height:1.75rem;margin:.6rem 0}nav{font-size:.92rem;gap:.5rem}.drug{font-size:1rem}}
+@media print{.row{break-inside:avoid}header{color:black;background:white}header p{color:black}nav{display:none}*{print-color-adjust:exact}}
+
+.item{display:grid;grid-template-columns:9.5rem 1fr 4.4rem;align-items:center;padding:.55rem 0;gap:.75rem}
+.item b{text-align:right;font-variant-numeric:tabular-nums}
+.scale{height:1.25rem;background:#e5ebf4}
+.scale div{height:100%;background:#145c90}
+.item+.item .scale div{background:#536782}
+@media(max-width:540px){.item{grid-template-columns:1fr auto;gap:.3rem}.scale{grid-column:1/-1;grid-row:2}.axis>div:nth-child(2){font-size:.75rem}}
+</style></head>
+<body><header><div class="wrap"><nav><a href="index.html#medicines">← Alzheimer’s report</a><a href="exams.html">Earlier exam results</a></nav>
+<h1>The memory lead weakened when we followed people over time.</h1><p>About 7 in 100 people taking pantoprazole developed a reported cognitive limitation, compared with 9 in 100 taking omeprazole after adjustment. The data also fit no difference.</p></div></header><main class="wrap">
+<div class="intro"><div><strong>Who took part?</strong><p>We followed 776 pantoprazole users and 2,053 omeprazole users aged 60 or older. At the first interview, their households reported no limitation from confusion, memory loss, difficulty making decisions or needing supervision.</p></div>
+<p class="note"><strong>Why we’re cautious</strong><br>The earlier word test and this household question measure different things. Neither establishes Alzheimer’s disease. People in these two surveys are not linked. We can’t tell whether a medicine caused a difference.</p></div>
+<figure class="summary"><figcaption><h2>Who had a new limitation by the third interview?</h2><p>Share of people in each group after adjusting for measured differences. Both bars run from 0% to 10%.</p></figcaption><div class="item"><div>Pantoprazole</div><div class="scale"><div style="width:69.194%"></div></div><b>6.9%</b></div><div class="item"><div>Omeprazole</div><div class="scale"><div style="width:90.775%"></div></div><b>9.1%</b></div></figure>
+<h2>What else did we check?</h2><p>In our earlier survey, pantoprazole users recalled 1.4 more words out of ten. In this survey, the group with fewer new problems changed between earlier and later years.</p><p>A separate question about serious difficulty concentrating, remembering or making decisions showed a difference of 0.3 percentage points. Neither survey can tell us what would happen if someone switched medicines.</p><p><strong>There’s no clear evidence here that pantoprazole preserves memory. We would need repeat memory tests in comparable people, including a test before starting treatment.</strong></p>
+<figure><figcaption><h2>How big were the differences in all 19 pairs?</h2><p>The dot is the first group’s percentage minus the second’s. The line shows a 95% interval. When it crosses zero, the data also fit no difference. These intervals describe one comparison at a time.</p></figcaption>
+<div class="row axis" aria-hidden="true"><div>First group vs second</div><div><span>← Fewer reports</span><b style="position:absolute;left:50%;transform:translateX(-50%)">0</b><span>More reports →</span></div><div>Percentage points</div></div>
+<ul><li id="pantoprazole" class="row">
+    <div class="drug"><span>First question</span><b>Pantoprazole</b> vs omeprazole
+    <small>776 vs 2053 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:19.0025%;width:33.2199%" class="bar"></div><i style="left:35.6125%"></i></div>
+    <div class="number"><b>−2.2 points</b>
+    <small><span class="sr">95% interval </span>−4.6 to +0.3</small></div></li><li id="clonazepam" class="row">
+    <div class="drug"><b>Clonazepam</b> vs alprazolam
+    <small>243 vs 454 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:4.1018%;width:46.4778%" class="bar"></div><i style="left:27.3407%"></i></div>
+    <div class="number"><b>−3.4 points</b>
+    <small><span class="sr">95% interval </span>−6.9 to +0.1</small></div></li><li id="lorazepam" class="row">
+    <div class="drug"><b>Lorazepam</b> vs alprazolam
+    <small>259 vs 454 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:20.8146%;width:58.5697%" class="bar"></div><i style="left:50.0995%"></i></div>
+    <div class="number"><b>0.0 points</b>
+    <small><span class="sr">95% interval </span>−4.4 to +4.4</small></div></li><li id="carvedilol" class="row">
+    <div class="drug"><b>Carvedilol</b> vs atenolol
+    <small>898 vs 1120 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:20.2222%;width:39.7978%" class="bar"></div><i style="left:40.1211%"></i></div>
+    <div class="number"><b>−1.5 points</b>
+    <small><span class="sr">95% interval </span>−4.5 to +1.5</small></div></li><li id="metoprolol" class="row">
+    <div class="drug"><b>Metoprolol</b> vs atenolol
+    <small>2724 vs 1120 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:33.6933%;width:28.1349%" class="bar"></div><i style="left:47.7608%"></i></div>
+    <div class="number"><b>−0.3 points</b>
+    <small><span class="sr">95% interval </span>−2.4 to +1.8</small></div></li><li id="ranitidine" class="row">
+    <div class="drug"><b>Ranitidine</b> vs famotidine
+    <small>400 vs 272 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:17.8079%;width:68.7572%" class="bar"></div><i style="left:52.1865%"></i></div>
+    <div class="number"><b>+0.3 points</b>
+    <small><span class="sr">95% interval </span>−4.8 to +5.5</small></div></li><li id="fenofibrate" class="row">
+    <div class="drug"><b>Fenofibrate</b> vs gemfibrozil
+    <small>400 vs 134 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:5.6846%;width:65.9004%" class="bar"></div><i style="left:38.6347%"></i></div>
+    <div class="number"><b>−1.7 points</b>
+    <small><span class="sr">95% interval </span>−6.6 to +3.2</small></div></li><li id="glimepiride" class="row">
+    <div class="drug"><b>Glimepiride</b> vs glipizide
+    <small>437 vs 787 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:16.8546%;width:43.5647%" class="bar"></div><i style="left:38.6369%"></i></div>
+    <div class="number"><b>−1.7 points</b>
+    <small><span class="sr">95% interval </span>−5.0 to +1.6</small></div></li><li id="glyburide" class="row">
+    <div class="drug"><b>Glyburide</b> vs glipizide
+    <small>265 vs 787 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:12.8759%;width:69.8584%" class="bar"></div><i style="left:47.8051%"></i></div>
+    <div class="number"><b>−0.3 points</b>
+    <small><span class="sr">95% interval </span>−5.6 to +4.9</small></div></li><li id="celecoxib" class="row">
+    <div class="drug"><b>Celecoxib</b> vs naproxen
+    <small>276 vs 271 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:17.9423%;width:58.4114%" class="bar"></div><i style="left:47.1479%"></i></div>
+    <div class="number"><b>−0.4 points</b>
+    <small><span class="sr">95% interval </span>−4.8 to +4.0</small></div></li><li id="citalopram" class="row">
+    <div class="drug"><b>Citalopram</b> vs sertraline
+    <small>443 vs 612 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:10.0799%;width:51.2671%" class="bar"></div><i style="left:35.7134%"></i></div>
+    <div class="number"><b>−2.1 points</b>
+    <small><span class="sr">95% interval </span>−6.0 to +1.7</small></div></li><li id="escitalopram" class="row">
+    <div class="drug"><b>Escitalopram</b> vs sertraline
+    <small>416 vs 612 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:22.7232%;width:48.7425%" class="bar"></div><i style="left:47.0944%"></i></div>
+    <div class="number"><b>−0.4 points</b>
+    <small><span class="sr">95% interval </span>−4.1 to +3.2</small></div></li><li id="fluoxetine" class="row">
+    <div class="drug"><b>Fluoxetine</b> vs sertraline
+    <small>330 vs 612 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:17.6852%;width:54.5072%" class="bar"></div><i style="left:44.9388%"></i></div>
+    <div class="number"><b>−0.8 points</b>
+    <small><span class="sr">95% interval </span>−4.8 to +3.3</small></div></li><li id="paroxetine" class="row">
+    <div class="drug"><b>Paroxetine</b> vs sertraline
+    <small>298 vs 612 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:27.4797%;width:61.3738%" class="bar"></div><i style="left:58.1666%"></i></div>
+    <div class="number"><b>+1.2 points</b>
+    <small><span class="sr">95% interval </span>−3.4 to +5.8</small></div></li><li id="atorvastatin" class="row">
+    <div class="drug"><b>Atorvastatin</b> vs simvastatin
+    <small>3436 vs 2769 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:30.3402%;width:19.5822%" class="bar"></div><i style="left:40.1313%"></i></div>
+    <div class="number"><b>−1.5 points</b>
+    <small><span class="sr">95% interval </span>−2.9 to 0.0</small></div></li><li id="lovastatin" class="row">
+    <div class="drug"><b>Lovastatin</b> vs simvastatin
+    <small>538 vs 2769 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:33.4978%;width:34.2235%" class="bar"></div><i style="left:50.6096%"></i></div>
+    <div class="number"><b>+0.1 points</b>
+    <small><span class="sr">95% interval </span>−2.5 to +2.7</small></div></li><li id="pravastatin" class="row">
+    <div class="drug"><b>Pravastatin</b> vs simvastatin
+    <small>1002 vs 2769 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:36.6071%;width:29.2114%" class="bar"></div><i style="left:51.2128%"></i></div>
+    <div class="number"><b>+0.2 points</b>
+    <small><span class="sr">95% interval </span>−2.0 to +2.4</small></div></li><li id="rosuvastatin" class="row">
+    <div class="drug"><b>Rosuvastatin</b> vs simvastatin
+    <small>1070 vs 2769 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:34.0121%;width:28.6666%" class="bar"></div><i style="left:48.3454%"></i></div>
+    <div class="number"><b>−0.2 points</b>
+    <small><span class="sr">95% interval </span>−2.4 to +1.9</small></div></li><li id="duloxetine" class="row">
+    <div class="drug"><b>Duloxetine</b> vs venlafaxine
+    <small>337 vs 271 people</small></div>
+    <div class="plot" aria-hidden="true"><div style="left:23.8866%;width:71.3925%" class="bar"></div><i style="left:59.5828%"></i></div>
+    <div class="number"><b>+1.4 points</b>
+    <small><span class="sr">95% interval </span>−3.9 to +6.8</small></div></li></ul></figure>
+<details id="omitted"><summary>Why we left out 3 of 22 comparisons</summary>
+<p>Here is the first check each pair missed. Too little information can’t tell us which drug is better.</p><h3>Fewer than 100 people in one group at the start</h3><ul><li id="rosiglitazone"><b>Rosiglitazone</b> vs pioglitazone</li><li id="cimetidine"><b>Cimetidine</b> vs famotidine</li></ul><h3>Fewer than ten people with or without a reported problem in one group</h3><ul><li id="irbesartan"><b>Irbesartan</b> vs valsartan</li></ul></details>
+<details id="method"><summary>How did we choose what to follow up?</summary>
+<p>We used 16 groups in a US household survey that started from 2008 through 2023. Each person counted once per comparison. We used an early prescription purchase to define each group. We don’t know whether people took the medicine as prescribed, changed drugs or stopped.</p>
+<p>We gave more weight to people who were alike on measured factors. Differences in why the drugs were prescribed and who remained in the study could still matter.</p>
+<p>We allowed for all 22 planned comparisons, including pairs we couldn’t assess. We also required a consistent direction across periods, a second measure and a check on longer use. No comparison passed all those checks. These findings give no reason to start, stop or switch a medicine.</p>
+</details>
+<footer><p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/daily_function/README.md">Research notes</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/daily_function/PLAN.md">Plan</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/daily_function/sources.csv">Survey files</a> · <a href="follow.csv" download>All comparisons (CSV)</a></p><a href="index.html#medicines">Look up a medicine</a></footer></main></body></html>

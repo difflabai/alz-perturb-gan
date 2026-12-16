@@ -38,6 +38,7 @@ def section():
     <summary>{escape(C["title"])}</summary>
     <p><strong>{escape(C["headline"])}</strong> {escape(C["take"])}</p>
     <p>{escape(C["sub"])} We can’t tell whether a medicine changed the outcome.</p>
+    <p><a href="follow.html">What we learned when we followed people over time</a></p>
     <p><a href="exams.html">See {len(good)} comparisons and why we left out {len(bad)} others</a></p>
   </details>"""
 
@@ -155,7 +156,8 @@ def page(url):
 <div class="row axis" aria-hidden="true"><div>First group vs second</div><div><span>← {C["left"]}</span><b style="position:absolute;left:50%;transform:translateX(-50%)">0</b><span>{C["right"]} →</span></div><div>Difference</div></div>
 <ul>{"".join(draw(r) for r in good)}</ul>
 </figure>
-<h2>What would settle it?</h2><p>{C["end"]}</p><p><strong>{C["next"]}</strong></p>{special}
+<h2>What happened next?</h2><p><a href="follow.html">The memory lead weakened when we followed people over time.</a></p>
+<h2>What can this survey tell us?</h2><p>{C["end"]}</p><p><strong>{C["next"]}</strong></p>{special}
 <details id="omitted"><summary>Why we left out {len(bad)} of {len(good) + len(bad)} comparisons</summary>
 <p>We only report the first reason each pair failed our checks. A missing comparison says nothing about which medicine is better.</p>{"".join(stops)}</details>
 <details id="method"><summary>How we compared people</summary>

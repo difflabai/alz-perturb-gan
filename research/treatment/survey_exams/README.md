@@ -1,5 +1,7 @@
 # Did either group remember more words?
 
+[**Follow-up** · The memory lead weakened when we followed people over time.](../daily_function/README.md)
+
 **People taking pantoprazole recalled 1.4 more words out of ten than people taking omeprazole.** We’d check this in data that follow people over time. We have no evidence here that starting either medicine preserves memory. Both reduce [stomach acid](https://medlineplus.gov/ency/patientinstructions/000381.htm).
 
 | Check | Difference in words, pantoprazole minus omeprazole |
