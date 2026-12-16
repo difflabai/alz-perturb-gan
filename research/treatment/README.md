@@ -4,7 +4,14 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**For 139 of the 183, we have only one reliable drug level.** We need gene readings at two levels to compare them. For 38 others, every pair missed the target. [See what’s missing](what_changes/README.md)
+**153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](equal_repeats/README.md)
+
+<details>
+<summary>What if the blood estimate changes?</summary>
+
+**For 139 of the 183, the lab tested only one usable level at any amount.** Most were above the blood estimate. For 38 others, every pair missed a required check. [See what’s missing](what_changes/README.md)
+
+</details>
 
 **Can we use a six-hour test to fill a gap?** It missed all eight later gene changes. The two early signals fell short at 24 hours. [Compare the same drug levels](other_times/README.md)
 

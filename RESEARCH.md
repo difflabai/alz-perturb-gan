@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**For 139 of the 183, we have only one reliable drug level.** We need gene readings at two levels to compare them. For 38 others, every pair missed the target. [See what’s missing](#missing-tests)
+**153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](#repeat-cost) · [What if the blood estimate changes?](#missing-tests)
 
 **We can plan better tests for 9 medicines.** They include domperidone and nilutamide, which CellGemma picked. Both still need two gene readings. [See the 9 medicines](#paired-checks)
 
@@ -52,6 +52,8 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable are the rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**For 139 of the 183, the lab tested only one usable level at any amount.** Most were above the blood estimate. For 38 others, every pair missed a required check. [See what’s missing](#missing-tests)
 
 **Can we use a six-hour test to fill a gap?** It missed all eight later gene changes. The two early signals fell short at 24 hours. [Compare the same drug levels](#time-check)
 
