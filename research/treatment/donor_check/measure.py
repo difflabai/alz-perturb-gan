@@ -222,8 +222,11 @@ def nerve_score():
     scale = np.maximum(0.1, 1.4826 * np.median(np.abs(np.vstack(pool)), axis=0))
     data = []
     used = read("planned.csv")
-    drugs = used[used.screen == "GSE119291"].drug
-    keep = (s.drug.isin(drugs) | s.kind.eq("vehicle")).to_numpy()
+    links = used[used.screen == "GSE119291"][["drug", "level"]]
+    linked = pd.MultiIndex.from_frame(s[["drug", "level"]]).isin(
+        pd.MultiIndex.from_frame(links)
+    )
+    keep = linked | s.kind.eq("vehicle").to_numpy()
     m = s.loc[keep].copy().assign(screen="GSE119291")
     for label, delta, mask in [
         ("main", x - baseline, strict),

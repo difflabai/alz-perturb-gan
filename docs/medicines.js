@@ -39,6 +39,7 @@
     comparable: tr.dataset.comparable === '1',
     openPair: tr.dataset.openPair === '1',
     trial: tr.dataset.trial === '1',
+    donors: tr.dataset.donors === '1',
     sourcecheck: tr.dataset.sourcecheck === '1',
     changes: tr.dataset.changes === '1',
     name: tr.querySelector('.drug').textContent.toLowerCase(),
@@ -104,15 +105,17 @@
     query.focus();
   });
   function locate() {
-    if (location.hash === '#needed') {
-      document.getElementById('needed').open = true;
+    if (['#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+      const block = document.getElementById(location.hash.slice(1));
+      block.open = true;
+      block.scrollIntoView({block: 'start'});
       return;
     }
-    if (location.hash === '#next-pairs' || location.hash === '#cell-results') {
+    if (['#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
       ranking.value = 'name';
-      subset.value = location.hash === '#cell-results' ? 'celltested' : 'nextpairs';
+      subset.value = {'#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
       render();
       root.scrollIntoView({block: 'start'});
       return;
