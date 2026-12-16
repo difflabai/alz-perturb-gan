@@ -6,6 +6,7 @@ from html import escape as e
 from pathlib import Path
 
 from charts import read
+from treatment.paired_trials import display as more_trials
 
 HERE = Path(__file__).resolve().parent
 STORY = json.loads((HERE / "story.json").read_text())
@@ -40,18 +41,20 @@ def join(items):
 
 def drug_note(row):
     key = row["key"]
-    if not any(
+    if key not in more_trials.RESULTS and not any(
         int(row[f]) for f in ["additional", "prior", "event_groups", "followup"]
     ):
         return ""
     label = (
-        "Trials across conditions"
+        "Additional trials"
+        if key in more_trials.RESULTS
+        else "Trials across conditions"
         if int(row["additional"])
         else "Earlier trials"
         if int(row["prior"])
         else "Safety records only"
     )
-    more = e(STORY["tips"].get(key, ""))
+    more = e(more_trials.take(key) or STORY["tips"].get(key, ""))
     return (
         f'<span class="human-note">{more} <a href="trials.html#{key.lower()}" '
         f'aria-label="{label} for {e(row["name"])}">{label}</a></span>'
@@ -197,7 +200,7 @@ def earlier(base, key, rows):
 
 def entry(base, med, prior, results, events, excluded):
     key = med["key"]
-    note = STORY["tips"].get(key, "")
+    note = more_trials.take(key) or STORY["tips"].get(key, "")
     if key == "CHEMBL121" and STORY["program"] == "Osteoporosis":
         note += (
             f' <a href="{base}/other_trials/SOURCE_CHECKS.md">See the two sources</a>'
@@ -243,7 +246,7 @@ def entry(base, med, prior, results, events, excluded):
     return f"""<section class="medicine" id="{link}">
     <h3>{e(natural(med["name"]))}</h3>
     <p class="fine"><a href="index.html#drug-{key}">{desc}</a> · <a href="#find">Back to list</a></p>
-    {note}{warning}{more}{earlier(base, key, prior)}{safety}</section>"""
+    {note}{warning}{more_trials.extra(key)}{more}{earlier(base, key, prior)}{safety}</section>"""
 
 
 def page(url, lab_now=None):
@@ -263,7 +266,7 @@ def page(url, lab_now=None):
     lookup = set()
     for med in sorted(meds, key=lambda x: x["name"].casefold()):
         k = med["key"]
-        if not (old[k] or pairs[k] or risks[k]):
+        if not (old[k] or pairs[k] or risks[k] or k in more_trials.RESULTS):
             continue
         for f, rs in (
             ("prior", old[k]),
@@ -296,6 +299,8 @@ def page(url, lab_now=None):
         )):
             raise ValueError("Review trials against new lab results")
 
+    if str(gaps_now) != more_trials.GAP["n"] or gap["combined"] != more_trials.GAP["earlier"]:
+        raise ValueError("Trial coverage needs a new count")
     view = "#" + s["key"].lower()
     if s["key"] == "CHEMBL121":
         view = base + "/other_trials/SOURCE_CHECKS.md"
@@ -319,21 +324,25 @@ def page(url, lab_now=None):
 <main>
 <div class="intro"><div class="wrap">
 <p class="tag">{e(s["program"])} · Trials in people</p>
-<h1>{e(s["question"])}</h1>
-<p class="verdict"><strong>{e(s["answer"])}</strong> {e(s["why"])}</p>
-<p><a href="#find">Find a medicine</a> · <a href="{base}/other_trials/README.md">Our review and sources</a></p>
+<h1>{e(more_trials.STORY["title"])}</h1>
+<p class="verdict"><strong>{e(more_trials.STORY["lead"])}</strong> {e(more_trials.STORY["why"])}</p>
+<p><a href="#find">Find a medicine</a> · <a href="{base}/paired_trials/README.md">Our review and sources</a></p>
 </div></div>
 <div class="wrap">
+{more_trials.headline(base)}
+<details><summary>Earlier comparison · {e(s["focus"])}</summary>
 <section class="story"><div><h2>{e(s["focus"])}</h2>
 <p>{e(s["context"])}</p></div>
 {drawing()}
 <div><p>{e(s["detail"])} <a href="{e(s["source"])}">{e(s["sourceTitle"])}</a></p></div>
 </section>
 <p class="lesson">{e(s["after"])} <a href="{view}">{e(s["keyLink"])}</a></p>
+</details>
 <section id="find" class="find"><h2>Find a medicine</h2>
-<p>We searched 40,812 trials across all conditions. For the {gaps_now} medicines missing lab data, we found comparisons in people for <strong>{gap["combined"]}, up from {gap["prior"]}</strong>. Those comparisons don’t replace missing lab tests.</p>
+{more_trials.comparisons()}
 <p>This list includes medicines from the rest of our screen and studies with safety reports only. Open a name to check who took part and which treatment changed.</p>
 <details class="help"><summary>How to read the comparisons</summary>
+<p><strong>Additional trials.</strong> We searched beyond the parallel label. Some trials had the same people try each treatment. Others tested several changes together. We matched the other assigned treatments and show the drug first. The numbers can still differ because of timing or who finished.</p>
 <p><strong>Wider search.</strong> We looked for relevant measurements in trials of any condition. We compared groups within the same trial that differed by one ingredient. Each table keeps the drug first, even if the registry listed placebo first.</p>
 <p><strong>Earlier comparisons.</strong> These came from our initial search. Some measured symptoms, side effects or lab values.</p>
 <p><strong>Safety reports.</strong> We read the serious events in large trials separately. A missing term is unknown. A zero means someone explicitly reported zero for that term.</p>
@@ -344,8 +353,8 @@ def page(url, lab_now=None):
 {"".join(articles)}
 </section></div>
 </main>
-<footer><div class="wrap"><span>DiffLab · Registry snapshot of 15 December 2026</span>
-<a href="{base}/other_trials/README.md">Sources and decisions</a>
+<footer><div class="wrap"><span>DiffLab · Registry snapshots of 15 and 16 December 2026</span>
+<a href="{base}/paired_trials/README.md">Additional trials</a> · <a href="{base}/other_trials/README.md">Parallel studies</a>
 <a href="https://clinicaltrials.gov/terms-conditions">ClinicalTrials.gov terms</a>
 <a href="index.html">Back to report</a></div></footer>
 </body></html>

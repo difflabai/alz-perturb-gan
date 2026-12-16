@@ -15,6 +15,7 @@ from treatment.what_changes import change_chart
 from treatment.other_times import time_chart
 from treatment.equal_repeats import cost_chart
 from treatment.active_parent import fit_chart
+from treatment.paired_trials import display as more_trials
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -187,8 +188,8 @@ def evidence():
 TRIALS, NOTES, CHANGES = evidence()
 WIDER = {r["key"]: r for r in read("other_trials/medicines.csv")}
 ADDITIONAL = {k for k, r in WIDER.items() if int(r["additional"])}
-ALL_COMPARISONS = ADDITIONAL | {k for k, r in WIDER.items() if int(r["prior"])}
-GAP_COMPARISONS = {k for k in ALL_COMPARISONS if WIDER[k]["lab"] == "Too little data"}
+ALL_COMPARISONS = ADDITIONAL | more_trials.NEW | {k for k, r in WIDER.items() if int(r["prior"])}
+GAP_COMPARISONS = {k for k in ALL_COMPARISONS if more_trials.MEDS[k]["lab"] == "Too little data"}
 FIRST_GAP = {k for k in GAP_COMPARISONS if not int(WIDER[k]["prior"])}
 SERIOUS_TERMS = {k for k, r in WIDER.items() if int(r["reported_terms"])}
 NEURAL = {
@@ -526,6 +527,7 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-humanfirst="{int(key in more_trials.FIRST)}" data-humantarget="{int(key in more_trials.DIRECT)}" '
         f'data-anytrial="{int(key in ALL_COMPARISONS)}" data-gaptrial="{int(key in GAP_COMPARISONS)}" '
         f'data-firsttrial="{int(key in FIRST_GAP)}" data-wider="{int(key in ADDITIONAL)}" '
         f'data-seriousterms="{int(key in SERIOUS_TERMS)}" '
@@ -642,6 +644,7 @@ def panel(rows, url):
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+{more_trials.section(url).lstrip(chr(10))}
 {follow.section()}
 {exams.section()}
 {cell_tests.section(url).lstrip(chr(10))}
@@ -755,13 +758,13 @@ def panel(rows, url):
   </details>
   <details id="people">
     <summary>What did we learn from trials in people?</summary>
-    <p><strong>We can now compare groups for {len(GAP_COMPARISONS)} of 183 medicines with missing lab data.</strong> We found {len(FIRST_GAP)} more by looking at the tests researchers used across all conditions.</p>
-    <p>The additional metformin study in older adults showed no clear benefit when both groups followed the same diet and exercise program. In a separate trial, valproate did not slow decline in moderate Alzheimer’s.</p>
+    <p><strong>We found comparisons for {len(GAP_COMPARISONS)} of 183 medicines missing lab data.</strong> All ten medicines with a first comparison were tested in other populations. We checked a separate metformin study in people with early memory problems.</p>
+    <p>The earlier result for valproate still stands. In moderate Alzheimer’s it didn’t slow the loss of thinking or daily skills and caused more side effects.</p>
     <p><a href="trials.html">See the people, treatments and results</a> · <a href="{url}/blob/main/research/treatment/other_trials/README.md">How we checked them</a></p>
     <h3>Earlier trial search</h3>
     <p><strong>Metformin.</strong> One recall test looked promising in people with early memory problems. The study didn’t show a clear benefit on the broader thinking test.</p>
     <p><strong>Riluzole.</strong> Daily activity scores fell in both groups. Three trials of <strong>prazosin</strong> focused on agitation. These results don’t establish that either drug protects independence.</p>
-    <p>Trial results don’t fill the missing lab measurements. We checked the groups and summarized records from ClinicalTrials.gov, processed 15 December 2026.</p>
+    <p>Trial results don’t fill the missing lab measurements. We checked the groups and summarized records from ClinicalTrials.gov, processed 15 and 16 December 2026.</p>
     <p><a href="{url}/blob/main/research/treatment/direct_trials/README.md">Read the earlier findings</a> · <a href="{url}/blob/main/research/treatment/direct_trials/GUIDE.md">Check each trial</a> · <a href="comparisons.csv" download>Earlier comparisons (CSV)</a> · <a href="{url}/blob/main/research/treatment/clinical_overlap/README.md">Earlier review</a></p>
   </details>
   <details id="compare">
@@ -809,10 +812,12 @@ def panel(rows, url):
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
         <optgroup label="Trials across conditions">
+          <option value="humanfirst">First result in added trials ({len(more_trials.FIRST)})</option>
+          <option value="humantarget">Added trials in relevant patients ({len(more_trials.DIRECT)})</option>
           <option value="gaptrial">Lab gap with a comparison ({len(GAP_COMPARISONS)})</option>
-          <option value="firsttrial">First comparison for a gap ({len(FIRST_GAP)})</option>
-          <option value="anytrial">Either trial search ({len(ALL_COMPARISONS)})</option>
-          <option value="wider">Wider search ({len(ADDITIONAL)})</option>
+          <option value="firsttrial">Added since original search, lab gap ({len(FIRST_GAP)})</option>
+          <option value="anytrial">All trial searches ({len(ALL_COMPARISONS)})</option>
+          <option value="wider">Earlier parallel search ({len(ADDITIONAL)})</option>
           <option value="seriousterms">Serious events reported ({len(SERIOUS_TERMS)})</option>
         </optgroup>
         {cell_tests.filters()}
