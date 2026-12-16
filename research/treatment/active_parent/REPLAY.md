@@ -1,0 +1,36 @@
+# Recheck the human measurements
+
+[Plan](https://github.com/difflabai/alz-perturb-gan/commit/e4a7bba9a1ea694376340c19d1720de134a8102c) · [Frozen sources](https://github.com/difflabai/alz-perturb-gan/commit/db22965de30b0bbb04fa80bee1ff55a48a8338dd) · [Results](README.md). This is a targeted retrospective check. We already knew the earlier results. It reuses the ParticleGAN and CellGemma lists as submitted. No new model training, human observations or patient recommendations.
+
+## Replay
+
+In this folder use Python 3.11, NumPy 1.26.4, pandas 1.5.3 and the packages in [the original environment](../repurpose/requirements.txt). No model weights or external files are needed to compare the saved sources. The optional structure verification uses RDKit 2025.09.6, pyarrow and [Open Targets 26.09](https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/output/) as in the [earlier replay](../repurpose/REPLAY.md).
+
+```sh
+sha256sum -c SHA256SUMS
+python -B compare.py
+python -B -m unittest test_compare
+python -B ../../build.py --check
+# Optional. TARGETS points to the extracted release.
+python -B exposures.py "$TARGETS/drug_molecule/00000000.parquet"
+```
+
+Use `compare.py --write` only to rebuild the tables. Tests cover units, intervals, missing information, exact archived choices, growth support, disagreement counts and chart data. The header-only exclusions file is intentional where there were no prior exclusions.
+
+## What the observations mean
+
+Across all three projects 61 possible comparisons involve 48 drugs. We cross-checked the entire parent InChIKey, including any stereochemistry, and the existing [identity audit](../available_peaks/material.csv). The same drug can be in more than one project. We reused the human sources for 37 additional drug–study combinations. That makes 98 comparisons, including 21 earlier misses. Only the original 61 have proposed gene measurements in this check.
+
+* [studies.csv](studies.csv) records 124 entries including study groups, formulations and reasons to set aside observations. A code identifies a row, not an independent group of people. Some groups are the same people measured again. We used targeted manual extraction. Adult studies were the aim. Some product summaries do not report ages, notably the epinastine eye drop study. We retained that observation only as a route-specific warning. Excluding it moves the COPD proposal from too high to uncertain and adds no plan. We did not use known mixed-age groups, an above-therapeutic group, normalized peaks, a single enantiomer for an unspecified mixture, an unquantified non-detect, isolated time points or whole blood in place of plasma. We did not measure all marketed products or all possible exposures.
+* [parents.csv](parents.csv) contains parent masses in g/mol. [levels.csv](levels.csv) reports estimates in µM. For ng/mL or µg/L divide by molecular mass. Multiply µg/mL by 1,000 first. For midodrine the table names the hydrochloride, so we span the parent mass and the mass plus 36.461. We do not adjust the peak a second time for salt in an administered product. Analyte identity is taken from the cited report.
+* Thirty-eight drugs had free estimates. For one, docetaxel, the study directly measured unbound drug and reported a median with wide individual variation and serious toxicity. All other estimates multiply a group peak by a free fraction. Percent bound above 99% gives an outer bracket from zero through 1% free. Those endpoints are conservative bounds. Neither is a measured proportion. Measurements of binding and total peak may come from different groups or concentration ranges. A range of study means does not establish the range in patients. The source notes preserve limitations including binding outside the tested range. A single compatible group is weak evidence. The other ten drugs had total estimates alone or no qualifying peak.
+* [decisions.csv](decisions.csv) and [observed.csv](observed.csv) keep the original result. For each new free range, we list **every pair** selected anywhere inside it. Take the highest reliable measurement within the limit and the highest at half that level or below. A pair becomes available at its upper level and ceases to be selected at the next level. A range can include both an interval with no pair and a missed pair. The two views use combined profiles or individual plates. The columns distinguish a measured disease reference, a ParticleGAN reference and agreement of the two. The primary comparison uses the measured reference. No free estimate leaves an empty result. Unknowns are never assigned a failed outcome.
+
+## Which plans remain feasible?
+
+* [plans.csv](plans.csv) begins with the [chosen proposals](../outside_growth/next.csv), using the same [selection when there was only one lab](../what_changes/focus.py). We round-trip exact levels from the [full menu](../outside_growth/menu.csv.gz). A complete growth series must fit the limit at both levels, including upper rounding bounds. For two labs the other lab must have matching samples and assays at both levels, in at least three common cell lines within a factor of 1.25. Keep the strict sample and chemical checks for the 19 best documented proposals. Six other pairs have limited documentation. The remaining 36 rely on one lab. The second lab measured a cellular energy signal, an indirect check. It did not establish safety or confirm the gene change.
+* [by_group.csv](by_group.csv) shows how much of the measured total would have to be free, and the ratio of the highest level required to the estimated free peak. A ratio above one means a shortfall. When the lower bound is zero the ratio is undefined. Even if both levels fit under the peak, an existing reading can change which levels the rule selects. We require the proposal at both ends of each interval, in both views. That also covers the interior because the selected levels never decrease with the limit. We check the earliest ceiling that covers the entire proposal to identify partial overlap. We report partial overlap and missing evidence separately.
+* The first pass fixes both levels. The second accepts another previously eligible pair only within the original evidence class. It retains every earlier constraint including the half-peak stress on the original reference and checks each new range in full. A fixed pair is preferred, then more available growth screens, lower high level, higher low level and deterministic screen and plan identifiers. The new choices retain all warnings. No gene result is filled in.
+* [lists.csv](lists.csv) counts differences between the 33 frozen top tens. Cancel shared medicines and compare only unresolved choices on one side. A proposal touches a comparison if it occurs in that difference. Covering it fully would require every outstanding choice on both sides. The same medicine can appear on many lists. Counts are not independent and cannot show that a model is superior. See the [original comparison](../what_changes/REPLAY.md).
+
+This test helps choose lab measurements. Peak free blood concentration and nominal concentration in cell media are different quantities. Neither measures sustained unbound drug in the tissue of interest. No treatment dose or clinical effect follows from these calculations.

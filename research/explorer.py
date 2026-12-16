@@ -14,6 +14,7 @@ from treatment.outside_growth import paired_chart
 from treatment.what_changes import change_chart
 from treatment.other_times import time_chart
 from treatment.equal_repeats import cost_chart
+from treatment.active_parent import fit_chart
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -493,6 +494,7 @@ def row(r):
         text = cost_chart.note(key) + '<span class="human-note"><a href="#drug-form">Why we set the readings aside</a></span>'
     if key in RECOVERED:
         why = "The original study lacked two reliable levels within the blood estimate."
+    text = fit_chart.note(key) + text
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "adult study",
@@ -530,6 +532,8 @@ def row(r):
         f'data-comparable="{int(key in COMPARABLE)}" data-open-pair="{int(key in OPEN_COMPARABLE)}" '
         f'data-retest="{int(key in change_chart.EXCLUDED)}" '
         f'data-alone="{int(key in change_chart.ONE)}" '
+        f'data-fit="{fit_chart.STATUS.get(key, "")}" '
+        f'data-fitstrict="{int(key in fit_chart.STRICT)}" '
         f'data-cost="{cost_chart.PART.get(key, "")}" '
         f'data-timed="{int(key in time_chart.LEVELS)}" '
         f'data-paired="{int(key in paired_chart.BEST)}" '
@@ -641,6 +645,7 @@ def panel(rows, url):
 {follow.section()}
 {exams.section()}
 {cell_tests.section(url).lstrip(chr(10))}
+{fit_chart.section(url).lstrip(chr(10))}
 {change_chart.section(url).lstrip(chr(10))}
 {cost_chart.section(url).lstrip(chr(10))}
 {time_chart.section(url).lstrip(chr(10))}
@@ -796,9 +801,10 @@ def panel(rows, url):
         <option value="matched">Follow-ups from a top ten ({len(MATCHED)})</option>
         <option value="retest">Every available pair fell short ({len(change_chart.EXCLUDED)})</option>
         <option value="alone">Only one reliable level ({len(change_chart.ONE)})</option>
+{fit_chart.options()}
 {cost_chart.options()}
         <option value="timed">Other times within blood estimate ({len(time_chart.LEVELS)})</option>
-        <option value="paired">Two labs, gene results missing ({len(paired_chart.BEST)})</option>
+        <option value="paired">Original two-lab plans ({len(paired_chart.BEST)})</option>
         <option value="nextpairs">Earlier growth plans ({len(NEW_PAIRS)})</option>
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>

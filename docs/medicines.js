@@ -41,6 +41,11 @@
     trial: tr.dataset.trial === '1',
     retest: tr.dataset.retest === '1',
     alone: tr.dataset.alone === '1',
+    fitsame: tr.dataset.fit === 'same',
+    fitlower: tr.dataset.fit === 'lower',
+    fitpause: tr.dataset.fit === 'pause',
+    fitunknown: tr.dataset.fit === 'unknown',
+    fitstrict: tr.dataset.fitstrict === '1',
     costtwonew: tr.dataset.cost === 'twonew',
     costanother: tr.dataset.cost === 'another',
     costrecheck: tr.dataset.cost === 'recheck',
@@ -113,19 +118,19 @@
     query.focus();
   });
   function locate() {
-    if (['#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
-    const cost = location.hash.slice(1);
-    const costFilter = cost.startsWith('cost') && Array.from(subset.options).some(o => o.value === cost);
-    if (costFilter || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
+    const filterName = location.hash.slice(1);
+    const hasSubset = (filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
+    if (hasSubset || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
       ranking.value = 'name';
-      subset.value = costFilter ? cost : {'#other-times':'timed', '#need-new':'retest', '#one-level':'alone', '#paired-list':'paired', '#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
+      subset.value = hasSubset ? filterName : {'#other-times':'timed', '#need-new':'retest', '#one-level':'alone', '#paired-list':'paired', '#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
       render();
       root.scrollIntoView({block: 'start'});
       return;
