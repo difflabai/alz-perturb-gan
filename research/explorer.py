@@ -16,6 +16,7 @@ from treatment.other_times import time_chart
 from treatment.equal_repeats import cost_chart
 from treatment.active_parent import fit_chart
 from treatment.paired_trials import display as more_trials
+from treatment.original_screens import display as screens
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -495,7 +496,7 @@ def row(r):
         text = cost_chart.note(key) + '<span class="human-note"><a href="#drug-form">Why we set the readings aside</a></span>'
     if key in RECOVERED:
         why = "The original study lacked two reliable levels within the blood estimate."
-    text = fit_chart.note(key) + text
+    text = screens.note(key) + fit_chart.note(key) + text
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "adult study",
@@ -527,6 +528,8 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-screenfirst="{int(key in screens.FIRST)}" data-screenknown="{int(key in screens.KNOWN)}" '
+        f'data-screensignal="{int(key in screens.SIGNAL)}" data-screensalt="{int(key in screens.SALT)}" '
         f'data-humanfirst="{int(key in more_trials.FIRST)}" data-humantarget="{int(key in more_trials.DIRECT)}" '
         f'data-anytrial="{int(key in ALL_COMPARISONS)}" data-gaptrial="{int(key in GAP_COMPARISONS)}" '
         f'data-firsttrial="{int(key in FIRST_GAP)}" data-wider="{int(key in ADDITIONAL)}" '
@@ -644,6 +647,7 @@ def panel(rows, url):
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+{screens.section(url).lstrip(chr(10))}
 {more_trials.section(url).lstrip(chr(10))}
 {follow.section()}
 {exams.section()}
@@ -812,6 +816,10 @@ def panel(rows, url):
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
         <optgroup label="Trials across conditions">
+          <option value="screenknown">Lab gap with another test ({len(screens.KNOWN)})</option>
+          <option value="screenfirst">New since earlier cell search ({len(screens.FIRST)})</option>
+          <option value="screensalt">Extra results using salt forms ({len(screens.SALT)})</option>
+          <option value="screensignal">Early signals in other tests ({len(screens.SIGNAL)})</option>
           <option value="humanfirst">First result in added trials ({len(more_trials.FIRST)})</option>
           <option value="humantarget">Added trials in relevant patients ({len(more_trials.DIRECT)})</option>
           <option value="gaptrial">Lab gap with a comparison ({len(GAP_COMPARISONS)})</option>

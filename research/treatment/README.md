@@ -4,9 +4,18 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](original_screens/README.md)
+
+**96 of the 183 medicines missing data had a result in a different lab test.** 4 had no clear result in our earlier cell search. Those results can help us decide what to measure next. [Look up the medicines](https://difflabai.github.io/alz-perturb-gan/#screenknown)
+
 **A 20-person trial didn’t confirm a memory benefit.** Everyone tried metformin and placebo. The word-list tests showed no clear advantage. People did better on one timed task out of many tests. Daily function showed no clear change. [See the trial results](paired_trials/README.md)
 
+<details>
+<summary>Which measurements could we reuse?</summary>
+
 **Six of nine two-lab plans fit the blood evidence.** We found lower levels for albendazole. Nilutamide still fits at the original levels. Both drugs need two gene readings and evidence that they reach the brain. [Which tests still fit?](active_parent/README.md)
+
+</details>
 
 **153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](equal_repeats/README.md)
 
