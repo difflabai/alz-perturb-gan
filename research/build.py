@@ -364,6 +364,8 @@ def build():
             decision.current(extended, snapshot="exposure_gaps")
         ),
         HERE / "treatment/available_peaks/current.csv": decision.table(medicines),
+        ROOT / "docs/next-pairs.csv": (HERE / "treatment/missing_levels/comparisons.csv").read_text(),
+        ROOT / "docs/gaps.csv": (HERE / "treatment/missing_levels/gaps.csv").read_text(),
         ROOT / "docs/material.csv": (HERE / "treatment/available_peaks/adjustments.csv").read_text(),
     }
 

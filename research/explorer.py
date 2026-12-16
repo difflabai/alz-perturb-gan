@@ -372,15 +372,33 @@ def external_note(key):
     return f'<span class="human-note">{escape(msg)} <a href="#growth-data">Growth checks</a></span>' + lab_note(key)
 
 
+LEVEL_GAPS = {r["key"]: r for r in read("missing_levels/gaps.csv")}
+NEW_PAIRS = {r["key"]: r for r in read("missing_levels/comparisons.csv")}
+LOWER_PAIRS = {k for k, r in NEW_PAIRS.items() if r["changed"] == "1"}
+
+
 def measurement_note(key):
     extra = []
+    if key in NEW_PAIRS:
+        plan = NEW_PAIRS[key]
+        extra.append(
+            "We can reuse growth data at two lower levels. Both gene readings are missing."
+            if key in LOWER_PAIRS
+            else "We could use the existing growth data if we measured gene activity at two levels."
+        )
+        if plan["nearby_warning_at_old_pair"] == "1":
+            extra.append("The earlier, higher pair had a growth warning nearby.")
+    elif key in LEVEL_GAPS and LEVEL_GAPS[key]["question"] == "top reading fixed":
+        extra.append("The high reading is already at the top of the lab range.")
+    elif LEVEL_GAPS.get(key, {}).get("name") == "ganaxolone" and LEVEL_GAPS[key]["question"] == "different pairs by estimate":
+        extra.append("The two blood estimates require different pairs of readings.")
     if key in FIXED:
         extra.append(
             "The higher reading missed the gene target. A lower reading alone cannot change that."
         )
         if PARTIAL[key]["both_estimates"] == "different coverage":
             extra.append("Another blood estimate changes which readings count.")
-    if key in STAGES:
+    if key in STAGES and key not in NEW_PAIRS:
         t = STAGES[key]
         if t["needed"] == "2":
             extra.append(
@@ -392,8 +410,8 @@ def measurement_note(key):
                 extra.append("The pair does not work with both blood estimates.")
             elif t["sensitivity"] == "use lower levels":
                 extra.append("Another blood estimate calls for lower levels.")
-        if key in MATCHED:
-            extra.append("At least one model picked this medicine in its first ten.")
+    if key in MATCHED:
+        extra.append("At least one model picked this medicine in its first ten.")
     note = plate_note(key)
     if note:
         extra.append(note)
@@ -432,6 +450,7 @@ def row(r):
         readings = '<td class="early" data-label="Model test" colspan="4">Check drug form</td>'
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'data-nextpairs="{int(key in NEW_PAIRS)}" data-lowerpairs="{int(key in LOWER_PAIRS)}" '
         f'data-flagged="{int(key in FLAGGED)}" data-flagpair="{int(key in FLAGGED_PAIRS)}" '
         f'data-recovered="{int(key in RECOVERED)}" data-twoadded="{int(key in WITH_PAIR)}" '
         f'data-newtests="{int(key in EXTRA_TESTS)}" data-caution="{int(key in CONFLICTS)}" '
@@ -505,6 +524,15 @@ def panel(rows, url):
         for r in rows
     ):
         raise ValueError("Outdated plate check")
+    if (
+        LEVEL_GAPS.keys() != {r["key"] for r in rows if decision.outcome(r)[0] == "Too little data"}
+        or (len(NEW_PAIRS), len(LOWER_PAIRS)) != (25, 7)
+        or (NEW_PAIRS.keys() - LEVEL_GAPS.keys())
+        or {k for k, r in LEVEL_GAPS.items() if r["higher_miss"] == "1"} != FIXED
+        or any(LEVEL_GAPS[k]["name"] != plan["name"] or plan["missing_gene_readings"] != "2"
+               for k, plan in NEW_PAIRS.items())
+    ):
+        raise ValueError("Stale concentration plans")
     quality_filters = "".join(
         f'<option value="{code}">{text} ({len(ids)})</option>'
         for code, text, ids in [
@@ -538,6 +566,12 @@ def panel(rows, url):
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+  <details id="needed">
+    <summary>Which missing measurements could change the answer?</summary>
+    <p><strong>Growth data cover two levels we could use for {len(NEW_PAIRS)} medicines.</strong> We still need {len(NEW_PAIRS)*2} gene readings before repeats. Those levels fit both versions of the lab data, even with a lower blood limit. We don’t yet know whether any would help people.</p>
+    <p>For seven medicines the higher reading missed, so adding a lower one cannot make the pair pass. Imatinib, temozolomide and thalidomide each have two growth tests at a usable pair of levels. Neither test measured memory.</p>
+    <p><a href="#next-pairs">See the {len(NEW_PAIRS)} medicines</a> · <a href="{url}/blob/main/research/treatment/missing_levels/README.md">How we checked the gaps</a> · <a href="next-pairs.csv" download>Lab levels (CSV)</a> · <a href="gaps.csv" download>All {len(LEVEL_GAPS)} gaps (CSV)</a></p>
+  </details>
   <details id="drug-form">
     <summary>Did the lab test the same drug?</summary>
     <p>Ranitidine and nizatidine still need data. We couldn’t verify the same drug form across the lab and blood records.</p>
@@ -638,6 +672,7 @@ def panel(rows, url):
     <p>Choose <strong>Follow-ups from a top ten</strong> below to see {len(MATCHED)} medicines that could help us compare model predictions. Each needs two new gene readings. We already have the growth results.</p>
     <p><a href="{url}/blob/main/research/treatment/first_result/README.md">How the models compared</a> · <a href="first-result.csv" download>Test order (CSV)</a> · <a href="partial.csv" download>Partial results (CSV)</a></p>
   </details>
+  <span id="next-pairs"></span>
   <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
       <label>Medicine name or ID<input type="search" id="query" autocomplete="off" placeholder="Name or ChEMBL ID"></label>
@@ -646,6 +681,8 @@ def panel(rows, url):
         <option value="added">Added medicines ({added})</option>
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
         <option value="matched">Follow-ups from a top ten ({len(MATCHED)})</option>
+        <option value="nextpairs">Could reuse growth data ({len(NEW_PAIRS)})</option>
+        <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
         <optgroup label="Trials across conditions">
           <option value="gaptrial">Lab gap with a comparison ({len(GAP_COMPARISONS)})</option>
