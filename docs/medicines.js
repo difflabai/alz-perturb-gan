@@ -31,6 +31,9 @@
     recheck: tr.dataset.recheck === '1',
     nearby: tr.dataset.nearby === '1',
     fixed: tr.dataset.fixed === '1',
+    proteinmatch: tr.dataset.proteinmatch === '1',
+    proteintwo: tr.dataset.proteintwo === '1',
+    proteinstable: tr.dataset.proteinstable === '1',
     dosechecked: tr.dataset.dosechecked === '1',
     doseover: tr.dataset.doseover === '1',
     doserepeat: tr.dataset.doserepeat === '1',
@@ -131,14 +134,14 @@
     query.focus();
   });
   function locate() {
-    if (['#lower-dose', '#growth-records', '#other-screens', '#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#proteins', '#lower-dose', '#growth-records', '#other-screens', '#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
     const filterName = location.hash.slice(1);
-    const hasSubset = (filterName.startsWith('dose') || filterName.startsWith('raw') || filterName.startsWith('screen') || filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
+    const hasSubset = (filterName.startsWith('protein') || filterName.startsWith('dose') || filterName.startsWith('raw') || filterName.startsWith('screen') || filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
     if (hasSubset || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
