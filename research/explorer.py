@@ -11,6 +11,7 @@ import figures
 from charts import read
 from treatment.other_trials import publish
 from treatment.outside_growth import paired_chart
+from treatment.what_changes import change_chart
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -473,7 +474,7 @@ def row(r):
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
     text += cell_tests.note(key)
-    text = paired_chart.note(key) + donor_note(key) + text
+    text = change_chart.note(key) + paired_chart.note(key) + donor_note(key) + text
     if key in SOURCE_CHECK:
         caution = SOURCE_MESSAGES[SOURCE_CHECK[key]]
         text = (
@@ -525,6 +526,8 @@ def row(r):
         f'data-firsttrial="{int(key in FIRST_GAP)}" data-wider="{int(key in ADDITIONAL)}" '
         f'data-seriousterms="{int(key in SERIOUS_TERMS)}" '
         f'data-comparable="{int(key in COMPARABLE)}" data-open-pair="{int(key in OPEN_COMPARABLE)}" '
+        f'data-retest="{int(key in change_chart.EXCLUDED)}" '
+        f'data-alone="{int(key in change_chart.ONE)}" '
         f'data-paired="{int(key in paired_chart.BEST)}" '
         f'data-donors="{int(key in DONORS)}" '
         f'data-sourcecheck="{int(key in SOURCE_CHECK)}" '
@@ -634,6 +637,7 @@ def panel(rows, url):
 {follow.section()}
 {exams.section()}
 {cell_tests.section(url).lstrip(chr(10))}
+{change_chart.section(url).lstrip(chr(10))}
 {paired_chart.section(url).lstrip(chr(10))}
   <details id="needed">
     <summary>Which missing measurements could change the answer?</summary>
@@ -784,6 +788,8 @@ def panel(rows, url):
         <option value="added">Added medicines ({added})</option>
         <option value="follow">Growth data for follow-up ({sum(r.get("can_check", False) for r in rows)})</option>
         <option value="matched">Follow-ups from a top ten ({len(MATCHED)})</option>
+        <option value="retest">Every available pair fell short ({len(change_chart.EXCLUDED)})</option>
+        <option value="alone">Only one reliable level ({len(change_chart.ONE)})</option>
         <option value="paired">Two labs, gene results missing ({len(paired_chart.BEST)})</option>
         <option value="nextpairs">Earlier growth plans ({len(NEW_PAIRS)})</option>
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>

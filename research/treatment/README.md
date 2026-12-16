@@ -4,11 +4,20 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**For 139 of the 183, we have only one reliable drug level.** We need gene readings at two levels to compare them. For 38 others, every pair missed the target. [See what’s missing](what_changes/README.md)
+
 **We can plan better tests for 9 medicines.** They include domperidone and nilutamide, which CellGemma picked. Both still need two gene readings. [See the 9 medicines](outside_growth/README.md)
 
 **Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](donor_check/README.md)
 
+**Could more data show that ParticleGAN chose better medicines?** Using measured cells instead of generated ones gave exactly the same ten picks in both runs. Across all 172 medicines, one other cell type predicted the gene changes better. [Compare all rankings](what_changes/MODELS.md)
+
+<details>
+<summary>Earlier plans for missing readings</summary>
+
 **Our earlier search proposed tests for 25 medicines.** Those proposals used the original blood estimates. We still need to measure the gene changes in brain cells. [Which measurements could help?](missing_levels/README.md)
+
+</details>
 
 **The memory lead weakened on follow-up.** Pantoprazole users recalled more words in one survey. A second survey followed 2,829 people and found no clear difference in new problems with memory, decisions or supervision. [Follow-up results](https://difflabai.github.io/alz-perturb-gan/follow.html) · [Exam comparisons](https://difflabai.github.io/alz-perturb-gan/exams.html) · [Methods and limits](daily_function/README.md)
 
