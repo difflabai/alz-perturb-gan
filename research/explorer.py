@@ -18,6 +18,7 @@ from treatment.active_parent import fit_chart
 from treatment.paired_trials import display as more_trials
 from treatment.original_screens import display as screens
 from treatment.cell_functions import display as cell_growth
+from treatment.lower_dose import display as dose
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -497,7 +498,7 @@ def row(r):
         text = cost_chart.note(key) + '<span class="human-note"><a href="#drug-form">Why we set the readings aside</a></span>'
     if key in RECOVERED:
         why = "The original study lacked two reliable levels within the blood estimate."
-    text = screens.note(key) + cell_growth.note(key) + fit_chart.note(key) + text
+    text = screens.note(key) + cell_growth.note(key) + dose.note(key) + fit_chart.note(key) + text
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "adult study",
@@ -529,6 +530,8 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-dosechecked="{int(key in dose.CHECKED)}" data-doseover="{int(key in dose.OVER)}" '
+        f'data-doserepeat="{int(key in dose.REPEAT)}" data-doseskip="{int(key in dose.SKIP)}" '
         f'data-rawextra="{int(key in cell_growth.EXTRA)}" data-rawflag="{int(key in cell_growth.FLAG)}" '
         f'data-rawnew="{int(key in cell_growth.NEW)}" '
         f'data-screenfirst="{int(key in screens.FIRST)}" data-screenknown="{int(key in screens.KNOWN)}" '
@@ -652,6 +655,7 @@ def panel(rows, url):
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
 {screens.section(url).lstrip(chr(10))}
 {cell_growth.section(url).lstrip(chr(10))}
+{dose.section(url).lstrip(chr(10))}
 {more_trials.section(url).lstrip(chr(10))}
 {follow.section()}
 {exams.section()}
@@ -820,6 +824,10 @@ def panel(rows, url):
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
         <optgroup label="Trials across conditions">
+          <option value="dosechecked">Both concentrations tested ({len(dose.CHECKED)})</option>
+{f'          <option value="doseover">Lower combined reading passed ({len(dose.OVER)})</option>' if dose.OVER else ''}
+{f'          <option value="doserepeat">Lower reading repeated ({len(dose.REPEAT)})</option>' if dose.REPEAT else ''}
+{f'          <option value="doseskip">Shortcut would skip ({len(dose.SKIP)})</option>' if dose.SKIP else ''}
           <option value="rawextra">Growth samples recovered ({len(cell_growth.EXTRA)})</option>
           <option value="rawflag">Growth fell twice ({len(cell_growth.FLAG)})</option>
           <option value="rawnew">New growth comparisons ({len(cell_growth.NEW)})</option>
