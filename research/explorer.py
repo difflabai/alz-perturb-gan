@@ -246,6 +246,25 @@ WELL_NOTES = {
 }
 
 
+FLAGS = {r["key"]: r for r in read("flagged_samples/impact.csv") if r["study"] == "alz"}
+FLAGGED = {k for k,r in FLAGS.items() if int(r["flagged_levels"]) > 0}
+FLAGGED_PAIRS = {k for k,r in FLAGS.items() if int(r["all_pair"]) > int(r["usable_pair"])}
+if (len(FLAGS), len(FLAGGED), len(FLAGGED_PAIRS)) != (183, 0, 0):
+    raise ValueError("Review the flagged samples")
+
+
+def flag_note(key):
+    if key == "CHEMBL580":
+        note = "The one flagged reading in this test was far above the estimated blood level."
+    elif key in FLAGGED_PAIRS:
+        note = "A second level would require a rejected sample. The pair would still miss the target."
+    elif key in FLAGGED:
+        note = "None of the samples flagged for variable counts met the target."
+    else:
+        return ""
+    return f'<span class="human-note">{escape(note)} <a href="#flags">Rejected samples</a></span>'
+
+
 def individual_note(key):
     note = WELL_NOTES.get(key, "")
     if key in RECOVERED:
@@ -377,7 +396,7 @@ def row(r):
     result, why = decision.outcome(r)
     key = r["key"]
     link = int(TRIALS.get(key, {}).get("records", 0)) > 0
-    text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key)
+    text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     if key in RECOVERED:
         why = "The original study lacked two reliable levels within the blood estimate."
     reviewed = r.get("audit", {}).get("source") in {
@@ -397,6 +416,7 @@ def row(r):
     )
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'data-flagged="{int(key in FLAGGED)}" data-flagpair="{int(key in FLAGGED_PAIRS)}" '
         f'data-recovered="{int(key in RECOVERED)}" data-twoadded="{int(key in WITH_PAIR)}" '
         f'data-newtests="{int(key in EXTRA_TESTS)}" data-caution="{int(key in CONFLICTS)}" '
         f'data-backed="{int(key in COVERED)}" '
@@ -468,6 +488,8 @@ def panel(rows, url):
     quality_filters = "".join(
         f'<option value="{code}">{text} ({len(ids)})</option>'
         for code, text, ids in [
+            ("flagged", "Had rejected samples in range", FLAGGED),
+            ("flagpair", "Pair only with a rejected sample", FLAGGED_PAIRS),
             ("recovered", "Recovered individual readings", RECOVERED),
             ("twoadded", "Two levels to recheck", WITH_PAIR),
             ("repeated", "Fell short with repeat samples", REPEATED),
@@ -508,7 +530,14 @@ def panel(rows, url):
     <p><strong>Can we trust one reading?</strong> We checked every drug level with usable samples on at least two lab plates, including levels above the estimated blood range. We chose one plate by its ID. When it met the gene target, we asked if the average on the remaining plates did too. Each bar counts drug levels, so one medicine can appear several times.</p>
     <p>73 of 1,286 solvent wells crossed the threshold. The chart measures agreement in the lab. It cannot tell us whether a medicine helps people.</p>
     <details><summary>See the numbers</summary><div class="table-scroll">{figures.plates().table()}</div></details>
-    <p><a href="{url}/blob/main/research/treatment/individual_wells/README.md">Which results changed?</a> · <a href="{url}/blob/main/research/treatment/individual_wells/overview.csv">Chart data</a> · <a href="individual.csv" download>By medicine (CSV)</a> · <a href="individual-levels.csv" download>By level (CSV)</a></p>
+    <p><a href="{url}/blob/main/research/treatment/individual_wells/README.md">Which results changed?</a> · <a href="{url}/blob/main/research/treatment/individual_wells/overview.csv">Chart data</a> · <a href="individual.csv" download>By medicine (CSV)</a> · <a href="individual-levels.csv" download>By level (CSV)</a> · <a href="#flags">What about rejected samples?</a></p>
+  </details>
+  <details id="flags">
+    <summary>Could we use samples the lab rejected?</summary>
+    <p><strong>No flagged brain cell sample filled a missing comparison. We found just one usable match to check this kind of measurement error.</strong> We checked samples the lab rejected only because counts varied too much. We kept these samples out of the main results.</p>
+    <p>The only match was lorazepam, tested far above the estimated free level in blood. We could not evaluate a prediction rule for brain cells. New measurements at lower concentrations are the priority.</p>
+    <p>We used the readings from rejected samples to predict what usable plates would show. For drug levels within the estimated blood range, that gave 46% more error in the lung search and 56% more in the bone search than using an average. Combining 16 estimates cut the error by 2% for lung and raised it by 7% for bone compared with that same average. Neither difference was clear enough to guide the next test.</p>
+    <p><a href="{url}/blob/main/research/treatment/flagged_samples/README.md">What ParticleGAN and CellGemma added</a> · <a href="flags.csv" download>Open comparisons (CSV)</a> · <a href="flag-checks.csv" download>Prediction results (CSV)</a></p>
   </details>
   <details id="growth-data">
     <summary>Which lab tests could we do next?</summary>

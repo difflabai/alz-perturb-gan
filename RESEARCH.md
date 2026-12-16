@@ -71,6 +71,8 @@ Replacing the generated profiles with measured profiles kept all ten choices in 
 
 **Did the individual plates agree?** At the original levels, eight of the ten medicines still missed on repeated plates. Two had mixed readings. The original study still counts all ten as misses. This time we recalculated the gene change on each plate. [Compare the readings](#individual)
 
+**Can we use the rejected measurements?** No flagged brain cell sample filled a missing comparison. We found just one usable match to check this kind of measurement error. [Check the evidence](#flags)
+
 ### What did we find beyond the product lists?
 
 Saracatinib and laduviglusib had conflicting repeat results. Neither establishes a benefit in memory or daily life. [Review all 2 compounds](research/treatment/other_exposures/README.md)
@@ -647,6 +649,118 @@ Measured RNA opposition above 0.052280 at 24 hours in NPC at 10 µM. Full precis
 | Fingerprint | 0 / 10 | 0 |
 | CellGemma drug | 0 / 10 | 0 |
 | Random search repeat | 0 / 10 | 0 |
+
+### Can a flagged bone sample predict a passing plate?
+
+A hit means the gene score on other plates passed the target for one concentration. It cannot establish benefit in people. Each method chose ten of 73 medicines within the estimated blood range. We held out chemical families. Reordered runs and precision checks are diagnostics. [Source](research/treatment/flagged_samples/PLAN.md) · [Registered lists](research/rounds/2026-12-16-flag-bone/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Mean | 0 / 10 | 0 |
+| Technical | 0 / 10 | 0 |
+| Flagged | 0 / 10 | 0 |
+| Solvent | 0 / 10 | 0 |
+| Linear | 0 / 10 | 0 |
+| Ridge | 0 / 10 | 0 |
+| Trees | 0 / 10 | 0 |
+| RNA | 0 / 10 | 0 |
+| Fingerprint | 0 / 10 | 0 |
+| ChemBERTa | 0 / 10 | 0 |
+| Assays | 0 / 10 | 0 |
+| Drug context | 0 / 10 | 0 |
+| CellGemma | 0 / 10 | 0 |
+| Generated linear | 0 / 10 | 0 |
+| Generated context | 0 / 10 | 0 |
+| All kernels | 0 / 10 | 0 |
+| Best component | 0 / 10 | 0 |
+| Uniform | 0 / 10 | 0 |
+| Stack without generated | 0 / 10 | 0 |
+| Stack | 0 / 10 | 0 |
+| Example mean | 0 / 10 | 0 |
+| Gaussian 300 | 0 / 10 | 0 |
+| Gaussian 750 | 0 / 10 | 0 |
+| Gaussian | 0 / 10 | 0 |
+| Initial | 0 / 10 | 0 |
+| Precision check 300 | 0 / 10 | 0 |
+| Precision check 750 | 0 / 10 | 0 |
+| Precision check | 0 / 10 | 0 |
+| Random 300 | 0 / 10 | 0 |
+| Random 750 | 0 / 10 | 0 |
+| Random | 0 / 10 | 0 |
+| Reordered 300 | 0 / 10 | 0 |
+| Reordered 750 | 0 / 10 | 0 |
+| Reordered | 0 / 10 | 0 |
+| Example mean repeat | 0 / 10 | 0 |
+| Gaussian repeat 300 | 0 / 10 | 0 |
+| Gaussian repeat 750 | 0 / 10 | 0 |
+| Gaussian repeat | 0 / 10 | 0 |
+| Initial repeat | 0 / 10 | 0 |
+| ParticleGAN repeat 300 | 0 / 10 | 0 |
+| Precision check repeat 300 | 0 / 10 | 0 |
+| Precision check repeat 750 | 0 / 10 | 0 |
+| Precision check repeat | 0 / 10 | 0 |
+| Random repeat 300 | 0 / 10 | 0 |
+| Random repeat 750 | 0 / 10 | 0 |
+| Random repeat | 0 / 10 | 0 |
+| Reordered repeat 300 | 0 / 10 | 0 |
+| Reordered repeat 750 | 0 / 10 | 0 |
+| Reordered repeat | 0 / 10 | 0 |
+
+### Can a flagged lung sample predict a passing plate?
+
+A hit means the gene score on other plates passed the target for one concentration. It cannot establish benefit in people. Each method chose ten of 138 medicines within the estimated blood range. We held out chemical families. Reordered runs and precision checks are diagnostics. [Source](research/treatment/flagged_samples/PLAN.md) · [Registered lists](research/rounds/2026-12-16-flag-lung/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Drug context | 1 / 10 | 0 |
+| CellGemma | 1 / 10 | 0 |
+| Generated context | 1 / 10 | 0 |
+| All kernels | 1 / 10 | 0 |
+| ParticleGAN repeat 300 | 1 / 10 | 0 |
+| Precision check repeat 300 | 1 / 10 | 0 |
+| Precision check repeat | 1 / 10 | 0 |
+| Mean | 0 / 10 | 0 |
+| Technical | 0 / 10 | 0 |
+| Flagged | 0 / 10 | 0 |
+| Solvent | 0 / 10 | 0 |
+| Linear | 0 / 10 | 0 |
+| Ridge | 0 / 10 | 0 |
+| Trees | 0 / 10 | 0 |
+| RNA | 0 / 10 | 0 |
+| Fingerprint | 0 / 10 | 0 |
+| ChemBERTa | 0 / 10 | 0 |
+| Assays | 0 / 10 | 0 |
+| Generated linear | 0 / 10 | 0 |
+| Best component | 0 / 10 | 0 |
+| Uniform | 0 / 10 | 0 |
+| Stack without generated | 0 / 10 | 0 |
+| Stack | 0 / 10 | 0 |
+| Example mean | 0 / 10 | 0 |
+| Gaussian 300 | 0 / 10 | 0 |
+| Gaussian 750 | 0 / 10 | 0 |
+| Gaussian | 0 / 10 | 0 |
+| Initial | 0 / 10 | 0 |
+| Precision check 300 | 0 / 10 | 0 |
+| Precision check 750 | 0 / 10 | 0 |
+| Precision check | 0 / 10 | 0 |
+| Random 300 | 0 / 10 | 0 |
+| Random 750 | 0 / 10 | 0 |
+| Random | 0 / 10 | 0 |
+| Reordered 300 | 0 / 10 | 0 |
+| Reordered 750 | 0 / 10 | 0 |
+| Reordered | 0 / 10 | 0 |
+| Example mean repeat | 0 / 10 | 0 |
+| Gaussian repeat 300 | 0 / 10 | 0 |
+| Gaussian repeat 750 | 0 / 10 | 0 |
+| Gaussian repeat | 0 / 10 | 0 |
+| Initial repeat | 0 / 10 | 0 |
+| Precision check repeat 750 | 0 / 10 | 0 |
+| Random repeat 300 | 0 / 10 | 0 |
+| Random repeat 750 | 0 / 10 | 0 |
+| Random repeat | 0 / 10 | 0 |
+| Reordered repeat 300 | 0 / 10 | 0 |
+| Reordered repeat 750 | 0 / 10 | 0 |
+| Reordered repeat | 0 / 10 | 0 |
 
 ### Can we spot growth warnings in another lab? NCI and CTRP
 
