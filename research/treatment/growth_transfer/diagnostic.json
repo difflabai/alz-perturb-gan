@@ -1,0 +1,21 @@
+{
+  "seed": 22,
+  "fraction": 100,
+  "environment": "COMPATIBLE",
+  "failure": "Numerical failure at step 14",
+  "torch": "2.14.1+cu130",
+  "cause": "linalg.cholesky: (Batch element 42): The factorization could not be completed because the input is not positive-definite (the leading minor of order 16 is not positive-definite).",
+  "operation": "_whitened_burg_pullback_v17",
+  "shape": [
+    64,
+    16,
+    16
+  ],
+  "finite": true,
+  "float32_failures": [
+    42
+  ],
+  "float64_failures": [],
+  "min_eigenvalue_saved": -0.00026662993405690804,
+  "min_eigenvalue_recomputed": 0.0014458693380851474
+}

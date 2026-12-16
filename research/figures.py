@@ -365,3 +365,49 @@ def methods():
         450,
         source,
     )
+
+
+def warnings():
+    source = "growth_transfer/scores.csv"
+    data = {
+        (r["test"], r["method"]): r
+        for r in read(source)
+        if r["scope"] == "within" and int(r["training_percent"]) == 100
+    }
+    rules = [
+        ("Median", "One reading"),
+        ("Curve", "Growth curve"),
+        ("ParticleGAN repeat", "ParticleGAN"),
+        ("Stack without generated", "Other models combined"),
+    ]
+    marks, rows = [], []
+    for group, (lab, title) in enumerate(
+        [("NCI and CTRP", "NCI and CTRP"), ("Sanger", "Sanger")]
+    ):
+        top = 108 + 184 * group
+        ref = data[lab, "Median"]
+        n = int(ref["distinct_drugs"])
+        alerts = int(ref["medicines_with_warning"])
+        label = f"{title}   ·   {alerts} of {n} drugs had a warning"
+        marks.append(text(24, top, label, size=20, weight=700))
+        for i, (key, display) in enumerate(rules):
+            item = data[lab, key]
+            hit = int(item["hits"])
+            if item["top"] != "10" or item["unknown"] != "0" or hit > min(10, alerts):
+                raise ValueError("Review growth warning chart")
+            rows.append((title, display, str(hit)))
+            y = top + 35 + i * 34
+            marks.append(text(24, y, display, size=18))
+            for j in range(10):
+                color = AMBER if j < hit else PALE
+                marks.append(box(243 + 21 * j, y - 16, 17, 17, color, 3))
+            marks.append(text(515, y, f"{hit}/10", weight=700, anchor="end"))
+    return Chart(
+        "Warnings found in ten checks",
+        "Only levels within the estimated blood range",
+        ("Study", "How we chose", "Warnings in 10"),
+        rows,
+        marks,
+        454,
+        source,
+    )
