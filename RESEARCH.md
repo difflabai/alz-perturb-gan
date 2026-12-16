@@ -8,6 +8,8 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**A 20-person trial didn’t confirm a memory benefit.** Everyone tried metformin and placebo. The word-list tests showed no clear advantage. People did better on one timed task out of many tests. Daily function showed no clear change. [See the trial results](#more-trials)
+
 **153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](#repeat-cost) · [What if the blood estimate changes?](#missing-tests)
 
 **Six of nine two-lab plans fit the blood evidence.** We found lower levels for albendazole. Nilutamide still fits at the original levels. Both drugs need two gene readings and evidence that they reach the brain. [Which tests still fit?](#blood-fit)
@@ -81,7 +83,7 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 
 ### Could one reading save a second test?
 
-**We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](docs/trials.html) · [Earlier trials](research/treatment/direct_trials/README.md)
+**We found comparisons in people for 52 of 183 medicines missing lab data, up from 42.** All ten medicines with a first comparison were tested in other populations. We checked a separate metformin study in people with early memory problems. The earlier result for valproate still stands. In moderate Alzheimer’s it didn’t slow the loss of thinking or daily skills and caused more side effects. [Find a medicine](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Methods and sources](research/treatment/paired_trials/README.md)
 
 **Did the lab test the same drug?** Two drugs still need a match between the forms in lab and blood records. [Check drug identities](#drug-form)
 

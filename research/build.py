@@ -21,6 +21,7 @@ from treatment.what_changes import change_chart
 from treatment.other_times import time_chart
 from treatment.equal_repeats import cost_chart
 from treatment.active_parent import fit_chart
+from treatment.paired_trials import display as more_trials
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -156,8 +157,8 @@ def chart_html(markdown, path, chart):
 
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
-    if name == "Drug search" and len(blocks) == 7:
-        blocks[3:5] = ["\n\n".join(blocks[3:5])]
+    if name == "Drug search" and len(blocks) in (7, 8):
+        blocks[3:-2] = ["\n\n".join(blocks[3:-2])]
     if len(blocks) != 6 or not blocks[0].startswith("### "):
         raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
     headline = escape(blocks[0][4:])
@@ -399,6 +400,9 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/trial-check.svg": more_trials.svg(),
+        ROOT / "docs/trial-coverage.csv": (HERE / "treatment/paired_trials/medicines.csv").read_text(),
+        ROOT / "docs/trial-groups.csv": (HERE / "treatment/paired_trials/pairs.csv").read_text(),
         ROOT / "docs/blood-fit.svg": fit_chart.chart(),
         ROOT / "docs/blood-plans.csv": (HERE / "treatment/active_parent/plans.csv").read_text(),
         ROOT / "docs/blood-evidence.csv": (HERE / "treatment/active_parent/studies.csv").read_text(),
