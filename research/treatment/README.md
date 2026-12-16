@@ -4,11 +4,18 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**For 139 of the 183 gaps, we found just one lab level.** A better blood estimate alone can’t supply the missing gene test. [Which tests can we compare?](source_check/README.md) · [Earlier blood studies](parent_levels/README.md)
+**Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](donor_check/README.md)
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](missing_levels/README.md)
 
 **The memory lead weakened on follow-up.** Pantoprazole users recalled more words in one survey. A second survey followed 2,829 people and found no clear difference in new problems with memory, decisions or supervision. [Follow-up results](https://difflabai.github.io/alz-perturb-gan/follow.html) · [Exam comparisons](https://difflabai.github.io/alz-perturb-gan/exams.html) · [Methods and limits](daily_function/README.md)
+
+<details>
+<summary>Which results depend on the blood study?</summary>
+
+**For 139 of the 183 gaps, we found just one lab level.** A better blood estimate alone can’t supply the missing gene test. [Which tests can we compare?](source_check/README.md) · [Earlier blood studies](parent_levels/README.md)
+
+</details>
 
 ## What’s worth testing next in the lab?
 

@@ -440,6 +440,34 @@ def measurement_note(key):
     return f'<span class="human-note">{" ".join(extra)}</span>' if extra else ""
 
 
+
+DONORS = {}
+for record in read("donor_check/levels.csv"):
+    if record["primary"] == "True" and record["enough"] == "True":
+        DONORS.setdefault(record["key"], []).append(record)
+
+
+def donor_note(key):
+    notes = []
+    for item in sorted(DONORS.get(key, []), key=lambda row: float(row["level"])):
+        level = float(item["level"])
+        passed, units = int(item["above"]), int(item["units"])
+        if not 0 <= passed <= units:
+            raise ValueError("invalid donor count")
+        note = f"At {level} µM, {passed} of {units} control lines cleared the gene target in developing nerve cells."
+        if item["under_high"] == "False":
+            note += " That level exceeded our blood estimates."
+        elif item["under_low"] != "True":
+            note += " We couldn’t place that level within the lower blood estimate."
+        notes.append(note)
+    if not notes:
+        return ""
+    return (
+        f'<span class="human-note">{" ".join(notes)} '
+        '<a href="#donor-check">See the separate test</a></span>'
+    )
+
+
 def row(r):
     ranks = "" if r.get("added") else " ".join(str(int(r[k])) for k in RANKS)
     places = escape(r["listing"].replace("|", " · "))
@@ -450,6 +478,7 @@ def row(r):
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
     text += cell_tests.note(key)
+    text = donor_note(key) + text
     if key in SOURCE_CHECK:
         caution = SOURCE_MESSAGES[SOURCE_CHECK[key]]
         text = (
@@ -501,6 +530,7 @@ def row(r):
         f'data-firsttrial="{int(key in FIRST_GAP)}" data-wider="{int(key in ADDITIONAL)}" '
         f'data-seriousterms="{int(key in SERIOUS_TERMS)}" '
         f'data-comparable="{int(key in COMPARABLE)}" data-open-pair="{int(key in OPEN_COMPARABLE)}" '
+        f'data-donors="{int(key in DONORS)}" '
         f'data-sourcecheck="{int(key in SOURCE_CHECK)}" '
         f'data-trial="{int(link)}" data-changes="{int(key in CHANGES)}" '
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
@@ -612,6 +642,19 @@ def panel(rows, url):
     <p><strong>Growth data cover two levels we could use for {len(NEW_PAIRS)} medicines.</strong> We still need {len(NEW_PAIRS)*2} gene readings before repeats. Those levels fit both versions of the lab data, even with a lower blood limit. We don’t yet know whether any would help people.</p>
     <p>For seven medicines the higher reading missed, so adding a lower one cannot make the pair pass. Imatinib, temozolomide and thalidomide each have two growth tests at a usable pair of levels. Neither test measured memory.</p>
     <p><a href="#next-pairs">See the {len(NEW_PAIRS)} medicines</a> · <a href="{url}/blob/main/research/treatment/missing_levels/README.md">How we checked the gaps</a> · <a href="next-pairs.csv" download>Lab levels (CSV)</a> · <a href="gaps.csv" download>All {len(LEVEL_GAPS)} gaps (CSV)</a></p>
+  </details>
+  <span id="other-lab"></span>
+  <details id="donor-check">
+    <summary>Did the Alzheimer’s signals hold up in other nerve cells?</summary>
+    <p><strong>Neither trazodone nor vorinostat showed a consistent change across the nerve cells we checked.</strong> Of the 21 medicines we could check, none cleared the gene target in every control line. Trazodone missed in all 12. Vorinostat cleared it twice. In a second experiment at the same level, only one of eight paired cultures moved in the intended direction.</p>
+    <figure style="max-width:34rem;margin:1rem 0">
+      <img src="donors.svg" alt="Trazodone passed in zero of 12 early cell lines, vorinostat in two of 12. Vorinostat passed in zero of eight paired neuron cultures from two lines.">
+      <figcaption>Early cells were nerve cell precursors from control donors. Each neuron pair compares treated cells with untreated cells from the same line and batch. The experiments differed in duration. Neither measured memory.</figcaption>
+    </figure>
+    <p>Some lines came from people with schizophrenia. The neuron experiment used two source lines. Neither study included an Alzheimer’s group.</p>
+    <p>These separate measurements cover 20 medicines that lacked data in the first search. We still need two readings under the original conditions.</p>
+    <p>On 18 medicines, the first ParticleGAN ranking tracked the new scores slightly better than regression. A second fit did worse. No drug cleared the target in all control lines. No model supplied a missing lab reading.</p>
+    <p><a href="#other-lab">See all {len(DONORS)} medicines</a> · <a href="{url}/blob/main/research/treatment/donor_check/README.md">Donor results and methods</a> · <a href="donors.csv" download>Measurements by level (CSV)</a> · <a href="donor-models.csv" download>Model comparison (CSV)</a></p>
   </details>
   <details id="source-check">
     <summary>Would a different blood study change the answer?</summary>
@@ -759,6 +802,7 @@ def panel(rows, url):
           <option value="comparable">Earlier comparable groups ({len(COMPARABLE)})</option>
           <option value="trial">Earlier trial mentions ({trials})</option>
         </optgroup>
+        <option value="donors">Separate gene test ({len(DONORS)})</option>
         <option value="sourcecheck">Blood studies we checked ({len(SOURCE_CHECK)})</option>
         <option value="changes">Earlier blood estimates disagree ({changes})</option>
         <option value="newtests">New pairs to test ({len(EXTRA_TESTS)})</option>
