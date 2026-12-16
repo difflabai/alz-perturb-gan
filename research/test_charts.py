@@ -73,6 +73,18 @@ class ReportTests(unittest.TestCase):
         for name in names:
             self.assertEqual(treatments.count(f"](../../docs/{name})"), 1)
 
+    def test_external_growth_check(self):
+        site = (ROOT / "docs/index.html").read_text()
+        for name, source in [("growth", "coverage"), ("new-tests", "proposed")]:
+            self.assertEqual((ROOT / f"docs/{name}.csv").read_bytes(),
+                             (ROOT / f"research/treatment/growth_panels/{source}.csv").read_bytes())
+            self.assertIn(f'href="{name}.csv" download', site)
+        self.assertEqual(site.count('id="growth-data"'), 1)
+        self.assertIn("#growth-data", (ROOT / "docs/medicines.js").read_text())
+        for label, count in (("caution", 4), ("newtests", 9), ("backed", 6)):
+            self.assertEqual(site.count(f'data-{label}="1"'), count)
+            self.assertIn(f'<option value="{label}">', site)
+
     def test_binding_results(self):
         site = (ROOT / "docs/index.html").read_text()
         folder = ROOT / "research/treatment/media_limits"

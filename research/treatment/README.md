@@ -6,7 +6,7 @@
 
 **We found patient comparisons for 20 of the 183 medicines missing lab data.** In a small study of people with early memory problems, one recall test favored metformin. A broader thinking test didn’t show a clear benefit. We still don’t know whether it helps people stay independent. [What the trials tell us](direct_trials/README.md)
 
-We found blood measurements for three more medicines. All three still need another lab reading before we can compare them. [What changed](exposure_gaps/README.md)
+**We can plan gene tests for 9 more medicines.** We’d put 4 earlier plans on hold after conflicting growth tests. [Which tests are still worth doing?](growth_panels/README.md) · [Blood levels](exposure_gaps/README.md)
 
 ## What’s worth testing next in the lab?
 
