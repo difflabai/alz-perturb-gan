@@ -41,6 +41,7 @@
     trial: tr.dataset.trial === '1',
     retest: tr.dataset.retest === '1',
     alone: tr.dataset.alone === '1',
+    timed: tr.dataset.timed === '1',
     paired: tr.dataset.paired === '1',
     donors: tr.dataset.donors === '1',
     sourcecheck: tr.dataset.sourcecheck === '1',
@@ -108,17 +109,17 @@
     query.focus();
   });
   function locate() {
-    if (['#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
-    if (['#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
+    if (['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
       ranking.value = 'name';
-      subset.value = {'#need-new':'retest', '#one-level':'alone', '#paired-list':'paired', '#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
+      subset.value = {'#other-times':'timed', '#need-new':'retest', '#one-level':'alone', '#paired-list':'paired', '#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
       render();
       root.scrollIntoView({block: 'start'});
       return;

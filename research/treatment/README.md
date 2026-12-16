@@ -6,6 +6,8 @@
 
 **For 139 of the 183, we have only one reliable drug level.** We need gene readings at two levels to compare them. For 38 others, every pair missed the target. [See what’s missing](what_changes/README.md)
 
+**Can we use a six-hour test to fill a gap?** It missed all eight later gene changes. The two early signals fell short at 24 hours. [Compare the same drug levels](other_times/README.md)
+
 **We can plan better tests for 9 medicines.** They include domperidone and nilutamide, which CellGemma picked. Both still need two gene readings. [See the 9 medicines](outside_growth/README.md)
 
 **Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](donor_check/README.md)
