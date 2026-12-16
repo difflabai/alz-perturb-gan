@@ -16,6 +16,10 @@ sha256sum -c SHA256SUMS
 
 The [ClinicalTrials.gov API](https://clinicaltrials.gov/data-api/api) returned version 2.0.5, dataTimestamp `2026-12-15T10:00:05`. All three projects used this snapshot. [Terms](https://clinicaltrials.gov/terms-conditions) · [Results definitions](https://clinicaltrials.gov/policy/results-definitions). The registry does not endorse this analysis.
 
+## Drug names in a new search
+
+The [name check](../available_peaks/REPLAY.md) found 0 matches in this project involving aliases that also point to a different parent drug. None reached the outcome or safety review. With `--check`, search.py and labels.py replay the archived names. New runs hold the conflicting aliases out. From the adjacent available_peaks directory run `python3 -B replay_names.py --cache "$CACHE" --check` to verify the revised search in a temporary directory. Regenerate the [collision list](../available_peaks/collisions.csv) with collisions.py if the drug catalogue or alias list changes.
+
 ## Audit from source
 
 For a fresh search use an empty cache directory. The upstream service changes, so replay of the exact numbers requires the saved snapshot. A new snapshot requires a new freeze and review. Never overwrite the decisions here to force a match. Use the [Open Targets 26.09 drug catalogue](https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/output/drug_molecule/) for ChEMBL names. Only the catalogue step needs pandas and a Parquet reader. The script checks the file digest.

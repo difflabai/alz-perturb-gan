@@ -100,10 +100,25 @@ def read_protocols(cache):
         raise ValueError("Partial snapshot")
 
 
-def summarize(cache):
+def expansion(check):
+    # Keep --check a byte-for-byte replay of the original search. Exclude
+    # secondary names that also identify another catalogue parent in new work.
+    terms = rows(HERE / "aliases.csv")
+    if check:
+        return terms
+    held = {
+        (r["key"], r["term"])
+        for r in rows(BASE / "available_peaks/collisions.csv")
+    }
+    if held - {(r["key"], r["term"]) for r in terms}:
+        raise ValueError("Refresh name collision checks")
+    return [r for r in terms if (r["key"], r["term"]) not in held]
+
+
+def summarize(cache, check=False):
     d, _, _, terms, _ = setup()
     seeds = {k: set(v) for k, v in terms.items()}
-    for r in rows(HERE / "aliases.csv"):
+    for r in expansion(check):
         terms[r["key"]].add(r["term"])
     match = scan_terms(terms)
     drugs = {r["key"]: r for r in rows(BASE / "exposure_gaps/current.csv")}
@@ -189,7 +204,7 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("--check", action="store_true")
     arg = parser.parse_args()
-    study, pro, links, endpoints = summarize(arg.cache)
+    study, pro, links, endpoints = summarize(arg.cache, arg.check)
     import gzip
 
     for label, result, cols in [

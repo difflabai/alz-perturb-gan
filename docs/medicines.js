@@ -96,7 +96,7 @@
     query.focus();
   });
   function locate() {
-    if (['#flags', '#individual', '#growth-model', '#growth-data', '#binding', '#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
+    if (['#drug-form', '#flags', '#individual', '#growth-model', '#growth-data', '#binding', '#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).open = true;
       return;
     }

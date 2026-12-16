@@ -245,6 +245,26 @@ def report(md, charts, medicines):
     )
 
 
+def reviewed_table(rows, path):
+    """Expose only comparable measurements in the new download.
+
+    Earlier screens retain their original records and checksums.
+    """
+    import csv
+    import io
+
+    held = {r["key"] for r in rows if r.get("material")}
+    stream = io.StringIO()
+    with (HERE / "treatment" / path).open(newline="", encoding="utf-8") as f:
+        data = csv.DictReader(f)
+        output = csv.DictWriter(stream, data.fieldnames, lineterminator="\n")
+        output.writeheader()
+        for item in data:
+            if item["key"] not in held:
+                output.writerow(item)
+    return stream.getvalue()
+
+
 def build():
     picks, outcomes = study.evaluate(ROOT)
     rows = score(picks, outcomes)
@@ -299,8 +319,8 @@ def build():
         ROOT / "docs/flags.csv": (HERE / "treatment/flagged_samples/impact.csv").read_text(),
         ROOT / "docs/flag-checks.csv": (HERE / "treatment/flagged_samples/comparison.csv").read_text(),
         ROOT / "docs/plates.svg": figures.plates().svg(),
-        ROOT / "docs/individual.csv": (HERE / "treatment/individual_wells/review.csv").read_text(),
-        ROOT / "docs/individual-levels.csv": (HERE / "treatment/individual_wells/open_levels.csv").read_text(),
+        ROOT / "docs/individual.csv": reviewed_table(medicines, "individual_wells/review.csv"),
+        ROOT / "docs/individual-levels.csv": reviewed_table(medicines, "individual_wells/open_levels.csv"),
         ROOT / "docs/warnings.svg": figures.warnings().svg(),
         ROOT / "docs/warning-data.csv": (HERE / "treatment/growth_transfer/scores.csv").read_text(),
         ROOT / "docs/growth.csv": (HERE / "treatment/growth_panels/coverage.csv").read_text(),
@@ -321,12 +341,8 @@ def build():
         ROOT / "docs/estimates.csv": (
             HERE / "treatment/clinical_overlap/alternatives.csv"
         ).read_text(),
-        ROOT / "docs/repeats.csv": (
-            HERE / "treatment/exposure_gaps/quality.csv"
-        ).read_text(),
-        ROOT / "docs/partial.csv": (
-            HERE / "treatment/exposure_gaps/partial.csv"
-        ).read_text(),
+        ROOT / "docs/repeats.csv": reviewed_table(medicines, "exposure_gaps/quality.csv"),
+        ROOT / "docs/partial.csv": reviewed_table(medicines, "exposure_gaps/partial.csv"),
         ROOT / "docs/first-result.csv": (
             HERE / "treatment/exposure_gaps/stages.csv"
         ).read_text(),
@@ -344,7 +360,11 @@ def build():
         HERE / "treatment/common_levels/current.csv": decision.table(
             decision.current(extended, snapshot="common_levels")
         ),
-        HERE / "treatment/exposure_gaps/current.csv": decision.table(medicines),
+        HERE / "treatment/exposure_gaps/current.csv": decision.table(
+            decision.current(extended, snapshot="exposure_gaps")
+        ),
+        HERE / "treatment/available_peaks/current.csv": decision.table(medicines),
+        ROOT / "docs/material.csv": (HERE / "treatment/available_peaks/adjustments.csv").read_text(),
     }
 
 

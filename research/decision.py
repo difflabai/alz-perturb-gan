@@ -47,8 +47,11 @@ def updates(medicines):
     return medicines
 
 
-def current(rows, *, snapshot="exposure_gaps"):
+def current(rows, *, snapshot="available_peaks"):
     """Keep each older snapshot reproducible. Add the clinical review by parent ID."""
+    material = snapshot == "available_peaks"
+    if material:
+        snapshot = "exposure_gaps"
     if snapshot not in {"bounds", "clinical_levels", "common_levels", "exposure_gaps"}:
         raise ValueError("Missing report version")
     historical = snapshot == "bounds"
@@ -108,6 +111,8 @@ def current(rows, *, snapshot="exposure_gaps"):
         )
     if snapshot == "exposure_gaps":
         apply_review(result)
+    if material:
+        apply_material(result)
     return result
 
 
@@ -145,8 +150,38 @@ def apply_review(result):
             raise ValueError("Measurement plan no longer applies")
 
 
+def apply_material(result):
+    """Set aside unresolved drug forms without editing the historical study."""
+    by_key = {r["key"]: r for r in result}
+    rows = read("available_peaks/adjustments.csv")
+    if len(rows) != len(by_key) or {r["key"] for r in rows} != by_key.keys():
+        raise ValueError("Missing drug form review")
+    for item in rows:
+        row = by_key[item["key"]]
+        audit = row["audit"]
+        if item["name"] != row["name"] or item["old"] != audit["result"]:
+            raise ValueError("Drug form review is out of date")
+        row["before_material"] = audit["result"]
+        if not item["review"]:
+            if item["current"] != audit["result"]:
+                raise ValueError("Unexpected new result")
+            continue
+        if row["can_check"] or item["current"] != UNKNOWN or item["in_range_unaffected"] not in {"0", ""}:
+            raise ValueError("Check remaining measurements before review")
+        row["material"] = True
+        row["audit"] = dict(
+            audit,
+            levels_in_range=item["in_range_unaffected"],
+            result=UNKNOWN,
+            possible_results="identity unresolved",
+            priority="verify drug form",
+        )
+
+
 def gap(row):
     """One missing-evidence category per open comparison, across every estimate."""
+    if row.get("material"):
+        return "material"
     r = row.get("audit")
     if not r or r["result"] != UNKNOWN:
         return ""
@@ -162,6 +197,10 @@ def gap(row):
 
 
 def revised(row):
+    if row.get("material"):
+        if row["name"] == "alfacalcidol":
+            return UNKNOWN, "The structure and the drug code disagree. We need a verified test and a blood estimate."
+        return UNKNOWN, "The lab and blood records don’t identify the same form clearly enough to compare them."
     r = row["audit"]
     status = r["result"]
     reason = r["possible_results"]
@@ -432,5 +471,5 @@ def results(name, medicines):
         rows,
         marks,
         336,
-        "exposure_gaps/current.csv",
+        "available_peaks/current.csv",
     )

@@ -8,6 +8,8 @@
 
 **Only 3 of 24 promising first readings held up on the other plates.** We still lack two usable levels for 183 medicines. [Why we still need two levels](individual_wells/README.md)
 
+Two drugs still need a match between the forms in lab and blood records. [Check drug identities](available_peaks/README.md)
+
 ## What’s worth testing next in the lab?
 
 Trazodone ranked high twice. In a separate study it missed our target for lowering amyloid in brain cells from one person. The next question is whether any drug can keep mature brain cells working at levels that could reach the brain.

@@ -310,6 +310,10 @@ class MedicineTests(unittest.TestCase):
         )
         self.assertEqual(
             decision.table(current),
+            (self.folder.parent / "available_peaks/current.csv").read_text(),
+        )
+        self.assertEqual(
+            decision.table(decision.current(explorer.expanded(self.rows), snapshot="exposure_gaps")),
             (self.folder.parent / "exposure_gaps/current.csv").read_text(),
         )
         self.assertEqual(
@@ -333,7 +337,7 @@ class MedicineTests(unittest.TestCase):
             (self.folder.parent / "bounds/current.csv").read_text(),
         )
         expected = {
-            "copd": (169, 360, 42),
+            "copd": (168, 361, 42),
             "osteo": (160, 168, 23),
             "alz": (10, 183, 34),
         }
@@ -355,7 +359,14 @@ class MedicineTests(unittest.TestCase):
                 and r["audit"]["result"] == decision.UNKNOWN
             ):
                 self.assertIn("too close", decision.outcome(r)[1])
-            if r["audit"]["previous"] == decision.MISS:
+            if r.get("material"):
+                self.assertEqual(decision.outcome(r)[0], decision.UNKNOWN)
+                self.assertEqual(decision.gap(r), "material")
+                self.assertNotIn(r["key"], explorer.REPEATED | explorer.RECOVERED | explorer.FIXED)
+                self.assertIn("Why we set the readings aside", explorer.row(r))
+                if r["before_material"] == decision.MISS:
+                    self.assertEqual((self.summary["study"], r["name"]), ("copd", "ranitidine"))
+            elif r["audit"]["previous"] == decision.MISS:
                 self.assertEqual(decision.outcome(r)[0], decision.MISS)
 
     def test_verdict_before_other_tests(self):
