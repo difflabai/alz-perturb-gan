@@ -1,6 +1,10 @@
 # Did going beyond the product lists help with Alzheimer’s disease?
 
-**Both compounds had inconsistent repeats.** Neither had evidence here of enough free drug in the brain at both lab levels. Neither result supports using a drug to slow memory loss.
+**Laduviglusib looked promising on average. Most plates missed.** Six of 13 met the gene target at the higher level and five of 15 at the lower level. [Check the separate plates](../wider_plates/README.md)
+
+## What the original combined readings showed
+
+The earlier report used combined measurements. We separated the plates to see how much they agreed.
 
 We screened 1,390 additional compounds outside the two product lists. **2** could pass both checks at some assumed blood level. None had consistent repeats at both levels. Some may be sold elsewhere or under another name. Our screen cannot establish availability.
 
