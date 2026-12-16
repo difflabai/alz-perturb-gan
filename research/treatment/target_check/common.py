@@ -12,11 +12,12 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "lower_dose"))
+from source_panel import CUT, STUDY
 from source_panel import SLOTS as PRIOR
-from source_panel import STUDY
 
 LINE = {"copd": "A549", "osteo": "THP1", "alz": "NPC"}[STUDY]
 VIEWS = PRIOR[:12]
+CUTOFF = CUT
 
 
 def read(name, **kw):
