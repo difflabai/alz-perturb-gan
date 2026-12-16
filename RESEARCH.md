@@ -10,7 +10,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](#repeat-cost) · [What if the blood estimate changes?](#missing-tests)
 
-**We can plan better tests for 9 medicines.** They include domperidone and nilutamide, which CellGemma picked. Both still need two gene readings. [See the 9 medicines](#paired-checks)
+**Six of nine two-lab plans fit the blood evidence.** We found lower levels for albendazole. Nilutamide still fits at the original levels. Both drugs need two gene readings and evidence that they reach the brain. [Which tests still fit?](#blood-fit)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?

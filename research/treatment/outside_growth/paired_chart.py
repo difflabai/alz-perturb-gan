@@ -139,8 +139,9 @@ def section(url):
     return f"""
   <span id="paired-list"></span>
   <details id="paired-checks">
-    <summary>Which {len(BEST)} medicines have the clearest data for a new test?</summary>
-    <p><strong>We can reuse two labs’ measurements for {len(BEST)} of our {total} proposed experiments.</strong> We changed the levels for {changed} to make the comparison work. For each medicine we still need to measure gene activity at both levels.</p>
+    <summary>Which {len(BEST)} medicines had the best records in both labs?</summary>
+    <p><strong>We found two labs’ measurements for {len(BEST)} of our {total} original plans.</strong> We changed the levels for {changed} to make the comparison work. For each medicine we still need to measure gene activity at both levels.</p>
+    <p><a href="#blood-fit">Check which plans still fit the newer blood studies.</a></p>
     <figure style="max-width:30rem;margin:1rem 0">
       <img src="paired-checks.svg" alt="Still missing two gene measurements each for {escape(names)}." style="width:100%;height:auto">
     </figure>
