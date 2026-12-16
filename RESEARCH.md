@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**For 139 of the 183 gaps, we found just one lab level.** A better blood estimate alone can’t supply the missing gene test. [Which tests can we compare?](research/treatment/source_check/README.md) · [Earlier blood studies](research/treatment/parent_levels/README.md)
+**Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](#donor-check)
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](#needed)
 
@@ -96,6 +96,8 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 **Laduviglusib looked promising on average. Most plates missed.** Six of 13 met the gene target at the higher level and five of 15 at the lower level. Only rucaparib had repeat readings at two levels within a blood estimate. It fell short. We still lack that comparison for the other 1,389 compounds. [See the repeat measurements](research/treatment/wider_plates/README.md)
 
 ## Earlier results
+
+**For 139 of the 183 gaps, we found just one lab level.** A better blood estimate alone can’t supply the missing gene test. [Which tests can we compare?](research/treatment/source_check/README.md) · [Earlier blood studies](research/treatment/parent_levels/README.md)
 
 **The memory lead weakened on follow-up.** Pantoprazole users recalled more words in one survey. A second survey followed 2,829 people and found no clear difference in new problems with memory, decisions or supervision. [Follow-up results](https://difflabai.github.io/alz-perturb-gan/follow.html) · [Exam comparisons](https://difflabai.github.io/alz-perturb-gan/exams.html) · [Methods and limits](research/treatment/daily_function/README.md)
 
