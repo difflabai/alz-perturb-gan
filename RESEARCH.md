@@ -35,21 +35,25 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ### Did ParticleGAN improve the search?
 
-**No.** We asked each method to pick ten drugs. ParticleGAN picked **one** with the gene change we wanted in an early test, then **two** on a second try. A simpler model using two other cell types picked **five**.
+**Neither ParticleGAN run found a repeat gene change in ten picks.** Models using other cells found one, belinostat. Cell growth was low and the change didn’t hold up at a lower level.
 
-We scored the models at **one drug level**. None of their picks passed both lab checks.
+We could compare 169 medicines at one high lab level. Only eight had repeat measurements at two levels within the blood estimates. None passed. Eight is too few to compare lists of ten.
 
-Both runs picked trazodone. Its gene changes also appeared in unrelated cells, so they may have little to do with Alzheimer’s disease.
+Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate.
 
-![Early gene changes in ten picks. The model using two other cell types found five, the measured CellGemma profile two, the generated profile one, average weights two and ParticleGAN one then two.](docs/methods.svg)
+![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](docs/methods.svg)
 
-[How we searched](research/treatment/repurpose/PROTOCOL.md) · [Model scores](research/treatment/repurpose/performance.csv) · [Saved picks](research/rounds/2026-12-15-products/picks.json)
+[Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
 
 ## What did the models add?
 
 ParticleGAN 0.18.1 helped us combine four clues about each drug. We used its chemical structure, predictions from our trained models, Google’s CellGemma results and measurements in other cells. ParticleGAN also generated cell profiles for CellGemma. We saved each method’s ten choices before checking them against the lab results.
 
-Replacing the generated profiles with measured profiles kept all ten choices in each run. Trazodone’s RNA signal also appeared in the unrelated cells, so it may reflect a more general response.
+The earlier test counted a single gene result. The model using two other cell types found five in ten. ParticleGAN found one, then two. [Original scores](research/treatment/repurpose/performance.csv)
+
+Using measured cell profiles in place of the generated ones left the repeat counts unchanged. [See the runs](research/treatment/shared_tests/methods.csv)
+
+**How much testing could we save?** We can reuse growth data for 25 pairs. Just 5 pairs would check at least one drug on every side of a model disagreement those 25 could reach. Even all 25 would leave too many missing results to settle a new comparison. [See the minimum set](research/treatment/shared_tests/README.md#which-gaps-should-we-close-first)
 
 **Can we predict what’s missing?** We hid 140 lower readings for 31 medicines. ParticleGAN and a simpler method each found three positive readings in ten picks. Only seven medicines had any hidden readings within the estimated blood range. [See the comparison](research/treatment/levels/README.md)
 
@@ -816,6 +820,46 @@ A hit means the other lab’s median signal was below 80% of control when the pr
 | Highest level | 4 / 10 | 0 |
 | Lowest PRISM median | 4 / 10 | 0 |
 | Prevalence | 0 / 10 | 0 |
+
+### Alzheimer’s · did the gene response repeat?
+
+At 10 µM in NPC after 24 hours, the first plate and the remaining plates together must each clear the gene threshold. Retrospective comparison of 169 medicines with at least two usable plates. Frozen scores from the listed-drug search. Repeats in the same lab do not establish benefit in people. [Source](research/treatment/shared_tests/PLAN.md) · [Registered lists](research/rounds/2026-12-16-repeat/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| PC3 | 1 / 10 | 0 |
+| PC3 transfer | 1 / 10 | 0 |
+| Joint transfer | 1 / 10 | 0 |
+| Other cells | 1 / 10 | 0 |
+| Fingerprint | 0 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| ChemBERTa | 0 / 10 | 0 |
+| Assay networks | 0 / 10 | 0 |
+| CellGemma drug | 0 / 10 | 0 |
+| CellGemma measured | 0 / 10 | 0 |
+| CellGemma generated | 0 / 10 | 0 |
+| Linked measured | 0 / 10 | 0 |
+| Linked generated | 0 / 10 | 0 |
+| MCF7 | 0 / 10 | 0 |
+| MCF7 transfer | 0 / 10 | 0 |
+| Full measured | 0 / 10 | 0 |
+| Full generated | 0 / 10 | 0 |
+| Regression | 0 / 10 | 0 |
+| Regression without ParticleGAN | 0 / 10 | 0 |
+| Example mean | 0 / 10 | 0 |
+| Gaussian search | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| ParticleGAN 300 | 0 / 10 | 0 |
+| ParticleGAN 750 | 0 / 10 | 0 |
+| ParticleGAN | 0 / 10 | 0 |
+| Example mean repeat | 0 / 10 | 0 |
+| Gaussian search repeat | 0 / 10 | 0 |
+| Random search repeat | 0 / 10 | 0 |
+| ParticleGAN 300 repeat | 0 / 10 | 0 |
+| ParticleGAN 750 repeat | 0 / 10 | 0 |
+| ParticleGAN repeat | 0 / 10 | 0 |
+| Measured substitute | 0 / 10 | 0 |
+| Measured substitute repeat | 0 / 10 | 0 |
 
 ### Can we spot growth warnings in another lab? Sanger
 
