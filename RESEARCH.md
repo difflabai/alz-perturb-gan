@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**The only alitretinoin test used too much drug.** Even the total blood level measured after oral use was lower. We need two new readings. [What we learned from blood studies](#blood-studies)
+**We could check vandetanib in some studies. It fell short.** Other studies found too little drug in blood to compare two lab readings. We kept it in the incomplete count. [Which studies changed the comparison?](research/treatment/parent_levels/README.md)
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](#needed)
 

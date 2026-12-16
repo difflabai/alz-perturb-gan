@@ -233,7 +233,9 @@ OPEN_COMPARABLE = {k for k in COMPARABLE if TRIALS[k]["lab"] == "Too little data
 FORMS = {r["key"]: r for r in read("available_peaks/adjustments.csv")}
 HELD = {k for k, r in FORMS.items() if r["review"]}
 PLASMA = {r["key"]: r for r in read("plasma_review/updates.csv")}
-ADDED_BLOOD = set(PLASMA) | {r["key"] for r in read("exposure_gaps/updates.csv")}
+PARENT = {r["key"]: r for r in read("parent_levels/updates.csv")}
+ALTERNATIVES = {r["key"] for r in read("parent_levels/alternatives.csv") if r["some_pair"] == "1"}
+ADDED_BLOOD = set(PARENT) | set(PLASMA) | {r["key"] for r in read("exposure_gaps/updates.csv")}
 QUALITY = {r["key"]: r for r in read("exposure_gaps/quality.csv")}
 REPEATED = {
     k
@@ -243,7 +245,7 @@ REPEATED = {
 OTHER_LEVELS = {
     k for k, r in QUALITY.items() if r["repeat_check"] == "Other levels fell short"
 }
-RECHECK = {r["key"] for r in read("plasma_review/repeat_status.csv") if r["repeat_check"] == "Needs more readings"}
+RECHECK = {r["key"] for r in read("parent_levels/repeat_status.csv") if r["repeat_check"] == "Needs more readings"}
 NEARBY = {k for k, r in QUALITY.items() if r["well_near_request"] == "1"}
 
 
@@ -293,6 +295,8 @@ def individual_note(key):
 
 
 def plate_note(key):
+    if key in PARENT:
+        return ""
     r = QUALITY[key]
     if key in PLASMA:
         if PLASMA[key]["priority"] == "one reading throughout range":
@@ -319,7 +323,7 @@ def plate_note(key):
     return ""
 
 
-PARTIAL = {r["key"]: r for r in read("plasma_review/single_status.csv")}
+PARTIAL = {r["key"]: r for r in read("parent_levels/single_status.csv")}
 STAGES = {r["key"]: r for r in read("exposure_gaps/stages.csv")}
 FIXED = {k for k, r in PARTIAL.items() if k not in HELD and r["current"] == "fixed miss"}
 MATCHED = {k for k, r in STAGES.items() if int(r["early_lists"]) > 0}
@@ -380,7 +384,7 @@ def external_note(key):
     return f'<span class="human-note">{escape(msg)} <a href="#growth-data">Growth checks</a></span>' + lab_note(key)
 
 
-LEVEL_GAPS = {r["key"]: r for r in read("plasma_review/gaps.csv")}
+LEVEL_GAPS = {r["key"]: r for r in read("parent_levels/gaps.csv")}
 NEW_PAIRS = {r["key"]: r for r in read("missing_levels/comparisons.csv")}
 LOWER_PAIRS = {k for k, r in NEW_PAIRS.items() if r["changed"] == "1"}
 
@@ -436,6 +440,10 @@ def row(r):
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
     text += cell_tests.note(key)
+    if key in PARENT:
+        text += '<span class="human-note"><a href="#parent-levels">What the blood study showed</a></span>'
+    elif key in ALTERNATIVES:
+        text += '<span class="human-note">Two readings fit in some study groups. The gene change fell short. <a href="#parent-levels">Why we still need data</a></span>'
     if key in PLASMA:
         text += '<span class="human-note"><a href="#blood-studies">What the new blood study tells us</a></span>'
     if key in HELD:
@@ -588,8 +596,15 @@ def panel(rows, url):
     <p>For seven medicines the higher reading missed, so adding a lower one cannot make the pair pass. Imatinib, temozolomide and thalidomide each have two growth tests at a usable pair of levels. Neither test measured memory.</p>
     <p><a href="#next-pairs">See the {len(NEW_PAIRS)} medicines</a> · <a href="{url}/blob/main/research/treatment/missing_levels/README.md">How we checked the gaps</a> · <a href="next-pairs.csv" download>Lab levels (CSV)</a> · <a href="gaps.csv" download>All {len(LEVEL_GAPS)} gaps (CSV)</a></p>
   </details>
+  <details id="parent-levels">
+    <summary>Did more blood studies help us compare medicines?</summary>
+    <p><strong>We could check vandetanib in some studies. It fell short.</strong> Other studies found too little drug in blood to compare two lab readings. We kept it in the incomplete count.</p>
+    <p>We also found blood levels for four medicines. For danazol, dicyclomine and procarbazine, all the lab tests used more drug than those studies measured in blood. Metaxalone had only one test.</p>
+    <p>ParticleGAN flagged tivozanib only when we ignored how much drug binds to blood proteins. The lowest usable pair would require about half the drug to be free. The reported share is under 1%.</p>
+    <p><a href="{url}/blob/main/research/treatment/parent_levels/README.md">Which medicines and why</a> · <a href="parent-blood.csv" download>Blood levels (CSV)</a> · <a href="other-peaks.csv" download>Other study groups (CSV)</a></p>
+  </details>
   <details id="blood-studies">
-    <summary>Did human blood studies fill the gaps?</summary>
+    <summary>What did the earlier blood studies show?</summary>
     <p>We found how much alitretinoin reached the blood. Even the total measured after oral use was below the only gene test we have. We need two tests at lower levels and a more precise estimate of how much drug was free.</p>
     <p>Two sources covered the same 46 medicines. Only vandetanib gained a comparison with the second source. Both its gene readings needed to meet the target. They didn’t.</p>
     <p><a href="{url}/blob/main/research/treatment/plasma_review/README.md">See the studies and limits</a> · <a href="blood-studies.csv" download>Peak levels (CSV)</a> · <a href="blood-sources.csv" download>Compare the two sources (CSV)</a></p>
@@ -724,7 +739,7 @@ def panel(rows, url):
         <option value="newtests">New pairs to test ({len(EXTRA_TESTS)})</option>
         <option value="caution">Growth warnings on earlier plans ({len(CONFLICTS)})</option>
         <option value="backed">Earlier plans with growth data in two screens ({len(COVERED)})</option>
-        <option value="recent">Both blood study searches ({len(ADDED_BLOOD)})</option>
+        <option value="recent">Recent blood studies ({len(ADDED_BLOOD)})</option>
         <option value="reviewed">Blood studies we added ({reviewed})</option>
         {cheapest}{groups}
         <optgroup label="Repeat measurements">{quality_filters}</optgroup>

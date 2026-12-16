@@ -47,9 +47,10 @@ def updates(medicines):
     return medicines
 
 
-def current(rows, *, snapshot="plasma_review"):
+def current(rows, *, snapshot="parent_levels"):
     """Keep each older snapshot reproducible. Add the clinical review by parent ID."""
-    plasma = snapshot == "plasma_review"
+    parent = snapshot == "parent_levels"
+    plasma = parent or snapshot == "plasma_review"
     material = plasma or snapshot == "available_peaks"
     if material:
         snapshot = "exposure_gaps"
@@ -116,19 +117,23 @@ def current(rows, *, snapshot="plasma_review"):
         apply_material(result)
     if plasma:
         apply_plasma(result)
+    if parent:
+        apply_plasma(result, parent=True)
     return result
 
 
-def apply_plasma(result):
+def apply_plasma(result, *, parent=False):
     """Only fill missing blood estimates or narrow a former total-only range."""
     records = {r["key"]: r for r in result}
     seen = set()
-    for update in read("plasma_review/updates.csv"):
+    source = "parent_levels" if parent else "plasma_review"
+    for update in read(source + "/updates.csv"):
         k = update["key"]
         row = records[k]
         old = row["audit"]
         if (
             k in seen
+            or (parent and (gap(row) != "blood" or old["source"] != "none"))
             or row.get("material")
             or row["can_check"]
             or old["name"] != update["name"]
@@ -142,6 +147,7 @@ def apply_plasma(result):
         seen.add(k)
         row["new_exposure"] = True
         row["plasma"] = True
+        row["parent_levels"] = parent
         row["audit"] = {**old, **update}
 
 
@@ -233,6 +239,18 @@ def revised(row):
     r = row["audit"]
     status = r["result"]
     reason = r["possible_results"]
+    if row.get("parent_levels"):
+        if status == MISS:
+            if row["name"] != "benzydamine" or reason != "RNA miss":
+                raise ValueError("Review the new measurements")
+            return MISS, "Both gene readings missed the target. Each came from a single plate."
+        if r["priority"] == "uncertain coverage":
+            return UNKNOWN, "We need to know how much of the drug was free in blood before we can choose two lab readings."
+        if r["priority"] == "no pair within range":
+            return UNKNOWN, "We have only one gene test. We also need to know how much drug was free in blood."
+        if r["priority"] == "all readings above range":
+            return UNKNOWN, "Every gene test used more drug than the study found in blood, even counting drug bound to proteins."
+        raise ValueError("Review the new study")
     if row.get("plasma"):
         if status == MISS and reason == "RNA miss":
             return MISS, "One reading met the gene target. The other missed. Each came from a single plate."
