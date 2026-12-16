@@ -262,6 +262,40 @@ FIXED = {k for k, r in PARTIAL.items() if r["current"] == "fixed miss"}
 MATCHED = {k for k, r in STAGES.items() if int(r["early_lists"]) > 0}
 
 
+GROWTH_CHECKS = {r["key"]: r for r in read("growth_panels/coverage.csv")}
+EXTRA_TESTS = {k for k, r in GROWTH_CHECKS.items() if r["new_panel"]}
+CONFLICTS = {k for k, r in GROWTH_CHECKS.items() if r["warnings_near_plan"]}
+COVERED = {
+    k for k, r in GROWTH_CHECKS.items()
+    if r["current_plan"] == "both levels covered" and k not in CONFLICTS
+}
+
+
+def external_note(key):
+    r = GROWTH_CHECKS[key]
+    if key in CONFLICTS:
+        msg = "Put this plan on hold. Another growth test fell below 80% near a proposed level."
+    elif key in EXTRA_TESTS:
+        msg = "Other growth tests give us two levels to check for gene changes."
+        if r["also_covered_by"]:
+            msg += " Two screens cover both levels."
+        if int(r["intervening_misses"]):
+            msg += " An existing gene reading between those levels fell short."
+    elif key in COVERED:
+        msg = "Another screen also has growth data near both levels without a warning."
+    elif r["current_plan"]:
+        msg = "We couldn’t confirm growth at both levels in another screen."
+    elif r["other_study_or_parent_review"]:
+        msg = ("The oral drug itself was undetectable in blood. A breakdown product needs a separate check."
+               if "parent" in r["other_study_or_parent_review"] else
+               "The two proposed levels don’t work with both blood studies.")
+    elif r["lab"] == "Depends on the study":
+        msg = "Two growth tests also raised warnings at the higher level. We’d set this aside."
+    else:
+        return ""
+    return f'<span class="human-note">{escape(msg)} <a href="#growth-data">Growth checks</a></span>'
+
+
 def measurement_note(key):
     extra = []
     if key in FIXED:
@@ -297,7 +331,7 @@ def row(r):
     result, why = decision.outcome(r)
     key = r["key"]
     link = int(TRIALS.get(key, {}).get("records", 0)) > 0
-    text = study_note(key, name) + measurement_note(key)
+    text = study_note(key, name) + measurement_note(key) + external_note(key)
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "adult study",
@@ -315,6 +349,8 @@ def row(r):
     )
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'data-newtests="{int(key in EXTRA_TESTS)}" data-caution="{int(key in CONFLICTS)}" '
+        f'data-backed="{int(key in COVERED)}" '
         f'data-recent="{int(key in ADDED_BLOOD)}" '
         f'data-follow="{int(r.get("can_check", False))}" '
         f'data-needed="{r.get("needs", "")}" data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
@@ -394,11 +430,23 @@ def panel(rows, url):
         raise ValueError("Outdated study links")
     trials = len(TRIALS)
     changes = len(CHANGES)
+    if (len(rows) != len(GROWTH_CHECKS)
+            or any(v["name"] != GROWTH_CHECKS[v["key"]]["name"]
+                   or decision.outcome(v)[0] != GROWTH_CHECKS[v["key"]]["lab"] for v in rows)):
+        raise ValueError("Stale growth checks")
     ordered = sorted(rows, key=lambda r: r["name"].casefold())
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+  <details id="growth-data">
+    <summary>Which lab tests could we do next?</summary>
+    <p><strong>We found two levels to test for {len(EXTRA_TESTS)} more medicines.</strong> We matched the chemical structure in three other studies of cancer cells. They measured cell growth for 65 of the 193 medicines. We still need the gene results.</p>
+    <p>We checked 34 earlier plans, including an older run of the original study. <strong>We’d put {len(CONFLICTS)} on hold.</strong> For everolimus, mitoxantrone, mycophenolate mofetil and sunitinib, at least one test fell below 80% of the untreated signal near a planned level.</p>
+    <p>Of the 30 plans left, only 6 had support at both levels from another screen. For the other 24, one or both levels were missing elsewhere. Six earlier plans have results from another screen at both levels. None of those growth tests measured how brain cells function or how much drug reached the brain.</p>
+    <p>Use <strong>New pairs to test</strong> or <strong>Growth warnings on earlier plans</strong> below. The lab levels are for research only.</p>
+    <p><a href="{url}/blob/main/research/treatment/growth_panels/README.md">How we compared studies</a> · <a href="growth.csv" download>All medicines (CSV)</a> · <a href="new-tests.csv" download>New pairs (CSV)</a></p>
+  </details>
   <details id="blood-data">
     <summary>What did the new blood measurements tell us?</summary>
     <p>For adapalene and estriol, the lab used more drug than the total measured in blood. For trimethobenzamide, we still need a second gene reading and the amount of drug that was free in blood. All three comparisons stay open.</p>
@@ -460,6 +508,9 @@ def panel(rows, url):
           <option value="trial">All trial mentions ({trials})</option>
         </optgroup>
         <option value="changes">Blood source changes coverage ({changes})</option>
+        <option value="newtests">New pairs to test ({len(EXTRA_TESTS)})</option>
+        <option value="caution">Growth warnings on earlier plans ({len(CONFLICTS)})</option>
+        <option value="backed">Earlier plans with growth data in two screens ({len(COVERED)})</option>
         <option value="recent">Latest blood measurements ({len(ADDED_BLOOD)})</option>
         <option value="reviewed">Blood studies we added ({reviewed})</option>
         {cheapest}{groups}
