@@ -22,6 +22,7 @@ from treatment.other_times import time_chart
 from treatment.equal_repeats import cost_chart
 from treatment.active_parent import fit_chart
 from treatment.paired_trials import display as more_trials
+from treatment.original_screens import display as screens
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -400,6 +401,10 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/screen-check.svg": screens.svg(),
+        ROOT / "docs/screen-medicines.csv": (HERE / "treatment/original_screens/medicines.csv").read_text(),
+        ROOT / "docs/screen-figure.csv": (HERE / "treatment/original_screens/chart.csv").read_text(),
+        ROOT / "docs/screen-methods.csv": (HERE / "treatment/original_screens/methods.csv").read_text(),
         ROOT / "docs/trial-check.svg": more_trials.svg(),
         ROOT / "docs/trial-coverage.csv": (HERE / "treatment/paired_trials/medicines.csv").read_text(),
         ROOT / "docs/trial-groups.csv": (HERE / "treatment/paired_trials/pairs.csv").read_text(),
