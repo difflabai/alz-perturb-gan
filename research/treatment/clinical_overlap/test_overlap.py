@@ -137,23 +137,33 @@ class Checks(unittest.TestCase):
         html = (docs / "index.html").read_text()
         self.assertEqual(
             (docs / "decisions.csv").read_bytes(),
-            (ROOT / "common_levels/current.csv").read_bytes(),
+            (ROOT / "exposure_gaps/current.csv").read_bytes(),
         )
         for file, download in (("protocols", "trials"), ("alternatives", "estimates")):
             self.assertEqual(
                 (docs / (download + ".csv")).read_bytes(),
                 (HERE / (file + ".csv")).read_bytes(),
             )
-        self.assertEqual(html.count('data-trial="1"'), self.expected[5])
+        # The expanded registry search has its own guide and covers all earlier trials.
+        newer = read(ROOT / "direct_trials/medicines.csv")
+        new_ids = {r["key"].lower() for r in newer}
+        old_ids = {r["key"].lower() for r in self.selected}
+        self.assertEqual(len(old_ids), self.expected[5])
+        self.assertTrue(old_ids <= new_ids)
+        self.assertEqual(html.count('data-trial="1"'), len(new_ids))
+        guide = re.findall(r"direct_trials/GUIDE.md#(chembl\d+)", html)
+        self.assertEqual(len(guide), len(set(guide)))
+        self.assertEqual(set(guide), new_ids)
         self.assertEqual(html.count('data-changes="1"'), sum(self.expected[11:13]))
         index = render()
         self.assertEqual(index, (HERE / "LINKS.md").read_text())
         anchors = re.findall(r"clinical_overlap/LINKS.md#(chembl\d+)", html)
         self.assertEqual(len(anchors), len(set(anchors)))
-        self.assertEqual(
-            set(anchors),
-            set(re.findall(r"^## (chembl\d+)$", index.lower(), flags=re.MULTILINE)),
+        published = set(
+            re.findall(r"^## (chembl\d+)$", index.lower(), flags=re.MULTILINE)
         )
+        self.assertEqual(set(anchors) | old_ids, published)
+        self.assertTrue(set(anchors) <= published)
         for r in self.selected:
             self.assertIn(r["registry"] + "?tab=results", index)
 

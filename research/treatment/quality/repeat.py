@@ -211,14 +211,14 @@ def fixed_exclusion(steps, lab):
     )
 
 
-def review(samples):
-    products = audit.read(ROOT / "clinical_levels/current.csv")
-    plans = index(audit.read(ROOT / "common_levels/measurements.csv"))
-    slots = index(audit.read(BEFORE / "slots.csv"))
-    partial = index(audit.read(BEFORE / "partial.csv"))
+def review(samples, *, current=None, plans_file=None, evidence=BEFORE):
+    products = audit.read(current or ROOT / "clinical_levels/current.csv")
+    plans = index(audit.read(plans_file or ROOT / "common_levels/measurements.csv"))
+    slots = index(audit.read(evidence / "slots.csv"))
+    partial = index(audit.read(evidence / "partial.csv"))
     source = profiles()
     pairs = defaultdict(list)
-    for p in audit.read(BEFORE / "pairs.csv"):
+    for p in audit.read(evidence / "pairs.csv"):
         pairs[p["key"]].append(p)
     if set(samples) != set(index(products)) or set(pairs) != {
         x["key"] for x in products if x["result"] != UNKNOWN

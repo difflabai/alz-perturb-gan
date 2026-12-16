@@ -274,6 +274,12 @@ class MedicineTests(unittest.TestCase):
         )
         self.assertEqual(
             decision.table(current),
+            (self.folder.parent / "exposure_gaps/current.csv").read_text(),
+        )
+        self.assertEqual(
+            decision.table(
+                decision.current(explorer.expanded(self.rows), snapshot="common_levels")
+            ),
             (self.folder.parent / "common_levels/current.csv").read_text(),
         )
         self.assertEqual(
@@ -291,8 +297,8 @@ class MedicineTests(unittest.TestCase):
             (self.folder.parent / "bounds/current.csv").read_text(),
         )
         expected = {
-            "copd": (166, 363, 41),
-            "osteo": (157, 171, 23),
+            "copd": (169, 360, 42),
+            "osteo": (160, 168, 23),
             "alz": (10, 183, 34),
         }
         self.assertEqual(

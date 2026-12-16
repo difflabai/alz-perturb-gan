@@ -1,5 +1,7 @@
 # Which Alzheimer’s disease results have repeat measurements?
 
+**Earlier lab counts.** [See the updated blood measurements and lab decisions](../exposure_gaps/README.md).
+
 **All ten medicines still fell short with repeated measurements.** Even looking at rejected profiles, we couldn’t find two levels in range for any of the 183 unresolved medicines.
 
 We looked for any usable individual measurements in the original experiment. None was close enough to fill any of the 68 proposed readings. The [separate neural experiment](../neural/README.md) uses different cells and cannot supply a repeat for this one.

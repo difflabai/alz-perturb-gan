@@ -47,12 +47,12 @@ def updates(medicines):
     return medicines
 
 
-def current(rows, *, snapshot="common_levels"):
+def current(rows, *, snapshot="exposure_gaps"):
     """Keep each older snapshot reproducible. Add the clinical review by parent ID."""
-    if snapshot not in {"bounds", "clinical_levels", "common_levels"}:
+    if snapshot not in {"bounds", "clinical_levels", "common_levels", "exposure_gaps"}:
         raise ValueError("Missing report version")
     historical = snapshot == "bounds"
-    latest = snapshot == "common_levels"
+    latest = snapshot in {"common_levels", "exposure_gaps"}
     refs = read("bounds/decisions.csv")
     growth = read("bounds/opportunities.csv")
     by_key = {r["key"]: r for r in refs}
@@ -106,7 +106,43 @@ def current(rows, *, snapshot="common_levels"):
                 latest=latest,
             )
         )
+    if snapshot == "exposure_gaps":
+        apply_review(result)
     return result
+
+
+def apply_review(result):
+    """Add only the missing estimates. Do not change the previous snapshots."""
+    before = {r["key"]: r for r in result}
+    plans = {r["key"]: r for r in read("exposure_gaps/measurements.csv")}
+    changed = set()
+    for new in read("exposure_gaps/updates.csv"):
+        k = new["key"]
+        row = before[k]
+        ref = row["audit"]
+        if (
+            gap(row) != "blood"
+            or k in changed
+            or row["name"] != new["name"]
+            or row["needs"]
+        ):
+            raise ValueError("Exposure does not fill a gap")
+        changed.add(k)
+        ref.update(new)
+        row["new_exposure"] = True
+        if k in plans:
+            row["needs"] = plans[k]["missing_gene_levels"]
+            row["can_check"] = True
+    if plans.keys() != {r["key"] for r in result if r["can_check"]}:
+        raise ValueError("New measurement plan changed coverage")
+    for k, plan in plans.items():
+        row = before[k]
+        if (
+            row["audit"]["result"] != UNKNOWN
+            or row["name"] != plan["name"]
+            or row["needs"] != plan["missing_gene_levels"]
+        ):
+            raise ValueError("Measurement plan no longer applies")
 
 
 def gap(row):
@@ -145,6 +181,31 @@ def revised(row):
         )
     if status != UNKNOWN:
         raise ValueError("Review a new result")
+    if row.get("new_exposure"):
+        if r["priority"] == "one reading throughout range":
+            return UNKNOWN, "Only one gene reading was within the blood range."
+        if r["priority"] == "uncertain coverage":
+            return (
+                UNKNOWN,
+                "We know the total amount in blood. We need to know how much was free to reach both lab levels.",
+            )
+        if r["priority"] == "no pair within range":
+            return UNKNOWN, "At most one gene reading fits the blood levels we found."
+        if gap(row) == "lower":
+            if row["can_check"]:
+                return (
+                    UNKNOWN,
+                    "The gene tests used too much drug. We have growth results at two lower levels.",
+                )
+            if r["source"] == "total upper bound":
+                return (
+                    UNKNOWN,
+                    "Even the total drug level in blood was below every gene test we found.",
+                )
+            return (
+                UNKNOWN,
+                "All gene tests were above the highest free drug level we found in blood.",
+            )
     if not row["historical"] and gap(row) == "lower" and r["levels_in_range"] != "0":
         return (
             UNKNOWN,
@@ -371,5 +432,5 @@ def results(name, medicines):
         rows,
         marks,
         336,
-        "common_levels/current.csv",
+        "exposure_gaps/current.csv",
     )

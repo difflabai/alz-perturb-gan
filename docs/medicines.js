@@ -9,6 +9,7 @@
     follow: tr.dataset.follow === '1',
     gap: tr.dataset.gap,
     one: tr.dataset.needed === '1',
+    recent: tr.dataset.recent === '1',
     reviewed: tr.dataset.reviewed === '1',
     matched: tr.dataset.matched === '1',
     repeated: tr.dataset.repeated === '1',
@@ -83,7 +84,7 @@
     query.focus();
   });
   function locate() {
-    if (['#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
+    if (['#blood-data', '#people', '#compare', '#repeats', '#first-result'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).open = true;
       return;
     }

@@ -42,16 +42,16 @@ def strip(x, y, width, color):
     )
 
 
-def options():
+def options(folder=HERE):
     rows = {
         int(r["size"]): r
-        for r in audit.read(HERE / "grid.csv")
+        for r in audit.read(folder / "grid.csv")
         if r["check"] == "original" and r["example"] == "1"
     }
     n = len(
         {
             (r["study"], r["key"])
-            for r in audit.read(HERE / "all_choices.csv")
+            for r in audit.read(folder / "all_choices.csv")
             if r["missing"] == "2"
         }
     )

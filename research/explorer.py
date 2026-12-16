@@ -219,7 +219,8 @@ def study_note(key, name):
 
 COMPARABLE = {k for k, r in TRIALS.items() if int(r["with_comparison"])}
 OPEN_COMPARABLE = {k for k in COMPARABLE if TRIALS[k]["lab"] == "Too little data"}
-QUALITY = {r["key"]: r for r in read("quality/quality.csv")}
+ADDED_BLOOD = {r["key"] for r in read("exposure_gaps/updates.csv")}
+QUALITY = {r["key"]: r for r in read("exposure_gaps/quality.csv")}
 REPEATED = {
     k
     for k, r in QUALITY.items()
@@ -255,8 +256,8 @@ def plate_note(key):
     return ""
 
 
-PARTIAL = {r["key"]: r for r in read("first_result/partial.csv")}
-STAGES = {r["key"]: r for r in read("first_result/stages.csv")}
+PARTIAL = {r["key"]: r for r in read("exposure_gaps/partial.csv")}
+STAGES = {r["key"]: r for r in read("exposure_gaps/stages.csv")}
 FIXED = {k for k, r in PARTIAL.items() if r["current"] == "fixed miss"}
 MATCHED = {k for k, r in STAGES.items() if int(r["early_lists"]) > 0}
 
@@ -299,6 +300,8 @@ def row(r):
     text = study_note(key, name) + measurement_note(key)
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
+        "adult study",
+        "measured free",
         "total upper bound",
     }
     readings = (
@@ -312,6 +315,7 @@ def row(r):
     )
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'data-recent="{int(key in ADDED_BLOOD)}" '
         f'data-follow="{int(r.get("can_check", False))}" '
         f'data-needed="{r.get("needs", "")}" data-gap="{decision.gap(r)}" data-reviewed="{int(reviewed)}" '
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
@@ -354,7 +358,8 @@ def panel(rows, url):
         if missing[reason]
     )
     reviewed = sum(
-        r.get("audit", {}).get("source") in {"clinical study", "total upper bound"}
+        r.get("audit", {}).get("source")
+        in {"clinical study", "adult study", "measured free", "total upper bound"}
         for r in rows
     )
     more = sum(r.get("needs") == "1" for r in rows)
@@ -374,7 +379,7 @@ def panel(rows, url):
         for code, text, ids in [
             ("repeated", "Fell short with repeat samples", REPEATED),
             ("replaced", "Rechecked at other levels", OTHER_LEVELS),
-            ("recheck", "Earlier miss needs repeats", RECHECK),
+            ("recheck", "Needs repeat samples", RECHECK),
             ("nearby", "One sample near a planned test", NEARBY),
         ]
         if ids
@@ -394,6 +399,12 @@ def panel(rows, url):
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+  <details id="blood-data">
+    <summary>What did the new blood measurements tell us?</summary>
+    <p>For adapalene and estriol, the lab used more drug than the total measured in blood. For trimethobenzamide, we still need a second gene reading and the amount of drug that was free in blood. All three comparisons stay open.</p>
+    <p>Some studies measured all of the drug in blood. Only part may be free. If even the total is below the lowest lab level, we know to look for a lower test. That still counts as missing data.</p>
+    <p><a href="{url}/blob/main/research/treatment/exposure_gaps/README.md">What changed for each medicine</a> · <a href="blood.csv" download>Measurements and sources (CSV)</a></p>
+  </details>
   <details id="people">
     <summary>Could trials help with the 183 gaps?</summary>
     <p>Trials mentioned 26 medicines. We could compare groups for 20. Some measured symptoms or changes on scans instead of memory and daily life.</p>
@@ -407,17 +418,17 @@ def panel(rows, url):
     <div class="data-plan">
       <div>
         <p>We have growth results for 34 medicines at lower levels. All 34 need two new gene readings in immature neural cells. These tests cannot establish whether a drug reaches the brain or preserves memory.</p>
-        <p>Across the three projects, we can choose from five levels to cover 96 comparisons. Each drug needs two readings per cell type. We still need the actual results.</p>
-        <p><a href="measurements.csv" download>Download the 34 follow-ups (CSV)</a> · <a href="{url}/blob/main/research/treatment/common_levels/README.md">Compare the three searches</a></p>
+        <p>Across the three projects, we can choose from five levels to cover 97 comparisons. Each drug needs two readings per cell type. We still need the actual results.</p>
+        <p><a href="measurements.csv" download>Download the 34 follow-ups (CSV)</a> · <a href="{url}/blob/main/research/treatment/exposure_gaps/README.md#shared-measurements">Compare the three searches</a></p>
       </div>
-      <img src="coverage.svg" alt="Two levels cover 92 of the 96 comparisons that need two readings. Five cover 96, with 81 reaching at least a quarter of the estimated blood peak." width="432" height="432">
+      <img src="coverage.svg" alt="Two levels cover 93 of the 97 comparisons that need two readings. Five cover 97, with 82 reaching at least a quarter of the estimated blood peak." width="432" height="432">
     </div>
   </details>
   <details id="repeats">
     <summary>Which results had repeat measurements?</summary>
     <p><strong>All ten medicines still fell short.</strong> Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data.</p>
     <p>We looked for a usable sample on at least two separate lab plates at each level. A quality check can’t tell us whether the samples agreed. The main gap is still a lack of gene measurements at drug levels that might be reached in people.</p>
-    <p><a href="{url}/blob/main/research/treatment/quality/README.md">How we checked the repeats</a> · <a href="repeats.csv" download>Repeat counts (CSV)</a></p>
+    <p><a href="{url}/blob/main/research/treatment/exposure_gaps/README.md#repeat-measurements">How we checked the repeats</a> · <a href="repeats.csv" download>Repeat counts (CSV)</a></p>
   </details>
   <details id="first-result">
     <summary>Can one lab result save a second test?</summary>
@@ -442,7 +453,8 @@ def panel(rows, url):
           <option value="trial">All trial mentions ({trials})</option>
         </optgroup>
         <option value="changes">Blood source changes coverage ({changes})</option>
-        <option value="reviewed">New blood studies ({reviewed})</option>
+        <option value="recent">Latest blood measurements ({len(ADDED_BLOOD)})</option>
+        <option value="reviewed">Blood studies we added ({reviewed})</option>
         {cheapest}{groups}
         <optgroup label="Repeat measurements">{quality_filters}</optgroup>
         <optgroup label="What’s missing?">{gaps}</optgroup>

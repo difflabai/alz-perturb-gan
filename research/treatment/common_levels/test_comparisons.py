@@ -43,7 +43,7 @@ class Checks(unittest.TestCase):
         for name in ("measurements", "current"):
             web = "decisions" if name == "current" else name
             self.assertEqual(
-                (HERE / f"{name}.csv").read_bytes(),
+                (ROOT / "exposure_gaps" / f"{name}.csv").read_bytes(),
                 (ROOT.parents[1] / f"docs/{web}.csv").read_bytes(),
             )
 
@@ -243,7 +243,12 @@ class Checks(unittest.TestCase):
         web = ROOT.parents[1] / "docs"
         chart = "bone.svg" if STUDY == "osteo" else "coverage.svg"
         self.assertIn(f'src="{chart}"', (web / "index.html").read_text())
-        self.assertEqual((web / chart).read_bytes(), (HERE / chart).read_bytes())
+        self.assertEqual(
+            (web / chart).read_bytes(),
+            (
+                (HERE if STUDY == "osteo" else ROOT / "exposure_gaps") / chart
+            ).read_bytes(),
+        )
 
 
 if __name__ == "__main__":

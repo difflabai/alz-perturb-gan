@@ -1,5 +1,7 @@
 # What can trials tell us about the gaps in our Alzheimer’s search?
 
+**Earlier lab counts.** [See the updated blood measurements and lab decisions](../exposure_gaps/README.md).
+
 **Metformin has a memory result worth checking.** In 80 people with early memory problems, one recall test favored metformin. The other main test, which covered several thinking skills, showed no clear benefit. This does not tell us whether metformin prevents Alzheimer’s or preserves daily independence.
 
 ## Two questions we can answer more clearly
