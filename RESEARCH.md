@@ -10,7 +10,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Vorinostat looked promising at first.** Gene activity moved in the right direction in all 12 control lines of developing nerve cells, but only two cleared our target. In a separate neuron test at the same level, none of eight pairs cleared it. [See the chart](#donor-check)
 
-**We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](#needed)
+**We can plan better tests for 9 medicines.** They include domperidone and nilutamide, which CellGemma picked. Both still need two gene readings. [See the 9 medicines](#paired-checks)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
