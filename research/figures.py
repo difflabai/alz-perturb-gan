@@ -367,6 +367,36 @@ def methods():
     )
 
 
+
+def plates():
+    source = "individual_wells/overview.csv"
+    counts = {r["study"]: r for r in read(source)}
+    marks, rows = [], []
+    for i, (name, label) in enumerate(
+        [("copd", "Lung"), ("osteo", "Bone"), ("alz", "Brain")]
+    ):
+        data = counts[name]
+        n = int(data["above_first"])
+        hit = int(data["repeated"])
+        if not 0 <= hit <= n or n == 0:
+            raise ValueError("Check the plate agreement counts")
+        rows.append((label, str(n), str(hit)))
+        y = 115 + i * 53
+        marks.append(text(24, y, label, size=21))
+        marks.append(box(107, y - 17, 301, 19, PALE, 4))
+        marks.append(box(107, y - 17, 301 * hit / n, 19, TEAL, 4))
+        marks.append(text(516, y, f"{hit} of {n}", size=20, weight=700, anchor="end"))
+    return Chart(
+        "How often did a promising result repeat?",
+        "Share of first readings that held up on other plates",
+        ("Search", "First above target", "Repeated"),
+        rows,
+        marks,
+        249,
+        source,
+    )
+
+
 def warnings():
     source = "growth_transfer/scores.csv"
     data = {

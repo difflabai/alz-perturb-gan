@@ -30,6 +30,7 @@ class ReportTests(unittest.TestCase):
             ),
             ("search", figures.candidates()),
             ("methods", figures.methods()),
+            ("plates", figures.plates()),
             ("warnings", figures.warnings()),
         ):
             with self.subTest(name=name):

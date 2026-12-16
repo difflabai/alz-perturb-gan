@@ -10,7 +10,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **We found patient comparisons for 20 of the 183 medicines missing lab data.** In a small study of people with early memory problems, one recall test favored metformin. A broader thinking test didn’t show a clear benefit. We still don’t know whether it helps people stay independent. [What the trials tell us](research/treatment/direct_trials/README.md)
 
-**We found two levels to test for 9 more medicines.** Another growth test raised concerns about 4 earlier plans. [Which tests are still worth doing?](#growth-data) · [Blood levels](research/treatment/exposure_gaps/README.md) · [Drug binding](research/treatment/media_limits/README.md)
+**Only 3 of 24 promising first readings held up on the other plates.** We still lack two usable levels for 183 medicines. [Why we still need two levels](#individual)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -65,7 +65,11 @@ Replacing the generated profiles with measured profiles kept all ten choices in 
 
 **Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](research/treatment/exposure_gaps/README.md#which-level-first)
 
-**Did the results hold up when we required repeat measurements?** All ten medicines still fell short. Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data. [Check the repeats](research/treatment/exposure_gaps/README.md#repeat-measurements)
+**We found two levels to test for 9 more medicines.** Another growth test raised concerns about 4 earlier plans. [Which tests are still worth doing?](#growth-data) · [Blood levels](research/treatment/exposure_gaps/README.md) · [Drug binding](research/treatment/media_limits/README.md)
+
+**Did the original results hold up if we required two usable plates?** All ten medicines still fell short. Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data. [Check the repeats](research/treatment/exposure_gaps/README.md#repeat-measurements)
+
+**Did the individual plates agree?** At the original levels, eight of the ten medicines still missed on repeated plates. Two had mixed readings. The original study still counts all ten as misses. This time we recalculated the gene change on each plate. [Compare the readings](#individual)
 
 ### What did we find beyond the product lists?
 
