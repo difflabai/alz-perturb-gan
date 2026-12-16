@@ -31,6 +31,8 @@
     recheck: tr.dataset.recheck === '1',
     nearby: tr.dataset.nearby === '1',
     fixed: tr.dataset.fixed === '1',
+    humanfirst: tr.dataset.humanfirst === '1',
+    humantarget: tr.dataset.humantarget === '1',
     anytrial: tr.dataset.anytrial === '1',
     gaptrial: tr.dataset.gaptrial === '1',
     firsttrial: tr.dataset.firsttrial === '1',
@@ -118,14 +120,14 @@
     query.focus();
   });
   function locate() {
-    if (['#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
     const filterName = location.hash.slice(1);
-    const hasSubset = (filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
+    const hasSubset = (filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
     if (hasSubset || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
