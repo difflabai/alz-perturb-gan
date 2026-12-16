@@ -41,6 +41,10 @@
     trial: tr.dataset.trial === '1',
     retest: tr.dataset.retest === '1',
     alone: tr.dataset.alone === '1',
+    costtwonew: tr.dataset.cost === 'twonew',
+    costanother: tr.dataset.cost === 'another',
+    costrecheck: tr.dataset.cost === 'recheck',
+    costverify: tr.dataset.cost === 'verify',
     timed: tr.dataset.timed === '1',
     paired: tr.dataset.paired === '1',
     donors: tr.dataset.donors === '1',
@@ -109,17 +113,19 @@
     query.focus();
   });
   function locate() {
-    if (['#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
-    if (['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
+    const cost = location.hash.slice(1);
+    const costFilter = cost.startsWith('cost') && Array.from(subset.options).some(o => o.value === cost);
+    if (costFilter || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
       ranking.value = 'name';
-      subset.value = {'#other-times':'timed', '#need-new':'retest', '#one-level':'alone', '#paired-list':'paired', '#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
+      subset.value = costFilter ? cost : {'#other-times':'timed', '#need-new':'retest', '#one-level':'alone', '#paired-list':'paired', '#next-pairs':'nextpairs', '#cell-results':'celltested', '#other-lab':'donors'}[location.hash];
       render();
       root.scrollIntoView({block: 'start'});
       return;
