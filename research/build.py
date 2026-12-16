@@ -296,6 +296,9 @@ def build():
         ROOT / "docs/coverage.svg": (
             HERE / "treatment/common_levels/coverage.svg"
         ).read_text(),
+        ROOT / "docs/comparisons.csv": (
+            HERE / "treatment/direct_trials/comparisons.csv"
+        ).read_text(),
         ROOT / "docs/trials.csv": (
             HERE / "treatment/clinical_overlap/protocols.csv"
         ).read_text(),

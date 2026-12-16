@@ -2,12 +2,12 @@
 
 import argparse
 import csv
-from collections import defaultdict
 import hashlib
 import io
 import json
-from pathlib import Path
 import re
+from collections import defaultdict
+from pathlib import Path
 
 HOME = Path(__file__).resolve().parent
 TREATMENT = HOME.parent
@@ -119,30 +119,32 @@ def build(cache, check):
             for k, kind, words in match(interventions, terms):
                 direct[n, k] = kind, words
         audit.append(
-            dict(
-                trial=n,
-                condition_search=int(n in searched),
-                snapshot=version["dataTimestamp"],
-                protocol_sha256=sha(p),
-            )
+            {
+                "trial": n,
+                "condition_search": int(n in searched),
+                "snapshot": version["dataTimestamp"],
+                "protocol_sha256": sha(p),
+            }
         )
     previous = {k for n, k in linked}
     found = []
     for n, k in sorted(linked | direct.keys()):
         field, term = direct.get((n, k), ("", ""))
         found.append(
-            dict(
-                trial=n,
-                key=k,
-                name=panel[k]["name"],
-                lab=panel[k]["result"],
-                earlier=int((n, k) in linked),
-                field=field,
-                term=term,
-                first_link=int(k not in previous),
-                planned=int(k in planned),
-                focus=int(k not in previous or (k in planned and (n, k) not in linked)),
-            )
+            {
+                "trial": n,
+                "key": k,
+                "name": panel[k]["name"],
+                "lab": panel[k]["result"],
+                "earlier": int((n, k) in linked),
+                "field": field,
+                "term": term,
+                "first_link": int(k not in previous),
+                "planned": int(k in planned),
+                "focus": int(
+                    k not in previous or (k in planned and (n, k) not in linked)
+                ),
+            }
         )
     emit("search.csv", table(audit), check)
     emit("matches.csv", table(found), check)

@@ -4,7 +4,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**Five of the 34 drugs we could test at lower levels already have trial records.** Riluzole showed a signal on brain scans. People in both groups lost some daily function. The study was too small to tell whether the drug helped. [What happened in people?](clinical_overlap/README.md)
+**We found patient comparisons for 20 of the 183 medicines missing lab data.** In a small study of people with early memory problems, one recall test favored metformin. A broader thinking test didn’t show a clear benefit. We still don’t know whether it helps people stay independent. [What the trials tell us](direct_trials/README.md)
 
 ## What’s worth testing next in the lab?
 
