@@ -293,6 +293,7 @@ def build():
         )
         + "\n",
         ROOT / "docs/index.html": html,
+        ROOT / "docs/trials.html": explorer.publish.page(URL),
         ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
         ROOT / "docs/flags.csv": (HERE / "treatment/flagged_samples/impact.csv").read_text(),
