@@ -23,6 +23,7 @@ from treatment.equal_repeats import cost_chart
 from treatment.active_parent import fit_chart
 from treatment.paired_trials import display as more_trials
 from treatment.original_screens import display as screens
+from treatment.cell_functions import display as cell_growth
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -401,6 +402,10 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/growth-records.svg": cell_growth.svg(),
+        ROOT / "docs/growth-lookup.csv": (HERE / "treatment/cell_functions/lookup.csv").read_text(),
+        ROOT / "docs/growth-figure.csv": (HERE / "treatment/cell_functions/chart.csv").read_text(),
+        ROOT / "docs/growth-rules.csv": (HERE / "treatment/cell_functions/methods.csv").read_text(),
         ROOT / "docs/screen-check.svg": screens.svg(),
         ROOT / "docs/screen-medicines.csv": (HERE / "treatment/original_screens/medicines.csv").read_text(),
         ROOT / "docs/screen-figure.csv": (HERE / "treatment/original_screens/chart.csv").read_text(),

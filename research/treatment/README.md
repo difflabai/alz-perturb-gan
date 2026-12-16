@@ -8,6 +8,8 @@
 
 **96 of the 183 medicines missing data had a result in a different lab test.** 4 had no clear result in our earlier cell search. Those results can help us decide what to measure next. [Look up the medicines](https://difflabai.github.io/alz-perturb-gan/#screenknown)
 
+**We recovered 9 growth tests from the original experiment.** 4 raised a warning at two neighboring drug levels. We couldn’t confirm any pair of warnings within our blood estimates. [See what changed](cell_functions/README.md)
+
 **A 20-person trial didn’t confirm a memory benefit.** Everyone tried metformin and placebo. The word-list tests showed no clear advantage. People did better on one timed task out of many tests. Daily function showed no clear change. [See the trial results](paired_trials/README.md)
 
 <details>
