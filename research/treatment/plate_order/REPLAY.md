@@ -1,0 +1,36 @@
+# Replay the side-by-side comparisons
+
+[Results](README.md) · [Plan](PLAN.md) · [Training rule](https://github.com/difflabai/alz-perturb-gan/commit/091c0149247939e8528c59b975fad104d760ed53) · [Numerical amendment](AMENDMENT.md) · [Saved lists and scores](https://github.com/difflabai/alz-perturb-gan/commit/8043762d36e3009d41f79a7866626df92adc20ac)
+
+These comparisons are retrospective. Earlier work used these data. We trained only with development compounds. We then saved the predictions and ten picks before evaluating the new objective. The scorer’s import order and numeric type handling were corrected after the freeze. No picks or thresholds changed.
+
+## Reproduce the calculation
+
+Use Python 3.11 and the [pinned dependencies](../repurpose/requirements.txt). For the quick check, NumPy 1.26.4, pandas 1.5.3 and scikit-learn 1.4.2 suffice. The website also needs Pandoc. In this folder run the following commands.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+unset MKL_CBWR
+sha256sum -c --quiet SHA256SUMS
+python3 -B fit_pairs.py
+python3 -B compare.py
+python3 -B growth_check.py
+python3 -B -m unittest test_pair_order
+(cd ../../.. && python3 -B research/build.py --check && python3 -B research/test_charts.py)
+~~~
+
+The default is to check all rows. To repeat the actual training, install the [pinned release](https://pypi.org/project/particlegan/0.18.1/), use the same CPU environment and run `MKL_CBWR=COMPATIBLE python3 -B fit_pairs.py --refit`. Hardware and linear algebra libraries can change the numerical path. Scripts also support `--write` for rebuilding in a separate checkout. The training script requires `--refit` for that. Register a new rule separately.
+
+## How the comparisons work
+
+1. [matched.py](matched.py) verifies the original [10 µM](../repurpose/freeze.json) and [lower](../levels/freeze.json) prediction inputs. We use the [published list of families](../growth_transfer/families.csv). The training inputs were predicted out of family in five folds. We pair only training drugs from the same prediction fold. No listed or history family is used for choosing the combinations. Project, plate, well and chemical family can still induce dependence.
+2. Keep [individual samples](../quality/wells.csv.gz) or the [wider set](../wider_plates/wells.csv.gz) only if they pass quality control. Require the exact parent or a structure supported by the earlier archive. Exclude an entire level if any passing sample has a material problem. Exclude held products. Count technical RNA plates. Use a single value per compound, concentration and plate.
+3. [fit_pairs.py](fit_pairs.py) uses the [16 inputs](inputs.csv) for each task. The lower experiment can use the 10 µM result in the target cell. The high experiment has no such input. A larger score means further movement opposite the published disease pattern. The [weights](weights.csv) combine signed scores after tanh scaling. [Training examples](examples.csv), [learning curves](curve.csv), [failures](failures.json) and [the amendment](https://github.com/difflabai/alz-perturb-gan/commit/205665393f6ac8f7f58298ce133a2e431f016ef5) document both seeds. Generated profiles use the [verified ALZ v17 release](../current_v17/RELEASE.md). The current run asks ParticleGAN for ways to combine predictors. It creates no measurements.
+4. We keep both [10 µM scores](high.csv.gz) and [lower forecasts](lower.csv.gz). Compare the first and remaining plates using the fixed direct threshold in [this file](../individual_wells/cutoffs.csv). The remaining plates use the original aggregate gene vector. For ten picks per list use the highest eligible repeated lower level per drug. A drug can have a partner only at a different level. Keep all eligible drugs in the lists. [High](../../rounds/2026-12-16-order-ten/picks.json) · [Lower](../../rounds/2026-12-16-order-lower/picks.json) · [Other compounds](../../rounds/2026-12-16-order-history/picks.json)
+5. [yield.csv](yield.csv) shows confirmed hits, warnings, overlap with the old ParticleGAN list and the simple other-cell baseline, and Spearman correlations across all drugs in each selected panel. [contrasts.csv](contrasts.csv) reports the top-ten differences under family sign flips. We adjusted together across both listed tasks. The history analysis has its own correction. All adjusted values were 1. No rule met the registered requirement for further validation.
+6. For [the order check](compare.py), use the exact shared plates at one concentration. Compare the score difference on the first shared plate to the mean of the score differences on the rest. This direct mean allows a within-plate comparison even when the two drugs were assayed on other plates as well. It differs from the combined gene vector used for confirmed hits. The two comparisons are shown separately. Each pair counts at most once at each level. Results for a drug with several matched concentrations give each level equal weight, each partner equal weight within level, and each drug equal weight across the panel. A prediction that matches one and misses the other earns ½. So does a tie on both. The maximum with both readings is a hindsight bound calculated separately for each pair.
+7. [pairs.csv.gz](pairs.csv.gz) records left minus right, exact plate IDs, level, agreement inputs and normalized weight. [per_drug.csv](per_drug.csv) shows drug contributions. [panels.csv](panels.csv) reports all sample sizes, including empty sets. [orders.csv](orders.csv) and [paired.csv](paired.csv) use 2,000 shared reweightings of chemical families. Each pair’s mass is multiplied by both family weights then normalized across the panel. The 95% intervals are descriptive, conditional on observed plates and not corrected for the many ordering comparisons. The [omissions](omissions.csv) remove every comparison using a given project prefix in turn. “Changed position” requires both drugs to use different wells from their first position on every remaining plate. “Multiple series” requires more than one prefix among the shared plates. Other plates may still come from the same series.
+8. [levels.csv](levels.csv) preserves every included dose and [selected.csv](selected.csv) the single choice per drug per task. The [nearest growth anchor](../growth_panels/prism.csv) must lie within a factor of two. “Clear” refers only to that test. Unknown remains separate from a warning. “Covered” requires a positive smaller free peak estimate at or above the nominal gene level. A false value can reflect missing exposure data. No limit is assigned to the historical group in the outcome tables. The raw forecast file uses false there because the drugs have no listed estimate.
+9. [growth_check.py](growth_check.py) is an extra analysis added after observing reused growth measurements. For all repeated, in-range lower gene levels with clear nearby growth, inspect every pair separated at least twofold. Flag a shared anchor, require separate growth concentrations at least twofold apart within range, and check both gene-to-growth distances within a factor of 1.25. This does not change the originally selected pair. [Read each match](shared_growth.csv).
+
+Both new runs completed. A plate is a repeat of this laboratory test. It is not a new donor, a second laboratory or a memory outcome.

@@ -43,6 +43,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 [Check all 33 methods](shared_tests/README.md) · [Earlier single-reading chart](shared_tests/original.svg)
 
+**Lab repeats agreed on the drug order 54% of the time.** Guessing averages 50%. We could compare all 169 medicines side by side with another drug. The measurements were too inconsistent to trust a model to fill the gaps. [Did the order repeat?](plate_order/README.md)
+
+![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](../../docs/order.svg)
+
 **Did a second lab help?** Metformin gave conflicting results. Pazopanib looked promising on average, but dropping one repeat could reverse the result. Even the lowest test was above a revised estimate of free pazopanib in blood. [What the new measurements show](neural/README.md)
 
 **Can we catch a bad growth reading?** Across the three searches, ParticleGAN and a simpler model each caught six warnings in ten checks. Picking by one reading caught two. In another lab only two medicines raised warnings and both models caught them. [How we checked the models](growth_transfer/README.md)

@@ -41,6 +41,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
 
+**Lab repeats agreed on the drug order 54% of the time.** Guessing averages 50%. We could compare all 169 medicines side by side with another drug. The measurements were too inconsistent to trust a model to fill the gaps. [Did the order repeat?](research/treatment/plate_order/README.md)
+
+![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
 **Can we predict what’s missing?** We hid 140 lower readings for 31 medicines. ParticleGAN and a simpler method each found three positive readings in ten picks. Only seven medicines had any hidden readings within the estimated blood range. [See the comparison](research/treatment/levels/README.md)
 
 **Did a second lab help?** Metformin gave conflicting results. Pazopanib looked promising on average, but dropping one repeat could reverse the result. Even the lowest test was above a revised estimate of free pazopanib in blood. [What the new measurements show](research/treatment/neural/README.md)
