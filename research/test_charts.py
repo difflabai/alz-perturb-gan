@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
+from treatment.plate_order import rank_figure
 from build import Anchors, study
 from charts import bars, read
 
@@ -44,6 +45,7 @@ class ReportTests(unittest.TestCase):
             ),
             ("search", figures.candidates()),
             ("methods", figures.methods()),
+            ("order", rank_figure.chart()),
             ("plates", figures.plates()),
             ("warnings", figures.warnings()),
         ):
@@ -77,7 +79,7 @@ class ReportTests(unittest.TestCase):
         study = (ROOT / "RESEARCH.md").read_text()
         treatments = (ROOT / "research/treatment/README.md").read_text()
         site = (ROOT / "docs/index.html").read_text()
-        names = ("decision.svg", "search.svg", "methods.svg")
+        names = ("decision.svg", "search.svg", "methods.svg", "order.svg")
         for name in names:
             self.assertEqual(site.count(f'src="{name}"'), 1)
             for doc in (root, study):

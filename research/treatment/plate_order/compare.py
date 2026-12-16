@@ -6,7 +6,6 @@ from collections import defaultdict
 
 import numpy as np
 import pandas as pd
-from models import holm, permutation
 
 from matched import (
     ARCHIVE,
@@ -28,6 +27,8 @@ from matched import (
     source,
 )
 
+from models import holm, permutation  # isort: skip
+
 BASE = "Other cells"
 RIDGE = "Ridge for pairs"
 N = 2000
@@ -42,6 +43,7 @@ def series(p):
 def join_panel(task, layout, plates):
     path = "lower.csv.gz" if task == LOW else "high.csv.gz"
     pred = read(HERE / path)
+    pred["level"] = pred.level.astype(float)
     pref = "history" if task == ARCHIVE else "listed"
     pred = pred[pred.role == pref].reset_index(drop=True)
     choices = json.loads((round_dir(task) / "picks.json").read_text())
@@ -61,12 +63,12 @@ def join_panel(task, layout, plates):
             "key",
             "pert_dose",
             "growth",
+            "anchor",
             "first",
             "later_direct",
             "plates",
-            "lowest" if task != ARCHIVE else "min_direct",
         ],
-    ).rename(columns={"pert_dose": "level", "min_direct": "lowest"})
+    ).rename(columns={"pert_dose": "level"})
     z = pred.merge(levels, on=UNIT + ["plates"], how="left", validate="1:1")
     if (
         z.growth.isna().any()
@@ -361,6 +363,7 @@ def single(task, t, choices, cols, output, check):
                 "growth",
                 "plates",
                 "first_plate",
+                "anchor",
                 "other_plates",
                 "first",
                 "later_direct",
@@ -384,6 +387,23 @@ def run(check):
     for task in (TENS, LOW, ARCHIVE):
         t, choices, cols, pos = join_panel(task, layout, plates)
         single(task, t, choices, cols, output, check)
+        for r in t.itertuples():
+            output["levels"].append(
+                {
+                    "task": task,
+                    "key": r.key,
+                    "name": r.name,
+                    "level": r.level,
+                    "covered": r.covered,
+                    "growth": r.growth,
+                    "growth_level": r.anchor,
+                    "first": r.first,
+                    "others": r.later_direct,
+                    "hit": r.hit,
+                    "threshold": r.cut,
+                    "plates": r.plates,
+                }
+            )
         shared = common(t.assign(fold=-1), layout)
         ix, mass = level_weights(t, list(shared))
         pairs = generate(t, ix, shared.values(), plates, pos)
@@ -411,8 +431,10 @@ def run(check):
             x["adjusted"] = p
     for name, items in output.items():
         t = pd.DataFrame(items)
-        # Fit and test hardware may differ at the last floating point place.
-        save(name + ".csv", t.round(11), check)
+        if name != "selected":
+            for k in t.select_dtypes(include="float").columns:
+                t[k] = t[k].map(lambda x: "" if pd.isna(x) else format(x, ".11g"))
+        save(name + ".csv", t, check)
     save("pairs.csv.gz", pd.concat(all_pairs, ignore_index=True), check)
 
 

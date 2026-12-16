@@ -15,6 +15,7 @@ import explorer
 import figures
 import previous_figures
 import round as study
+from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -179,7 +180,12 @@ def feature(name, body, path, chart, title, models):
     anchor = name.lower().replace(" ", "-")
     model = name == "Model test"
     summary = "Compare model results" if model else "See the lab results"
-    extra = f'<div id="what-did-the-models-add">{render(models)}</div>' if model else ""
+    extra = ""
+    if model:
+        summary_text, question, alt, rest = models.split("\n\n", 3)
+        before = render("\n\n".join([summary_text, question]))
+        order = chart_html(alt, "order.svg", rank_figure.chart())
+        extra = f'<div id="what-did-the-models-add">{before}{order}{render(rest)}</div>'
     return f"""
 <section id="{anchor}">
   <h2>{headline}</h2>
@@ -316,6 +322,7 @@ def build():
         ROOT / "docs/trials.html": explorer.publish.page(
             URL, {r["key"]: decision.outcome(r)[0] for r in medicines}
         ),
+        ROOT / "docs/order.svg": rank_figure.chart().svg(),
         ROOT / "docs/cell-tests.svg": explorer.cell_tests.chart().svg(),
         ROOT / "docs/cell-results.csv": (HERE / "treatment/cell_checks/lookup.csv").read_text(),
         ROOT / "docs/cell-tests.csv": (HERE / "treatment/cell_checks/cells.csv").read_text(),
