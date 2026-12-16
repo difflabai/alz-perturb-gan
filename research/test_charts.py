@@ -73,6 +73,14 @@ class ReportTests(unittest.TestCase):
         for name in names:
             self.assertEqual(treatments.count(f"](../../docs/{name})"), 1)
 
+    def test_binding_results(self):
+        site = (ROOT / "docs/index.html").read_text()
+        folder = ROOT / "research/treatment/media_limits"
+        self.assertEqual((ROOT / "docs/binding.csv").read_bytes(), (folder / "limits.csv").read_bytes())
+        self.assertEqual(site.count('id="binding"'), 1)
+        self.assertIn('href="binding.csv" download', site)
+        self.assertIn("#binding", (ROOT / "docs/medicines.js").read_text())
+
     def test_signed_bars_start_at_zero_and_never_clip(self):
         def plot(value):
             return bars(

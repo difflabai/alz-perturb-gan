@@ -45,6 +45,8 @@ This comparison counted gene changes at a single level. Both runs picked trazodo
 
 **Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](exposure_gaps/README.md#which-level-first)
 
+**Could a better estimate change the result?** We need new lab readings for 141 medicines even if we ignore the blood limit. For 18 more, allowing for drug binding in the dish could give us a pair. None would meet the original gene target. [What binding could explain](media_limits/README.md)
+
 **Did the results hold up when we required repeat measurements?** All ten medicines still fell short. Looking at records for rejected tests did not supply a pair for any of the 183 medicines still missing data. [Check the repeats](exposure_gaps/README.md#repeat-measurements)
 
 [How we combined the models](repurpose/README.md#what-particlegan-did) · [All model results](repurpose/performance.csv)

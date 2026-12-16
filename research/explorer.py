@@ -405,6 +405,13 @@ def panel(rows, url):
     <p>Some studies measured all of the drug in blood. Only part may be free. If even the total is below the lowest lab level, we know to look for a lower test. That still counts as missing data.</p>
     <p><a href="{url}/blob/main/research/treatment/exposure_gaps/README.md">What changed for each medicine</a> · <a href="blood.csv" download>Measurements and sources (CSV)</a></p>
   </details>
+  <details id="binding">
+    <summary>Could the cells have received less drug than we thought?</summary>
+    <p>Yes. Some drug can stick to proteins in the dish. We checked every pair the same rules would select if less of the drug reached the cells.</p>
+    <p><strong>For 18 of the 183 open cases, that could bring two readings into range.</strong> Every pair still missed the original gene target. For 141 more, there aren’t two readings to compare at any blood level.</p>
+    <p>ParticleGAN flagged two drugs under these assumptions. Both fell short when we checked against the original disease pattern. We don’t know how much was free in these experiments. The results above haven’t changed.</p>
+    <p><a href="{url}/blob/main/research/treatment/media_limits/README.md">What could change the result</a> · <a href="binding.csv" download>All comparisons (CSV)</a></p>
+  </details>
   <details id="people">
     <summary>Could trials help with the 183 gaps?</summary>
     <p>Trials mentioned 26 medicines. We could compare groups for 20. Some measured symptoms or changes on scans instead of memory and daily life.</p>
