@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](#other-screens)
+**Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](#other-screens) · [What the growth readings tell us](#growth-records)
 
 **A 20-person trial didn’t confirm a memory benefit.** Everyone tried metformin and placebo. The word-list tests showed no clear advantage. People did better on one timed task out of many tests. Daily function showed no clear change. [See the trial results](#more-trials)
 
