@@ -10,6 +10,7 @@ import decision
 import figures
 from charts import read
 from treatment.other_trials import publish
+from treatment.cell_checks import publish as cell_tests
 
 GROWTH = {"clear": "At least 80%", "warning": "Below 80%", "unknown": "No data"}
 ROLES = {"pass": "Yes", "fail": "No", "unknown": "No data"}
@@ -432,6 +433,7 @@ def row(r):
     link = int(TRIALS.get(key, {}).get("records", 0)) > 0
     text = study_note(key, name) + measurement_note(key) + external_note(key) + individual_note(key) + flag_note(key)
     text += publish.drug_note(WIDER[key])
+    text += cell_tests.note(key)
     if key in PLASMA:
         text += '<span class="human-note"><a href="#blood-studies">What the new blood study tells us</a></span>'
     if key in HELD:
@@ -457,6 +459,7 @@ def row(r):
         readings = '<td class="early" data-label="Model test" colspan="4">Check drug form</td>'
     return (
         f'<tr id="drug-{escape(r["key"])}" data-ranks="{ranks}" '
+        f'{cell_tests.attrs(key)}'
         f'data-nextpairs="{int(key in NEW_PAIRS)}" data-lowerpairs="{int(key in LOWER_PAIRS)}" '
         f'data-flagged="{int(key in FLAGGED)}" data-flagpair="{int(key in FLAGGED_PAIRS)}" '
         f'data-recovered="{int(key in RECOVERED)}" data-twoadded="{int(key in WITH_PAIR)}" '
@@ -484,6 +487,7 @@ def row(r):
 
 
 def panel(rows, url):
+    cell_tests.check(rows)
     choices = "".join(
         f'<option value="{i}">{label}</option>'
         for i, label in enumerate(RANKS.values())
@@ -573,6 +577,7 @@ def panel(rows, url):
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+{cell_tests.section(url).lstrip(chr(10))}
   <details id="needed">
     <summary>Which missing measurements could change the answer?</summary>
     <p><strong>Growth data cover two levels we could use for {len(NEW_PAIRS)} medicines.</strong> We still need {len(NEW_PAIRS)*2} gene readings before repeats. Those levels fit both versions of the lab data, even with a lower blood limit. We don’t yet know whether any would help people.</p>
@@ -686,6 +691,7 @@ def panel(rows, url):
     <p><a href="{url}/blob/main/research/treatment/first_result/README.md">How the models compared</a> · <a href="first-result.csv" download>Test order (CSV)</a> · <a href="partial.csv" download>Partial results (CSV)</a></p>
   </details>
   <span id="next-pairs"></span>
+  <span id="cell-results"></span>
   <details id="panel"><summary>Explore all {len(rows)} medicines</summary>
     <div class="filters" hidden>
       <label>Medicine name or ID<input type="search" id="query" autocomplete="off" placeholder="Name or ChEMBL ID"></label>
@@ -704,6 +710,7 @@ def panel(rows, url):
           <option value="wider">Wider search ({len(ADDITIONAL)})</option>
           <option value="seriousterms">Serious events reported ({len(SERIOUS_TERMS)})</option>
         </optgroup>
+        {cell_tests.filters()}
         <optgroup label="Earlier trial search">
           <option value="openPair">Earlier comparisons for gaps ({len(OPEN_COMPARABLE)})</option>
           <option value="comparable">Earlier comparable groups ({len(COMPARABLE)})</option>

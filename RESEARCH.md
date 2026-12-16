@@ -81,6 +81,10 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 
 **Can we use the rejected measurements?** No flagged brain cell sample filled a missing comparison. We found just one usable match to check this kind of measurement error. [Check the evidence](#flags)
 
+### Did other cell tests find a lead?
+
+**Five medicines met a separate cell target.** All five were tested at levels roughly 179 to 4,000 times the estimated free peak in blood. None of 175 compounds in both human nerve cell studies passed both tests. [Review the measurements](research/treatment/cell_checks/README.md)
+
 ### What did we find beyond the product lists?
 
 **Laduviglusib looked promising on average. Most plates missed.** Six of 13 met the gene target at the higher level and five of 15 at the lower level. Only rucaparib had repeat readings at two levels within a blood estimate. It fell short. We still lack that comparison for the other 1,389 compounds. [See the repeat measurements](research/treatment/wider_plates/README.md)
@@ -657,6 +661,86 @@ Measured RNA opposition above 0.052280 at 24 hours in NPC at 10 µM. Full precis
 | Fingerprint | 0 / 10 | 0 |
 | CellGemma drug | 0 / 10 | 0 |
 | Random search repeat | 0 / 10 | 0 |
+
+### Alzheimer’s · Amyloid cell measurement
+
+Lower Aβ42 without a higher ratio and with retained cell count at 2 µM. Retrospective. Ten choices per method among 108 compounds with archived gene predictions and a parent match. An earlier study used some of these compounds. This does not measure clinical benefit. [Source](research/treatment/cell_checks/PLAN.md) · [Registered lists](research/rounds/2026-12-16-cells-amyloid/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Fingerprint | 0 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| ChemBERTa | 0 / 10 | 0 |
+| Assay networks | 0 / 10 | 0 |
+| CellGemma drug | 0 / 10 | 0 |
+| CellGemma measured | 0 / 10 | 0 |
+| CellGemma generated | 0 / 10 | 0 |
+| Linked measured | 0 / 10 | 0 |
+| Linked generated | 0 / 10 | 0 |
+| PC3 | 0 / 10 | 0 |
+| MCF7 | 0 / 10 | 0 |
+| PC3 transfer | 0 / 10 | 0 |
+| MCF7 transfer | 0 / 10 | 0 |
+| Joint transfer | 0 / 10 | 0 |
+| Full measured | 0 / 10 | 0 |
+| Full generated | 0 / 10 | 0 |
+| Other cells | 0 / 10 | 0 |
+| Regression | 0 / 10 | 0 |
+| Regression without ParticleGAN | 0 / 10 | 0 |
+| Example mean | 0 / 10 | 0 |
+| Gaussian search | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| ParticleGAN 300 | 0 / 10 | 0 |
+| ParticleGAN 750 | 0 / 10 | 0 |
+| ParticleGAN | 0 / 10 | 0 |
+| Example mean repeat | 0 / 10 | 0 |
+| Gaussian search repeat | 0 / 10 | 0 |
+| Random search repeat | 0 / 10 | 0 |
+| ParticleGAN 300 repeat | 0 / 10 | 0 |
+| ParticleGAN 750 repeat | 0 / 10 | 0 |
+| ParticleGAN repeat | 0 / 10 | 0 |
+| Measured substitute | 0 / 10 | 0 |
+| Measured substitute repeat | 0 / 10 | 0 |
+
+### Alzheimer’s · Tau cell measurement
+
+Lower tau ratio with retained ATP in both readings at 5 µM. Retrospective. Ten choices per method among 123 compounds with archived gene predictions and a parent match. An earlier study used some of these compounds. This does not measure clinical benefit. [Source](research/treatment/cell_checks/PLAN.md) · [Registered lists](research/rounds/2026-12-16-cells-tau/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma drug | 2 / 10 | 0 |
+| ChemBERTa | 1 / 10 | 0 |
+| CellGemma measured | 1 / 10 | 0 |
+| CellGemma generated | 1 / 10 | 0 |
+| Fingerprint | 0 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| Assay networks | 0 / 10 | 0 |
+| Linked measured | 0 / 10 | 0 |
+| Linked generated | 0 / 10 | 0 |
+| PC3 | 0 / 10 | 0 |
+| MCF7 | 0 / 10 | 0 |
+| PC3 transfer | 0 / 10 | 0 |
+| MCF7 transfer | 0 / 10 | 0 |
+| Joint transfer | 0 / 10 | 0 |
+| Full measured | 0 / 10 | 0 |
+| Full generated | 0 / 10 | 0 |
+| Other cells | 0 / 10 | 0 |
+| Regression | 0 / 10 | 0 |
+| Regression without ParticleGAN | 0 / 10 | 0 |
+| Example mean | 0 / 10 | 0 |
+| Gaussian search | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| ParticleGAN 300 | 0 / 10 | 0 |
+| ParticleGAN 750 | 0 / 10 | 0 |
+| ParticleGAN | 0 / 10 | 0 |
+| Example mean repeat | 0 / 10 | 0 |
+| Gaussian search repeat | 0 / 10 | 0 |
+| Random search repeat | 0 / 10 | 0 |
+| ParticleGAN 300 repeat | 0 / 10 | 0 |
+| ParticleGAN 750 repeat | 0 / 10 | 0 |
+| ParticleGAN repeat | 0 / 10 | 0 |
+| Measured substitute | 0 / 10 | 0 |
+| Measured substitute repeat | 0 / 10 | 0 |
 
 ### Can a flagged bone sample predict a passing plate?
 

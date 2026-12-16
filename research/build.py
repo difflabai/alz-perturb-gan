@@ -316,6 +316,10 @@ def build():
         ROOT / "docs/trials.html": explorer.publish.page(
             URL, {r["key"]: decision.outcome(r)[0] for r in medicines}
         ),
+        ROOT / "docs/cell-tests.svg": explorer.cell_tests.chart().svg(),
+        ROOT / "docs/cell-results.csv": (HERE / "treatment/cell_checks/lookup.csv").read_text(),
+        ROOT / "docs/cell-tests.csv": (HERE / "treatment/cell_checks/cells.csv").read_text(),
+        ROOT / "docs/cell-links.csv": (HERE / "treatment/cell_checks/comparison.csv").read_text(),
         ROOT / "docs/medicines.csv": explorer.export(original),
         ROOT / "docs/decisions.csv": decision.table(medicines),
         ROOT / "docs/flags.csv": (HERE / "treatment/flagged_samples/impact.csv").read_text(),
