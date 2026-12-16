@@ -97,6 +97,8 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 
 ## Earlier results
 
+**One memory comparison is worth checking again.** In a survey, people taking pantoprazole recalled 1.4 more words out of ten than those taking omeprazole. We can’t tell whether either medicine helped. The survey was open to older adults regardless of diagnosis. [See the comparisons](https://difflabai.github.io/alz-perturb-gan/exams.html) · [Methods and limits](research/treatment/survey_exams/README.md)
+
 These earlier analyses used different outcomes and candidate sets. Their results did not determine the order of medicines in the current search.
 
 ### In the lab

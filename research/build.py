@@ -319,6 +319,8 @@ def build():
         )
         + "\n",
         ROOT / "docs/index.html": html,
+        ROOT / "docs/exams.html": explorer.exams.page(URL),
+        ROOT / "docs/exams.csv": (HERE / "treatment/survey_exams/results.csv").read_text(),
         ROOT / "docs/trials.html": explorer.publish.page(
             URL, {r["key"]: decision.outcome(r)[0] for r in medicines}
         ),

@@ -10,6 +10,7 @@ import decision
 import figures
 from charts import read
 from treatment.other_trials import publish
+from treatment.survey_exams import publish as exams
 from treatment.cell_checks import publish as cell_tests
 
 GROWTH = {"clear": "At least 80%", "warning": "Below 80%", "unknown": "No data"}
@@ -577,6 +578,7 @@ def panel(rows, url):
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+{exams.section()}
 {cell_tests.section(url).lstrip(chr(10))}
   <details id="needed">
     <summary>Which missing measurements could change the answer?</summary>

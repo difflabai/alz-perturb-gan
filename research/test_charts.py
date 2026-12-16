@@ -20,6 +20,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_surveys_show_all_pairs(self):
+        html = (ROOT / "docs/exams.html").read_text()
+        self.assertEqual(html, explorer.exams.page("https://github.com/difflabai/alz-perturb-gan"))
+        good, skipped = explorer.exams.data()
+        self.assertEqual((len(good), len(skipped)), (9, 13))
+        self.assertEqual(html.count('class="bar"'), len(good))
+        for r in good + skipped:
+            self.assertIn(f'id="{r["first"]}"', html)
+        self.assertIn('href="exams.html"', (ROOT / "docs/index.html").read_text())
+        self.assertEqual((ROOT / "docs/exams.csv").read_bytes(),
+                         (ROOT / "research/treatment/survey_exams/results.csv").read_bytes())
+
     def test_flags_do_not_change_original_verdicts(self):
         site = (ROOT / "docs/index.html").read_text()
         self.assertEqual(site.count('id="flags"'), 1)
