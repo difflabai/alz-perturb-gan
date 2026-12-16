@@ -2,6 +2,8 @@
 
 The [rules and the ten choices per method](https://github.com/difflabai/alz-perturb-gan/commit/04300dd5ab15db6b7b2b58542aab23e7dfc75d91) were saved before scoring the individual plates. Previous combined results and some of the control and training data were known. This is a retrospective measurement audit. The 33 rankings use the unchanged [ParticleGAN 0.18.1, ALZ Unified v17 and CellGemma comparison](../repurpose/REPLAY.md).
 
+We corrected a link to the COPD and bone comparison code after the plan was registered. The selection rule is unchanged.
+
 ## Verify the tables
 
 Use Python 3.11 and NumPy 1.26.4 in this directory. Scripts check saved output unless passed `--write`. An empty field means unknown or inapplicable. A zero is an observed negative or a count. The tables report archive names to preserve the joins. See [name checks](labels.csv) for cases where an ordinary name could be misleading. Only the full parent identifier is used to link experiments.
