@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](docs/trials.html) · [Earlier trials](research/treatment/direct_trials/README.md)
+**The only alitretinoin test used too much drug.** Even the total blood level measured after oral use was lower. We need two new readings. [What we learned from blood studies](#blood-studies)
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](#needed)
 
@@ -62,6 +62,8 @@ Replacing the generated profiles with measured profiles kept all ten choices in 
 [How we combined the models](research/treatment/repurpose/README.md#what-particlegan-did)
 
 ### Could one reading save a second test?
+
+**We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](docs/trials.html) · [Earlier trials](research/treatment/direct_trials/README.md)
 
 **Did the lab test the same drug?** Two drugs still need a match between the forms in lab and blood records. [Check drug identities](#drug-form)
 

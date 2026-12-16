@@ -310,6 +310,10 @@ class MedicineTests(unittest.TestCase):
         )
         self.assertEqual(
             decision.table(current),
+            (self.folder.parent / "plasma_review/current.csv").read_text(),
+        )
+        self.assertEqual(
+            decision.table(decision.current(explorer.expanded(self.rows), snapshot="available_peaks")),
             (self.folder.parent / "available_peaks/current.csv").read_text(),
         )
         self.assertEqual(
@@ -337,7 +341,7 @@ class MedicineTests(unittest.TestCase):
             (self.folder.parent / "bounds/current.csv").read_text(),
         )
         expected = {
-            "copd": (168, 361, 42),
+            "copd": (169, 360, 42),
             "osteo": (160, 168, 23),
             "alz": (10, 183, 34),
         }

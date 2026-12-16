@@ -47,9 +47,10 @@ def updates(medicines):
     return medicines
 
 
-def current(rows, *, snapshot="available_peaks"):
+def current(rows, *, snapshot="plasma_review"):
     """Keep each older snapshot reproducible. Add the clinical review by parent ID."""
-    material = snapshot == "available_peaks"
+    plasma = snapshot == "plasma_review"
+    material = plasma or snapshot == "available_peaks"
     if material:
         snapshot = "exposure_gaps"
     if snapshot not in {"bounds", "clinical_levels", "common_levels", "exposure_gaps"}:
@@ -113,7 +114,35 @@ def current(rows, *, snapshot="available_peaks"):
         apply_review(result)
     if material:
         apply_material(result)
+    if plasma:
+        apply_plasma(result)
     return result
+
+
+def apply_plasma(result):
+    """Only fill missing blood estimates or narrow a former total-only range."""
+    records = {r["key"]: r for r in result}
+    seen = set()
+    for update in read("plasma_review/updates.csv"):
+        k = update["key"]
+        row = records[k]
+        old = row["audit"]
+        if (
+            k in seen
+            or row.get("material")
+            or row["can_check"]
+            or old["name"] != update["name"]
+            or old["result"] != UNKNOWN
+            or old["source"] not in {"none", "total upper bound"}
+            or update["source"] not in {"adult study", "total upper bound"}
+            or update["result"] not in {MISS, UNKNOWN}
+            or (update["result"] == MISS and float(update["peak_min"]) <= 0)
+        ):
+            raise ValueError("Check blood record " + k)
+        seen.add(k)
+        row["new_exposure"] = True
+        row["plasma"] = True
+        row["audit"] = {**old, **update}
 
 
 def apply_review(result):
@@ -204,6 +233,13 @@ def revised(row):
     r = row["audit"]
     status = r["result"]
     reason = r["possible_results"]
+    if row.get("plasma"):
+        if status == MISS and reason == "RNA miss":
+            return MISS, "One reading met the gene target. The other missed. Each came from a single plate."
+        if r["priority"] == "uncertain coverage":
+            if r["source"] == "total upper bound":
+                return UNKNOWN, "We know the total level in blood. We need the share that was free to reach the lab levels."
+            return UNKNOWN, "The blood studies leave a range of possible levels. Only some put both readings in range."
     if status == MISS:
         if reason not in {"RNA miss", "growth warning"}:
             raise ValueError("Unexpected failure")

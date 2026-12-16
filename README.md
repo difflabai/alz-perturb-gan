@@ -4,11 +4,9 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Earlier trials](research/treatment/direct_trials/README.md)
+**The only alitretinoin test used too much drug.** Even the total blood level measured after oral use was lower. We need two new readings. [What we learned from blood studies](research/treatment/plasma_review/README.md)
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](research/treatment/missing_levels/README.md)
-
-Two drugs still need a match between the forms in lab and blood records. [Check drug identities](research/treatment/available_peaks/README.md)
 
 ## What’s worth testing next in the lab?
 
@@ -46,6 +44,10 @@ This comparison counted gene changes at a single level. Both runs picked trazodo
 **Can we catch a bad growth reading?** Across the three searches, ParticleGAN and a simpler model each caught six warnings in ten checks. Picking by one reading caught two. In another lab only two medicines raised warnings and both models caught them. [How we checked the models](research/treatment/growth_transfer/README.md)
 
 **Can other cells fill the gap?** Only six medicines had enough data to check whether other cells could predict the result in neural progenitor cells. None gave us a positive case to test. [Check the evidence](research/treatment/paired_cells/README.md)
+
+Two drugs still need a match between the forms in lab and blood records. [Check drug identities](research/treatment/available_peaks/README.md)
+
+**We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Earlier trials](research/treatment/direct_trials/README.md)
 
 **Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](research/treatment/exposure_gaps/README.md#which-level-first)
 
