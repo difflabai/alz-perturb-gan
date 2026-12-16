@@ -18,6 +18,7 @@ import round as study
 from treatment.donor_check import donor_chart
 from treatment.outside_growth import paired_chart
 from treatment.what_changes import change_chart
+from treatment.other_times import time_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -396,6 +397,10 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/times.svg": time_chart.chart(),
+        ROOT / "docs/drug-times.csv": (HERE / "treatment/other_times/medicines.csv").read_text(),
+        ROOT / "docs/compare-times.csv": (HERE / "treatment/other_times/transfer.csv").read_text(),
+        ROOT / "docs/timing-models.csv": (HERE / "treatment/other_times/methods.csv").read_text(),
         ROOT / "docs/paired-checks.svg": paired_chart.chart(),
         ROOT / "docs/paired-checks.csv": (HERE / "treatment/outside_growth/next.csv").read_text(),
         ROOT / "docs/three-studies.csv": (HERE / "treatment/outside_growth/three_studies.csv").read_text(),
