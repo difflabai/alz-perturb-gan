@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We could check vandetanib in some studies. It fell short.** Other studies found too little drug in blood to compare two lab readings. We kept it in the incomplete count. [Which studies changed the comparison?](research/treatment/parent_levels/README.md)
+**For 139 of the 183 gaps, we found just one lab level.** A better blood estimate alone can’t supply the missing gene test. [Which tests can we compare?](research/treatment/source_check/README.md) · [Earlier blood studies](research/treatment/parent_levels/README.md)
 
 **We found a way to compare 25 more medicines.** We already have growth data at two lower levels for each. We still need to measure the gene changes in brain cells. [Which measurements could help?](#needed)
 

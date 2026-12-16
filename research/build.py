@@ -388,6 +388,8 @@ def build():
         ),
         HERE / "treatment/parent_levels/current.csv": decision.table(medicines),
         ROOT / "docs/parent-blood.csv": (HERE / "treatment/parent_levels/bounds.csv").read_text(),
+        ROOT / "docs/pair-limits.csv": (HERE / "treatment/source_check/coverage.csv").read_text(),
+        ROOT / "docs/checked-groups.csv": (HERE / "treatment/source_check/checked.csv").read_text(),
         ROOT / "docs/other-peaks.csv": (HERE / "treatment/parent_levels/alternatives.csv").read_text(),
         ROOT / "docs/blood-studies.csv": (HERE / "treatment/plasma_review/bounds.csv").read_text(),
         ROOT / "docs/blood-sources.csv": (HERE / "treatment/plasma_review/agreement.csv").read_text(),
