@@ -4,7 +4,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**We found patient comparisons for 20 of the 183 medicines missing lab data.** In a small study of people with early memory problems, one recall test favored metformin. A broader thinking test didn’t show a clear benefit. We still don’t know whether it helps people stay independent. [What the trials tell us](direct_trials/README.md)
+**We found comparisons in people for 42 of the 183 medicines missing lab data, up from 20.** Most studied other conditions. **Valproate moved down our list.** In people with Alzheimer’s it didn’t slow the loss of thinking or everyday skills. Metformin remains an open question. [What we learned about metformin and valproate](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Earlier trials](direct_trials/README.md)
 
 **Only 3 of 24 promising first readings held up on the other plates.** We still lack two usable levels for 183 medicines. [Why we still need two levels](individual_wells/README.md)
 
