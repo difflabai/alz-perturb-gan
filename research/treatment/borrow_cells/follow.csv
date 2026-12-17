@@ -1,0 +1,476 @@
+outcome,method,hits,unknown,maximum,signals
+Original,Assay networks,1,0,1,donepezil
+Original,Availability only,2,0,2,vorinostat|trazodone
+Original,CellGemma drug,0,0,0,
+Original,CellGemma generated,2,0,2,vorinostat|brinzolamide
+Original,CellGemma measured,3,0,3,vorinostat|brinzolamide|donepezil
+Original,Centered • with • 22,2,0,2,trazodone|vorinostat
+Original,Centered • with • 251,1,0,1,riluzole
+Original,Centered • without • 22,2,0,2,trazodone|vorinostat
+Original,Centered • without • 251,2,0,2,belinostat|trazodone
+Original,ChemBERTa,1,0,1,trazodone
+Original,Earlier • Assay networks,1,0,1,donepezil
+Original,Earlier • CellGemma drug,0,0,0,
+Original,Earlier • CellGemma generated,1,0,1,vorinostat
+Original,Earlier • CellGemma measured,2,0,2,vorinostat|donepezil
+Original,Earlier • ChemBERTa,2,0,2,trazodone|clocortolone pivalate
+Original,Earlier • Example mean,2,0,2,trazodone|vorinostat
+Original,Earlier • Example mean repeat,2,0,2,trazodone|vorinostat
+Original,Earlier • Fingerprint,0,0,0,
+Original,Earlier • Full generated,2,0,2,trazodone|vorinostat
+Original,Earlier • Full measured,2,0,2,trazodone|vorinostat
+Original,Earlier • Gaussian search,2,0,2,trazodone|vorinostat
+Original,Earlier • Gaussian search repeat,1,0,1,acamprosate
+Original,Earlier • Joint transfer,5,0,5,minoxidil|belinostat|vorinostat|trazodone|betaxolol
+Original,Earlier • Linked generated,4,0,4,trazodone|donepezil|clocortolone pivalate|vorinostat
+Original,Earlier • Linked measured,4,0,4,donepezil|trazodone|clocortolone pivalate|vorinostat
+Original,Earlier • MCF7,1,0,1,trazodone
+Original,Earlier • MCF7 transfer,2,0,2,betaxolol|minoxidil
+Original,Earlier • Measured substitute,1,0,1,trazodone
+Original,Earlier • Measured substitute repeat,2,0,2,trazodone|vorinostat
+Original,Earlier • Other cells,4,0,4,belinostat|vorinostat|trazodone|brinzolamide
+Original,Earlier • PC3,4,0,4,belinostat|betaxolol|vorinostat|brinzolamide
+Original,Earlier • PC3 transfer,4,0,4,minoxidil|trazodone|belinostat|metformin
+Original,Earlier • ParticleGAN,1,0,1,trazodone
+Original,Earlier • ParticleGAN 300,1,0,1,betaxolol
+Original,Earlier • ParticleGAN 300 repeat,2,0,2,trazodone|vorinostat
+Original,Earlier • ParticleGAN 750,1,0,1,trazodone
+Original,Earlier • ParticleGAN 750 repeat,2,0,2,trazodone|vorinostat
+Original,Earlier • ParticleGAN repeat,2,0,2,trazodone|vorinostat
+Original,Earlier • Random search,1,0,1,trazodone
+Original,Earlier • Random search repeat,0,0,0,
+Original,Earlier • Regression,2,0,2,trazodone|vorinostat
+Original,Earlier • Regression without ParticleGAN,2,0,2,trazodone|vorinostat
+Original,Earlier • Three neighbors,1,0,1,trazodone
+Original,Example mean • with • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,Example mean • with • 251,2,0,2,trazodone|vorinostat
+Original,Example mean • without • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,Example mean • without • 251,2,0,2,trazodone|vorinostat
+Original,Fingerprint,0,0,0,
+Original,Full generated,2,0,2,trazodone|vorinostat
+Original,Full measured,2,0,2,trazodone|vorinostat
+Original,Gaussian search • with • 22,3,0,3,trazodone|vorinostat|belinostat
+Original,Gaussian search • with • 251,5,0,5,belinostat|trazodone|betaxolol|metformin|minoxidil
+Original,Gaussian search • without • 22,1,0,1,clocortolone pivalate
+Original,Gaussian search • without • 251,2,0,2,clocortolone pivalate|belinostat
+Original,Joint transfer,6,0,6,minoxidil|trazodone|belinostat|vorinostat|metformin|betaxolol
+Original,Linked generated,3,0,3,donepezil|trazodone|clocortolone pivalate
+Original,Linked measured,3,0,3,donepezil|trazodone|clocortolone pivalate
+Original,Measured swap • with • 22,3,0,3,trazodone|acamprosate|vorinostat
+Original,Measured swap • with • 251,1,0,1,brinzolamide
+Original,Measured swap • without • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,Measured swap • without • 251,2,0,2,trazodone|vorinostat
+Original,Other cells,4,0,4,belinostat|vorinostat|trazodone|brinzolamide
+Original,ParticleGAN 300 • with • 22,3,0,3,brinzolamide|belinostat|betaxolol
+Original,ParticleGAN 300 • with • 251,1,0,1,risperidone
+Original,ParticleGAN 300 • without • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,ParticleGAN 300 • without • 251,2,0,2,trazodone|vorinostat
+Original,ParticleGAN 750 • with • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,ParticleGAN 750 • with • 251,1,0,1,brinzolamide
+Original,ParticleGAN 750 • without • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,ParticleGAN 750 • without • 251,2,0,2,trazodone|vorinostat
+Original,ParticleGAN • with • 22,3,0,3,trazodone|acamprosate|vorinostat
+Original,ParticleGAN • with • 251,1,0,1,brinzolamide
+Original,ParticleGAN • without • 22,3,0,3,trazodone|vorinostat|acamprosate
+Original,ParticleGAN • without • 251,2,0,2,trazodone|vorinostat
+Original,Random search • with • 22,1,0,1,trazodone
+Original,Random search • with • 251,2,0,2,betaxolol|acamprosate
+Original,Random search • without • 22,2,0,2,trazodone|vorinostat
+Original,Random search • without • 251,2,0,2,betaxolol|acamprosate
+Original,Scrambled THP-1,2,0,2,trazodone|vorinostat
+Original,THP-1 measured,3,0,3,belinostat|venlafaxine|vorinostat
+Original,THP-1 reconstruction,2,0,2,venlafaxine|belinostat
+Original,THP-1 transfer,1,0,1,belinostat
+Original,Three neighbors,1,0,1,trazodone
+Original,Unchanged • with • 22,3,0,3,vorinostat|trazodone|brinzolamide
+Original,Unchanged • with • 251,1,0,1,riluzole
+Original,Unchanged • without • 22,2,0,2,trazodone|vorinostat
+Original,Unchanged • without • 251,2,0,2,belinostat|trazodone
+Original,With THP-1,2,0,2,trazodone|vorinostat
+Original,With THP-1 • 25%,2,0,2,acamprosate|trazodone
+Original,With THP-1 • 50%,2,0,2,vorinostat|trazodone
+Original,With THP-1 • 75%,3,0,3,vorinostat|trazodone|belinostat
+Original,Without THP-1,2,0,2,trazodone|vorinostat
+Original,Without THP-1 • 25%,1,0,1,acamprosate
+Original,Without THP-1 • 50%,2,0,2,vorinostat|trazodone
+Original,Without THP-1 • 75%,3,0,3,vorinostat|trazodone|belinostat
+10 µM,Assay networks,0,0,0,
+10 µM,Availability only,0,0,0,
+10 µM,CellGemma drug,0,0,0,
+10 µM,CellGemma generated,0,0,0,
+10 µM,CellGemma measured,0,0,0,
+10 µM,Centered • with • 22,0,0,0,
+10 µM,Centered • with • 251,0,1,1,
+10 µM,Centered • without • 22,0,1,1,
+10 µM,Centered • without • 251,1,0,1,belinostat
+10 µM,ChemBERTa,0,1,1,
+10 µM,Earlier • Assay networks,0,0,0,
+10 µM,Earlier • CellGemma drug,0,0,0,
+10 µM,Earlier • CellGemma generated,0,0,0,
+10 µM,Earlier • CellGemma measured,0,0,0,
+10 µM,Earlier • ChemBERTa,0,1,1,
+10 µM,Earlier • Example mean,0,1,1,
+10 µM,Earlier • Example mean repeat,0,0,0,
+10 µM,Earlier • Fingerprint,0,0,0,
+10 µM,Earlier • Full generated,0,0,0,
+10 µM,Earlier • Full measured,0,0,0,
+10 µM,Earlier • Gaussian search,0,1,1,
+10 µM,Earlier • Gaussian search repeat,0,1,1,
+10 µM,Earlier • Joint transfer,1,0,1,belinostat
+10 µM,Earlier • Linked generated,0,0,0,
+10 µM,Earlier • Linked measured,0,0,0,
+10 µM,Earlier • MCF7,0,0,0,
+10 µM,Earlier • MCF7 transfer,0,0,0,
+10 µM,Earlier • Measured substitute,0,1,1,
+10 µM,Earlier • Measured substitute repeat,0,0,0,
+10 µM,Earlier • Other cells,1,0,1,belinostat
+10 µM,Earlier • PC3,1,1,2,belinostat
+10 µM,Earlier • PC3 transfer,1,0,1,belinostat
+10 µM,Earlier • ParticleGAN,0,1,1,
+10 µM,Earlier • ParticleGAN 300,0,1,1,
+10 µM,Earlier • ParticleGAN 300 repeat,0,0,0,
+10 µM,Earlier • ParticleGAN 750,0,1,1,
+10 µM,Earlier • ParticleGAN 750 repeat,0,0,0,
+10 µM,Earlier • ParticleGAN repeat,0,0,0,
+10 µM,Earlier • Random search,0,1,1,
+10 µM,Earlier • Random search repeat,0,0,0,
+10 µM,Earlier • Regression,0,1,1,
+10 µM,Earlier • Regression without ParticleGAN,0,1,1,
+10 µM,Earlier • Three neighbors,0,0,0,
+10 µM,Example mean • with • 22,0,1,1,
+10 µM,Example mean • with • 251,0,1,1,
+10 µM,Example mean • without • 22,0,1,1,
+10 µM,Example mean • without • 251,0,1,1,
+10 µM,Fingerprint,0,0,0,
+10 µM,Full generated,0,0,0,
+10 µM,Full measured,0,0,0,
+10 µM,Gaussian search • with • 22,1,1,2,belinostat
+10 µM,Gaussian search • with • 251,1,0,1,belinostat
+10 µM,Gaussian search • without • 22,0,0,0,
+10 µM,Gaussian search • without • 251,1,1,2,belinostat
+10 µM,Joint transfer,1,0,1,belinostat
+10 µM,Linked generated,0,0,0,
+10 µM,Linked measured,0,0,0,
+10 µM,Measured swap • with • 22,0,1,1,
+10 µM,Measured swap • with • 251,0,0,0,
+10 µM,Measured swap • without • 22,0,1,1,
+10 µM,Measured swap • without • 251,0,1,1,
+10 µM,Other cells,1,0,1,belinostat
+10 µM,ParticleGAN 300 • with • 22,1,1,2,belinostat
+10 µM,ParticleGAN 300 • with • 251,0,0,0,
+10 µM,ParticleGAN 300 • without • 22,0,1,1,
+10 µM,ParticleGAN 300 • without • 251,0,1,1,
+10 µM,ParticleGAN 750 • with • 22,0,1,1,
+10 µM,ParticleGAN 750 • with • 251,0,0,0,
+10 µM,ParticleGAN 750 • without • 22,0,1,1,
+10 µM,ParticleGAN 750 • without • 251,0,1,1,
+10 µM,ParticleGAN • with • 22,0,1,1,
+10 µM,ParticleGAN • with • 251,0,0,0,
+10 µM,ParticleGAN • without • 22,0,1,1,
+10 µM,ParticleGAN • without • 251,0,1,1,
+10 µM,Random search • with • 22,0,1,1,
+10 µM,Random search • with • 251,0,0,0,
+10 µM,Random search • without • 22,0,0,0,
+10 µM,Random search • without • 251,0,0,0,
+10 µM,Scrambled THP-1,0,1,1,
+10 µM,THP-1 measured,1,0,1,belinostat
+10 µM,THP-1 reconstruction,1,0,1,belinostat
+10 µM,THP-1 transfer,1,0,1,belinostat
+10 µM,Three neighbors,0,0,0,
+10 µM,Unchanged • with • 22,0,1,1,
+10 µM,Unchanged • with • 251,0,1,1,
+10 µM,Unchanged • without • 22,0,1,1,
+10 µM,Unchanged • without • 251,1,0,1,belinostat
+10 µM,With THP-1,0,1,1,
+10 µM,With THP-1 • 25%,0,0,0,
+10 µM,With THP-1 • 50%,0,1,1,
+10 µM,With THP-1 • 75%,1,1,2,belinostat
+10 µM,Without THP-1,0,1,1,
+10 µM,Without THP-1 • 25%,0,0,0,
+10 µM,Without THP-1 • 50%,0,1,1,
+10 µM,Without THP-1 • 75%,1,1,2,belinostat
+10 and near 1 µM,Assay networks,0,9,9,
+10 and near 1 µM,Availability only,0,9,9,
+10 and near 1 µM,CellGemma drug,0,10,10,
+10 and near 1 µM,CellGemma generated,0,9,9,
+10 and near 1 µM,CellGemma measured,0,9,9,
+10 and near 1 µM,Centered • with • 22,0,8,8,
+10 and near 1 µM,Centered • with • 251,0,10,10,
+10 and near 1 µM,Centered • without • 22,0,8,8,
+10 and near 1 µM,Centered • without • 251,0,6,6,
+10 and near 1 µM,ChemBERTa,0,8,8,
+10 and near 1 µM,Earlier • Assay networks,0,10,10,
+10 and near 1 µM,Earlier • CellGemma drug,0,9,9,
+10 and near 1 µM,Earlier • CellGemma generated,0,9,9,
+10 and near 1 µM,Earlier • CellGemma measured,0,9,9,
+10 and near 1 µM,Earlier • ChemBERTa,0,8,8,
+10 and near 1 µM,Earlier • Example mean,0,8,8,
+10 and near 1 µM,Earlier • Example mean repeat,0,8,8,
+10 and near 1 µM,Earlier • Fingerprint,0,10,10,
+10 and near 1 µM,Earlier • Full generated,0,8,8,
+10 and near 1 µM,Earlier • Full measured,0,8,8,
+10 and near 1 µM,Earlier • Gaussian search,0,8,8,
+10 and near 1 µM,Earlier • Gaussian search repeat,0,9,9,
+10 and near 1 µM,Earlier • Joint transfer,0,8,8,
+10 and near 1 µM,Earlier • Linked generated,0,7,7,
+10 and near 1 µM,Earlier • Linked measured,0,7,7,
+10 and near 1 µM,Earlier • MCF7,0,9,9,
+10 and near 1 µM,Earlier • MCF7 transfer,0,9,9,
+10 and near 1 µM,Earlier • Measured substitute,0,9,9,
+10 and near 1 µM,Earlier • Measured substitute repeat,0,8,8,
+10 and near 1 µM,Earlier • Other cells,0,7,7,
+10 and near 1 µM,Earlier • PC3,0,7,7,
+10 and near 1 µM,Earlier • PC3 transfer,0,9,9,
+10 and near 1 µM,Earlier • ParticleGAN,0,9,9,
+10 and near 1 µM,Earlier • ParticleGAN 300,0,9,9,
+10 and near 1 µM,Earlier • ParticleGAN 300 repeat,0,8,8,
+10 and near 1 µM,Earlier • ParticleGAN 750,0,9,9,
+10 and near 1 µM,Earlier • ParticleGAN 750 repeat,0,8,8,
+10 and near 1 µM,Earlier • ParticleGAN repeat,0,8,8,
+10 and near 1 µM,Earlier • Random search,0,9,9,
+10 and near 1 µM,Earlier • Random search repeat,0,10,10,
+10 and near 1 µM,Earlier • Regression,0,8,8,
+10 and near 1 µM,Earlier • Regression without ParticleGAN,0,8,8,
+10 and near 1 µM,Earlier • Three neighbors,0,9,9,
+10 and near 1 µM,Example mean • with • 22,0,8,8,
+10 and near 1 µM,Example mean • with • 251,0,9,9,
+10 and near 1 µM,Example mean • without • 22,0,8,8,
+10 and near 1 µM,Example mean • without • 251,0,9,9,
+10 and near 1 µM,Fingerprint,0,10,10,
+10 and near 1 µM,Full generated,0,8,8,
+10 and near 1 µM,Full measured,0,8,8,
+10 and near 1 µM,Gaussian search • with • 22,0,7,7,
+10 and near 1 µM,Gaussian search • with • 251,0,8,8,
+10 and near 1 µM,Gaussian search • without • 22,0,8,8,
+10 and near 1 µM,Gaussian search • without • 251,0,7,7,
+10 and near 1 µM,Joint transfer,0,8,8,
+10 and near 1 µM,Linked generated,0,9,9,
+10 and near 1 µM,Linked measured,0,8,8,
+10 and near 1 µM,Measured swap • with • 22,0,9,9,
+10 and near 1 µM,Measured swap • with • 251,0,9,9,
+10 and near 1 µM,Measured swap • without • 22,0,9,9,
+10 and near 1 µM,Measured swap • without • 251,0,9,9,
+10 and near 1 µM,Other cells,0,7,7,
+10 and near 1 µM,ParticleGAN 300 • with • 22,0,7,7,
+10 and near 1 µM,ParticleGAN 300 • with • 251,0,9,9,
+10 and near 1 µM,ParticleGAN 300 • without • 22,0,9,9,
+10 and near 1 µM,ParticleGAN 300 • without • 251,0,9,9,
+10 and near 1 µM,ParticleGAN 750 • with • 22,0,9,9,
+10 and near 1 µM,ParticleGAN 750 • with • 251,0,10,10,
+10 and near 1 µM,ParticleGAN 750 • without • 22,0,9,9,
+10 and near 1 µM,ParticleGAN 750 • without • 251,0,9,9,
+10 and near 1 µM,ParticleGAN • with • 22,0,9,9,
+10 and near 1 µM,ParticleGAN • with • 251,0,10,10,
+10 and near 1 µM,ParticleGAN • without • 22,0,9,9,
+10 and near 1 µM,ParticleGAN • without • 251,0,9,9,
+10 and near 1 µM,Random search • with • 22,0,9,9,
+10 and near 1 µM,Random search • with • 251,0,10,10,
+10 and near 1 µM,Random search • without • 22,0,8,8,
+10 and near 1 µM,Random search • without • 251,0,10,10,
+10 and near 1 µM,Scrambled THP-1,0,8,8,
+10 and near 1 µM,THP-1 measured,0,8,8,
+10 and near 1 µM,THP-1 reconstruction,0,9,9,
+10 and near 1 µM,THP-1 transfer,0,9,9,
+10 and near 1 µM,Three neighbors,0,9,9,
+10 and near 1 µM,Unchanged • with • 22,0,8,8,
+10 and near 1 µM,Unchanged • with • 251,0,10,10,
+10 and near 1 µM,Unchanged • without • 22,0,8,8,
+10 and near 1 µM,Unchanged • without • 251,0,6,6,
+10 and near 1 µM,With THP-1,0,8,8,
+10 and near 1 µM,With THP-1 • 25%,0,10,10,
+10 and near 1 µM,With THP-1 • 50%,0,7,7,
+10 and near 1 µM,With THP-1 • 75%,0,6,6,
+10 and near 1 µM,Without THP-1,0,8,8,
+10 and near 1 µM,Without THP-1 • 25%,0,10,10,
+10 and near 1 µM,Without THP-1 • 50%,0,7,7,
+10 and near 1 µM,Without THP-1 • 75%,0,6,6,
+Near 1 µM,Assay networks,0,9,9,
+Near 1 µM,Availability only,0,9,9,
+Near 1 µM,CellGemma drug,0,10,10,
+Near 1 µM,CellGemma generated,0,9,9,
+Near 1 µM,CellGemma measured,0,9,9,
+Near 1 µM,Centered • with • 22,0,8,8,
+Near 1 µM,Centered • with • 251,0,10,10,
+Near 1 µM,Centered • without • 22,0,8,8,
+Near 1 µM,Centered • without • 251,0,6,6,
+Near 1 µM,ChemBERTa,0,8,8,
+Near 1 µM,Earlier • Assay networks,0,10,10,
+Near 1 µM,Earlier • CellGemma drug,0,9,9,
+Near 1 µM,Earlier • CellGemma generated,0,9,9,
+Near 1 µM,Earlier • CellGemma measured,0,9,9,
+Near 1 µM,Earlier • ChemBERTa,0,8,8,
+Near 1 µM,Earlier • Example mean,0,8,8,
+Near 1 µM,Earlier • Example mean repeat,0,8,8,
+Near 1 µM,Earlier • Fingerprint,0,10,10,
+Near 1 µM,Earlier • Full generated,0,8,8,
+Near 1 µM,Earlier • Full measured,0,8,8,
+Near 1 µM,Earlier • Gaussian search,0,8,8,
+Near 1 µM,Earlier • Gaussian search repeat,0,9,9,
+Near 1 µM,Earlier • Joint transfer,0,8,8,
+Near 1 µM,Earlier • Linked generated,0,7,7,
+Near 1 µM,Earlier • Linked measured,0,7,7,
+Near 1 µM,Earlier • MCF7,0,9,9,
+Near 1 µM,Earlier • MCF7 transfer,0,9,9,
+Near 1 µM,Earlier • Measured substitute,0,9,9,
+Near 1 µM,Earlier • Measured substitute repeat,0,8,8,
+Near 1 µM,Earlier • Other cells,0,7,7,
+Near 1 µM,Earlier • PC3,0,7,7,
+Near 1 µM,Earlier • PC3 transfer,0,9,9,
+Near 1 µM,Earlier • ParticleGAN,0,9,9,
+Near 1 µM,Earlier • ParticleGAN 300,0,9,9,
+Near 1 µM,Earlier • ParticleGAN 300 repeat,0,8,8,
+Near 1 µM,Earlier • ParticleGAN 750,0,9,9,
+Near 1 µM,Earlier • ParticleGAN 750 repeat,0,8,8,
+Near 1 µM,Earlier • ParticleGAN repeat,0,8,8,
+Near 1 µM,Earlier • Random search,0,9,9,
+Near 1 µM,Earlier • Random search repeat,0,10,10,
+Near 1 µM,Earlier • Regression,0,8,8,
+Near 1 µM,Earlier • Regression without ParticleGAN,0,8,8,
+Near 1 µM,Earlier • Three neighbors,0,9,9,
+Near 1 µM,Example mean • with • 22,0,8,8,
+Near 1 µM,Example mean • with • 251,0,9,9,
+Near 1 µM,Example mean • without • 22,0,8,8,
+Near 1 µM,Example mean • without • 251,0,9,9,
+Near 1 µM,Fingerprint,0,10,10,
+Near 1 µM,Full generated,0,8,8,
+Near 1 µM,Full measured,0,8,8,
+Near 1 µM,Gaussian search • with • 22,0,7,7,
+Near 1 µM,Gaussian search • with • 251,0,8,8,
+Near 1 µM,Gaussian search • without • 22,0,8,8,
+Near 1 µM,Gaussian search • without • 251,0,7,7,
+Near 1 µM,Joint transfer,0,8,8,
+Near 1 µM,Linked generated,0,9,9,
+Near 1 µM,Linked measured,0,8,8,
+Near 1 µM,Measured swap • with • 22,0,9,9,
+Near 1 µM,Measured swap • with • 251,0,9,9,
+Near 1 µM,Measured swap • without • 22,0,9,9,
+Near 1 µM,Measured swap • without • 251,0,9,9,
+Near 1 µM,Other cells,0,7,7,
+Near 1 µM,ParticleGAN 300 • with • 22,0,7,7,
+Near 1 µM,ParticleGAN 300 • with • 251,0,9,9,
+Near 1 µM,ParticleGAN 300 • without • 22,0,9,9,
+Near 1 µM,ParticleGAN 300 • without • 251,0,9,9,
+Near 1 µM,ParticleGAN 750 • with • 22,0,9,9,
+Near 1 µM,ParticleGAN 750 • with • 251,0,10,10,
+Near 1 µM,ParticleGAN 750 • without • 22,0,9,9,
+Near 1 µM,ParticleGAN 750 • without • 251,0,9,9,
+Near 1 µM,ParticleGAN • with • 22,0,9,9,
+Near 1 µM,ParticleGAN • with • 251,0,10,10,
+Near 1 µM,ParticleGAN • without • 22,0,9,9,
+Near 1 µM,ParticleGAN • without • 251,0,9,9,
+Near 1 µM,Random search • with • 22,0,9,9,
+Near 1 µM,Random search • with • 251,0,10,10,
+Near 1 µM,Random search • without • 22,0,8,8,
+Near 1 µM,Random search • without • 251,0,10,10,
+Near 1 µM,Scrambled THP-1,0,8,8,
+Near 1 µM,THP-1 measured,0,8,8,
+Near 1 µM,THP-1 reconstruction,0,9,9,
+Near 1 µM,THP-1 transfer,0,9,9,
+Near 1 µM,Three neighbors,0,9,9,
+Near 1 µM,Unchanged • with • 22,0,8,8,
+Near 1 µM,Unchanged • with • 251,0,10,10,
+Near 1 µM,Unchanged • without • 22,0,8,8,
+Near 1 µM,Unchanged • without • 251,0,6,6,
+Near 1 µM,With THP-1,0,8,8,
+Near 1 µM,With THP-1 • 25%,0,10,10,
+Near 1 µM,With THP-1 • 50%,0,7,7,
+Near 1 µM,With THP-1 • 75%,0,6,6,
+Near 1 µM,Without THP-1,0,8,8,
+Near 1 µM,Without THP-1 • 25%,0,10,10,
+Near 1 µM,Without THP-1 • 50%,0,7,7,
+Near 1 µM,Without THP-1 • 75%,0,6,6,
+Two in range,Assay networks,0,10,10,
+Two in range,Availability only,0,9,9,
+Two in range,CellGemma drug,0,10,10,
+Two in range,CellGemma generated,0,9,9,
+Two in range,CellGemma measured,0,9,9,
+Two in range,Centered • with • 22,0,8,8,
+Two in range,Centered • with • 251,0,10,10,
+Two in range,Centered • without • 22,0,8,8,
+Two in range,Centered • without • 251,0,7,7,
+Two in range,ChemBERTa,0,9,9,
+Two in range,Earlier • Assay networks,0,10,10,
+Two in range,Earlier • CellGemma drug,0,10,10,
+Two in range,Earlier • CellGemma generated,0,9,9,
+Two in range,Earlier • CellGemma measured,0,9,9,
+Two in range,Earlier • ChemBERTa,0,9,9,
+Two in range,Earlier • Example mean,0,8,8,
+Two in range,Earlier • Example mean repeat,0,8,8,
+Two in range,Earlier • Fingerprint,0,10,10,
+Two in range,Earlier • Full generated,0,9,9,
+Two in range,Earlier • Full measured,0,9,9,
+Two in range,Earlier • Gaussian search,0,8,8,
+Two in range,Earlier • Gaussian search repeat,0,9,9,
+Two in range,Earlier • Joint transfer,0,8,8,
+Two in range,Earlier • Linked generated,0,8,8,
+Two in range,Earlier • Linked measured,0,8,8,
+Two in range,Earlier • MCF7,0,9,9,
+Two in range,Earlier • MCF7 transfer,0,9,9,
+Two in range,Earlier • Measured substitute,0,9,9,
+Two in range,Earlier • Measured substitute repeat,0,8,8,
+Two in range,Earlier • Other cells,0,7,7,
+Two in range,Earlier • PC3,0,7,7,
+Two in range,Earlier • PC3 transfer,0,9,9,
+Two in range,Earlier • ParticleGAN,0,9,9,
+Two in range,Earlier • ParticleGAN 300,0,9,9,
+Two in range,Earlier • ParticleGAN 300 repeat,0,8,8,
+Two in range,Earlier • ParticleGAN 750,0,9,9,
+Two in range,Earlier • ParticleGAN 750 repeat,0,8,8,
+Two in range,Earlier • ParticleGAN repeat,0,8,8,
+Two in range,Earlier • Random search,0,9,9,
+Two in range,Earlier • Random search repeat,0,10,10,
+Two in range,Earlier • Regression,0,8,8,
+Two in range,Earlier • Regression without ParticleGAN,0,8,8,
+Two in range,Earlier • Three neighbors,0,10,10,
+Two in range,Example mean • with • 22,0,8,8,
+Two in range,Example mean • with • 251,0,9,9,
+Two in range,Example mean • without • 22,0,8,8,
+Two in range,Example mean • without • 251,0,9,9,
+Two in range,Fingerprint,0,10,10,
+Two in range,Full generated,0,9,9,
+Two in range,Full measured,0,9,9,
+Two in range,Gaussian search • with • 22,0,7,7,
+Two in range,Gaussian search • with • 251,0,9,9,
+Two in range,Gaussian search • without • 22,0,9,9,
+Two in range,Gaussian search • without • 251,0,8,8,
+Two in range,Joint transfer,0,8,8,
+Two in range,Linked generated,0,9,9,
+Two in range,Linked measured,0,9,9,
+Two in range,Measured swap • with • 22,0,9,9,
+Two in range,Measured swap • with • 251,0,10,10,
+Two in range,Measured swap • without • 22,0,9,9,
+Two in range,Measured swap • without • 251,0,9,9,
+Two in range,Other cells,0,7,7,
+Two in range,ParticleGAN 300 • with • 22,0,8,8,
+Two in range,ParticleGAN 300 • with • 251,0,10,10,
+Two in range,ParticleGAN 300 • without • 22,0,9,9,
+Two in range,ParticleGAN 300 • without • 251,0,9,9,
+Two in range,ParticleGAN 750 • with • 22,0,9,9,
+Two in range,ParticleGAN 750 • with • 251,0,10,10,
+Two in range,ParticleGAN 750 • without • 22,0,9,9,
+Two in range,ParticleGAN 750 • without • 251,0,9,9,
+Two in range,ParticleGAN • with • 22,0,9,9,
+Two in range,ParticleGAN • with • 251,0,10,10,
+Two in range,ParticleGAN • without • 22,0,9,9,
+Two in range,ParticleGAN • without • 251,0,9,9,
+Two in range,Random search • with • 22,0,10,10,
+Two in range,Random search • with • 251,0,10,10,
+Two in range,Random search • without • 22,0,9,9,
+Two in range,Random search • without • 251,0,10,10,
+Two in range,Scrambled THP-1,0,8,8,
+Two in range,THP-1 measured,0,8,8,
+Two in range,THP-1 reconstruction,0,9,9,
+Two in range,THP-1 transfer,0,9,9,
+Two in range,Three neighbors,0,10,10,
+Two in range,Unchanged • with • 22,0,8,8,
+Two in range,Unchanged • with • 251,0,10,10,
+Two in range,Unchanged • without • 22,0,8,8,
+Two in range,Unchanged • without • 251,0,7,7,
+Two in range,With THP-1,0,8,8,
+Two in range,With THP-1 • 25%,0,10,10,
+Two in range,With THP-1 • 50%,0,8,8,
+Two in range,With THP-1 • 75%,0,7,7,
+Two in range,Without THP-1,0,8,8,
+Two in range,Without THP-1 • 25%,0,10,10,
+Two in range,Without THP-1 • 50%,0,8,8,
+Two in range,Without THP-1 • 75%,0,7,7,

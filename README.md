@@ -6,6 +6,8 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**Two gene changes failed the repeat test.** Adding data from another lab pointed to the same drugs, trazodone and vorinostat. Neither result held up. [Did the extra lab help?](research/treatment/borrow_cells/README.md)
+
 **Images added cell counts for 23 medicines missing data.** None had matching gene tests at two levels. The images came from lung cancer cells. [What did the images add?](research/treatment/image_counts/README.md)
 
 **Did rosiglitazone protect daily skills?** Both ParticleGAN runs picked it. We recovered 2,168 scores at 48 weeks. One study suggested a small benefit at the lower dose. The other didn’t confirm it. [Compare both trials](research/treatment/matched_trials/README.md)
