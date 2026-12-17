@@ -37,6 +37,7 @@ from treatment.follow_up_groups import display as follow_up_groups
 from treatment.matched_cells import display as matched_cells
 from treatment.tissue_check import display as tissue_check
 from treatment.drug_readouts import display as drug_readouts
+from treatment.wider_tests import display as wider_tests
 from treatment.shared_placebo import display as shared_placebo
 from treatment.trial_events import display as trial_events
 from treatment.split_studies import display as split_studies
@@ -709,6 +710,7 @@ def panel(rows, url):
 {missing_reports.section(url).lstrip(chr(10))}
 {follow_up_groups.section(url).lstrip(chr(10))}
 {tissue_check.section(url).lstrip(chr(10))}
+{wider_tests.section(url).lstrip(chr(10))}
 {drug_readouts.section(url).lstrip(chr(10))}
 {matched_cells.section(url).lstrip(chr(10))}
 {split_studies.section(url).lstrip(chr(10))}

@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Human neuron screen](research/treatment/wider_tests/README.md) **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. This repeated marker test cannot establish a memory or independence benefit.
+
 **17 December 2026** · [Did either model combination pick repeat cell results?](research/treatment/drug_readouts/README.md) Both picked losmapimod among 105 compounds. The first measured run also found medroxyprogesterone acetate. No observed gain from ParticleGAN over measured profiles. Retrospective, no evidence here of functional recovery.
 
 **17 December 2026** · [Do measured neuron responses change the shortlist?](research/treatment/tissue_check/README.md) We checked two public drug studies in human neurons. Even the lowest tested levels were roughly 12,150 times the earlier free blood estimate for bumetanide and 160 times for sildenafil. A single gene could reverse the sildenafil result at the two highest levels. No evidence of preserved function at credible brain exposure.
