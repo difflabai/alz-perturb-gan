@@ -33,6 +33,7 @@ from treatment.repeat_value import display as again
 from treatment.cell_readouts import display as marker
 from treatment.tracked_times import display as clock
 from treatment.nilotinib import display as nilotinib
+from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
@@ -416,6 +417,8 @@ def build():
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
         ROOT / "docs/nilotinib.svg": nilotinib.svg(),
         ROOT / "docs/nilotinib-scores.csv": (HERE / "treatment/nilotinib/scores.csv").read_text(),
+        ROOT / "docs/image-counts.svg": image_counts.svg(),
+        ROOT / "docs/image-counts.csv": (HERE / "treatment/image_counts/drugs.csv").read_text(),
         ROOT / "docs/three-patterns.svg": three_patterns.svg(),
         ROOT / "docs/three-patterns.csv": (HERE / "treatment/specificity/drugs.csv").read_text(),
         ROOT / "docs/matched-trials.svg": matched_trials.svg(),

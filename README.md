@@ -6,6 +6,8 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**Images added cell counts for 23 medicines missing data.** None had matching gene tests at two levels. The images came from lung cancer cells. [What did the images add?](research/treatment/image_counts/README.md)
+
 **Did rosiglitazone protect daily skills?** Both ParticleGAN runs picked it. We recovered 2,168 scores at 48 weeks. One study suggested a small benefit at the lower dose. The other didn’t confirm it. [Compare both trials](research/treatment/matched_trials/README.md)
 
 **Nilotinib reached the proposed levels in spinal fluid. Did it help?** In a small trial, both groups lost ground on daily tasks. Eight people were missing from the table. We found no clear advantage over placebo. [Compare the groups](research/treatment/nilotinib/README.md) · [Check the levels](research/treatment/human_observations/README.md)
