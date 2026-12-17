@@ -103,7 +103,7 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 Two drugs still need a match between the forms in lab and blood records. [Check drug identities](research/treatment/available_peaks/README.md)
 
-**We found comparisons in people for 52 of 183 medicines missing lab data, up from 42.** All ten medicines with a first comparison were tested in other populations. We checked a separate metformin study in people with early memory problems. The earlier result for valproate still stands. In moderate Alzheimer’s it didn’t slow the loss of thinking or daily skills and caused more side effects. [Find a medicine](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Methods and sources](research/treatment/paired_trials/README.md)
+**We still have trial comparisons for 52 of 183 medicines missing lab data.** We recovered separate scores before people switched between metformin and placebo. The trial remains too small to tell whether metformin helped memory. [Find a medicine](https://difflabai.github.io/alz-perturb-gan/trials.html#find) · [What the trials tell us](research/treatment/hidden_measures/README.md)
 
 **Can a lower reading fill the gap?** For 7 medicines, the higher reading already missed the gene target. Adding only a lower reading cannot make that pair pass. [See which tests matter](research/treatment/exposure_gaps/README.md#which-level-first)
 

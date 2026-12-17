@@ -7,6 +7,7 @@ from pathlib import Path
 
 from charts import read
 from treatment.paired_trials import display as more_trials
+from treatment.hidden_measures import display as hidden
 
 HERE = Path(__file__).resolve().parent
 STORY = json.loads((HERE / "story.json").read_text())
@@ -41,6 +42,8 @@ def join(items):
 
 def drug_note(row):
     key = row["key"]
+    if key in hidden.WIDE:
+        return hidden.note(key)
     if key not in more_trials.RESULTS and not any(
         int(row[f]) for f in ["additional", "prior", "event_groups", "followup"]
     ):
@@ -246,7 +249,7 @@ def entry(base, med, prior, results, events, excluded):
     return f"""<section class="medicine" id="{link}">
     <h3>{e(natural(med["name"]))}</h3>
     <p class="fine"><a href="index.html#drug-{key}">{desc}</a> · <a href="#find">Back to list</a></p>
-    {note}{warning}{more_trials.extra(key)}{more}{earlier(base, key, prior)}{safety}</section>"""
+    {note}{warning}{hidden.extra(key)}{more_trials.extra(key)}{more}{earlier(base, key, prior)}{safety}</section>"""
 
 
 def page(url, lab_now=None):
@@ -266,7 +269,7 @@ def page(url, lab_now=None):
     lookup = set()
     for med in sorted(meds, key=lambda x: x["name"].casefold()):
         k = med["key"]
-        if not (old[k] or pairs[k] or risks[k] or k in more_trials.RESULTS):
+        if not (old[k] or pairs[k] or risks[k] or k in more_trials.RESULTS or k in hidden.WIDE):
             continue
         for f, rs in (
             ("prior", old[k]),
@@ -339,7 +342,9 @@ def page(url, lab_now=None):
 <p class="lesson">{e(s["after"])} <a href="{view}">{e(s["keyLink"])}</a></p>
 </details>
 <section id="find" class="find"><h2>Find a medicine</h2>
-{more_trials.comparisons()}
+<p><strong>{e(hidden.STORY["lead"])}</strong> {e(hidden.STORY["intro"])}</p>
+<p>Open a name, then “Inside the results tables” for the latest search. The main count includes trials in other conditions. We count narrower measures and mixed groups separately. <a href="index.html#recovered-trials">Check the uncertainty</a> · <a href="{base}/hidden_measures/README.md">How we counted</a></p>
+<details><summary>What did our first searches find?</summary>{more_trials.comparisons()}</details>
 <p>This list includes medicines from the rest of our screen and studies with safety reports only. Open a name to check who took part and which treatment changed.</p>
 <details class="help"><summary>How to read the comparisons</summary>
 <p><strong>Additional trials.</strong> We searched beyond the parallel label. Some trials had the same people try each treatment. Others tested several changes together. We matched the other assigned treatments and show the drug first. The numbers can still differ because of timing or who finished.</p>

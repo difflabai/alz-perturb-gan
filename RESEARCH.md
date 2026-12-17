@@ -10,7 +10,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](#other-screens) · [What the growth readings tell us](#growth-records)
 
-**A 20-person trial didn’t confirm a memory benefit.** Everyone tried metformin and placebo. The word-list tests showed no clear advantage. People did better on one timed task out of many tests. Daily function showed no clear change. [See the trial results](#more-trials)
+**A 20-person trial didn’t confirm a memory benefit.** Everyone tried metformin and placebo. The word-list tests showed no clear advantage. People did better on one timed task out of many tests. Daily function showed no clear change. [See the trial results](#more-trials) · [What we found inside the tables](#recovered-trials)
 
 **153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](#repeat-cost) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
 
@@ -83,7 +83,7 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 
 ### Could one reading save a second test?
 
-**We found comparisons in people for 52 of 183 medicines missing lab data, up from 42.** All ten medicines with a first comparison were tested in other populations. We checked a separate metformin study in people with early memory problems. The earlier result for valproate still stands. In moderate Alzheimer’s it didn’t slow the loss of thinking or daily skills and caused more side effects. [Find a medicine](https://difflabai.github.io/alz-perturb-gan/trials.html) · [Methods and sources](research/treatment/paired_trials/README.md)
+**We still have trial comparisons for 52 of 183 medicines missing lab data.** We recovered separate scores before people switched between metformin and placebo. The trial remains too small to tell whether metformin helped memory. [Find a medicine](https://difflabai.github.io/alz-perturb-gan/trials.html#find) · [What the trials tell us](#recovered-trials)
 
 **Did the lab test the same drug?** Two drugs still need a match between the forms in lab and blood records. [Check drug identities](#drug-form)
 
