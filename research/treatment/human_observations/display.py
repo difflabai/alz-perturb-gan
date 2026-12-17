@@ -172,6 +172,7 @@ def section(url):
     <p><strong>{escape(STORY["lead"])}</strong> {escape(STORY["intro"])}</p>
     <figure style="margin:1.1rem 0"><a href="exposure.svg"><img src="exposure.svg" width="460" height="{H}" alt="{escape(ALT)}" style="height:auto;width:100%;max-width:32rem"></a><figcaption>{caption} <a href="exposure-chart.csv">Chart data</a></figcaption></figure>
     <p>{escape(STORY["focus"])} <a href="{link}{STORY["dest"]}">{escape(STORY["source"])}</a></p>
+    <p><a href="#nilotinib">Did people taking nilotinib manage daily tasks any better?</a></p>
     <p>{escape(STORY["other"])}</p>
     <p><strong>Would a higher blood estimate help?</strong> For {len(ROBUST)} of {BASE["pair"]} previously assessed medicines, every pair the original rule would choose at a higher estimate still fell short. Those medicines need a different test to change the result.</p>
     {tags}

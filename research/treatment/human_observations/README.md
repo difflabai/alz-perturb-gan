@@ -1,6 +1,6 @@
 # Which Alzheimer’s tests fit the human measurements?
 
-**Both proposed test levels for nilotinib fit a small Alzheimer’s study. We still need both gene readings.** The study reported enough drug in spinal fluid at two visits. That tells us which lab tests might be realistic. The study did not establish better memory or greater independence.
+**Both proposed test levels for nilotinib fit a small Alzheimer’s study. We still need both gene readings.** The study reported enough drug in spinal fluid at two visits. That tells us which lab tests might be realistic. The study did not establish better memory or greater independence. [Compare the groups at one year](../nilotinib/README.md)
 
 ![The higher proposed nilotinib test level was 2.44 nM. Two reported group peaks were 3.46 and 4.70 nM.](../../../docs/exposure.svg)
 
