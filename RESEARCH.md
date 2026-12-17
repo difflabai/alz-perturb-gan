@@ -8,13 +8,13 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**Did rosiglitazone protect daily skills?** Both ParticleGAN runs picked it. We recovered 2,168 scores at 48 weeks. One study suggested a small benefit at the lower dose. The other didn’t confirm it. [Compare both trials](#matched-trials)
+
 **Did nilotinib or metformin help in these studies?** We found no clear benefit. With nilotinib, daily tasks got harder in both groups over a year. With metformin, 20 people tried both the drug and placebo. They did better on one timed task, with no clear improvement on word lists or daily tasks. [Nilotinib and daily life](#nilotinib) · [Metformin and memory](#more-trials)
 
 **Can we test them at realistic levels?** Nilotinib reached both proposed levels in spinal fluid. We still need both gene tests. For metformin, 15 studies supported just one existing test level. Only one of five plates showed the change. [Spinal fluid](#exposure) · [Blood levels](#study-peaks)
 
-**One apparent signal came at 45 times the estimated blood level.** Only one of two plates showed it. [See the sulindac result](#active-forms)
-
-**Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](#other-screens) · [What the growth readings tell us](#growth-records)
+**Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms)
 
 **153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
 
