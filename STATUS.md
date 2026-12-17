@@ -1,8 +1,10 @@
 # Project status
 
-**Existing medicines · 15 December 2026**
+**Existing medicines · 17 December 2026**
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
+
+**17 December 2026** · [Could another lab help choose nerve cell tests?](research/treatment/borrow_cells/README.md) We got the same two initial matches with and without leukemia cell data. Neither cleared the repeat check. Both models missed the four matches in 67 other drugs.
 
 **17 December 2026** · [Rosiglitazone and everyday independence](research/treatment/matched_trials/README.md). Two 48-week trials yielded 2,168 daily-function scores. No clear benefit emerged. Swelling was more frequent on the higher dose.
 

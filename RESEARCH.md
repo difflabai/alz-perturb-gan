@@ -14,7 +14,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Can we test them at realistic levels?** Nilotinib reached both proposed levels in spinal fluid. We still need both gene tests. For metformin, 15 studies supported just one existing test level. Only one of five plates showed the change. [Spinal fluid](#exposure) · [Blood levels](#study-peaks)
 
-**Images added cell counts for 23 medicines missing data.** None had matching gene tests at two levels. The images came from lung cancer cells. [What did the images add?](#image-counts) · [Amyloid and nerve cells]](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms)
+**Two gene changes failed the repeat test.** Adding data from another lab pointed to the same drugs, trazodone and vorinostat. Neither result held up. [Did the extra lab help?](#borrow-cells) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms)
 
 **153 of 183 incomplete comparisons need a new drug level.** Only seven have a reading in range. Each needs another amount tested. [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
 
@@ -49,7 +49,7 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](docs/methods.svg)
 
-[Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
+[Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
 
 ## What did the models add?
 
