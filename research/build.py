@@ -27,6 +27,7 @@ from treatment.cell_functions import display as cell_growth
 from treatment.lower_dose import display as dose
 from treatment.target_check import display as protein
 from treatment.human_observations import display as exposure
+from treatment.hidden_measures import display as hidden
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -405,6 +406,11 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/recovered.svg": hidden.svg(),
+        ROOT / "docs/recovered-studies.csv": (HERE / "treatment/hidden_measures/studies.csv").read_text(),
+        ROOT / "docs/recovered-lists.csv": (HERE / "treatment/hidden_measures/coverage.csv").read_text(),
+        ROOT / "docs/recovered-medicines.csv": (HERE / "treatment/hidden_measures/medicines.csv").read_text(),
+        ROOT / "docs/recovered-ranges.csv": (HERE / "treatment/hidden_measures/intervals.csv").read_text(),
         ROOT / "docs/exposure.svg": exposure.svg(),
         ROOT / "docs/exposure-results.csv": (HERE / "treatment/human_observations/summary.csv").read_text(),
         ROOT / "docs/exposure-samples.csv": (HERE / "treatment/human_observations/samples.csv").read_text(),

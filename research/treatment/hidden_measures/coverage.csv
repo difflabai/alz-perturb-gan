@@ -1,0 +1,38 @@
+group,medicines,reviewed,direct,broader,proxy,safety,before,first_direct,first_domain_only,after,including_domains,first_direct_names,first_domain_names
+All,193,46,24,39,4,8,55,0,8,55,63,,azacitidine|celecoxib|dexamethasone|diclofenac|olaparib|sorafenib|tamoxifen|zolmitriptan
+Too little data,183,41,22,35,4,7,52,0,6,52,58,,celecoxib|dexamethasone|diclofenac|sorafenib|tamoxifen|zolmitriptan
+Kept,16,5,1,3,1,3,5,0,1,5,6,,zolmitriptan
+Any list,90,21,8,17,3,3,24,0,6,24,30,,azacitidine|celecoxib|dexamethasone|diclofenac|sorafenib|zolmitriptan
+Fingerprint,10,1,0,1,0,0,5,0,0,5,5,,
+Three neighbors,10,1,1,1,0,0,3,0,0,3,3,,
+ChemBERTa,10,1,0,1,0,0,4,0,1,4,5,,azacitidine
+Assay networks,10,3,1,2,1,1,3,0,0,3,3,,
+CellGemma drug,10,5,3,5,0,0,5,0,0,5,5,,
+CellGemma measured,10,4,2,2,1,1,3,0,0,3,3,,
+CellGemma generated,10,3,1,1,1,1,2,0,0,2,2,,
+Linked measured,10,4,1,2,1,1,3,0,1,3,4,,azacitidine
+Linked generated,10,4,1,2,1,1,3,0,1,3,4,,azacitidine
+PC3,10,4,3,3,0,2,3,0,0,3,3,,
+MCF7,10,2,0,2,0,0,0,0,2,0,2,,celecoxib|sorafenib
+PC3 transfer,10,3,1,3,0,0,3,0,1,3,4,,diclofenac
+MCF7 transfer,10,1,0,1,0,0,2,0,0,2,2,,
+Joint transfer,10,2,0,1,0,1,1,0,0,1,1,,
+Full measured,10,2,0,1,0,1,1,0,1,1,2,,dexamethasone
+Full generated,10,2,0,1,0,1,1,0,1,1,2,,dexamethasone
+Other cells,10,2,0,0,1,2,1,0,0,1,1,,
+Regression,10,1,0,0,0,1,2,0,0,2,2,,
+Regression without ParticleGAN,10,1,0,0,0,1,2,0,0,2,2,,
+Example mean,10,3,1,2,0,1,1,0,1,1,2,,celecoxib
+Gaussian search,10,2,0,1,0,1,1,0,1,1,2,,celecoxib
+Random search,10,1,1,1,0,0,2,0,0,2,2,,
+ParticleGAN 300,10,4,2,3,1,0,4,0,1,4,5,,zolmitriptan
+ParticleGAN 750,10,3,1,3,0,0,1,0,2,1,3,,celecoxib|sorafenib
+ParticleGAN,10,3,1,3,0,0,1,0,2,1,3,,celecoxib|sorafenib
+Example mean repeat,10,2,1,1,0,1,2,0,0,2,2,,
+Gaussian search repeat,10,2,0,1,1,1,2,0,1,2,3,,azacitidine
+Random search repeat,10,0,0,0,0,0,2,0,0,2,2,,
+ParticleGAN 300 repeat,10,2,1,1,0,1,2,0,0,2,2,,
+ParticleGAN 750 repeat,10,3,1,1,1,2,3,0,0,3,3,,
+ParticleGAN repeat,10,3,1,1,1,2,3,0,0,3,3,,
+Measured substitute,10,3,1,3,0,0,1,0,2,1,3,,celecoxib|sorafenib
+Measured substitute repeat,10,3,1,1,1,2,3,0,0,3,3,,

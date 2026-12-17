@@ -148,12 +148,12 @@ def section(url):
     link = url + "/blob/main/research/treatment/paired_trials/README.md"
     return f"""
   <details id="more-trials">
-    <summary>Did the extra trials change the answer?</summary>
+    <summary>Earlier search · What did crossover trials add?</summary>
     <p><strong>{e(s["lead"])}</strong> {e(s["why"])}</p>
     <p>{e(s["explain"])}</p>
     <figure style="margin:1.2rem 0">{graphic()}</figure>
     <p>{e(s["detail"])} <a href="trials.html">Read the trial results</a></p>
-    <p>Of {GAP["n"]} medicines missing lab data, {GAP["combined"]} now have a comparison in people, up from {GAP["earlier"]}. {e(s["countSentence"])}</p>
+    <p>Before checking outcomes inside the tables, we found comparisons for {GAP["combined"]} of {GAP["n"]} medicines missing lab data, up from {GAP["earlier"]}. {e(s["countSentence"])}</p>
     <p><strong>What did the models add?</strong> {e(s["model"])}</p>
     <span id="humanfirst"></span><span id="humantarget"></span>
     <p><a href="#humanfirst">First comparisons across all conditions</a> · <a href="#humantarget">Additional trials in relevant patients</a> · <a href="{link}">Methods and limitations</a> · <a href="trial-coverage.csv" download>Medicine counts</a> · <a href="trial-groups.csv" download>All reviewed pairs</a></p>

@@ -21,6 +21,7 @@ from treatment.cell_functions import display as cell_growth
 from treatment.lower_dose import display as dose
 from treatment.target_check import display as protein
 from treatment.human_observations import display as exposure
+from treatment.hidden_measures import display as hidden
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -193,7 +194,7 @@ def evidence():
 TRIALS, NOTES, CHANGES = evidence()
 WIDER = {r["key"]: r for r in read("other_trials/medicines.csv")}
 ADDITIONAL = {k for k, r in WIDER.items() if int(r["additional"])}
-ALL_COMPARISONS = ADDITIONAL | more_trials.NEW | {k for k, r in WIDER.items() if int(r["prior"])}
+ALL_COMPARISONS = hidden.DIRECT | ADDITIONAL | more_trials.NEW | {k for k, r in WIDER.items() if int(r["prior"])}
 GAP_COMPARISONS = {k for k in ALL_COMPARISONS if more_trials.MEDS[k]["lab"] == "Too little data"}
 FIRST_GAP = {k for k in GAP_COMPARISONS if not int(WIDER[k]["prior"])}
 SERIOUS_TERMS = {k for k, r in WIDER.items() if int(r["reported_terms"])}
@@ -532,6 +533,8 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-hiddenall="{int(key in hidden.WIDE)}" data-hiddennew="{int(key in hidden.NEW)}" '
+        f'data-hiddenitem="{int(key in hidden.ITEM)}" '
         f'data-exposurepeak="{int(key in exposure.PEAK)}" data-exposurefits="{int(key in exposure.FITS)}" '
         f'data-exposurerobust="{int(key in exposure.ROBUST)}" data-exposurefluid="{int(key in exposure.FLUID)}" '
         f'data-proteinmatch="{int(key in protein.MATCH)}" data-proteintwo="{int(key in protein.TWO)}" '
@@ -664,6 +667,7 @@ def panel(rows, url):
 {dose.section(url).lstrip(chr(10))}
 {exposure.section(url).lstrip(chr(10))}
 {protein.section(url).lstrip(chr(10))}
+{hidden.section(url).lstrip(chr(10))}
 {more_trials.section(url).lstrip(chr(10))}
 {follow.section()}
 {exams.section()}
@@ -850,11 +854,13 @@ def panel(rows, url):
           <option value="screenfirst">New since earlier cell search ({len(screens.FIRST)})</option>
           <option value="screensalt">Extra results using salt forms ({len(screens.SALT)})</option>
           <option value="screensignal">Early signals in other tests ({len(screens.SIGNAL)})</option>
+          <option value="hiddenall">Inside the results tables ({len(hidden.WIDE)})</option>
+          <option value="hiddenitem">First result only in separate count ({len(hidden.ITEM)})</option>
           <option value="humanfirst">First result in added trials ({len(more_trials.FIRST)})</option>
           <option value="humantarget">Added trials in relevant patients ({len(more_trials.DIRECT)})</option>
           <option value="gaptrial">Lab gap with a comparison ({len(GAP_COMPARISONS)})</option>
           <option value="firsttrial">Added since original search, lab gap ({len(FIRST_GAP)})</option>
-          <option value="anytrial">All trial searches ({len(ALL_COMPARISONS)})</option>
+          <option value="anytrial">All trial searches, main count ({len(ALL_COMPARISONS)})</option>
           <option value="wider">Earlier parallel search ({len(ADDITIONAL)})</option>
           <option value="seriousterms">Serious events reported ({len(SERIOUS_TERMS)})</option>
         </optgroup>
