@@ -10,7 +10,7 @@
 
 **Neither bumetanide nor sildenafil moves up the list.** Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. [See what the neurons showed](tissue_check/README.md)
 
-**Losmapimod passed three repeat tests in rat cells.** Both model combinations picked it. Using the first cell test also found a second compound that repeated. [See the repeat tests](drug_readouts/README.md)
+**The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](wider_tests/README.md)
 
 **What did the models add?** We found matching levels in other cell types for 61 gaps. None of the 17 medicines we could check in neural precursors passed the gene test. We left the missing results open. [See the hidden results](matched_cells/README.md)
 
@@ -22,6 +22,8 @@
 
 <details>
 <summary>Lab results, clinical studies and earlier model comparisons</summary>
+
+Earlier five-pick comparison · [See the repeat tests](drug_readouts/README.md)
 
 **We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](trial_events/README.md)
 
