@@ -4,9 +4,11 @@
 
 ### No drug passed both lab checks.
 
-We could assess **10 of 193 medicines**. All ten fell short. We still need more data for **183**. [Compare all three diseases](https://difflabai.github.io/copd-perturb-gan/searches/) · [See the 16 Alzheimer’s plans for missing tests](https://difflabai.github.io/copd-perturb-gan/searches/#find?show=fits&disease=alz)
+We could assess **10 of 193 medicines**. All ten fell short. We still need more data for **183**. [Find missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=all&disease=alz) · [Compare all three diseases](https://difflabai.github.io/copd-perturb-gan/searches/) · [See the 16 Alzheimer’s plans for missing tests](https://difflabai.github.io/copd-perturb-gan/searches/#find?show=fits&disease=alz)
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
+
+**Fifteen first readings could test whether ParticleGAN finds more repeat gene signals.** The methods disagreed on 15 medicines. All lack readings at both chosen levels in neural precursor cells. [See the 15 tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=first&disease=alz)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 

@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · **Fifteen first readings could test whether ParticleGAN finds more repeat gene signals.** The methods disagreed on 15 medicines. All lack readings at both chosen levels in neural precursor cells. [See the 15 tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=first&disease=alz)
+
 **17 December 2026** · [Matching levels first](research/treatment/paired_levels/README.md) **We could compare seven medicines at levels within our blood estimates, up from four.** None passed the gene test. Seven medicines were too few to compare lists of ten. The three additions were decitabine, idelalisib and vorinostat. None supplies a result on memory or independence.
 
 **17 December 2026** · [Human neuron screen](research/treatment/wider_tests/README.md) **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. This repeated marker test cannot establish a memory or independence benefit.
