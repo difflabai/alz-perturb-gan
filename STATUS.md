@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [How often did drug-free samples repeat?](research/treatment/solvent_repeats/README.md) Among 11 medicines with matched plates inside our blood estimates, three repeated at a level in one cell group. No drug repeated at both levels in a single group. At 10 µM a few plate sets produced more drug-free repeat signals than treated signals. That difference was uncertain.
+
 **17 December 2026** · [Which nerve cell results repeated?](research/treatment/repeat_pattern/README.md) Of ten drugs with both levels in range, nine had matching cell labels. No drug repeated at both in a single label. The full pattern increased prediction error by 10.6% at 10 µM. Ranking by the first reading caught more repeats in ten picks than either ParticleGAN run across 5,000 changes of plate order.
 
 **17 December 2026** · [Which tests still need new data?](research/treatment/free_drug/README.md) All 28 medicines with uncertain blood levels need more nerve cell measurements. We tried another source for the free fraction of 93 drugs. In a separate check of growth data, the higher lidocaine plan no longer fits the smallest patch estimate. The lower pair still has support from both labs. There is no evidence of memory benefit here.
