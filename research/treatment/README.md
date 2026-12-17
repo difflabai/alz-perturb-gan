@@ -8,6 +8,8 @@
 
 **We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](trial_events/README.md)
 
+**Trazodone helped sleep in one short study.** We found no clear benefit for memory or everyday tasks. Celecoxib, another ParticleGAN pick, did not clearly reduce Alzheimer’s diagnoses. [Check both medicines](missing_reports/README.md)
+
 **Two more trials compared donepezil with other treatments.** One tracked who stayed on treatment. In the other, daily tasks got harder in both groups. Neither fills a gap for the 16 medicines on our missing-test list. [Compare daily skills and treatment use](active_comparisons/README.md)
 
 **No extra pairs in the nerve cell tests.** Only seven medicines had comparable readings near their estimated blood levels. All five of the clearest comparisons reversed order on repeat. [What idelalisib showed](blood_bands/README.md)

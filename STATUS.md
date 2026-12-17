@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [What did the missing reports add?](research/treatment/missing_reports/README.md) We matched six comparisons to trial records without results tables. Two ParticleGAN picks gained their first entry in the main trial table. Trazodone improved sleep in a small study. We found no clear evidence here that it preserves independence or that celecoxib prevents dementia.
+
 **17 December 2026** · [Can we use trials between two treatments?](research/treatment/active_comparisons/README.md) Two randomized studies compared donepezil with alternatives. One tracked treatment use, the other compared daily skills in mild cognitive impairment. Neither had an untreated group. None of our 16 drug test plans gained a comparison in the intended population.
 
 **17 December 2026** · [Can blood levels give us more comparisons?](research/treatment/blood_bands/README.md) All 20 pairs from seven medicines could be checked already. The five largest differences reversed on repeat. Idelalisib repeated both gene patterns at one lower level in one cell group. The adjacent levels missed. No improvement in memory or everyday function was measured.
