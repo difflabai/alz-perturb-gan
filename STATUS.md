@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Did larger differences hold up?](research/treatment/close_calls/README.md) The clearest 856 pairs matched the hidden order 48% of the time with equal weight per medicine. Eight drugs remained in the comparison within the earlier blood estimates with adequate nearby growth. We cannot reliably fill these gaps from other readings.
+
 **17 December 2026** · [Can we compare drugs tested separately?](research/treatment/plate_references/README.md) Separate readings matched the hidden order about half the time at 10 µM across 167 medicines. Neither ParticleGAN run gave a reliable improvement. Only eight medicines fit both blood estimates and growth checks in the comparison. Keep the direct tests and the functional requirements for memory and independence.
 
 **17 December 2026** · [Could another form fill the exposure gaps?](research/treatment/other_routes/README.md) None of 28 comparable catalogue entries reached our lowest nerve cell reading. In a separate Alzheimer’s trial [sample analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC11895359/), six of 19 people had measurable nicotinamide in spinal fluid after a year on the drug. One of five lab plates met the gene target at the only tested level. Neither result shows that nicotinamide preserves memory or independence.

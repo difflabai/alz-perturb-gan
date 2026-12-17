@@ -29,6 +29,7 @@ from treatment.tracked_times import display as clock
 from treatment.nilotinib import display as nilotinib
 from treatment.other_routes import display as other_routes
 from treatment.plate_references import display as plate_references
+from treatment.close_calls import display as close_calls
 from treatment.shared_placebo import display as shared_placebo
 from treatment.trial_events import display as trial_events
 from treatment.split_studies import display as split_studies
@@ -695,6 +696,7 @@ def panel(rows, url):
 {shared_placebo.section(url).lstrip(chr(10))}
 {other_routes.section(url).lstrip(chr(10))}
 {plate_references.section(url).lstrip(chr(10))}
+{close_calls.section(url).lstrip(chr(10))}
 {split_studies.section(url).lstrip(chr(10))}
 {new_screens.section(url).lstrip(chr(10))}
 {solvent_repeats.section(url).lstrip(chr(10))}
