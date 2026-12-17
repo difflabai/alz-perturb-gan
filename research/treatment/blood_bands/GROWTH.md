@@ -1,0 +1,9 @@
+# Follow-up after checking the new pairs
+
+We saw the primary result and looked up pralatrexate, the one drug with two repeat levels in the bone review. Its two concentrations rely on the same nearby growth measurement. A second run at that one growth level disagreed, and two NCI methods gave warnings near the higher gene level. Idelalisib repeated the two gene patterns at one level in a single nerve cell variant only. We also inspected single-drug deletions and which drugs appeared frequently.
+
+Apply a descriptive check to **every eligible level** in the same three archives. Keep the planned analysis intact.
+
+* Follow the [published growth rules](../growth_panels/PLAN.md) and [older PRISM comparison](../growth_panels/AMENDMENT.md). Show the nearest reading no more than twofold away in each panel, preferring the lower concentration for ties. Show every other warning within twofold too. Treat older PRISM as a repeat within the same resource. Separate CTRP, both NCI techniques and the earlier PRISM run. Include only measurements meeting the previous panel size and line requirements. The endpoints use different technologies and cell lines. Do not average them.
+* For each primary and new comparison retain both gene levels as selected. Report the same raw and ParticleGAN checks after removing pairs with a nearby warning for either drug. Also show the smaller set with an adequate result outside PRISM for both drugs and no nearby warning. No fallback to a different concentration for the sensitivity analysis.
+* Tabulate dependence on individual medicines by dropping each one and reselecting the strongest quarter. Report whether both drugs in a pair miss the original absolute cutoff on the repeat plates. Compare to the order given by the generated pattern. An ordered pair can contain two misses.

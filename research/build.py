@@ -36,6 +36,7 @@ from treatment.nilotinib import display as nilotinib
 from treatment.other_routes import display as other_routes
 from treatment.plate_references import display as plate_references
 from treatment.close_calls import display as close_calls
+from treatment.blood_bands import display as blood_bands
 from treatment.shared_placebo import display as shared_placebo
 from treatment.trial_events import display as trial_events
 from treatment.split_studies import display as split_studies
@@ -428,6 +429,8 @@ def build():
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
         ROOT / "docs/nilotinib.svg": nilotinib.svg(),
         ROOT / "docs/nilotinib-scores.csv": (HERE / "treatment/nilotinib/scores.csv").read_text(),
+        ROOT / "docs/blood-bands.svg": blood_bands.svg(),
+        ROOT / "docs/blood-bands.csv": (HERE / "treatment/blood_bands/lookup.csv").read_text(),
         ROOT / "docs/close-calls.svg": close_calls.svg(),
         ROOT / "docs/close-calls.csv": (HERE / "treatment/close_calls/examples.csv").read_text(),
         ROOT / "docs/plate-references.svg": plate_references.svg(),
