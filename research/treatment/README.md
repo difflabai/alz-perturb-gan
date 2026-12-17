@@ -12,7 +12,7 @@
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](wider_tests/README.md)
 
-**What did the models add?** We found matching levels in other cell types for 61 gaps. None of the 17 medicines we could check in neural precursors passed the gene test. We left the missing results open. [See the hidden results](matched_cells/README.md)
+**We could compare seven medicines at levels within our blood estimates, up from four.** None passed the gene test. Seven medicines were too few to compare lists of ten. [Which lower levels helped](paired_levels/README.md)
 
 **What would change the answer?** Check whether a drug reaches brain cells at a level that preserves function across donors, then ask about memory and everyday independence.
 
@@ -22,6 +22,8 @@
 
 <details>
 <summary>Lab results, clinical studies and earlier model comparisons</summary>
+
+Earlier comparison across cells · [See the hidden results](matched_cells/README.md)
 
 Earlier five-pick comparison · [See the repeat tests](drug_readouts/README.md)
 
