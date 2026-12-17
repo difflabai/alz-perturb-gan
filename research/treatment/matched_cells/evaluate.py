@@ -44,7 +44,7 @@ def limits(r):
     return np.quantile(r, [0.025, 0.975]).tolist()
 
 
-def moments():
+def moments(check=False):
     s = frame(HERE / "cohort.csv")
     z = (
         s[s.fold.eq(-1) & s.status.eq("entered")]
@@ -105,8 +105,12 @@ def moments():
         ["warning", "clear"],
         default="unknown",
     )
+    from growth_audit import audit
+
+    u = audit(u, check)
     u["pass_in_range"] = u.pass_direct & u.within
     u["both_clear"] = u.pass_in_range & u.growth.eq("clear")
+    u["screen_consistent"] = u.pass_in_range & u.extra_clear
     u["adjusted_mean"] = u.solvent.gt(cuts.direct)
     u["hit_warning"] = u.pass_direct & u.growth.eq("warning")
     u["hit_unknown"] = u.pass_direct & u.growth.eq("unknown")
@@ -302,7 +306,7 @@ def missing(r, cuts):
 
 
 def run(check=False):
-    u, x, chosen, s, cuts = moments()
+    u, x, chosen, s, cuts = moments(check)
     emit("outcomes.csv", u, check)
     adjudication = pd.DataFrame(
         {"id": u.key, "outcome": np.where(u.pass_direct, "pass", "fail")}

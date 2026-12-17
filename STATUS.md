@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Can we borrow the missing gene measurements?](research/treatment/matched_cells/README.md) Of 183 gaps, 61 had matching tests in other cell lines within the blood estimate. No drug passed the gene threshold in the 17 known comparisons. Only imatinib had both planned levels in other cells. No neural result was filled in.
+
 **17 December 2026** · [How did people fare on trazodone?](research/treatment/follow_up_groups/README.md) Among 962 adults aged 60 or older, we found no clear difference in new cognitive limitations. We saw more cognitive problems with celecoxib than ibuprofen after adjustment. The result varied with the choice of comparison medicine. The survey did not require Alzheimer’s disease.
 
 **17 December 2026** · [What did the missing reports add?](research/treatment/missing_reports/README.md) We matched six comparisons to trial records without results tables. Two ParticleGAN picks gained their first entry in the main trial table. Trazodone improved sleep in a small study. We found no clear evidence here that it preserves independence or that celecoxib prevents dementia.

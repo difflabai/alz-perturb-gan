@@ -205,6 +205,45 @@ class Reproduction(unittest.TestCase):
         close = read(ROUND / "outcomes.csv")
         self.assertTrue(close.outcome.eq("pass").equals(actual))
 
+    def test_growth_pairs(self):
+        from growth_audit import distinct
+
+        def sample(d):
+            return {
+                "screen": "PRISM",
+                "dose": d,
+                "n_ptc": 100,
+                "ptc": 90,
+                "lung_ptc": 90,
+            }
+
+        self.assertEqual(distinct([sample(0.625)], 0.37, 1.11)[-1], "no match")
+        self.assertEqual(
+            distinct([sample(0.625), sample(0.25)], 0.37, 1.11)[-1], "at least 80%"
+        )
+        self.assertEqual(
+            distinct([sample(0.625), sample(0.25)], 0.37, 1.26)[-1], "no match"
+        )
+        self.assertEqual(
+            distinct([sample(0.625), dict(sample(0.25), ptc=79.9)], 0.37, 1.11)[-1],
+            "below 80%",
+        )
+
+    def test_distinct_sources(self):
+        t = frame(HERE / "outcomes.csv").set_index("key")
+        g = frame(HERE / "growth.csv.gz")
+        w = frame(HERE / "warnings.csv.gz")
+        self.assertTrue(g.groupby("key").size().eq(5).all())
+        enough = g[g.distinct_decision.eq("at least 80%")]
+        self.assertTrue(enough.distinct_low.lt(enough.distinct_high).all())
+        for side in ["low", "high"]:
+            ratio = enough["distinct_" + side] / enough[side + "_uM"]
+            self.assertTrue(ratio.between(0.5, 2).all())
+        self.assertFalse((t.same_reading & t.growth.eq("clear")).any())
+        self.assertEqual(set(t[t.extra_clear].index), set(enough.key) - set(w.key))
+        self.assertTrue(t.screen_consistent.equals(t.pass_in_range & t.extra_clear))
+        self.assertFalse(set(t[t.screen_consistent].index) & set(w.key))
+
 
 if __name__ == "__main__":
     unittest.main()
