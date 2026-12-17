@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Rosiglitazone and everyday independence](research/treatment/matched_trials/README.md). Two 48-week trials yielded 2,168 daily-function scores. No clear benefit emerged. Swelling was more frequent on the higher dose.
+
 **17 December 2026** · [Nilotinib and daily function](research/treatment/nilotinib/README.md). We recovered scores for 29 of 37 people and compared spinal fluid changes for 20. Neither comparison gives us a clear reason to move nilotinib ahead.
 
 **Earlier work · 12 December 2026**
