@@ -6,6 +6,8 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](trial_events/README.md)
+
 **We can put 10 readings on hold.** For five medicines, a repeated miss at one level means that measuring the other level can’t make that pair pass. [Which missing tests could wait?](split_studies/README.md)
 
 **We found two lab levels for 14 more medicines in other cells.** None repeated the change at both levels within our blood estimates. We still need the nerve cell tests. [What did four more studies add?](new_screens/README.md)

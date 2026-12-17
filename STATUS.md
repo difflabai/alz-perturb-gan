@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [What can we learn from safety reports?](research/treatment/trial_events/README.md) We matched overall serious event counts to placebo for 104 of 183 medicines with missing lab data. We found memory, thinking or dementia reports for 22. The simvastatin study enrolled healthy adults. A separate trial of 406 people with Alzheimer’s found no slowing of cognitive decline. We found no new treatment lead.
+
 **17 December 2026** · [Which missing tests could wait?](research/treatment/split_studies/README.md) We can defer ten readings for five fixed pairs while keeping all 16 follow-ups at other levels. For four of 14 medicines with enough data in range, different plates could reverse two initial misses. A fixed pair is the limit of the conclusion.
 
 **17 December 2026** · [What did four more studies add?](research/treatment/new_screens/README.md) In other cells, 14 previously incomplete medicines had two levels we could check within the blood estimate. None passed at both. Topotecan repeated in liver cells only at high levels where growth fell in separate tests. We still need nerve cell measurements.
