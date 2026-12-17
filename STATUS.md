@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Could another form fill the exposure gaps?](research/treatment/other_routes/README.md) None of 28 comparable catalogue entries reached our lowest nerve cell reading. In a separate Alzheimer’s trial [sample analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC11895359/), six of 19 people had measurable nicotinamide in spinal fluid after a year on the drug. One of five lab plates met the gene target at the only tested level. Neither result shows that nicotinamide preserves memory or independence.
+
 **17 December 2026** · [How many people had a serious event?](research/treatment/shared_placebo/README.md) A Parkinson’s trial reported 22 serious events in 17 people, including nine of 25 on the higher nilotinib dose and three of 25 on placebo. The direct dose comparison is uncertain. We still see no clear benefit for daily living in Alzheimer’s. Shared placebo comparisons take our overall serious event coverage to 105 of 183 medicines.
 
 **17 December 2026** · [What can we learn from safety reports?](research/treatment/trial_events/README.md) We matched overall serious event counts to placebo for 104 of 183 medicines with missing lab data. We found memory, thinking or dementia reports for 22. The simvastatin study enrolled healthy adults. A separate trial of 406 people with Alzheimer’s found no slowing of cognitive decline. We found no new treatment lead.
