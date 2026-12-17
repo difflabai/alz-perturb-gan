@@ -28,6 +28,7 @@ from treatment.lower_dose import display as dose
 from treatment.target_check import display as protein
 from treatment.human_observations import display as exposure
 from treatment.hidden_measures import display as hidden
+from treatment.active_forms import display as forms
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -163,7 +164,7 @@ def chart_html(markdown, path, chart):
 
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
-    if name == "Drug search" and len(blocks) in (7, 8):
+    if name == "Drug search" and len(blocks) in (7, 8, 9):
         blocks[3:-2] = ["\n\n".join(blocks[3:-2])]
     if len(blocks) != 6 or not blocks[0].startswith("### "):
         raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
@@ -406,6 +407,11 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/drug-forms.svg": forms.svg(),
+        ROOT / "docs/form-readings.csv": (HERE / "treatment/active_forms/levels.csv").read_text(),
+        ROOT / "docs/form-peaks.csv": (HERE / "treatment/active_forms/samples.csv").read_text(),
+        ROOT / "docs/form-comparisons.csv": (HERE / "treatment/active_forms/medicines.csv").read_text(),
+        ROOT / "docs/form-lists.csv": (HERE / "treatment/active_forms/coverage.csv").read_text(),
         ROOT / "docs/recovered.svg": hidden.svg(),
         ROOT / "docs/recovered-studies.csv": (HERE / "treatment/hidden_measures/studies.csv").read_text(),
         ROOT / "docs/recovered-lists.csv": (HERE / "treatment/hidden_measures/coverage.csv").read_text(),

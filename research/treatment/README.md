@@ -4,6 +4,8 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**One apparent signal came at 45 times the estimated blood level.** Only one of two plates showed it. [See the sulindac result](active_forms/README.md)
+
 **Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](original_screens/README.md)
 
 **96 of the 183 medicines missing data had a result in a different lab test.** 4 had no clear result in our earlier cell search. Those results can help us decide what to measure next. [Look up the medicines](https://difflabai.github.io/alz-perturb-gan/#screenknown)
