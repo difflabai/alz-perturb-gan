@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Which nerve cell results repeated?](research/treatment/repeat_pattern/README.md) Of ten drugs with both levels in range, nine had matching cell labels. No drug repeated at both in a single label. The full pattern increased prediction error by 10.6% at 10 µM. Ranking by the first reading caught more repeats in ten picks than either ParticleGAN run across 5,000 changes of plate order.
+
 **17 December 2026** · [Which tests still need new data?](research/treatment/free_drug/README.md) All 28 medicines with uncertain blood levels need more nerve cell measurements. We tried another source for the free fraction of 93 drugs. In a separate check of growth data, the higher lidocaine plan no longer fits the smallest patch estimate. The lower pair still has support from both labs. There is no evidence of memory benefit here.
 
 **17 December 2026** · [Could another lab help choose nerve cell tests?](research/treatment/borrow_cells/README.md) We got the same two initial matches with and without leukemia cell data. Neither cleared the repeat check. Both models missed the four matches in 67 other drugs.

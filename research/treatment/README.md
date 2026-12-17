@@ -35,7 +35,7 @@
 
 **Did the enzyme result repeat?** 1 of 112 medicines slowed the same enzyme in two tests at two levels. It fell short on rechecking. [Check the second reading](cell_readouts/README.md)
 
-**Can we skip some repeat tests?** Keeping the strongest ten first readings lost about three in ten signals. Cutting the list in half lost about four in ten. [See what we’d miss](repeat_value/README.md)
+**We found a mismatch in the cell data.** Only nine of ten drugs with two levels had the same cell label at both. None repeated at both levels under a single label. [Which tests should we repeat?](repeat_pattern/README.md) [Earlier comparison](repeat_value/README.md)
 
 **Six of nine two-lab plans fit the blood evidence.** We found lower levels for albendazole. Nilutamide still fits at the original levels. Both drugs need two gene readings and evidence that they reach the brain. [Which tests still fit?](active_parent/README.md)
 
