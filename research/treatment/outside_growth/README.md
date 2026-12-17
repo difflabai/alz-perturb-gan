@@ -1,5 +1,7 @@
 # Which Alzheimer’s disease experiments have the clearest data?
 
+**Timing correction, 17 December.** The second lab used several cell health tests with different reading times. [Checking the source records](../cell_readouts/TIMES.md) shows which conclusions still hold. The original archive labels overstated how closely these tests matched.
+
 **9 of the 25 proposed experiments have well documented checks from two labs.** Two CellGemma lists picked domperidone and nilutamide. Both now have two levels we can check across labs. We still need the gene results in developing nerve cells. No medicine earned a treatment recommendation.
 
 ![9 medicines still need two gene readings each. We changed the levels for two proposals.](../../../docs/paired-checks.svg)
@@ -8,7 +10,7 @@
 
 ## What changed?
 
-We started with a lab that measured growth. We found another that measured an energy signal called ATP. A fall can be a warning about the cells. A steady signal cannot tell us that a drug works or is safe. We looked for two levels that the second lab had tested in the same cells with the same method.
+We started with a lab that measured growth. We found another that checked cell health in several ways. A fall can be a warning about the cells. A steady signal cannot tell us that a drug works or is safe. We looked for two levels that the second lab had tested in the same cells with the same method.
 
 | What we can check | Experiments |
 |---|---:|

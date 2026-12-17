@@ -154,6 +154,18 @@ def evidence(t):
     within = ix[ix.level.ge(ix.lo) & ix.level.le(ix.hi)]
     gaps = within.groupby(LARGE).positive.all()
     out["unbroken"] = out.positive & gaps.reindex(out.index, fill_value=False)
+    # Neighbours must be distinct and consecutive in the actual measured
+    # series. Also test the two nearest levels directly below each ceiling.
+    b = a.sort_values(LARGE + ["level"])
+    by = b.groupby(LARGE)
+    prev = by[["level", "companion", "positive"]].shift(1)
+    near = b.positive & prev.positive.eq(True)
+    ok = near & b.level.ge(prev.level * 2) & b.companion.ge(prev.companion * 2)
+    b = b.assign(
+        near=near, adjacent=ok, nearest=ok & by.cumcount(ascending=False).eq(0)
+    )
+    for key in ("near", "adjacent", "nearest"):
+        out[key] = b.groupby(LARGE)[key].any().reindex(out.index, fill_value=False)
     return out.reset_index()
 
 
@@ -195,6 +207,9 @@ def report(d, t):
                     "pairs_low": n(r[r.healthy_fail]),
                     "pairs_repeated": n(r[r.replicated]),
                     "pairs_continuous": n(r[r.unbroken]),
+                    "any_neighbours": n(r[r.near]),
+                    "adjacent_twice": n(r[r.adjacent]),
+                    "top_neighbours": n(r[r.nearest]),
                     "disagree": j.gt(1).sum(),
                     "choice": n(y[y.chosen & y.both]) if mode == "full" else np.nan,
                 }
