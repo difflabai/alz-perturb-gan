@@ -31,6 +31,7 @@ from treatment.hidden_measures import display as hidden
 from treatment.active_forms import display as forms
 from treatment.repeat_value import display as again
 from treatment.cell_readouts import display as marker
+from treatment.tracked_times import display as clock
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -409,6 +410,11 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/later-check.svg": clock.svg(),
+        ROOT / "docs/clock-example.csv": (HERE / "treatment/tracked_times/examples.csv").read_text(),
+        ROOT / "docs/clock-plans.csv": (HERE / "treatment/tracked_times/plans.csv").read_text(),
+        ROOT / "docs/clock-warnings.csv": (HERE / "treatment/tracked_times/follow.csv").read_text(),
+        ROOT / "docs/clock-models.csv": (HERE / "treatment/tracked_times/methods.csv").read_text(),
         ROOT / "docs/second-reading.svg": marker.svg(),
         ROOT / "docs/reading-funnel.csv": (HERE / "treatment/cell_readouts/figure.csv").read_text(),
         ROOT / "docs/reading-medicines.csv": (HERE / "treatment/cell_readouts/medicines.csv").read_text(),
