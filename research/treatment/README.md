@@ -6,6 +6,8 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**All 28 drugs with uncertain blood levels need new nerve cell readings.** Even the most generous estimates left us without two usable levels for any of them. [What would close the gaps?](free_drug/README.md)
+
 **Two gene changes failed the repeat test.** Adding data from another lab pointed to the same drugs, trazodone and vorinostat. Neither result held up. [Did the extra lab help?](borrow_cells/README.md)
 
 **Images added cell counts for 23 medicines missing data.** None had matching gene tests at two levels. The images came from lung cancer cells. [What did the images add?](image_counts/README.md)

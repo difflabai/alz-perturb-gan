@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Which tests still need new data?](research/treatment/free_drug/README.md) All 28 medicines with uncertain blood levels need more nerve cell measurements. We tried another source for the free fraction of 93 drugs. In a separate check of growth data, the higher lidocaine plan no longer fits the smallest patch estimate. The lower pair still has support from both labs. There is no evidence of memory benefit here.
+
 **17 December 2026** · [Could another lab help choose nerve cell tests?](research/treatment/borrow_cells/README.md) We got the same two initial matches with and without leukemia cell data. Neither cleared the repeat check. Both models missed the four matches in 67 other drugs.
 
 **17 December 2026** · [Rosiglitazone and everyday independence](research/treatment/matched_trials/README.md). Two 48-week trials yielded 2,168 daily-function scores. No clear benefit emerged. Swelling was more frequent on the higher dose.
