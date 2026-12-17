@@ -8,6 +8,8 @@
 
 **We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](trial_events/README.md)
 
+**Nicotinamide cleared the gene target on just one of five plates.** In an Alzheimer’s trial, researchers could measure it in spinal fluid in only 6 of 19 treated people with samples. A benefit for memory or daily life remains uncertain. [Compare the lab and trial](other_routes/README.md)
+
 **We’d keep nilotinib low on the list.** It didn’t clearly preserve daily skills in the Alzheimer’s trial. In a Parkinson’s trial, more people on the higher dose had a serious event. The difference is uncertain. [See who was affected](shared_placebo/README.md)
 
 **We can put 10 readings on hold.** For five medicines, a repeated miss at one level means that measuring the other level can’t make that pair pass. [Which missing tests could wait?](split_studies/README.md)

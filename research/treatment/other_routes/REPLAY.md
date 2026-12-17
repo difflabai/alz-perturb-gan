@@ -1,0 +1,34 @@
+# Audit the route comparison
+
+[Analysis plan](https://github.com/difflabai/alz-perturb-gan/blob/1b3a115a7a2454b28d8a12bb40ca3c479c651f80/research/treatment/other_routes/PLAN.md) · [Measurement rule](../missing_levels/measurements.py) · [Plate inputs](../equal_repeats/README.md) · [Screening code](routes.py) · [Reference windows](compare.py) · [Plate checks](plates.py)
+
+## What the tables mean
+
+The study looks up the same active compound when the administration route differs from the products in the old search. We use the archived [NCATS FRDB](https://drugs.ncats.io/downloads-public/frdb-v2024-12-30.zip) as an index. The earlier full-structure [match](../parent_levels/catalogue.py) produced [leads](../parent_levels/leads.csv). We check additional fields against the archive and keep [a subset](records.csv) for offline replay. Match on record ID, which is shared across diseases. The three studies together have 211 drug-by-study records on 79 drug and disease combinations, 144 distinct catalogue records and 56 different compounds. Of these, 177 drug-by-study records (113 distinct, 49 compounds) were comparable by age, specimen and units. The same people can appear in several records. Never add group sizes.
+
+[Screen](screen.csv) reports the original route, analyte, any extracted additional administered compound names, result source, total concentration and earliest levels one or two lab readings would need. A blank in the additional names field gives no positive confirmation about the product. For a mass concentration in ng/mL, divide by the molar mass in g/mol to obtain µM. Convert µg/mL and mg/L to ng/mL by multiplying by 1,000. Convert pg/mL by dividing by 1,000. Keep activity units and equivalents apart. The primary catalogue screen uses the prior [binding estimates](../reported_peaks/thresholds.py). When these are unavailable, the fraction range from zero to one means no useful lower estimate. A ceiling on the total measured concentration is only a way to test logical possibility. An apparent peak in the catalogue can be unrelated to a direct dose of the drug of interest.
+
+[Medicines](medicines.csv) records the furthest the earlier, alternate and total amounts could take us. Columns ending in `old_pair` mean that two levels were already available in that view at the earlier free estimate. `pair_at_lower` refers to a catalogue lead. The `groups_two` columns require a reviewed study summary and exclude both the observation at the end of infusion and the upper bound for telmisartan. A group count can include visits in the same people. The highest catalogue total is not a limit on every possible treatment.
+
+## Human observations
+
+* [Ten group records](groups.csv) across the three reports include the original statistic, group size, measured substance, route, preparation, time or occasion, binding references and limitations. Study amounts identify the source. They are not advice about use. The two bolus medians in [the study](https://pubmed.ncbi.nlm.nih.gov/26184078/) differ from catalogue IDs 4480 and 4481. Use 221,500 and 1,251,500 pg/mL. The two catalogue values can change the selected levels and are checked separately. The [standard tablet through a tube](https://pubmed.ncbi.nlm.nih.gov/31004517/) stays a lead because the blood specimen description needs confirmation. The [other tube study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9787748/) used serum. The first group mixed administration routes. Only the second group was retained.
+* [The original oral KX2-391 abstract](https://pubmed.ncbi.nlm.nih.gov/23361621/) does not verify the individual plasma summaries in the catalogue. We used a [separate prostate cancer report](https://pmc.ncbi.nlm.nih.gov/articles/PMC3609871/) and [capsule groups in Table 3 of the leukemia study](https://assets-eu.researchsquare.com/files/rs-1498530/v1/2e8055e8-1dac-4ca5-8a6b-825cc94bc14d.pdf?c=1648842854#page=8) with the [final publication](https://pubmed.ncbi.nlm.nih.gov/35579731/). The peaks were total concentrations. Compare the earlier 12% free estimate to the 17% serum alternative, without assuming serum and plasma are equivalent. The high cancer exposures are poor guides for chronic use. [Telmisartan](https://www.accessdata.fda.gov/drugsatfda_docs/nda/98/20850_MICARDIS_biopharmr_P1.pdf#page=26) is more than 99.5% bound. Its earlier 0.5% free estimate is an upper bound. For [isosorbide mononitrate](https://pubmed.ncbi.nlm.nih.gov/6713775/) we have a group mean at the end of infusion.
+* Do not substitute the measured active substance for the administered product. Oral [famciclovir](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eeeee9c4-8566-4100-8ca4-3df936a3365d) produces penciclovir. [Benzyl alcohol](https://pubmed.ncbi.nlm.nih.gov/27019966/) was a component of an injection. [Phentolamine](https://pubmed.ncbi.nlm.nih.gov/24452521/) has group information in the abstract but lacks a verified numerical peak there. Low protein binding without a number, as with [fomepizole](https://www.tga.gov.au/sites/default/files/auspar-fomepizole-170817.pdf#page=13), cannot establish a free level.
+* [Separate observations](visits.csv) link niacinamide to [trial visit measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC11895359/) and the [randomized comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC11655133/). Total blood and spinal fluid concentrations are descriptive. Do not compare them as free peaks or assume the concentration at a particular site in the brain. [Measured lab levels](visit_levels.csv) show which gene tests were available in each cell line. The trial population had memory impairment or early Alzheimer’s. It provides no clinical test for the other two diseases.
+
+## Reproduce offline
+
+Use Python 3.11 or later from this folder. The published data, earlier ParticleGAN scores, CellGemma-linked rankings and underlying trials stay frozen. This reanalysis does not train any model. To regenerate tables omit `--check`. Use `--archive /path/to/frdb.zip` in the first Python command to verify the extracted fields against the pinned download. No patient records are needed.
+
+```sh
+sha256sum -c --quiet INPUT.sha256
+sha256sum -c --quiet SHA256SUMS
+python3 -B routes.py --check
+python3 -B compare.py --check
+python3 -B plates.py --check
+python3 -B -m unittest test_routes
+python3 -B ../../build.py --check
+```
+
+The original profiles and pooled individual wells can use different levels and thresholds. Select the largest eligible level and the largest at most half as high. For a range, take every boundary including the upper endpoint. Growth must be acceptable at both levels to call a pass. The direct and ParticleGAN scores use the same drug experiments. Multiple doses and repeated plates do not add independent donors. Repeated calculations can use the same original measurement. Recheck plate counts by drug, concentration and plate ID. Scores exactly on a cutoff do not pass.
