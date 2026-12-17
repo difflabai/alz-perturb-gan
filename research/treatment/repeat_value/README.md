@@ -2,6 +2,8 @@
 
 **Keeping the strongest ten first readings lost about three in ten signals. Cutting the list in half lost about four in ten.** Of 169 medicines, 12 looked promising on a first plate. Only two did again on a second plate. Neither had a clear growth check.
 
+For a [stricter comparison](../repeat_pattern/README.md), we held out entire lab plates as well as drug families. This left 153 medicines at 10 µM. Belinostat and scopolamine repeated at 10 µM. Neither level fit the earlier blood estimate. Belinostat had a growth warning and scopolamine lacked a growth check.
+
 ![Keep every positive, up to ten or half. Retained 100%, 68.7%, 61% of double positives respectively.](../../../docs/repeat-value.svg)
 
 [Look up the medicines](https://difflabai.github.io/alz-perturb-gan/#repeat-value) · [First and second readings](medicines.csv) · [Change the budget](expected.csv)
