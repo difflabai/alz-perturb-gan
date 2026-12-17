@@ -6,6 +6,8 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**Nilotinib reached the proposed levels in spinal fluid. Did it help?** In a small trial, both groups lost ground on daily tasks. Eight people were missing from the table. We found no clear advantage over placebo. [Compare the groups](research/treatment/nilotinib/README.md) · [Check the levels](research/treatment/human_observations/README.md)
+
 **Metformin still needs a second lab test.** Fifteen studies reported blood levels high enough for one existing test. Just one of five lab plates showed the gene change. [See the study check](research/treatment/reported_peaks/README.md)
 
 **One apparent signal came at 45 times the estimated blood level.** Only one of two plates showed it. [See the sulindac result](research/treatment/active_forms/README.md)
@@ -39,8 +41,6 @@
 **For 139 of the 183, the lab tested only one usable level at any amount.** Most were above the blood estimate. For 38 others, every pair missed a required check. [See what’s missing](research/treatment/what_changes/README.md)
 
 </details>
-
-**Both proposed test levels for nilotinib fit a small Alzheimer’s study. We still need both gene readings.** The study did not establish better memory or daily function. [Check the levels](research/treatment/human_observations/README.md)
 
 **Did knowing the proteins a drug acts on help?** We found no new lead for preserving memory. Imatinib looked plausible in blood. In a small leukemia study, every spinal fluid reading was below our higher proposed level. [See the protein check](research/treatment/target_check/README.md)
 
