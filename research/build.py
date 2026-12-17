@@ -263,7 +263,7 @@ def report(md, charts, medicines):
         medicines=explorer.panel(medicines, URL),
         lead=panels[0],
         followup="".join(panels[1:]),
-        description=escape(opening.replace("**", "")),
+        description=escape(opening.split(" [", 1)[0].replace("**", "")),
         archive="\n".join(archive),
         legacy=legacy_bookmarks(),
     )
