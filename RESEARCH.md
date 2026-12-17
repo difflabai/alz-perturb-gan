@@ -45,11 +45,11 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 We could compare 169 medicines at one high lab level. Only eight had repeat measurements at two levels within the blood estimates. None passed. Eight is too few to compare lists of ten.
 
-Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate.
+Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate. In a separate check, we compared the same samples with all three patterns. Both earlier matches held up. Both had growth warnings.
 
 ![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](docs/methods.svg)
 
-[Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
+[Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
 
 ## What did the models add?
 
