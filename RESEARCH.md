@@ -10,13 +10,13 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Did rosiglitazone protect daily skills?** Both ParticleGAN runs picked it. We recovered 2,168 scores at 48 weeks. One study suggested a small benefit at the lower dose. The other didn’t confirm it. [Compare both trials](#matched-trials)
 
+**We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](#trial-events)
+
 **Did nilotinib or metformin help in these studies?** We found no clear benefit. With nilotinib, daily tasks got harder in both groups over a year. With metformin, 20 people tried both the drug and placebo. They did better on one timed task, with no clear improvement on word lists or daily tasks. [Nilotinib and daily life](#nilotinib) · [Metformin and memory](#more-trials)
 
 **Can we test them at realistic levels?** Nilotinib reached both proposed levels in spinal fluid. We still need both gene tests. For metformin, 15 studies supported just one existing test level. Only one of five plates showed the change. [Spinal fluid](#exposure) · [Blood levels](#study-peaks)
 
-**Two gene changes failed the repeat test.** Adding data from another lab pointed to the same drugs, trazodone and vorinostat. Neither result held up. [Did the extra lab help?](#borrow-cells) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms)
-
-**We can put 10 readings on hold.** For five medicines, a repeated miss at one level means that measuring the other level can’t make that pair pass. [Which missing tests could wait?](#split-studies) · [What did four more studies add?](#new-screens) · [Did drug-free samples do the same?](#solvent-repeats) · [Which tests should we repeat?](#repeat-pattern) · [Could better blood data help?](#free-drug) · [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
+**We can put 10 readings on hold.** For five medicines, a repeated miss at one level means that measuring the other level can’t make that pair pass. [Which missing tests could wait?](#split-studies)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -49,7 +49,7 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](docs/methods.svg)
 
-[Which tests can wait?](#split-studies) · [Four more studies](#new-screens) · [Compare drug-free samples](#solvent-repeats) · [Which signals repeat?](#repeat-pattern) · [What blood data could settle](#free-drug) · [Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg)
+[Compare safety reports](#trial-events) · [Which tests can wait?](#split-studies) · [Four more studies](#new-screens) · [Compare drug-free samples](#solvent-repeats) · [Which signals repeat?](#repeat-pattern) · [What blood data could settle](#free-drug) · [Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms) · [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
 
 ## What did the models add?
 
