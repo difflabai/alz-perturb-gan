@@ -28,6 +28,8 @@
 
 </details>
 
+**Both proposed test levels for nilotinib fit a small Alzheimer’s study. We still need both gene readings.** The study did not establish better memory or daily function. [Check the levels](human_observations/README.md)
+
 **Did knowing the proteins a drug acts on help?** We found no new lead for preserving memory. Imatinib looked plausible in blood. In a small leukemia study, every spinal fluid reading was below our higher proposed level. [See the protein check](target_check/README.md)
 
 **Could we skip a lower drug level?** We could check just 27 of 169 drugs. The shortcut saved zero tests. [See the repeat check](lower_dose/README.md)

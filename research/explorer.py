@@ -20,6 +20,7 @@ from treatment.original_screens import display as screens
 from treatment.cell_functions import display as cell_growth
 from treatment.lower_dose import display as dose
 from treatment.target_check import display as protein
+from treatment.human_observations import display as exposure
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -499,7 +500,7 @@ def row(r):
         text = cost_chart.note(key) + '<span class="human-note"><a href="#drug-form">Why we set the readings aside</a></span>'
     if key in RECOVERED:
         why = "The original study lacked two reliable levels within the blood estimate."
-    text = screens.note(key) + cell_growth.note(key) + dose.note(key) + protein.note(key) + fit_chart.note(key) + text
+    text = screens.note(key) + cell_growth.note(key) + dose.note(key) + exposure.note(key) + protein.note(key) + fit_chart.note(key) + text
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "adult study",
@@ -531,6 +532,8 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-exposurepeak="{int(key in exposure.PEAK)}" data-exposurefits="{int(key in exposure.FITS)}" '
+        f'data-exposurerobust="{int(key in exposure.ROBUST)}" data-exposurefluid="{int(key in exposure.FLUID)}" '
         f'data-proteinmatch="{int(key in protein.MATCH)}" data-proteintwo="{int(key in protein.TWO)}" '
         f'data-proteinstable="{int(key in protein.STABLE)}" '
         f'data-dosechecked="{int(key in dose.CHECKED)}" data-doseover="{int(key in dose.OVER)}" '
@@ -659,6 +662,7 @@ def panel(rows, url):
 {screens.section(url).lstrip(chr(10))}
 {cell_growth.section(url).lstrip(chr(10))}
 {dose.section(url).lstrip(chr(10))}
+{exposure.section(url).lstrip(chr(10))}
 {protein.section(url).lstrip(chr(10))}
 {more_trials.section(url).lstrip(chr(10))}
 {follow.section()}
@@ -828,6 +832,10 @@ def panel(rows, url):
         <option value="lowerpairs">Moved both levels lower ({len(LOWER_PAIRS)})</option>
         <option value="fixed">Lower reading alone won’t help ({len(FIXED)})</option>
         <optgroup label="Trials across conditions">
+          <option value="exposurepeak">Blood studies with free peaks ({len(exposure.PEAK)})</option>
+          <option value="exposurefits">Two lab levels within a peak ({len(exposure.FITS)})</option>
+          <option value="exposurerobust">Still short at every higher estimate ({len(exposure.ROBUST)})</option>
+          <option value="exposurefluid">Spinal fluid review ({len(exposure.FLUID)})</option>
           <option value="proteinmatch">Same protein measured ({len(protein.MATCH)})</option>
           <option value="proteintwo">Two binding reports ({len(protein.TWO)})</option>
           <option value="proteinstable">Protein and blood checks met ({len(protein.STABLE)})</option>
