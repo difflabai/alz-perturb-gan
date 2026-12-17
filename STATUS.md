@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [How did people fare on trazodone?](research/treatment/follow_up_groups/README.md) Among 962 adults aged 60 or older, we found no clear difference in new cognitive limitations. We saw more cognitive problems with celecoxib than ibuprofen after adjustment. The result varied with the choice of comparison medicine. The survey did not require Alzheimer’s disease.
+
 **17 December 2026** · [What did the missing reports add?](research/treatment/missing_reports/README.md) We matched six comparisons to trial records without results tables. Two ParticleGAN picks gained their first entry in the main trial table. Trazodone improved sleep in a small study. We found no clear evidence here that it preserves independence or that celecoxib prevents dementia.
 
 **17 December 2026** · [Can we use trials between two treatments?](research/treatment/active_comparisons/README.md) Two randomized studies compared donepezil with alternatives. One tracked treatment use, the other compared daily skills in mild cognitive impairment. Neither had an untreated group. None of our 16 drug test plans gained a comparison in the intended population.

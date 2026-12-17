@@ -39,6 +39,7 @@ from treatment.close_calls import display as close_calls
 from treatment.blood_bands import display as blood_bands
 from treatment.active_comparisons import display as active_comparisons
 from treatment.missing_reports import display as missing_reports
+from treatment.follow_up_groups import display as follow_up_groups
 from treatment.shared_placebo import display as shared_placebo
 from treatment.trial_events import display as trial_events
 from treatment.split_studies import display as split_studies
@@ -431,6 +432,8 @@ def build():
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
         ROOT / "docs/nilotinib.svg": nilotinib.svg(),
         ROOT / "docs/nilotinib-scores.csv": (HERE / "treatment/nilotinib/scores.csv").read_text(),
+        ROOT / "docs/follow-up-groups.svg": follow_up_groups.svg(),
+        ROOT / "docs/follow-up-groups.csv": (HERE / "treatment/follow_up_groups/results.csv").read_text(),
         ROOT / "docs/missing-reports.svg": missing_reports.svg(),
         ROOT / "docs/missing-reports.csv": (HERE / "treatment/missing_reports/trials.csv").read_text(),
         ROOT / "docs/active-comparisons.svg": active_comparisons.svg(),

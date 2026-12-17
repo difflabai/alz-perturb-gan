@@ -33,6 +33,7 @@ from treatment.close_calls import display as close_calls
 from treatment.blood_bands import display as blood_bands
 from treatment.active_comparisons import display as active_comparisons
 from treatment.missing_reports import display as missing_reports
+from treatment.follow_up_groups import display as follow_up_groups
 from treatment.shared_placebo import display as shared_placebo
 from treatment.trial_events import display as trial_events
 from treatment.split_studies import display as split_studies
@@ -703,6 +704,7 @@ def panel(rows, url):
 {blood_bands.section(url).lstrip(chr(10))}
 {active_comparisons.section(url).lstrip(chr(10))}
 {missing_reports.section(url).lstrip(chr(10))}
+{follow_up_groups.section(url).lstrip(chr(10))}
 {split_studies.section(url).lstrip(chr(10))}
 {new_screens.section(url).lstrip(chr(10))}
 {solvent_repeats.section(url).lstrip(chr(10))}
