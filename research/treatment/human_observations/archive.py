@@ -25,9 +25,9 @@ def text_unit(u):
     )
 
 
-def flags(name, x):
+def flags(name, x, unit_rule=text_unit):
     u = x.get("unitOfMeasure", "")
-    if not text_unit(u):
+    if not unit_rule(u):
         return
     sub = [
         v.get("title", "")
