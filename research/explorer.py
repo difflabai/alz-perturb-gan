@@ -26,6 +26,7 @@ from treatment.active_forms import display as forms
 from treatment.repeat_value import display as again
 from treatment.cell_readouts import display as marker
 from treatment.tracked_times import display as clock
+from treatment.reported_peaks import display as peaks
 from treatment.survey_exams import publish as exams
 from treatment.daily_function import publish as follow
 from treatment.cell_checks import publish as cell_tests
@@ -537,6 +538,7 @@ def row(r):
         f'data-repeated="{int(key in REPEATED)}" data-recheck="{int(key in RECHECK)}" '
         f'data-replaced="{int(key in OTHER_LEVELS)}" data-nearby="{int(key in NEARBY)}" '
         f'data-fixed="{int(key in FIXED)}" data-matched="{int(key in MATCHED)}" '
+        f'data-peakgroup="{int(key in peaks.GROUP)}" data-peaknew="{int(key in peaks.NEW)}" '
         f'data-clockpair="{int(key in clock.PAIR)}" data-clocknew="{int(key in clock.NEW)}" '
         f'data-clockmissing="{int(key in clock.MISSING)}" '
         f'data-markerpair="{int(key in marker.LOCAL)}" data-markerflag="{int(key in marker.HIT)}" '
@@ -576,7 +578,7 @@ def row(r):
         f'<th scope="row"><span class="ordinal" hidden></span>'
         f'<span class="drug">{name}</span> <small>{places}</small></th>'
         f'<td data-label="Result" class="result">{result}</td>'
-        f'<td data-label="Why" class="reason">{clock.note(key)}{marker.note(key)}{again.note(key)}{forms.note(key)}{escape(why)}{text}</td>'
+        f'<td data-label="Why" class="reason">{peaks.note(key)}{clock.note(key)}{marker.note(key)}{again.note(key)}{forms.note(key)}{escape(why)}{text}</td>'
         f"{readings}</tr>"
     )
 
@@ -676,6 +678,7 @@ def panel(rows, url):
 {screens.section(url).lstrip(chr(10))}
 {cell_growth.section(url).lstrip(chr(10))}
 {dose.section(url).lstrip(chr(10))}
+{peaks.section(url).lstrip(chr(10))}
 {clock.section(url).lstrip(chr(10))}
 {marker.section(url).lstrip(chr(10))}
 {again.section(url).lstrip(chr(10))}
@@ -869,6 +872,8 @@ def panel(rows, url):
           <option value="screenfirst">New since earlier cell search ({len(screens.FIRST)})</option>
           <option value="screensalt">Extra results using salt forms ({len(screens.SALT)})</option>
           <option value="screensignal">Early signals in other tests ({len(screens.SIGNAL)})</option>
+{peaks.option()}
+          <option value="peakgroup">Study group blood levels ({len(peaks.GROUP)})</option>
           <option value="clocknew">Delayed warning at two levels ({len(clock.NEW)})</option>
           <option value="clockpair">Time series at two levels in range ({len(clock.PAIR)})</option>
           <option value="clockmissing">Time series for incomplete results ({len(clock.MISSING)})</option>

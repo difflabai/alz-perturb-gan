@@ -8,6 +8,8 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**Metformin still needs a second lab test.** Fifteen studies reported blood levels high enough for one existing test. Just one of five lab plates showed the gene change. [See the study check](#study-peaks)
+
 **One apparent signal came at 45 times the estimated blood level.** Only one of two plates showed it. [See the sulindac result](#active-forms)
 
 **Two drugs lowered an amyloid marker. Cell counts fell even more.** In a separate test at the same drug level, albendazole and trifluridine left about half the usual number of nerve cells. Both failed our cell-health check. [See the other lab tests](#other-screens) · [What the growth readings tell us](#growth-records)
