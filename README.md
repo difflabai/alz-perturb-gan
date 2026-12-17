@@ -6,7 +6,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**Fifteen first readings could test whether ParticleGAN finds more repeat gene signals.** The methods disagreed on 15 medicines. All lack readings at both chosen levels in neural precursor cells. [See the 15 tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=first&disease=alz)
+**We fixed a scoring problem that pushed 43 medicines to the bottom.** Only seven comparisons at the same amounts were possible. That’s too few to judge ParticleGAN. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions.
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](research/treatment/matched_trials/README.md)
 
