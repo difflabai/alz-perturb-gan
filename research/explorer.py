@@ -27,6 +27,7 @@ from treatment.repeat_value import display as again
 from treatment.cell_readouts import display as marker
 from treatment.tracked_times import display as clock
 from treatment.nilotinib import display as nilotinib
+from treatment.split_studies import display as split_studies
 from treatment.new_screens import display as new_screens
 from treatment.solvent_repeats import display as solvent_repeats
 from treatment.repeat_pattern import display as repeat_pattern
@@ -516,7 +517,7 @@ def row(r):
     if key in RECOVERED:
         why = "The original study lacked two reliable levels within the blood estimate."
     text = ('<span class="human-note"><a href="#nilotinib">Check daily function against placebo</a></span>' if key == "CHEMBL255863" else "") + screens.note(key) + cell_growth.note(key) + dose.note(key) + exposure.note(key) + protein.note(key) + fit_chart.note(key) + text
-    text = matched_trials.note(key) + three_patterns.note(key) + image_counts.note(key) + borrow_cells.note(key) + free_drug.note(key) + repeat_pattern.note(key) + solvent_repeats.note(key) + new_screens.note(key) + text
+    text = matched_trials.note(key) + three_patterns.note(key) + image_counts.note(key) + borrow_cells.note(key) + free_drug.note(key) + repeat_pattern.note(key) + solvent_repeats.note(key) + new_screens.note(key) + split_studies.note(key) + text
     reviewed = r.get("audit", {}).get("source") in {
         "clinical study",
         "adult study",
@@ -686,6 +687,7 @@ def panel(rows, url):
   <h2 id="browse-title">Look up a medicine</h2>
   <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
 {matched_trials.section(url).lstrip(chr(10))}
+{split_studies.section(url).lstrip(chr(10))}
 {new_screens.section(url).lstrip(chr(10))}
 {solvent_repeats.section(url).lstrip(chr(10))}
 {repeat_pattern.section(url).lstrip(chr(10))}
