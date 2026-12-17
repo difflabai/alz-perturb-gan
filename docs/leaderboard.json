@@ -46846,6 +46846,334 @@
       }
     },
     {
+      "id": "2026-12-17-individual-limits",
+      "status": "Scored",
+      "title": "Alzheimer’s · using each medicine’s blood estimate",
+      "endpoint": "Both the first plate and the remaining plates combined must clear the earlier direct gene threshold at both levels after 24 hours in NPC.",
+      "design": "Historical sensitivity check. Ten picks among 10 medicines. Kept the original pairs and used fewer reference cell lines only for new comparisons where needed. Every method covers all ten medicines, so hit counts must tie. No treatment inference.",
+      "source": "research/rounds/2026-12-17-individual-limits/PROTOCOL.md",
+      "results": [
+        {
+          "method": "Direct ridge",
+          "hits": 0,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1373",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL741",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL98",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1201129",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL220492",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL408513",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL2216870",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL477772",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1489",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Full ridge",
+          "hits": 0,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL741",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1373",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL408513",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL98",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL2216870",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1489",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1201129",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL220492",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL477772",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Mean",
+          "hits": 0,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL741",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL220492",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1201129",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1373",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1489",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL408513",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL98",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL477772",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL2216870",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Median",
+          "hits": 0,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL741",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL220492",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1201129",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1373",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1489",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL98",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL2216870",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL477772",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL408513",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN 22",
+          "hits": 0,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL741",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1373",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL220492",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1201129",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1489",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL98",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL477772",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL2216870",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL408513",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN 251",
+          "hits": 0,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL741",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL220492",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1373",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1201129",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1489",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL408513",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL521686",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL98",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL477772",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL2216870",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-17-individual-limits/round.json": "6cc94d3fa1c4bf1e7dd02d95c06fa46cdb52a36e181923184da81cf6d8162e50",
+        "research/rounds/2026-12-17-individual-limits/picks.json": "9653c0d34114aa8aff1976171e581dc80707646e08d319554c404b28d944b55e",
+        "research/rounds/2026-12-17-individual-limits/PROTOCOL.md": "cc599dbff3d3b7968de5be7f3910a657cf0325956a202b4b641b290717d1bff2",
+        "research/rounds/2026-12-17-individual-limits/outcomes.csv": "1c9fdcb8d11aebc4fb271f8c221efbdf7b8ee4e6eed81ee969379ed264303bad"
+      }
+    },
+    {
       "id": "2026-12-17-matched-cells",
       "status": "Scored",
       "title": "Alzheimer’s · repeated changes at two lower levels",
