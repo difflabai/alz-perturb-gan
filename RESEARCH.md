@@ -12,7 +12,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Neither bumetanide nor sildenafil moves up the list.** Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. [See what the neurons showed](#tissue-check)
 
-**Losmapimod passed three repeat tests in rat cells.** Both model combinations picked it. Using the first cell test also found a second compound that repeated. [See the repeat tests](#drug-readouts)
+**The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
 **What did the models add?** We found matching levels in other cell types for 61 gaps. None of the 17 medicines we could check in neural precursors passed the gene test. We left the missing results open. [Check the hidden results](#matched-cells)
 
@@ -47,7 +47,7 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](docs/methods.svg)
 
-[See the repeat tests](#drug-readouts) · [Check the neuron studies](#tissue-check) · [Compare both trials](#matched-trials) · [Nilotinib and daily life](#nilotinib) · [Metformin and memory](#more-trials) · [Blood levels](#study-peaks) · [Compare other cells](#matched-cells) · [Follow people over time](#follow-up-groups) · [Check missing trial reports](#missing-reports) · [Compare two treatments](#active-comparisons) · [Compare within blood estimates](#blood-bands) · [Check large differences](#close-calls) · [Compare separate tests](#plate-references) · [Nicotinamide in people](#other-routes) · [Compare different amounts](#shared-placebo) · [Compare safety reports](#trial-events) · [Which tests can wait?](#split-studies) · [Four more studies](#new-screens) · [Compare drug-free samples](#solvent-repeats) · [Which signals repeat?](#repeat-pattern) · [What blood data could settle](#free-drug) · [Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms) · [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
+[Compare five choices in human neurons](#wider-tests) · [See the repeat tests](#drug-readouts) · [Check the neuron studies](#tissue-check) · [Compare both trials](#matched-trials) · [Nilotinib and daily life](#nilotinib) · [Metformin and memory](#more-trials) · [Blood levels](#study-peaks) · [Compare other cells](#matched-cells) · [Follow people over time](#follow-up-groups) · [Check missing trial reports](#missing-reports) · [Compare two treatments](#active-comparisons) · [Compare within blood estimates](#blood-bands) · [Check large differences](#close-calls) · [Compare separate tests](#plate-references) · [Nicotinamide in people](#other-routes) · [Compare different amounts](#shared-placebo) · [Compare safety reports](#trial-events) · [Which tests can wait?](#split-studies) · [Four more studies](#new-screens) · [Compare drug-free samples](#solvent-repeats) · [Which signals repeat?](#repeat-pattern) · [What blood data could settle](#free-drug) · [Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms) · [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
 
 ## What did the models add?
 
@@ -1414,6 +1414,26 @@ At two exact concentrations no higher than 1.25 µM in NPC at 24 hours, the firs
 | Rest | 0 / 10 | 0 |
 | Generated | 0 / 10 | 0 |
 | Share positive | 0 / 10 | 0 |
+
+### Repeat tau change with preserved ATP at 5 µM
+
+Tau ratio Z below −2 and ATP Z at least −1 on both readings. Retrospective. Five slots per method for the same 1086 compounds. Whole chemical families withheld. All drug RNA profiles within a factor of two of the reference level. Historical outcomes. [Source](research/treatment/wider_tests/PLAN.md) · [Registered lists](research/rounds/2026-12-17-wider-tests/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma prefix | 1 / 5 | 0 |
+| Chemistry | 1 / 5 | 0 |
+| Chemistry + RNA | 1 / 5 | 0 |
+| RNA | 1 / 5 | 0 |
+| CellGemma generated | 0 / 5 | 0 |
+| CellGemma measured | 0 / 5 | 0 |
+| Combined with ParticleGAN | 0 / 5 | 0 |
+| Combined with measured cells | 0 / 5 | 0 |
+| Coverage | 0 / 5 | 0 |
+| Disease reversal | 0 / 5 | 0 |
+| ParticleGAN reversal | 0 / 5 | 0 |
+| Three neighbors | 0 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 
