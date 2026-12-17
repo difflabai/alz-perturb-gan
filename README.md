@@ -8,6 +8,8 @@
 
 **We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](research/treatment/trial_events/README.md)
 
+**Two more trials compared donepezil with other treatments.** One tracked who stayed on treatment. In the other, daily tasks got harder in both groups. Neither fills a gap for the 16 medicines on our missing-test list. [Compare daily skills and treatment use](research/treatment/active_comparisons/README.md)
+
 **No extra pairs in the nerve cell tests.** Only seven medicines had comparable readings near their estimated blood levels. All five of the clearest comparisons reversed order on repeat. [What idelalisib showed](research/treatment/blood_bands/README.md)
 
 **Large differences were no more dependable.** The clearest quarter of drug pairs got the order right 48% of the time in a hidden test. Guessing would average 50%. [What happened on repeat tests?](research/treatment/close_calls/README.md) · [Before filtering](research/treatment/plate_references/README.md)
