@@ -13,7 +13,6 @@ PREVIOUS = HERE.parent / "matched_cells"
 sys.path.insert(0, str(PREVIOUS))
 import fixed
 import pairs
-import project_source as project
 from fixed import ROOT, STUDY, frame, stamp
 
 ROUND = ROOT.parent / "rounds/2026-12-17-paired-levels"
@@ -80,6 +79,8 @@ def roster(check=False):
 
 
 def selection(cache, check=False):
+    import project_source as project
+
     schedule = frame(HERE / "coverage.csv")
     for tag, panels in [("all", [WIDER, TRAIN]), ("cap", [PRIMARY])]:
         book = schedule[schedule.panel.isin(panels) & schedule.lines.gt(0)].copy()
