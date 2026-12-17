@@ -6,6 +6,21 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](matched_trials/README.md)
+
+**Neither bumetanide nor sildenafil moves up the list.** Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. [See what the neurons showed](tissue_check/README.md)
+
+**What did the models add?** We found matching levels in other cell types for 61 gaps. None of the 17 medicines we could check in neural precursors passed the gene test. We left the missing results open. [See the hidden results](matched_cells/README.md)
+
+**What would change the answer?** Check whether a drug reaches brain cells at a level that preserves function across donors, then ask about memory and everyday independence.
+
+[Look up all 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/)
+
+[Full report](../../RESEARCH.md) · [21 placebo comparisons](trial_effects/TRIALS.md) · [Study notes](NOTES.md) · [Data and methods](EVIDENCE.md) · [Model comparison](feedback/within/README.md)
+
+<details>
+<summary>Lab results, clinical studies and earlier model comparisons</summary>
+
 **We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](trial_events/README.md)
 
 **Only imatinib matched both planned levels in other cells.** All 11 cell lines fell short. We still don’t know how the nerve cells would respond. [Why the extra data can’t settle it](matched_cells/README.md)
@@ -100,7 +115,7 @@
 
 </details>
 
-## What’s worth testing next in the lab?
+**What’s worth testing next in the lab?**
 
 Trazodone ranked high twice. In a separate study it missed our target for lowering amyloid in brain cells from one person. The next question is whether any drug can keep mature brain cells working at levels that could reach the brain.
 
@@ -169,4 +184,4 @@ Two drugs still need a match between the forms in lab and blood records. [Check 
 
 </details>
 
-[Full report](../../RESEARCH.md) · [21 placebo comparisons](trial_effects/TRIALS.md) · [Study notes](NOTES.md) · [Data and methods](EVIDENCE.md) · [Model comparison](feedback/within/README.md)
+</details>
