@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We fixed a scoring problem that pushed 43 medicines to the bottom.** Only seven comparisons at the same amounts were possible. That’s too few to judge ParticleGAN. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions.
+**We could check predictions for ten drugs, up from four.** Both ParticleGAN runs ranked lamotrigine, modafinil and topiramate in the top three. All three missed the gene target in neural cells. [See the comparison](https://difflabai.github.io/copd-perturb-gan/comparisons/#added)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
-**We could compare seven medicines at levels within our blood estimates, up from four.** None passed the gene test. Seven medicines were too few to compare lists of ten. [Which lower levels helped](#paired-levels)
+**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions of the search.
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -1357,6 +1357,19 @@ All six margins met in at least two later runs. Retrospective. Same 105 compound
 | Sildenafil 75 | 0 / 5 | 0 |
 | Three neighbors | 0 / 5 | 0 |
 | Training mean | 0 / 5 | 0 |
+
+### Alzheimer’s · using each medicine’s blood estimate
+
+Both the first plate and the remaining plates combined must clear the earlier direct gene threshold at both levels after 24 hours in NPC. Historical sensitivity check. Ten picks among 10 medicines. Kept the original pairs and used fewer reference cell lines only for new comparisons where needed. Every method covers all ten medicines, so hit counts must tie. No treatment inference. [Source](research/rounds/2026-12-17-individual-limits/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-17-individual-limits/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Direct ridge | 0 / 10 | 0 |
+| Full ridge | 0 / 10 | 0 |
+| Mean | 0 / 10 | 0 |
+| Median | 0 / 10 | 0 |
+| ParticleGAN 22 | 0 / 10 | 0 |
+| ParticleGAN 251 | 0 / 10 | 0 |
 
 ### Alzheimer’s · repeated changes at two lower levels
 

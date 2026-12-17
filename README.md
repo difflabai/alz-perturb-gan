@@ -6,7 +6,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We fixed a scoring problem that pushed 43 medicines to the bottom.** Only seven comparisons at the same amounts were possible. That’s too few to judge ParticleGAN. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions.
+**We could check predictions for ten drugs, up from four.** Both ParticleGAN runs ranked lamotrigine, modafinil and topiramate in the top three. All three missed the gene target in neural cells. [See the comparison](https://difflabai.github.io/copd-perturb-gan/comparisons/#added)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](research/treatment/matched_trials/README.md)
 
@@ -14,7 +14,7 @@
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](research/treatment/wider_tests/README.md)
 
-**We could compare seven medicines at levels within our blood estimates, up from four.** None passed the gene test. Seven medicines were too few to compare lists of ten. [Which lower levels helped](research/treatment/paired_levels/README.md)
+**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions of the search.
 
 **What would change the answer?** Check whether a drug reaches brain cells at a level that preserves function across donors, then ask about memory and everyday independence.
 
