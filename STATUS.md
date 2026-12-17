@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**17 December 2026** · [Can blood levels give us more comparisons?](research/treatment/blood_bands/README.md) All 20 pairs from seven medicines could be checked already. The five largest differences reversed on repeat. Idelalisib repeated both gene patterns at one lower level in one cell group. The adjacent levels missed. No improvement in memory or everyday function was measured.
+
 **17 December 2026** · [Did larger differences hold up?](research/treatment/close_calls/README.md) The clearest 856 pairs matched the hidden order 48% of the time with equal weight per medicine. Eight drugs remained in the comparison within the earlier blood estimates with adequate nearby growth. We cannot reliably fill these gaps from other readings.
 
 **17 December 2026** · [Can we compare drugs tested separately?](research/treatment/plate_references/README.md) Separate readings matched the hidden order about half the time at 10 µM across 167 medicines. Neither ParticleGAN run gave a reliable improvement. Only eight medicines fit both blood estimates and growth checks in the comparison. Keep the direct tests and the functional requirements for memory and independence.
