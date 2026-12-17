@@ -31,6 +31,8 @@
     recheck: tr.dataset.recheck === '1',
     nearby: tr.dataset.nearby === '1',
     fixed: tr.dataset.fixed === '1',
+    againfirst: tr.dataset.againfirst === '1',
+    againboth: tr.dataset.againboth === '1',
     formmatch: tr.dataset.formmatch === '1',
     formpair: tr.dataset.formpair === '1',
     formrepeat: tr.dataset.formrepeat === '1',
@@ -145,14 +147,14 @@
     query.focus();
   });
   function locate() {
-    if (['#active-forms', '#recovered-trials', '#exposure', '#proteins', '#lower-dose', '#growth-records', '#other-screens', '#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#repeat-value', '#active-forms', '#recovered-trials', '#exposure', '#proteins', '#lower-dose', '#growth-records', '#other-screens', '#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
     const filterName = location.hash.slice(1);
-    const hasSubset = (filterName.startsWith('form') || filterName.startsWith('hidden') || filterName.startsWith('exposure') || filterName.startsWith('protein') || filterName.startsWith('dose') || filterName.startsWith('raw') || filterName.startsWith('screen') || filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
+    const hasSubset = (filterName.startsWith('again') || filterName.startsWith('form') || filterName.startsWith('hidden') || filterName.startsWith('exposure') || filterName.startsWith('protein') || filterName.startsWith('dose') || filterName.startsWith('raw') || filterName.startsWith('screen') || filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
     if (hasSubset || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';

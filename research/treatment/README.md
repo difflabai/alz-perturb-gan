@@ -17,6 +17,8 @@
 <details>
 <summary>Which measurements could we reuse?</summary>
 
+**Can we skip some repeat tests?** Keeping the strongest ten first readings lost about three in ten signals. Cutting the list in half lost about four in ten. [See what we’d miss](repeat_value/README.md)
+
 **Six of nine two-lab plans fit the blood evidence.** We found lower levels for albendazole. Nilutamide still fits at the original levels. Both drugs need two gene readings and evidence that they reach the brain. [Which tests still fit?](active_parent/README.md)
 
 </details>

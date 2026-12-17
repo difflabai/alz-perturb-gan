@@ -29,6 +29,7 @@ from treatment.target_check import display as protein
 from treatment.human_observations import display as exposure
 from treatment.hidden_measures import display as hidden
 from treatment.active_forms import display as forms
+from treatment.repeat_value import display as again
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -407,6 +408,11 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/repeat-value.svg": again.svg(),
+        ROOT / "docs/repeat-figure.csv": (HERE / "treatment/repeat_value/figure.csv").read_text(),
+        ROOT / "docs/repeat-forecast.csv": (HERE / "treatment/repeat_value/metrics.csv").read_text(),
+        ROOT / "docs/repeat-budgets.csv": (HERE / "treatment/repeat_value/expected.csv").read_text(),
+        ROOT / "docs/repeat-medicines.csv": (HERE / "treatment/repeat_value/medicines.csv").read_text(),
         ROOT / "docs/drug-forms.svg": forms.svg(),
         ROOT / "docs/form-readings.csv": (HERE / "treatment/active_forms/levels.csv").read_text(),
         ROOT / "docs/form-peaks.csv": (HERE / "treatment/active_forms/samples.csv").read_text(),
