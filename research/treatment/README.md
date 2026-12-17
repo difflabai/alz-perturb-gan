@@ -17,6 +17,8 @@
 <details>
 <summary>Which measurements could we reuse?</summary>
 
+**What did the early test miss?** 1 of 86 medicines showed a warning at two drug levels that the early test missed. [See the change over time](tracked_times/README.md)
+
 **Did the enzyme result repeat?** 1 of 112 medicines slowed the same enzyme in two tests at two levels. It fell short on rechecking. [Check the second reading](cell_readouts/README.md)
 
 **Can we skip some repeat tests?** Keeping the strongest ten first readings lost about three in ten signals. Cutting the list in half lost about four in ten. [See what we’d miss](repeat_value/README.md)
