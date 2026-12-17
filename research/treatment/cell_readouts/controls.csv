@@ -1,0 +1,45 @@
+panel,aeid,acid,endpoint,cell,hours,units,direction,viability,mc2,mc3,scale,solvent_n,solvent,reference,orientation,level,n,reference_value,use
+bone,66,35,ATG_BRE_CIS,HepG2,24,log2_fold_induction,bidirectional,0,rmneg|rmzero|log2,none,log2,665,-1.9489759969755331,,0,,0,,False
+bone,111,80,ATG_TCF_b_cat_CIS,HepG2,24,log2_fold_induction,bidirectional,0,rmneg|rmzero|log2,none,log2,665,-1.2446850959549021,,0,,0,,False
+bone,113,82,ATG_VDRE_CIS,HepG2,24,log2_fold_induction,bidirectional,0,rmneg|rmzero|log2,none,log2,665,-0.90779256190291113,,0,,0,,False
+bone,144,113,ATG_VDR_TRANS,HepG2,24,log2_fold_induction,gain,0,rmneg|rmzero|log2,none,log2,660,-0.049904905826313933,,0,,0,,False
+airway,188,135,BSK_BE3C_IL1a,bronchial epithelial cells,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,194,138,BSK_BE3C_MMP1,bronchial epithelial cells,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,198,140,BSK_BE3C_SRB,bronchial epithelial cells,24,log10_fold_induction,bidirectional,1,none,none,log10,0,,,0,,0,,True
+shared,796,533,TOX21_MMP_fitc,HepG2,24,percent_activity,gain,0,none,none,points,12800,-0.00014138430000000001,fccp,1,0.42472764339867097,800,31.064418413150001,False
+shared,798,535,TOX21_MMP_rhodamine,HepG2,24,percent_activity,loss,0,none,none,points,12800,-0.0021227546500000001,fccp,-1,0.0066469876191891999,800,-100.4248825933,True
+shared,799,536,TOX21_MMP_viability,HepG2,24,percent_activity,loss,1,none,none,points,12896,-0.0010424722000000001,tetraoctylammoniumbromide,-1,0.42472764339867097,6448,-100.0001095672,True
+bone,1129,716,TOX21_VDR_BLA_Agonist_ch1,HEK293T,24,percent_activity,loss,0,none,none,points,18672,-0.00029365585,"1alpha,25-dihydroxyvitamind3",-1,5.8719044053962801e-05,6224,-15.724784352699999,False
+bone,1130,717,TOX21_VDR_BLA_Agonist_ch2,HEK293T,24,percent_activity,gain,0,none,none,points,18672,-0.0011073093,"1alpha,25-dihydroxyvitamind3",1,0.0014679761013490699,778,115.00683565775,True
+bone,1131,718,TOX21_VDR_BLA_Agonist_ratio,HEK293T,24,percent_activity,gain,0,none,none,points,18672,0,"1alpha,25-dihydroxyvitamind3",1,0.0014679761013490699,778,101.0662615155,True
+bone,1132,719,TOX21_VDR_BLA_Antagonist_ratio,HEK293T,24,percent_activity,loss,0,none,none,points,16560,0,"1alpha,25-dihydroxyvitamind3freedmso",-1,0.01,16560,-100,True
+bone,1133,720,TOX21_VDR_BLA_Antagonist_viability,HEK293T,24,percent_activity,loss,1,none,none,points,16560,-1.623045e-05,tetraoctylammoniumbromide,-1,0.29359522026981399,5520,-100.00003000895001,True
+bone,1200,762,TOX21_VDR_BLA_Antagonist_ch1,HEK293T,24,percent_activity,gain,0,none,none,points,16560,-0.00082869460000000003,tetraoctylammoniumbromide,1,,0,,False
+bone,1201,763,TOX21_VDR_BLA_Antagonist_ch2,HEK293T,24,percent_activity,loss,0,none,none,points,16560,-0.0043542029500000003,"1alpha,25-dihydroxyvitamind3freedmso",-1,0.01,16560,-100.00018943264999,True
+bone,1331,906,TOX21_VDR_BLA_Agonist_viability,HEK293T,24,percent_activity,loss,1,none,none,points,17280,-0.0003437108,tetraoctylammoniumbromide,-1,0.29359522026981399,5760,-100,True
+shared,1854,534,TOX21_MMP_ratio,HepG2,24,percent_activity,bidirectional,0,none,none,points,12800,0,fccp,-1,0.21236382169933499,800,-102.02280145955001,True
+neuron,2112,1993,TOX21_AChE_Fluor_Antagonist,SH-SY5Y,24,percent_activity,loss,0,none,none,points,11424,0,bw284c51,-1,0.082573655700885207,714,-99.282732340050003,True
+neuron,2210,2072,TOX21_AChE_Colorimetric_Antagonist,SH-SY5Y,24,percent_activity,loss,0,none,none,points,11520,0,bw284c51,-1,0.082573655700885207,720,-98.120478989199995,True
+neuron,2701,2652,UKN4_HCS_LUHMES_neurite_outgrowth,LUHMES,3,percent_activity,bidirectional,0,none,bval.apid.nwlls.med|pval.zero|resp.pc|resp.multneg1,relative,2506,0,,0,,0,,True
+neuron,2703,2653,UKN4_HCS_LUHMES_cell_viability,LUHMES,3,percent_activity,bidirectional,1,none,bval.apid.nwlls.med|pval.zero|resp.pc|resp.multneg1,relative,2506,0,,0,,0,,True
+neuron,2790,2694,CCTE_Mundy_HCI_hN2_NOG_NeuriteCount,hN2,50.329999999999998,percent_activity,loss,0,none,bval.apid.nwllslowconc.med|pval.zero|resp.pc|resp.multneg1,relative,108,-4.3137254901960755,,0,,0,,True
+neuron,2791,2693,CCTE_Mundy_HCI_hN2_NOG_NeuriteLength,hN2,50.329999999999998,percent_activity,loss,0,none,bval.apid.nwllslowconc.med|pval.zero|resp.pc|resp.multneg1,relative,117,-1.6855826497359256,,0,,0,,True
+neuron,2792,2692,CCTE_Mundy_HCI_hN2_NOG_NeuronCount,hN2,50.329999999999998,percent_activity,loss,0,none,bval.apid.nwllslowconc.med|pval.zero|resp.pc|resp.multneg1,relative,117,-15.970588235294118,,0,,0,,False
+airway,2859,2724,BSK_BF4T_IL8,bronchial epithelial cells and dermal fibroblasts,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2861,2725,BSK_BF4T_IL1a,bronchial epithelial cells and dermal fibroblasts,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2863,2726,BSK_BF4T_Keratin818,bronchial epithelial cells and dermal fibroblasts,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2865,2727,BSK_BF4T_MMP1,bronchial epithelial cells and dermal fibroblasts,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2869,2729,BSK_BF4T_MMP9,bronchial epithelial cells and dermal fibroblasts,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2873,2731,BSK_BF4T_SRB,bronchial epithelial cells and dermal fibroblasts,24,log10_fold_induction,bidirectional,1,none,none,log10,0,,,0,,0,,True
+airway,2883,2736,BSK_BE3C_IL8,bronchial epithelial cells,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2887,2738,BSK_BE3C_Keratin818,bronchial epithelial cells,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+airway,2889,2739,BSK_BE3C_MMP9,bronchial epithelial cells,24,log10_fold_induction,bidirectional,0,none,none,log10,0,,,0,,0,,True
+neuron,2948,2768,IUF_NPC4_neurite_length_120hr,hNPC,72,percent_activity,bidirectional,0,none,none|resp.multneg1,unresolved,0,,,0,,0,,False
+neuron,2950,2769,IUF_NPC4_neurite_area_120hr,hNPC,72,percent_activity,loss,0,none,none|resp.multneg1,unresolved,0,,,0,,0,,False
+neuron,2958,2773,IUF_NPC2-5_cell_number_120hr,hNPC,72,percent_activity,bidirectional,1,none,none|resp.multneg1,unresolved,0,,,0,,0,,False
+neuron,3069,2838,CCTE_Mundy_HCI_iCellGluta_NOG_NeuriteLength,iCell GlutaNeurons,50.329999999999998,percent_activity,loss,0,none,bval.apid.nwlls.med|pval.zero|resp.pc|resp.multneg1,relative,819,0.0047544335092565629,,0,,0,,True
+neuron,3070,2839,CCTE_Mundy_HCI_iCellGluta_NOG_NeuronCount,iCell GlutaNeurons,50.329999999999998,percent_activity,loss,0,none,bval.apid.nwlls.med|pval.zero|resp.pc|resp.multneg1,relative,819,0,,0,,0,,True
+neuron,3166,2896,CCTE_Mundy_HCI_iCellGABA_NOG_NeuriteLength,iCell GABANeurons,50.329999999999998,percent_activity,loss,0,none,bval.apid.lowconc.med|pval.zero|resp.pc|resp.multneg1,relative,36,-6.266074351180726,,0,,0,,True
+neuron,3167,2897,CCTE_Mundy_HCI_iCellGABA_NOG_NeuronCount,iCell GABANeurons,50.329999999999998,percent_activity,loss,0,none,bval.apid.lowconc.med|pval.zero|resp.pc|resp.multneg1,relative,36,-2.0520358533142762,,0,,0,,True
+neuron,3189,2919,TOX21_AChE_ms_Antagonist,,0.5,percent_activity,loss,0,none,none,points,3840,0,bw284c51,-1,57.47126436781609,240,-95.357465251450009,True
+neuron,3190,2920,TOX21_AChE_Antagonist,,0.5,percent_activity,loss,0,none,none,points,3840,0,chlorpyrifos-oxon,-1,5.7471264367816088,2160,-100,True
