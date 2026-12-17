@@ -8,6 +8,8 @@
 
 **We found no reason to pursue simvastatin for memory loss.** Fewer people reported memory problems in a small study of healthy adults. A trial in 406 people with Alzheimer’s found no slowing of decline on a thinking test. [Compare the two studies](trial_events/README.md)
 
+**Only imatinib matched both planned levels in other cells.** All 11 cell lines fell short. We still don’t know how the nerve cells would respond. [Why the extra data can’t settle it](matched_cells/README.md)
+
 **We found no clear advantage for trazodone.** We compared 962 older adults. New cognitive problems were about as common with trazodone as with the other medicines. [Compare daily life and memory](follow_up_groups/README.md)
 
 **Trazodone helped sleep in one short study.** We found no clear benefit for memory or everyday tasks. Celecoxib, another ParticleGAN pick, did not clearly reduce Alzheimer’s diagnoses. [Check both medicines](missing_reports/README.md)

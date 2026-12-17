@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Can we test them at realistic levels?** Nilotinib reached both proposed levels in spinal fluid. We still need both gene tests. For metformin, 15 studies supported just one existing test level. Only one of five plates showed the change. [Spinal fluid](#exposure) · [Blood levels](#study-peaks)
 
-**We found no clear advantage for trazodone.** We compared 962 older adults. New cognitive problems were about as common with trazodone as with the other medicines. [Compare daily life and memory](#follow-up-groups) · [Check missing trial reports](#missing-reports) · [Compare two treatments](#active-comparisons) · [Compare lab levels](#blood-bands) · [High-level results](#close-calls) · [Separate tests](#plate-references) · [Nicotinamide in people](#other-routes) · [Compare doses](#shared-placebo) · [Which tests could wait?](#split-studies)
+**Only imatinib matched both planned levels in other cells.** All 11 cell lines fell short. We still don’t know how the nerve cells would respond. [Why the extra data can’t settle it](#matched-cells) · [Follow people over time](#follow-up-groups) · [Check missing trial reports](#missing-reports) · [Compare two treatments](#active-comparisons) · [Compare lab levels](#blood-bands) · [High-level results](#close-calls) · [Separate tests](#plate-references) · [Nicotinamide in people](#other-routes) · [Compare doses](#shared-placebo) · [Which tests could wait?](#split-studies)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -49,7 +49,7 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.](docs/methods.svg)
 
-[Follow people over time](#follow-up-groups) · [Check missing trial reports](#missing-reports) · [Compare two treatments](#active-comparisons) · [Compare within blood estimates](#blood-bands) · [Check large differences](#close-calls) · [Compare separate tests](#plate-references) · [Nicotinamide in people](#other-routes) · [Compare different amounts](#shared-placebo) · [Compare safety reports](#trial-events) · [Which tests can wait?](#split-studies) · [Four more studies](#new-screens) · [Compare drug-free samples](#solvent-repeats) · [Which signals repeat?](#repeat-pattern) · [What blood data could settle](#free-drug) · [Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms) · [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
+[Compare other cells](#matched-cells) · [Follow people over time](#follow-up-groups) · [Check missing trial reports](#missing-reports) · [Compare two treatments](#active-comparisons) · [Compare within blood estimates](#blood-bands) · [Check large differences](#close-calls) · [Compare separate tests](#plate-references) · [Nicotinamide in people](#other-routes) · [Compare different amounts](#shared-placebo) · [Compare safety reports](#trial-events) · [Which tests can wait?](#split-studies) · [Four more studies](#new-screens) · [Compare drug-free samples](#solvent-repeats) · [Which signals repeat?](#repeat-pattern) · [What blood data could settle](#free-drug) · [Compare the extra lab](#borrow-cells) · [Compare all three patterns](#three-patterns) · [Check all 33 methods](research/treatment/shared_tests/README.md) · [Earlier single-reading chart](research/treatment/shared_tests/original.svg) · [What did the images add?](#image-counts) · [Amyloid and nerve cells](#other-screens) · [What the growth readings tell us](#growth-records) · [Sulindac and blood levels](#active-forms) · [Count the missing tests](#repeat-cost) · [Which ones need a repeat?](#repeat-value) · [Did the enzyme result repeat?](#second-reading) · [What did the early test miss?](#later-check) · [Can we skip the lower test?](#lower-dose) · [Did protein data help?](#proteins) · [Did the drug reach spinal fluid?](#exposure) · [Which levels still fit?](#blood-fit) · [What if the blood estimate changes?](#missing-tests)
 
 ## What did the models add?
 
@@ -1325,6 +1325,65 @@ First and remaining plates both exceed the gene cutoff at 10 µM after 24 hours 
 | ParticleGAN repeat | 0 / 10 | 0 |
 | Measured substitute | 0 / 10 | 0 |
 | Measured substitute repeat | 0 / 10 | 0 |
+
+### Alzheimer’s · repeated changes at two lower levels
+
+At two exact concentrations no higher than 1.25 µM in NPC at 24 hours, the first plate and the remaining plates together must each clear the direct gene threshold at both levels. Retrospective. Ten picks among 17 listed drugs with two repeated levels in at least three other cell lines. Listed families withheld. Blood estimates, growth and patient benefit are separate questions. [Source](research/treatment/matched_cells/PLAN.md) · [Registered lists](research/rounds/2026-12-17-matched-cells/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Example mean 22 | 0 / 10 | 0 |
+| Starting examples 22 | 0 / 10 | 0 |
+| Gaussian 22 | 0 / 10 | 0 |
+| Uniform 22 | 0 / 10 | 0 |
+| Step 300 22 | 0 / 10 | 0 |
+| Step 750 22 | 0 / 10 | 0 |
+| ParticleGAN 22 | 0 / 10 | 0 |
+| Remove new 22 | 0 / 10 | 0 |
+| Measured 22 | 0 / 10 | 0 |
+| Example mean 251 | 0 / 10 | 0 |
+| Starting examples 251 | 0 / 10 | 0 |
+| Gaussian 251 | 0 / 10 | 0 |
+| Uniform 251 | 0 / 10 | 0 |
+| Step 300 251 | 0 / 10 | 0 |
+| Step 750 251 | 0 / 10 | 0 |
+| ParticleGAN 251 | 0 / 10 | 0 |
+| Remove new 251 | 0 / 10 | 0 |
+| Measured 251 | 0 / 10 | 0 |
+| Old ridge 25% | 0 / 10 | 0 |
+| New ridge 25% | 0 / 10 | 0 |
+| Combined ridge 25% | 0 / 10 | 0 |
+| Old ridge 50% | 0 / 10 | 0 |
+| New ridge 50% | 0 / 10 | 0 |
+| Combined ridge 50% | 0 / 10 | 0 |
+| Old ridge 75% | 0 / 10 | 0 |
+| New ridge 75% | 0 / 10 | 0 |
+| Combined ridge 75% | 0 / 10 | 0 |
+| Old ridge | 0 / 10 | 0 |
+| New ridge | 0 / 10 | 0 |
+| Combined ridge | 0 / 10 | 0 |
+| Average old | 0 / 10 | 0 |
+| Average new | 0 / 10 | 0 |
+| Average all | 0 / 10 | 0 |
+| High level | 0 / 10 | 0 |
+| Available lines | 0 / 10 | 0 |
+| Best line | 0 / 10 | 0 |
+| Fingerprint | 0 / 10 | 0 |
+| Three neighbors | 0 / 10 | 0 |
+| ChemBERTa | 0 / 10 | 0 |
+| Assay networks | 0 / 10 | 0 |
+| CellGemma drug | 0 / 10 | 0 |
+| CellGemma measured | 0 / 10 | 0 |
+| CellGemma generated | 0 / 10 | 0 |
+| Linked measured | 0 / 10 | 0 |
+| Linked generated | 0 / 10 | 0 |
+| Other cells | 0 / 10 | 0 |
+| Median | 0 / 10 | 0 |
+| Mean | 0 / 10 | 0 |
+| First | 0 / 10 | 0 |
+| Rest | 0 / 10 | 0 |
+| Generated | 0 / 10 | 0 |
+| Share positive | 0 / 10 | 0 |
 
 <!-- end follow-ups -->
 
