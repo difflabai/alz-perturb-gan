@@ -4,7 +4,7 @@
 
 ### No drug passed both lab checks.
 
-We could assess **10 of 193 medicines**. All ten fell short. We still need more data for **183**.
+We could assess **10 of 193 medicines**. All ten fell short. We still need more data for **183**. [Compare all three diseases](https://difflabai.github.io/copd-perturb-gan/searches/) · [See the 16 Alzheimer’s plans for missing tests](https://difflabai.github.io/copd-perturb-gan/searches/#find?show=fits&disease=alz)
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
