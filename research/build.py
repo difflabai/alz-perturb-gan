@@ -32,6 +32,7 @@ from treatment.active_forms import display as forms
 from treatment.repeat_value import display as again
 from treatment.cell_readouts import display as marker
 from treatment.tracked_times import display as clock
+from treatment.reported_peaks import display as peaks
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -167,7 +168,7 @@ def chart_html(markdown, path, chart):
 
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
-    if name == "Drug search" and len(blocks) in (7, 8, 9):
+    if name == "Drug search" and len(blocks) in (7, 8, 9, 10):
         blocks[3:-2] = ["\n\n".join(blocks[3:-2])]
     if len(blocks) != 6 or not blocks[0].startswith("### "):
         raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
@@ -410,6 +411,10 @@ def build():
         ROOT / "docs/missing-tests.csv": (HERE / "treatment/what_changes/gaps.csv").read_text(),
         ROOT / "docs/test-options.csv": (HERE / "treatment/what_changes/options.csv").read_text(),
         ROOT / "docs/closest.csv": (HERE / "treatment/what_changes/closest.csv").read_text(),
+        ROOT / "docs/study-peaks.svg": peaks.svg(),
+        ROOT / "docs/peak-medicines.csv": (HERE / "treatment/reported_peaks/medicines.csv").read_text(),
+        ROOT / "docs/peak-readings.csv": (HERE / "treatment/reported_peaks/readings.csv").read_text(),
+        ROOT / "docs/peak-levels.csv": (HERE / "treatment/reported_peaks/levels.csv").read_text(),
         ROOT / "docs/later-check.svg": clock.svg(),
         ROOT / "docs/clock-example.csv": (HERE / "treatment/tracked_times/examples.csv").read_text(),
         ROOT / "docs/clock-plans.csv": (HERE / "treatment/tracked_times/plans.csv").read_text(),

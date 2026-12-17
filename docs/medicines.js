@@ -31,6 +31,8 @@
     recheck: tr.dataset.recheck === '1',
     nearby: tr.dataset.nearby === '1',
     fixed: tr.dataset.fixed === '1',
+    peakgroup: tr.dataset.peakgroup === '1',
+    peaknew: tr.dataset.peaknew === '1',
     clockpair: tr.dataset.clockpair === '1',
     clocknew: tr.dataset.clocknew === '1',
     clockmissing: tr.dataset.clockmissing === '1',
@@ -154,14 +156,14 @@
     query.focus();
   });
   function locate() {
-    if (['#later-check', '#second-reading', '#repeat-value', '#active-forms', '#recovered-trials', '#exposure', '#proteins', '#lower-dose', '#growth-records', '#other-screens', '#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
+    if (['#study-peaks', '#later-check', '#second-reading', '#repeat-value', '#active-forms', '#recovered-trials', '#exposure', '#proteins', '#lower-dose', '#growth-records', '#other-screens', '#more-trials', '#blood-fit', '#repeat-cost', '#time-check', '#missing-tests', '#paired-checks', '#needed', '#donor-check', '#source-check'].includes(location.hash)) {
       const block = document.getElementById(location.hash.slice(1));
       block.open = true;
       block.scrollIntoView({block: 'start'});
       return;
     }
     const filterName = location.hash.slice(1);
-    const hasSubset = (filterName.startsWith('clock') || filterName.startsWith('marker') || filterName.startsWith('again') || filterName.startsWith('form') || filterName.startsWith('hidden') || filterName.startsWith('exposure') || filterName.startsWith('protein') || filterName.startsWith('dose') || filterName.startsWith('raw') || filterName.startsWith('screen') || filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
+    const hasSubset = (filterName.startsWith('peak') || filterName.startsWith('clock') || filterName.startsWith('marker') || filterName.startsWith('again') || filterName.startsWith('form') || filterName.startsWith('hidden') || filterName.startsWith('exposure') || filterName.startsWith('protein') || filterName.startsWith('dose') || filterName.startsWith('raw') || filterName.startsWith('screen') || filterName.startsWith('human') || filterName.startsWith('cost') || filterName.startsWith('fit')) && Array.from(subset.options).some(o => o.value === filterName);
     if (hasSubset || ['#other-times', '#need-new', '#one-level', '#paired-list', '#next-pairs', '#cell-results', '#other-lab'].includes(location.hash)) {
       root.open = true;
       query.value = '';
