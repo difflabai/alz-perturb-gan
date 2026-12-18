@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We could check predictions for ten drugs, up from four.** Both ParticleGAN runs ranked lamotrigine, modafinil and topiramate in the top three. All three missed the gene target in neural cells. [See the comparison](https://difflabai.github.io/copd-perturb-gan/comparisons/#added)
+**We checked ten medicines at two amounts, up from four.** Both ParticleGAN runs put lamotrigine, modafinil and topiramate in the top three. All three missed the gene target. [Seven more fell short at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma).
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
@@ -1429,6 +1429,30 @@ At two exact concentrations no higher than 1.25 µM in NPC at 24 hours, the firs
 | Rest | 0 / 10 | 0 |
 | Generated | 0 / 10 | 0 |
 | Share positive | 0 / 10 | 0 |
+
+### Alzheimer’s · can we use one drug concentration?
+
+At one concentration after 24 hours in NPC, the first RNA plate and the remaining plates combined must each beat the original gene threshold. Historical check. Each method picks 7 of 7 drugs without an eligible pair. All seven drugs must appear in each list. This tests a prediction. Passing at one concentration cannot establish a two-level signal or a treatment benefit. [Source](research/rounds/2026-12-17-matched-gemma/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-17-matched-gemma/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma drug | 0 / 7 | 0 |
+| CellGemma generated | 0 / 7 | 0 |
+| CellGemma measured | 0 / 7 | 0 |
+| CellGemma only | 0 / 7 | 0 |
+| Direct ridge | 0 / 7 | 0 |
+| Full ridge | 0 / 7 | 0 |
+| Gaussian 22 | 0 / 7 | 0 |
+| Gaussian 251 | 0 / 7 | 0 |
+| Mean | 0 / 7 | 0 |
+| Median | 0 / 7 | 0 |
+| ParticleGAN 22 | 0 / 7 | 0 |
+| ParticleGAN 251 | 0 / 7 | 0 |
+| Reference ridge | 0 / 7 | 0 |
+| Uniform 22 | 0 / 7 | 0 |
+| Uniform 251 | 0 / 7 | 0 |
+| Without CellGemma 22 | 0 / 7 | 0 |
+| Without CellGemma 251 | 0 / 7 | 0 |
 
 ### Repeat tau change with preserved ATP at 5 µM
 

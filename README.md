@@ -6,7 +6,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We could check predictions for ten drugs, up from four.** Both ParticleGAN runs ranked lamotrigine, modafinil and topiramate in the top three. All three missed the gene target in neural cells. [See the comparison](https://difflabai.github.io/copd-perturb-gan/comparisons/#added)
+**We checked ten medicines at two amounts, up from four.** Both ParticleGAN runs put lamotrigine, modafinil and topiramate in the top three. All three missed the gene target. [Seven more fell short at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma).
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](research/treatment/matched_trials/README.md)
 

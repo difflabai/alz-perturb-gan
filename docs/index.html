@@ -46,7 +46,7 @@
       </figcaption>
     </figure>
     <div class="context">
-      <p><strong>We could check predictions for ten drugs, up from four.</strong> Both ParticleGAN runs ranked lamotrigine, modafinil and topiramate in the top three. All three missed the gene target in neural cells. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#added">See the comparison</a></p>
+      <p><strong>We checked ten medicines at two amounts, up from four.</strong> Both ParticleGAN runs put lamotrigine, modafinil and topiramate in the top three. All three missed the gene target. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma">Seven more fell short at one amount</a>.</p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>Neither bumetanide nor sildenafil moves up the list.</strong> Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. <a href="#tissue-check">See what the neurons showed</a></p>
 <p><strong>The first neuron reading picked three repeat signals in five tries.</strong> Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. <a href="#wider-tests">Compare five choices in human neurons</a></p>
@@ -6432,6 +6432,106 @@
 <tr>
 <td>Share positive</td>
 <td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--can-we-use-one-drug-concentration" class="level3">
+<h3>Alzheimer’s · can we use one drug concentration?</h3>
+<p>At one concentration after 24 hours in NPC, the first RNA plate and the remaining plates combined must each beat the original gene threshold. Historical check. Each method picks 7 of 7 drugs without an eligible pair. All seven drugs must appear in each list. This tests a prediction. Passing at one concentration cannot establish a two-level signal or a treatment benefit. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-17-matched-gemma/PROTOCOL.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-17-matched-gemma/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CellGemma drug</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma generated</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma measured</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma only</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Direct ridge</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Full ridge</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian 22</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian 251</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Median</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 22</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 251</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference ridge</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Uniform 22</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Uniform 251</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Without CellGemma 22</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Without CellGemma 251</td>
+<td style="text-align: right;">0 / 7</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
