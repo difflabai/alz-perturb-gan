@@ -6,7 +6,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
-**We checked ten medicines at two amounts, up from four.** All ten missed the gene target. [Seven more fell short at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma). For 68 drugs still missing results, [more training data changed six picks in one model run and all ten in another](https://difflabai.github.io/copd-perturb-gan/comparisons/#training). We can’t tell which list is better yet.
+**All ten medicines tested at two amounts fell short.** Seven had enough matching data in other cells to compare the models. We could compare 20 pairs, up from seven. ParticleGAN got 11 and seven right. Simple regression got 12. With only six drug families, we can’t tell which method is better. [Compare two medicines](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](matched_trials/README.md)
 
