@@ -14,7 +14,7 @@
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](research/treatment/wider_tests/README.md)
 
-**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions of the search.
+**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, [46 tests would tell us how far apart the models scored](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz).
 
 **What would change the answer?** Check whether a drug reaches brain cells at a level that preserves function across donors, then ask about memory and everyday independence.
 
@@ -24,6 +24,8 @@
 
 <details>
 <summary>Lab results, clinical studies and earlier model comparisons</summary>
+
+**Would more gene results justify switching to the latest ParticleGAN rankings?** No. One run picked mycophenolate mofetil, a drug with a growth warning. The simpler model using measured inputs picked ten drugs with no recorded warning. Even if every missing gene result favors ParticleGAN, the extra warning rules out switching. We could settle all 28 differences in gene hits between the ten-drug lists with 46 tests. That count stays at 46 even if we question every single miss. [Eleven shared tests from the two earlier searches](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) · [Check the possible outcomes](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz)
 
 Earlier comparison across cells · [See the hidden results](research/treatment/matched_cells/README.md)
 

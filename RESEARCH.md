@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
-**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. [Eleven missing tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) could check both versions of the search.
+**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, [46 tests would tell us how far apart the models scored](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz).
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -58,6 +58,8 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable are the rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**Would more gene results justify switching to the latest ParticleGAN rankings?** No. One run picked mycophenolate mofetil, a drug with a growth warning. The simpler model using measured inputs picked ten drugs with no recorded warning. Even if every missing gene result favors ParticleGAN, the extra warning rules out switching. We could settle all 28 differences in gene hits between the ten-drug lists with 46 tests. That count stays at 46 even if we question every single miss. [Eleven shared tests from the two earlier searches](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=both&disease=alz) · [Check the possible outcomes](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz)
 
 **For 139 of the 183, the lab tested only one usable level at any amount.** Most were above the blood estimate. For 38 others, every pair missed a required check. [See what’s missing](#missing-tests)
 
