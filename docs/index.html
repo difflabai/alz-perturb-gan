@@ -46,7 +46,7 @@
       </figcaption>
     </figure>
     <div class="context">
-      <p><strong>We checked ten medicines at two amounts, up from four.</strong> Both ParticleGAN runs put lamotrigine, modafinil and topiramate in the top three. All three missed the gene target. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma">Seven more fell short at one amount</a>.</p>
+      <p><strong>We checked ten medicines at two amounts, up from four.</strong> All ten missed the gene target. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma">Seven more fell short at one amount</a>. For 68 drugs still missing results, <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#training">more training data changed six picks in one model run and all ten in another</a>. We can’t tell which list is better yet.</p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>Neither bumetanide nor sildenafil moves up the list.</strong> Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. <a href="#tissue-check">See what the neurons showed</a></p>
 <p><strong>The first neuron reading picked three repeat signals in five tries.</strong> Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. <a href="#wider-tests">Compare five choices in human neurons</a></p>
@@ -6612,6 +6612,191 @@
 <tr>
 <td>Training mean</td>
 <td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--can-training-at-lower-amounts-help" class="level3">
+<h3>Alzheimer’s · can training at lower amounts help?</h3>
+<p>At the lowest earlier test amount below the original training range for each drug in NPC, the first plate and the combined remaining plates must both clear the direct gene threshold after 24 hours. Historical replay using 4 drugs. Each method gets 4 choices with the previous and expanded training data. This is a single-amount check. Every list contains all four drugs. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-18-lower-amounts/PROTOCOL.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-18-lower-amounts/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CellGemma drug · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma drug · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma generated · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma generated · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma measured · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma measured · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma only · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma only · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Direct ridge · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Direct ridge · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Full ridge · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Full ridge · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian 22 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian 22 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian 251 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gaussian 251 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Mean · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Mean · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Median · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Median · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 22 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 22 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 251 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 251 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference ridge · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference ridge · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Uniform 22 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Uniform 22 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Uniform 251 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Uniform 251 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Without CellGemma 22 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Without CellGemma 22 · previous</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Without CellGemma 251 · lower</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Without CellGemma 251 · previous</td>
+<td style="text-align: right;">0 / 4</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
