@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**We checked ten medicines at two amounts, up from four.** Both ParticleGAN runs put lamotrigine, modafinil and topiramate in the top three. All three missed the gene target. [Seven more fell short at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma).
+**We checked ten medicines at two amounts, up from four.** All ten missed the gene target. [Seven more fell short at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma). For 68 drugs still missing results, [more training data changed six picks in one model run and all ten in another](https://difflabai.github.io/copd-perturb-gan/comparisons/#training). We can’t tell which list is better yet.
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
@@ -1473,6 +1473,47 @@ Tau ratio Z below −2 and ATP Z at least −1 on both readings. Retrospective. 
 | ParticleGAN reversal | 0 / 5 | 0 |
 | Three neighbors | 0 / 5 | 0 |
 | Training mean | 0 / 5 | 0 |
+
+### Alzheimer’s · can training at lower amounts help?
+
+At the lowest earlier test amount below the original training range for each drug in NPC, the first plate and the combined remaining plates must both clear the direct gene threshold after 24 hours. Historical replay using 4 drugs. Each method gets 4 choices with the previous and expanded training data. This is a single-amount check. Every list contains all four drugs. [Source](research/rounds/2026-12-18-lower-amounts/PROTOCOL.md) · [Registered lists](research/rounds/2026-12-18-lower-amounts/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma drug · lower | 0 / 4 | 0 |
+| CellGemma drug · previous | 0 / 4 | 0 |
+| CellGemma generated · lower | 0 / 4 | 0 |
+| CellGemma generated · previous | 0 / 4 | 0 |
+| CellGemma measured · lower | 0 / 4 | 0 |
+| CellGemma measured · previous | 0 / 4 | 0 |
+| CellGemma only · lower | 0 / 4 | 0 |
+| CellGemma only · previous | 0 / 4 | 0 |
+| Direct ridge · lower | 0 / 4 | 0 |
+| Direct ridge · previous | 0 / 4 | 0 |
+| Full ridge · lower | 0 / 4 | 0 |
+| Full ridge · previous | 0 / 4 | 0 |
+| Gaussian 22 · lower | 0 / 4 | 0 |
+| Gaussian 22 · previous | 0 / 4 | 0 |
+| Gaussian 251 · lower | 0 / 4 | 0 |
+| Gaussian 251 · previous | 0 / 4 | 0 |
+| Mean · lower | 0 / 4 | 0 |
+| Mean · previous | 0 / 4 | 0 |
+| Median · lower | 0 / 4 | 0 |
+| Median · previous | 0 / 4 | 0 |
+| ParticleGAN 22 · lower | 0 / 4 | 0 |
+| ParticleGAN 22 · previous | 0 / 4 | 0 |
+| ParticleGAN 251 · lower | 0 / 4 | 0 |
+| ParticleGAN 251 · previous | 0 / 4 | 0 |
+| Reference ridge · lower | 0 / 4 | 0 |
+| Reference ridge · previous | 0 / 4 | 0 |
+| Uniform 22 · lower | 0 / 4 | 0 |
+| Uniform 22 · previous | 0 / 4 | 0 |
+| Uniform 251 · lower | 0 / 4 | 0 |
+| Uniform 251 · previous | 0 / 4 | 0 |
+| Without CellGemma 22 · lower | 0 / 4 | 0 |
+| Without CellGemma 22 · previous | 0 / 4 | 0 |
+| Without CellGemma 251 · lower | 0 / 4 | 0 |
+| Without CellGemma 251 · previous | 0 / 4 | 0 |
 
 <!-- end follow-ups -->
 
