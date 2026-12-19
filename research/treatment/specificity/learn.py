@@ -205,7 +205,7 @@ def fit(check, retrain):
         from search import propose
 
         cfg = spec()
-        if cfg["release"] != "0.18.1" or cfg["recipe"] != "unified_v17":
+        if cfg["release"] != "0.19.0" or cfg["recipe"] != "unified_v17":
             raise ValueError("ParticleGAN configuration")
     elif check:
         check_lock()

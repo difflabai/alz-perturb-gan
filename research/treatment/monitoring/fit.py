@@ -130,7 +130,7 @@ def training_release(folder, train):
         return VERSION
     lines = json.loads((folder / "forecasts.json").read_text())
     versions = {row["release"] for row in lines}
-    if len(versions) != 1 or not versions <= {VERSION, ARCHIVE_RELEASE}:
+    if len(versions) != 1 or not versions <= {VERSION, ARCHIVE_RELEASE, "0.18.1"}:
         raise ValueError("Unsupported training release")
     return versions.pop()
 

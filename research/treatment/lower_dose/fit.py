@@ -115,7 +115,7 @@ def proposal_sets(tr, seed):
     from search import propose, spec
 
     meta = spec()
-    if meta["recipe"] != "unified_v17" or meta["release"] != "0.18.1":
+    if meta["recipe"] != "unified_v17" or meta["release"] != "0.19.0":
         raise ValueError("ParticleGAN settings")
     x = tr[SLOTS].to_numpy()
     y = tr.target.to_numpy()

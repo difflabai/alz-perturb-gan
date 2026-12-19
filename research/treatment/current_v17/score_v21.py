@@ -2,12 +2,13 @@
 
 import argparse
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 from control_v21 import read, serialized
-from diagnose import empirical, measure, centers, mix, norm
-from fit_v21 import OUT, FOLDS, active, lock, reference
+from diagnose import centers, empirical, measure, mix, norm
+from fit_v21 import FOLDS, OUT, active, lock, reference
 from inputs import external
 from refit_inputs import restore
 from v17 import HERE, SEEDS, STEPS
@@ -57,18 +58,18 @@ def comparison(score, methods):
                         else gain > 0
                     )
                     result.append(
-                        dict(
-                            cohort=cohort,
-                            method=method,
-                            reference=base,
-                            metric=metric,
-                            model_error=v[method].mean(),
-                            reference_error=v[base].mean(),
-                            reduction=gain,
-                            folds=len(v),
-                            wins=wins,
-                            passes=bool(passes),
-                        )
+                        {
+                            "cohort": cohort,
+                            "method": method,
+                            "reference": base,
+                            "metric": metric,
+                            "model_error": v[method].mean(),
+                            "reference_error": v[base].mean(),
+                            "reduction": gain,
+                            "folds": len(v),
+                            "wins": wins,
+                            "passes": bool(passes),
+                        }
                     )
     return pd.DataFrame(result)
 
@@ -119,7 +120,7 @@ def collect(cache, source):
             raise ValueError("Changed cohort")
         targets = {label: empirical(x, y, ids) for label, x, y, ids in panels}
 
-        def record(method, seed, updates, pred):
+        def record(method, seed, updates, pred, name=name, targets=targets):
             for label, truth in targets.items():
                 rows.append(
                     dict(
@@ -158,16 +159,16 @@ def collect(cache, source):
             ref = gap(train)
             scale = np.linalg.norm(ref)
             alignment.append(
-                dict(
-                    fold=name,
-                    method=method,
-                    training_gap=scale,
-                    fraction_22=np.linalg.norm(a) / scale,
-                    fraction_251=np.linalg.norm(b) / scale,
-                    training_cosine_22=norm(a) @ norm(ref),
-                    training_cosine_251=norm(b) @ norm(ref),
-                    seed_agreement=norm(a) @ norm(b),
-                )
+                {
+                    "fold": name,
+                    "method": method,
+                    "training_gap": scale,
+                    "fraction_22": np.linalg.norm(a) / scale,
+                    "fraction_251": np.linalg.norm(b) / scale,
+                    "training_cosine_22": norm(a) @ norm(ref),
+                    "training_cosine_251": norm(b) @ norm(ref),
+                    "seed_agreement": norm(a) @ norm(b),
+                }
             )
     scores = pd.DataFrame(rows)
     keys = ["fold", "cohort", "method", "seed", "updates"]

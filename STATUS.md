@@ -1,8 +1,10 @@
 # Project status
 
-**Existing medicines · 17 December 2026**
+**Existing medicines · 19 December 2026**
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
+
+**19 December 2026** · [ParticleGAN 0.19.0](research/treatment/current_v17/UPGRADE.md) **The model learned the difference in the training samples.** For new donors, a simple average estimated the change in neuron gene activity more accurately. The 48 earlier model fits gave the same numerical results on the new release. This check leaves the drug list unchanged.
 
 **17 December 2026** · **Fifteen first readings could test whether ParticleGAN finds more repeat gene signals.** The methods disagreed on 15 medicines. All lack readings at both chosen levels in neural precursor cells. [See the 15 tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=first&disease=alz)
 

@@ -21,7 +21,7 @@ class ReleaseTest(unittest.TestCase):
             "training_sha256": np.array("abc"),
             "weights": np.array([1.0, -0.0]),
         }
-        np.savez(self.old, **self.base, release="0.18.0")
+        np.savez(self.old, **self.base, release="0.18.1")
 
     def check(self, **kw):
         np.savez(self.fresh, **{**self.base, "release": VERSION, **kw})
@@ -48,7 +48,7 @@ class ReleaseTest(unittest.TestCase):
 
     def test_release_fields_and_finite_output(self):
         for wrong in (
-            {"release": "0.18.0"},
+            {"release": "0.18.1"},
             {"unknown": 1},
             {"support_3000": np.array([[np.nan, 1]])},
         ):

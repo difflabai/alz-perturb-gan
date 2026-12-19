@@ -1,6 +1,6 @@
 """Plain PyTorch training loop for the conditional GAN and the decision head.
 
-The active model uses ParticleGAN 0.18.1 with the ALZ Unified v17 recipe
+The active model uses ParticleGAN 0.19.0 with the ALZ Unified v17 recipe
 (`make_optimizers`, `make_critic_penalty`, `make_loss`, `scale_learning_rates`).
 The decision head is not a GAN network. It is trained on two labels:
 
@@ -99,8 +99,8 @@ def train_gan_decision(
         raise ValueError("steps must be positive")
     if data.cell_control.shape[0] < 1:
         raise ValueError("dataset has no training cells")
-    if RELEASE not in {"0.8.0", "0.18.1"}:
-        raise RuntimeError("Use ParticleGAN 0.18.1 for the current ALZ model")
+    if RELEASE not in {"0.8.0", "0.19.0"}:
+        raise RuntimeError("Use ParticleGAN 0.19.0 for the current ALZ model")
     torch.manual_seed(seed)
     recipe = get_recipe(
         RECIPE,

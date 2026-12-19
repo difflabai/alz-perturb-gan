@@ -42,7 +42,7 @@ def propose_weights(examples, order, seed):
     from search import propose, spec
 
     cfg = spec()
-    if cfg["release"] != "0.18.1" or cfg["recipe"] != "unified_v17":
+    if cfg["release"] != "0.19.0" or cfg["recipe"] != "unified_v17":
         raise ValueError("Check the archived release")
     logs = []
     for label, ix in [
@@ -126,7 +126,7 @@ def run(held_side, seed, check):
         "study": STUDY,
         "held_side": held_side,
         "seed": seed,
-        "release": "0.18.1",
+        "release": "0.19.0",
         "recipe": "unified_v17",
         "example_ids": order.tolist(),
         "attempts": logs,

@@ -141,7 +141,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     verify("TRAINING.sha256")
     if (
-        spec()["release"] != "0.18.1"
+        spec()["release"] != "0.19.0"
         or sha(prior.__file__) != PRIOR
         or os.environ.get("MKL_CBWR") != "COMPATIBLE"
     ):

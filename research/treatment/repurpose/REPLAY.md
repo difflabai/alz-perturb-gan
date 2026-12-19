@@ -1,6 +1,6 @@
 # Reproduce the listed-drug search
 
-The committed tables and [ordered lists](../../rounds/2026-12-15-products/picks.json) are enough to audit choices. The ordinary website build needs no GPU, model or network access. For a full rerun work in a separate checkout. Use Python 3.11 and [this run’s versions](requirements.txt). The [0.18.1 wheel](https://pypi.org/project/particlegan/0.18.1/) has SHA-256 `6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385`. The profile refits and proposal training ran on CPU.
+The committed tables and [ordered lists](../../rounds/2026-12-15-products/picks.json) are enough to audit choices. The ordinary website build needs no GPU, model or network access. For an exact rerun use the [original release snapshot](https://github.com/difflabai/alz-perturb-gan/tree/3ae72b89de2324680a11a571b43c7f817a589a50/research/treatment/repurpose). Current training uses [0.19.0](../current_v17/RELEASE.md). Use Python 3.11 and [this run’s versions](https://github.com/difflabai/alz-perturb-gan/blob/3ae72b89de2324680a11a571b43c7f817a589a50/research/treatment/repurpose/requirements.txt). The [0.18.1 wheel](https://pypi.org/project/particlegan/0.18.1/) has SHA-256 `6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385`. The profile refits and proposal training ran on CPU.
 
 ## Inputs
 

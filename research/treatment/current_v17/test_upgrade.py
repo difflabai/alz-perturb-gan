@@ -1,23 +1,21 @@
 """Regression checks for the v21 study. Exercises the installed penalty and both controls."""
 
 import json
+import unittest
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 
 import numpy as np
 import pandas as pd
-from score_v21 import BASE, comparison
-from fit_v21 import FOLDS
-from v17 import STEPS, SEEDS
 import torch
 
 from balance import synthetic
-from control_v21 import FILE, allowed, read, challenge
-from fit_v21 import check_state
+from control_v21 import FILE, allowed, challenge, read
+from fit_v21 import FOLDS, check_state
 from replay_audit import verify
-from v17 import VERSION, WHEEL_SHA256, build
+from score_v21 import BASE, comparison
+from v17 import SEEDS, STEPS, VERSION, WHEEL_SHA256, build
 
 
 class Upgrade(unittest.TestCase):
@@ -25,15 +23,15 @@ class Upgrade(unittest.TestCase):
         new = "v21 separate"
         score = pd.DataFrame(
             [
-                dict(
-                    cohort=c,
-                    method=m,
-                    updates=n,
-                    fold=f,
-                    seed=s,
-                    energy=float(m != new),
-                    contrast_error=float(m != new),
-                )
+                {
+                    "cohort": c,
+                    "method": m,
+                    "updates": n,
+                    "fold": f,
+                    "seed": s,
+                    "energy": float(m != new),
+                    "contrast_error": float(m != new),
+                }
                 for c in ["held_out", "external"]
                 for m in [*BASE, new]
                 for f in FOLDS

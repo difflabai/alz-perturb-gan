@@ -18,7 +18,7 @@ def inspect(seed, examples):
     from torch import nn
 
     cfg = spec()
-    if cfg["release"] != "0.18.1" or cfg["recipe"] != "unified_v17":
+    if cfg["release"] != "0.19.0" or cfg["recipe"] != "unified_v17":
         raise ValueError("Changed trainer")
 
     def net(n, m):

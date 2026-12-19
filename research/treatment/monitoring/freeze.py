@@ -159,6 +159,9 @@ def verify_fits(rows, write):
     if releases == {ARCHIVE_RELEASE}:
         table("fit_checks", rows, False)
         return
+    if releases == {"0.18.1"}:
+        table("fit_checks_181", rows, False)
+        return
     if releases != {VERSION}:
         raise ValueError("Mixed or unrecognized releases")
     old = pd.read_csv(HERE / "fit_checks.csv", dtype=str, keep_default_na=False)
@@ -174,7 +177,13 @@ def verify_fits(rows, write):
     pd.testing.assert_frame_equal(
         now.drop(columns="release"), old.drop(columns="release")
     )
-    table("fit_checks_181", rows, write)
+    prior = pd.read_csv(HERE / "fit_checks_181.csv", dtype=str, keep_default_na=False)
+    if set(prior.release) != {"0.18.1"}:
+        raise ValueError("Unexpected intermediate release")
+    pd.testing.assert_frame_equal(
+        now.drop(columns="release"), prior.drop(columns="release")
+    )
+    table("fit_checks_190", rows, write)
 
 
 def main():

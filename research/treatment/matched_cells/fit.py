@@ -130,7 +130,17 @@ def candidates(dataset, seed, check=False, replay=False):
             or audit["input"] != stamp(HERE / "features.csv")
             or audit["attempts"][-1]["result"] != "completed"
             or audit["recipe"] != "unified_v17"
-            or audit["release"] != "0.18.1"
+            or (audit["release"], audit["wheel_sha256"])
+            not in {
+                (
+                    "0.18.1",
+                    "6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385",
+                ),
+                (
+                    "0.19.0",
+                    "c2e5b72b48c23f96ed63e1dff03a1dbc17fe6a707843c09b1b2050c4cb0727a4",
+                ),
+            }
         ):
             raise ValueError("Wrong run")
         for step in CHECKPOINTS:
@@ -149,7 +159,7 @@ def candidates(dataset, seed, check=False, replay=False):
         cfg = spec()
         if (
             cfg["recipe"] != "unified_v17"
-            or cfg["release"] != "0.18.1"
+            or cfg["release"] != "0.19.0"
             or tuple(cfg["seeds"]) != SEEDS
         ):
             raise ValueError("Wrong formulation")

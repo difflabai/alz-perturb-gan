@@ -8,11 +8,11 @@ For current drug comparisons use Python 3.11 and `python -m pip install -r requi
 | [Census acquisition](../research/treatment/current_v17/census-requirements.txt) | Downloading the public neuronal slice only | None |
 | [`microglia-research-py311.txt`](microglia-research-py311.txt) | Human-microglia native EMPF default: `scripts/microglia.py`, `analysis/*_2026111*` | 0.10.0 at commit `952c3b6`, installed into `artifacts/native-releases/particlegan-0.10.0/site-packages`, not into the environment |
 | [`legacy-pg080.txt`](legacy-pg080.txt) | Older synthetic smoke study in `src/alz_perturb_gan` (tests marked `legacy_pg080`) | 0.8.0 for reproducing the original run only |
-| [`paper-watch.txt`](paper-watch.txt) | `paper_watch/` tests and readouts | 0.10.0 at commit `952c3b6`, installed into the environment from git |
+| [`paper-watch.txt`](paper-watch.txt) | `paper_watch/` tests and readouts | 0.19.0 from the published wheel |
 
 The microglia recipe pins the exact versions observed in the research interpreter on 2026-11-20 ([record](../analysis/default_empf_20261117/runtime_environment_0.10.0.json)). The other two give ranges, because exact versions were not recorded for them. Paper-watch needs pandas >= 2.2 and anndata, and the research interpreter has pandas 1.5.3 and no anndata. Keep it as a separate environment.
 
-For the packaged NeuroKO endpoint, install `particlegan==0.12.0` in the paper-watch environment after testing the reference EMPF release. CI runs `test_harness.py` and `test_neuroko.py` with both releases. The [model card](../paper_watch/notes/neuroko_v12_40k_model_card.md) gives the versions used for the published 40k comparison.
+For the packaged NeuroKO endpoint, install `particlegan==0.12.0` in the paper-watch environment after testing 0.19.0. CI runs `test_harness.py` and `test_neuroko.py` with both releases. The [model card](../paper_watch/notes/neuroko_v12_40k_model_card.md) gives the versions used for the published 40k comparison.
 
 ## Microglia research environment
 

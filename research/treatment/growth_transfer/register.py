@@ -52,10 +52,17 @@ def register(check):
     verify_inputs()
     with Path("picks.csv").open() as f:
         picks = list(csv.DictReader(f))
+    releases = {
+        json.loads(Path(f).read_text()).get("release", "0.18.1")
+        for f in files()
+        if f.startswith("run_")
+    }
+    if len(releases) != 1 or not releases <= {"0.18.1", "0.19.0"}:
+        raise ValueError("Mixed or unknown training releases")
     info = {
         "date": "2026-12-16",
         "recipe": "unified_v17",
-        "release": "0.18.1",
+        "release": releases.pop(),
         "budget": 10,
         "development": {"compounds": 155, "families": 152, "observations": 991},
         "test": {

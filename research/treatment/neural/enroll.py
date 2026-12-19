@@ -24,7 +24,7 @@ INPUTS = [
     "../repurpose/rankings.csv",
     "../repurpose/assays.csv",
     "../extended/enrolled.csv",
-    "../../../docs/decisions.csv",
+    "decisions_at_enrollment.csv",
     "../../../docs/estimates.csv",
 ]
 OUTPUTS = ["reagents.csv", "plates.csv", "exposure.csv", "predictions.csv"]

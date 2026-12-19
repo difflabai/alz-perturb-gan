@@ -33,14 +33,14 @@ def control(seed, mode, positive):
     space = synthetic(positive)
     keep = np.isin(space.donor, space.test)
     held = np.stack([space.coord[keep & (space.labels == j)] for j in (0, 1)])
-    base = dict(
-        release=VERSION,
-        wheel=WHEEL_SHA256,
-        recipe="unified_v21",
-        mode=mode,
-        seed=seed,
-        test=space.name,
-    )
+    base = {
+        "release": VERSION,
+        "wheel": WHEEL_SHA256,
+        "recipe": "unified_v21",
+        "mode": mode,
+        "seed": seed,
+        "test": space.name,
+    }
     try:
         state = challenge(space, seed, mode)
     except torch.linalg.LinAlgError:

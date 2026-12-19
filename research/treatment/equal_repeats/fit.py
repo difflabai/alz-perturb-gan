@@ -48,7 +48,7 @@ def engine():
     from search import propose, spec
 
     settings = spec()
-    if settings["release"] != "0.18.1" or settings["recipe"] != "unified_v17":
+    if settings["release"] != "0.19.0" or settings["recipe"] != "unified_v17":
         raise ValueError("release settings")
     if (
         propose is not precision.propose

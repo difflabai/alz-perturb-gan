@@ -1,10 +1,10 @@
 """Check provenance of earlier experiments after updating script version checks."""
 
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
+from hashlib import sha256
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent

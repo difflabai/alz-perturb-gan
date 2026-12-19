@@ -1,5 +1,7 @@
 # Reproduce the neural comparison
 
+Use the [decisions at enrollment](decisions_at_enrollment.csv). This is a byte-for-byte copy of the [original input](https://github.com/difflabai/alz-perturb-gan/blob/5a2ec06f4814a8098f3174e47e0122edcb1e87b5/docs/decisions.csv). Subsequent work changed blood estimates on the website. The study keeps its original inputs and checksums for the data.
+
 We used the archived [Rodriguez et al. dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE164788) and [Supplementary Data 3](https://doi.org/10.1038/s41467-021-21330-0). Our question, treatment comparisons and scoring differ from the original paper. The [frozen plan](PLAN.md) and [predictions](predictions.csv) precede reading the GEO count file. The scores use both the measured Alzheimer’s disease contrast and the [separate models trained with ParticleGAN 0.18.1](../repurpose/REPLAY.md). No new fit uses this validation set.
 
 ## Quick replay

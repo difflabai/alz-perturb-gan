@@ -63,7 +63,7 @@ def compare(original, fresh, baseline=ROOT):
     ):
         if set(old.files) != set(new.files):
             raise ValueError("State fields disagree")
-        if old["release"].item() != "0.18.0" or new["release"].item() != VERSION:
+        if old["release"].item() != "0.18.1" or new["release"].item() != VERSION:
             raise ValueError("Training release")
         different = []
         for k in sorted(old.files):

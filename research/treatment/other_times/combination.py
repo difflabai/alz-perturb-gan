@@ -138,7 +138,7 @@ def proposals(x, y, fold, cutoff, seed, retry=False):
     from search import propose, spec
 
     info = spec()
-    if info["recipe"] != "unified_v17" or info["release"] != "0.18.1":
+    if info["recipe"] != "unified_v17" or info["release"] != "0.19.0":
         raise ValueError("recipe")
     logs = []
 
