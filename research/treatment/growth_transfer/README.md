@@ -1,5 +1,11 @@
 # Can we spot a misleading growth test?
 
+**Tretinoin shows why we need nerve cell results.** One lab reported 96% and 100% of its control signal. A separate test counted 76% and 79% as many immature nerve cells at nearby amounts. Nine of 68 planned experiments have two readings in the growth panels. None of those panels tested nerve cells here. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/growth-check/#find?disease=alz&drug=CHEMBL38)
+
+**ParticleGAN 0.19.0** completed all 60 growth searches with the new settings. We kept 134 of 142 Sanger training measurements on separate cell lines and plates. The full curve caught seven warnings in ten on the Sanger 2 panel. Both ParticleGAN runs caught six. [Compare all three panels](https://difflabai.github.io/copd-perturb-gan/growth-check/#compare) · [How we separated the samples](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/growth_transfer/COMPARABLE.md)
+
+## Earlier results with the original settings
+
 **Use the full set of growth readings when choosing what to recheck.** In tests on medicines left out of training, we caught more warnings by looking across drug levels. A simple model matched ParticleGAN on this task. We found no reason to use a prediction to fill a missing test.
 
 Sanger measured growth near both levels for bicalutamide, bosutinib, nilotinib and temozolomide. None raised a warning at these levels. We still need measurements in brain cells.
