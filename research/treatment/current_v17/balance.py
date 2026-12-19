@@ -83,13 +83,13 @@ def separate_batches(space, seed, k):
         yield k, indices[offsets[choose] + draw.integers(count[choose])]
 
 
-def one_model(space, seed, mode, steps, arm=None):
+def one_model(space, seed, mode, steps, arm=None, *, challenger=False):
     assert mode in ("alternating", "separate")
     assert (mode == "separate") == (arm in (0, 1))
     out = {}
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
-        trainer, g, d = build(seed)
+        trainer, g, d = build(seed, challenger=challenger)
         if mode == "alternating":
             stream = batches(space, seed)
         else:
@@ -116,12 +116,13 @@ def one_model(space, seed, mode, steps, arm=None):
     return out
 
 
-def fit(space, seed, mode, steps=STEPS):
+def fit(space, seed, mode, steps=STEPS, *, model=None):
+    model = one_model if model is None else model
     if mode != "separate":
-        return one_model(space, seed, mode, steps)
+        return model(space, seed, mode, steps)
     assert not any(n % 2 for n in steps)
     half = [n // 2 for n in steps]
-    arms = [one_model(space, seed, mode, half, k) for k in (0, 1)]
+    arms = [model(space, seed, mode, half, k) for k in (0, 1)]
     out = {
         f"arm{k}." + key: a
         for k, r in enumerate(arms)
