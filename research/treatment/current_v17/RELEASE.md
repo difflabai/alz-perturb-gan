@@ -6,6 +6,21 @@ This checks the software change. The same participants, folds, treatment measure
 
 [We also tested the new default recipe](UPGRADE.md) with the [same two controls](v21_controls.csv). Both separate-model fits recovered a known difference of 2 (2.06 and 2.01) and stayed near zero for identical groups (0.10 and 0.13). The alternating model only recovered 0.27 and 0.20. We ruled it out before the donor check.
 
+## Run the current training comparison
+
+From the repository root, install the [treatment environment](../requirements.txt) with Python 3.11. Use the [training command](../../../scripts/train_particlegan.py) to verify the saved generators without private data or to refit from the PsychAD `psychad-neurons.h5ad` input in `data`. See [study inputs](README.md). Set `--source` to a different folder if needed.
+
+```sh
+python -B scripts/train_particlegan.py --verify-only
+python -B scripts/train_particlegan.py
+python -B scripts/train_particlegan.py --recipe unified_v17
+python -B scripts/test_train_particlegan.py
+```
+
+The default uses ParticleGAN 0.19.0 with Unified v21. Both training commands use the ALZ network sizes, seeds 22 and 251, and [one label per draw](LABELS.md). They mix both groups in every update. The v17 option checks this same correction with the earlier recipe. The [original v17 replay](RELEASE.md#refit-from-the-studies) uses its own training loop and weights.
+
+Each full run rebuilds the three donor splits, trains six generators from scratch and checks every saved array at 750, 1,500 and 3,000 updates. A mismatch stops the comparison. When the models match, it rechecks the held-out scores against five alternatives and prints the comparison with the measured average. The two seeds can run together or sequentially with `--workers 1`. The command deletes its temporary donor files on exit. It leaves the published data, weights and results unchanged. Exact matches can depend on CPU and package versions.
+
 ## What stayed fixed?
 
 We used the [ALZ Unified v17 settings](../formulation.json). Only the package release and wheel digest differ from the [archived formulation](../formulation.source.json). For each run the source training data had to reproduce its previous split hash before fitting. Earlier analyses keep their original software records. The earlier drug rankings and masked-level experiments used 0.18.1.
