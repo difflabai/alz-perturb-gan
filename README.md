@@ -6,7 +6,7 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**All ten medicines tested at two amounts fell short.** Seven had enough matching data in other cells to compare the models. We could compare 20 pairs, up from seven. ParticleGAN got 11 and seven right. Simple regression got 12. With only six drug families, we can’t tell which method is better. [Compare two medicines](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
+**All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two new ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](research/treatment/matched_trials/README.md)
 
@@ -25,7 +25,7 @@
 <details>
 <summary>Lab results, clinical studies and earlier model comparisons</summary>
 
-**The new ParticleGAN recipe tried more options.** In 24 tries it proposed about 20 different top-ten lists, up from about one. Only seven drugs from six families could be compared. That’s too few to choose a model. [Compare the searches](https://difflabai.github.io/copd-perturb-gan/comparisons/#proposals)
+**Restoring 90 drug measurements didn’t add new medicines to the test.** We had plenty of examples of how the same cell lines reacted to other compounds. None in the first stage of training repeated the gene change at both amounts. [What we could learn](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/MATCHING.md) · [Earlier search](https://difflabai.github.io/copd-perturb-gan/comparisons/#proposals)
 
 **Did ParticleGAN 0.19.0 learn the difference between groups?** The new model learned the difference between neuron samples from people with and without Alzheimer’s. A simple average was more accurate on new donors. This gives us no reason to change which drugs we test. [See the donor test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/UPGRADE.md)
 
