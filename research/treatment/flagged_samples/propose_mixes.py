@@ -21,7 +21,7 @@ def train(frac, seed, check):
     if os.environ.get("MKL_CBWR") != "COMPATIBLE":
         raise ValueError("Set MKL_CBWR=COMPATIBLE")
     engine = spec()
-    if (engine["release"], engine["recipe"]) != ("0.18.1", "unified_v17"):
+    if (engine["release"], engine["recipe"]) != ("0.19.0", "unified_v17"):
         raise ValueError("Wrong engine")
     t = read(f"estimates_{frac}.csv.gz")
     if not t.direct.notna().equals(t.role.eq("development")):

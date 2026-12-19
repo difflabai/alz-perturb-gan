@@ -113,7 +113,7 @@ def acquire(cache, device, check=False):
     audit = []
     cache.mkdir(parents=True, exist_ok=True)
     release = json.loads((ROOT / "repurpose/freeze.json").read_text())
-    if release["release"] != "0.18.1" or release["recipe"] != "unified_v17":
+    if release["release"] != "0.19.0" or release["recipe"] != "unified_v17":
         raise ValueError("Unexpected cell model")
     meta = {
         "revision": REV,

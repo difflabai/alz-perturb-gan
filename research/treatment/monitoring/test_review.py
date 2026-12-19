@@ -21,8 +21,8 @@ class TestStudy(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
             self.assertEqual(training_release(p, True), VERSION)
-            self.assertEqual(VERSION, "0.18.1")
-            for version in [ARCHIVE_RELEASE, VERSION]:
+            self.assertEqual(VERSION, "0.19.0")
+            for version in [ARCHIVE_RELEASE, "0.18.1", VERSION]:
                 (p / "forecasts.json").write_text(json.dumps([{"release": version}]))
                 self.assertEqual(training_release(p, False), version)
             for versions in [[], ["0.15.0"], [ARCHIVE_RELEASE, VERSION]]:

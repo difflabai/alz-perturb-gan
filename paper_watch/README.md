@@ -35,8 +35,8 @@ PR ships as an honest negative/partial with the full log.
 ## Running locally
 
 Use an isolated Python 3.11 environment from the repository root. The
-paper-watch harness uses the same ParticleGAN release source as the
-experimental microglia CLI.
+paper-watch harness uses ParticleGAN 0.19.0 with its existing explicit recipes.
+Use the [archived requirements](https://github.com/difflabai/alz-perturb-gan/blob/3ae72b89de2324680a11a571b43c7f817a589a50/paper_watch/requirements.txt) for the earlier 0.10.0 experiments.
 
 ```sh
 python -m pip install -r paper_watch/requirements.txt

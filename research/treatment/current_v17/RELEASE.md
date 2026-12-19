@@ -1,26 +1,31 @@
 # Did the ParticleGAN release change the result?
 
-**All 48 saved training runs reproduced exactly.** We trained again on [ParticleGAN 0.18.1](https://pypi.org/project/particlegan/0.18.1/) using the same 12 splits and seeds 22 and 251. This includes 24 joint models and 24 pairs of separately trained models. The [audit table](refit_check.csv) lists old and new file hashes. All 864 fields other than the release record matched in type, shape and bytes. Maximum absolute change in generated profiles was zero at 750, 1,500 and 3,000 updates.
+**All 48 saved training runs reproduced exactly.** We trained again on [ParticleGAN 0.19.0](https://pypi.org/project/particlegan/0.19.0/) using the same 12 splits and seeds 22 and 251. This includes 24 joint models and 24 pairs of separately trained models. The [audit table](refit_check.csv) lists old and new file hashes. All 864 fields other than the release record matched in type, shape and bytes. Maximum absolute change in generated profiles was zero at 750, 1,500 and 3,000 updates.
 
 This checks the software change. The same participants, folds, treatment measurements and CellGemma predictions contribute the same evidence as before. Repeated training adds no observations and cannot establish whether a drug helps people.
 
+[We also tested the new default recipe](UPGRADE.md) with the [same two controls](v21_controls.csv). Both separate-model fits recovered a known difference of 2 (2.06 and 2.01) and stayed near zero for identical groups (0.10 and 0.13). The alternating model only recovered 0.27 and 0.20. We ruled it out before the donor check.
+
 ## What stayed fixed?
 
-We used the [ALZ Unified v17 settings](../formulation.json). Only the package release and wheel digest differ from the [archived formulation](../formulation.source.json). For each run the source training data had to reproduce its previous split hash before fitting. Earlier analyses keep their original software records. The drug ranking and masked-level experiments already used version 0.18.1.
+We used the [ALZ Unified v17 settings](../formulation.json). Only the package release and wheel digest differ from the [archived formulation](../formulation.source.json). For each run the source training data had to reproduce its previous split hash before fitting. Earlier analyses keep their original software records. The earlier drug rankings and masked-level experiments used 0.18.1.
+
+For exact reproduction of the older experiments use the [0.18.1 snapshot](https://github.com/difflabai/alz-perturb-gan/tree/3ae72b89de2324680a11a571b43c7f817a589a50/research/treatment). Training now verifies 0.19.0. The checksums covering those scripts have changed. [This list](replay_changes.json) records the original and current verification files. Use the audit below to verify that only source hashes, their dependent hashes and one previously stale README checksum changed in those files. Original draws, orders, decisions and failures are retained.
 
 ## Check without downloading donor data
 
-Use Python 3.11 and the [treatment environment](../requirements.txt). Run in this directory. The version was checked against PyPI on 15 December 2026. The wheel SHA-256 was `6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385`. The common [wheel and model checks](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/MODELS.md) cover all three projects.
+Use Python 3.11 and the [treatment environment](../requirements.txt). Run in this directory. The version was checked against PyPI on 19 December 2026. The wheel SHA-256 was `c2e5b72b48c23f96ed63e1dff03a1dbc17fe6a707843c09b1b2050c4cb0727a4`. The common [wheel and model checks](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/MODELS.md) cover all three projects.
 
 ```sh
 set -e
 unset MKL_CBWR
 export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 CACHE="$(mktemp -d)"
-git worktree add --detach "$CACHE/previous" f21147af2d21846db35dd53a67c98878d3b66461
+git worktree add --detach "$CACHE/previous" 3ae72b89de2324680a11a571b43c7f817a589a50
 OLD="$CACHE/previous/research/treatment"
 python -B refit_check.py --baseline "$OLD" "$CACHE" report --installed --check
-python -B -m unittest test_refit
+python -B replay_audit.py "$OLD"
+python -B -m unittest test_refit test_upgrade
 ```
 
 ## Refit from the studies
@@ -36,4 +41,4 @@ python -B refit_check.py --baseline "$OLD" "$CACHE" report --check
 git worktree remove "$CACHE/previous"
 ```
 
-The training command resumes from complete local outputs. It never edits the [old training states](https://github.com/difflabai/alz-perturb-gan/tree/f21147af2d21846db35dd53a67c98878d3b66461/research/treatment). A new cache forces new fits.
+The training command resumes from complete local outputs. It never edits the [old training states](https://github.com/difflabai/alz-perturb-gan/tree/3ae72b89de2324680a11a571b43c7f817a589a50/research/treatment). A new cache forces new fits.

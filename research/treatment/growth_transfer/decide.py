@@ -56,7 +56,7 @@ def vectors(fraction, seed, check):
     if os.environ.get("MKL_CBWR") != "COMPATIBLE":
         raise ValueError("Set MKL_CBWR=COMPATIBLE")
     engine = spec()
-    if not (engine["release"] == "0.18.1" and engine["recipe"] == "unified_v17"):
+    if not (engine["release"] == "0.19.0" and engine["recipe"] == "unified_v17"):
         raise ValueError("Changed engine")
     x, y, w, _ = design(fraction)
     rng = np.random.default_rng(seed)
@@ -116,10 +116,10 @@ def vectors(fraction, seed, check):
                 raise
             failure.append(str(exc))
     file = Path(f"run_{fraction}_{seed}.json")
-    msg = (
-        json.dumps({"fraction": fraction, "seed": seed, "failure": failure}, indent=2)
-        + "\n"
-    )
+    record = {"fraction": fraction, "seed": seed, "failure": failure}
+    if not check or "release" in json.loads(file.read_text()):
+        record["release"] = engine["release"]
+    msg = json.dumps(record, indent=2) + "\n"
     if check:
         if file.read_text() != msg:
             raise ValueError("Failure log changed")

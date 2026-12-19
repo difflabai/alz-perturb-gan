@@ -101,7 +101,9 @@ def main(bridge):
     meta = json.loads((ARCHIVE / "freeze.json").read_text())
     study = meta["study"]
     cfg = spec()
-    assert meta["release"] == cfg["release"] and cfg["recipe"] == meta["recipe"]
+    # The frozen example list keeps the release that produced it.
+    assert meta["release"] == "0.18.1" and cfg["release"] == "0.19.0"
+    assert cfg["recipe"] == meta["recipe"] == "unified_v17"
     u, t = inputs()
     dev, q, x, test, curve = develop(t, features(bridge, u, study))
     curve.to_csv(HERE / "learning.csv", index=False)

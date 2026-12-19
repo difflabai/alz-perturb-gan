@@ -1,0 +1,13 @@
+# Does changing the ParticleGAN recipe recover the disease signal?
+
+19 December 2026. A separate test from [learning how to rank medicines](https://github.com/difflabai/copd-perturb-gan/blob/96658db8c4e2b79b00f4a7c0ccfdfb4f80795fcf/research/treatment/measurement_plan/PROPOSAL_PLAN.md). This is a retrospective model check. The data and earlier results are known. The participants and the clinical questions have not changed.
+
+## Start with a known answer
+
+Repeat the [ALZ control](https://github.com/difflabai/alz-perturb-gan/blob/3ae72b89de2324680a11a571b43c7f817a589a50/research/treatment/current_v17/BALANCE.md) with the primary recipe changed from Unified v17 to Unified v21 on ParticleGAN 0.19.0. Keep the original eight-dimensional artificial data. Use paired normal points shifted by a vector of length two, and identical groups as a negative control. Use both the alternating class model with one shared generator and the two separate fits, each with the actual label passed to the penalty. No mixed-label batches. Hold all other settings fixed, including seeds 22 and 251, donor sampling, the 64 particles and total of 3,000 updates. Use every learned center once per group. At both seeds require a length from 1.4 to 2.6, cosine of at least 0.90 and a null gap under 0.50. A failed or incomplete model goes no further.
+
+## Check new donors
+
+For each passing approach, use the same three main training projections in each project. Keep all observations of a donor together. Check each training signature against the corresponding v17 fit. Compare with the original empirical, pooled, v17 alternating and v17 separate predictions. Record the three checkpoints as before. Use the last checkpoint only to decide. Save predictions before comparing outcomes. Check both the size of the error in the group difference and the energy score for the whole distribution, giving equal weight to each group and each donor within group. Average the seeds within each fold first. Show agreement of the two predicted directions and the fraction of the training gap recovered.
+
+Apply the [earlier test](INDEPENDENT.md) separately by disease. To advance require lower average error on **both** measures than all four comparators, improvements in a majority of folds for each comparison and measure, and no reversal in the external study where available. Alzheimer's has no external study here. Additional splits of the same people cannot resolve that gap. A tie, missing fit or failed control cannot qualify. Only if this test passes, repeat the original drug checks with the winning reference and no changes to the drug criteria. None of these model comparisons demonstrate a treatment effect in people.

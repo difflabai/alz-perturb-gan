@@ -31,7 +31,7 @@ def screen(data, w, keep):
 
 def fit(seed, check=False):
     config = spec()
-    if config["release"] != "0.18.1" or config["recipe"] != "unified_v17" or KEEP != 24:
+    if config["release"] != "0.19.0" or config["recipe"] != "unified_v17" or KEEP != 24:
         raise ValueError("Unexpected ParticleGAN setup")
     a, x, y = features()
     data = []

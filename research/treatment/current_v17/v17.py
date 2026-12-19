@@ -9,13 +9,18 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from particlegan import GANTrainer, UnifiedV17CriticPenalty, get_recipe
+from particlegan import (
+    GANTrainer,
+    UnifiedV17CriticPenalty,
+    UnifiedV21CriticPenalty,
+    get_recipe,
+)
 from particlegan.init import deterministic_orthogonal_
 from torch import nn
 
 HERE = Path(__file__).resolve().parent
 SPEC_HASH = "d05242cc708831f50e7d6fca2f3166ab557727e630f03ba25b063b502716a12a"
-VERSION = "0.18.1"
+VERSION = "0.19.0"
 STEPS = (750, 1500, 3000)
 DIM = 8
 SEEDS = (22, 251)
@@ -23,7 +28,7 @@ SEEDS = (22, 251)
 
 # Saved models bind the exact archived ALZ settings and their own actual
 # training release. The active file differs only in release metadata.
-WHEEL_SHA256 = "6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385"
+WHEEL_SHA256 = "c2e5b72b48c23f96ed63e1dff03a1dbc17fe6a707843c09b1b2050c4cb0727a4"
 
 
 def configuration(root=HERE.parent):
@@ -81,7 +86,8 @@ class PassLabels:
     """Keep the trainer's original optimizer, penalty kernel, record and hook."""
 
     def __init__(self, penalty):
-        assert isinstance(penalty, UnifiedV17CriticPenalty)
+        if not isinstance(penalty, (UnifiedV17CriticPenalty, UnifiedV21CriticPenalty)):
+            raise TypeError("Unsupported penalty")
         self.base = penalty
 
     def __call__(self, critic, real, fake):
@@ -99,11 +105,13 @@ class PassLabels:
         return getattr(self.base, key)
 
 
-def build(seed, native=True):
+def build(seed, native=True, *, challenger=False):
+    """The saved recipe remains v17. Only the explicit challenger uses v21."""
     spec = configuration()
     settings = spec["variants"]["primary"].copy()
     sigma = settings.pop("prior_sigma")
-    recipe = get_recipe(spec["recipe"], **spec["settings"], **settings)
+    name = "unified_v21" if challenger else spec["recipe"]
+    recipe = get_recipe(name, **spec["settings"], **settings)
     generator, critic = Conditional(recipe.z_dim, DIM), Conditional(DIM, 1)
     if native:
         critic.register_forward_pre_hook(condition_call)

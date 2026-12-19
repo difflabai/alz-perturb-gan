@@ -36,7 +36,7 @@ def obtain(percent=100):
 
 def run(mode, seed, check):
     cfg = spec()
-    if cfg["recipe"] != "unified_v17" or cfg["release"] != "0.18.1":
+    if cfg["recipe"] != "unified_v17" or cfg["release"] != "0.19.0":
         raise ValueError("Version")
     t, x = obtain()
     if not t.key.equals(roster().key):
