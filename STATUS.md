@@ -4,6 +4,8 @@
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 
+**19 December 2026** · [Shared neurons in two cohorts](research/treatment/current_v17/SEATTLE.md) **A second study supported the direction of the measured difference.** We kept 53 people in Seattle out of training. Using 28,112 common genes let us fit complete panels after the first projection failed the coverage check. Among 48 older people, matching the age group and balancing sex reduced ParticleGAN’s group error from 1.48 to 1.30. The same adjustment gave a measured average with error 1.25. Keep the measured benchmark. No medicine moves up on this result.
+
 **19 December 2026** · [ParticleGAN 0.19.0](research/treatment/current_v17/UPGRADE.md) **The model learned the difference in the training samples.** For new donors, a simple average estimated the change in neuron gene activity more accurately. The 48 earlier model fits gave the same numerical results on the new release. This check leaves the drug list unchanged.
 
 **17 December 2026** · **Fifteen first readings could test whether ParticleGAN finds more repeat gene signals.** The methods disagreed on 15 medicines. All lack readings at both chosen levels in neural precursor cells. [See the 15 tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#find?show=first&disease=alz)
