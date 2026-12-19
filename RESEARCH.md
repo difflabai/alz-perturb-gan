@@ -87,7 +87,7 @@ Using measured cell profiles in place of the generated ones left the repeat coun
 
 **Did a second lab help?** Metformin gave conflicting results. Pazopanib looked promising on average, but dropping one repeat could reverse the result. Even the lowest test was above a revised estimate of free pazopanib in blood. [What the new measurements show](research/treatment/neural/README.md)
 
-**Can we catch a bad growth reading?** Across the three searches, ParticleGAN and a simpler model each caught six warnings in ten checks. Picking by one reading caught two. In another lab only two medicines raised warnings and both models caught them. [How we checked the models](research/treatment/growth_transfer/README.md)
+**Tretinoin shows why we need nerve cell results.** One lab reported 96% and 100% of its control signal. A separate test counted 76% and 79% as many immature nerve cells at nearby amounts. Nine of 68 planned experiments have two readings in the growth panels. None of those panels tested nerve cells here. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/growth-check/#find?disease=alz&drug=CHEMBL38)
 
 **Can other cells fill the gap?** Only six medicines had enough data to check whether other cells could predict the result in neural progenitor cells. None gave us a positive case to test. [Check the evidence](research/treatment/paired_cells/README.md)
 
