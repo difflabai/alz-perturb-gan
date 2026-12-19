@@ -8,7 +8,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two new ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
+**All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
-**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, [46 tests would tell us how far apart the models scored](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz).
+**We expanded the neural test from six chemical families to 45.** None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#batches) · [Which compounds counted?](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -58,6 +58,8 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, [46 tests would tell us how far apart the models scored](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz).
 
 **Restoring 90 drug measurements didn’t add new medicines to the test.** We had plenty of examples of how the same cell lines reacted to other compounds. None in the first stage of training repeated the gene change at both amounts. [What we could learn](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/MATCHING.md) · [Earlier search](https://difflabai.github.io/copd-perturb-gan/comparisons/#proposals)
 
