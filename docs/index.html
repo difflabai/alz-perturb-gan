@@ -48,9 +48,9 @@
     <div class="context">
       <p><strong>All ten medicines tested at two amounts fell short.</strong> Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#matching">Compare the models</a> · <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz">Compare any pair</a> · <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma">Seven more at one amount</a></p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
-<p><strong>Neither bumetanide nor sildenafil moves up the list.</strong> Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. <a href="#tissue-check">See what the neurons showed</a></p>
+<p><strong>Neither bumetanide nor sildenafil moved up our list.</strong> Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md">See the wider test</a></p>
 <p><strong>The first neuron reading picked three repeat signals in five tries.</strong> Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. <a href="#wider-tests">Compare five choices in human neurons</a></p>
-<p><strong>The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.</strong> The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md">See where the signals ranked</a></p>
+<p><strong>We found six small gene signals in a neural cell line.</strong> We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md">See the six and the warnings</a></p>
 
       <details id="checks">
         <summary>What were the two checks?</summary>
@@ -123,7 +123,8 @@
         <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td>54.2%</td><td>55.7%</td></tr><tr><th scope="row">Other cells</th><td>54.4%</td><td>51.4%</td></tr><tr><th scope="row">Regression</th><td>51.1%</td><td>52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td>50.0%</td><td>55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td>51.5%</td><td>52.2%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
-    </figure><p><strong>We expanded the neural test from six chemical families to 45.</strong> None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#batches">Compare the tests</a> · <a href="https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md">Which compounds counted?</a></p>
+    </figure><p><strong>The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.</strong> The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md">See where the signals ranked</a></p>
+<p><strong>We expanded the neural test from six chemical families to 45.</strong> None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#batches">Compare the tests</a> · <a href="https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md">Which compounds counted?</a></p>
 <p><strong>We fixed a scoring problem that pushed 43 medicines to the bottom.</strong> With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz">46 tests would tell us how far apart the models scored</a>.</p>
 <p><strong>Restoring 90 drug measurements didn’t add new medicines to the test.</strong> We had plenty of examples of how the same cell lines reacted to other compounds. None in the first stage of training repeated the gene change at both amounts. <a href="https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/MATCHING.md">What we could learn</a> · <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#proposals">Earlier search</a></p>
 <p><strong>We found a neuron signal that repeated in 53 people in Seattle.</strong> Matching age and sex cut ParticleGAN’s error by 12% in the 48 people aged 80 or older. A simple average from comparable people was more accurate. We still need to test whether a drug that changes this signal can protect memory. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SEATTLE.md">See the second study</a></p>
@@ -6941,6 +6942,126 @@
 </tr>
 <tr>
 <td>Training mean</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--flag-a-lower-viable-cell-count" class="level3">
+<h3>Alzheimer’s · flag a lower viable cell count</h3>
+<p>Warning from microscopy at 10 µM after 48 hours. Retrospective. A hit means a warning. Five slots among 77 neural cell tests. Related molecules were excluded from each fit. The counts and lost wells rules also use measurements after exposure. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-neural-counts/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counts · 10 µM</td>
+<td style="text-align: right;">4 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Counts · 1 µM</td>
+<td style="text-align: right;">3 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Lost RNA wells</td>
+<td style="text-align: right;">3 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Measured · 1 µM</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Measured · Change</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN · 1 µM</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN · Change</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Projected · 1 µM</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Projected · 10 µM</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Projected · Change</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Three neighbors</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Measured · 10 µM</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN · 10 µM</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Plate</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Prefix · 1 µM</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Prefix · 10 µM</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Prefix · Change</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference · 1 µM</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference · 10 µM</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference · Change</td>
 <td style="text-align: right;">0 / 5</td>
 <td style="text-align: right;">0</td>
 </tr>

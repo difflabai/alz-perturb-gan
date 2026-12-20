@@ -12,11 +12,11 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
-**Neither bumetanide nor sildenafil moves up the list.** Even the lowest lab levels were far above our estimates of free drug in blood. The gene changes were small or inconsistent. [See what the neurons showed](#tissue-check)
+**Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
-**The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.** The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. [See where the signals ranked](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md)
+**We found six small gene signals in a neural cell line.** We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. [See the six and the warnings](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -58,6 +58,8 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.** The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. [See where the signals ranked](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md)
 
 **We expanded the neural test from six chemical families to 45.** None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#batches) · [Which compounds counted?](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md)
 
@@ -1556,6 +1558,34 @@ Both tau changes with preserved cell energy at 5 µM. A replay on the original c
 | Tissue + New CellGemma · measured | 0 / 5 | 0 |
 | Tissue + New CellGemma · projected average | 0 / 5 | 0 |
 | Training mean | 0 / 5 | 0 |
+
+### Alzheimer’s · flag a lower viable cell count
+
+Warning from microscopy at 10 µM after 48 hours. Retrospective. A hit means a warning. Five slots among 77 neural cell tests. Related molecules were excluded from each fit. The counts and lost wells rules also use measurements after exposure. [Source](research/treatment/current_v17/NEURAL_PLAN.md) · [Registered lists](research/rounds/2026-12-20-neural-counts/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Counts · 10 µM | 4 / 5 | 0 |
+| Counts · 1 µM | 3 / 5 | 0 |
+| Lost RNA wells | 3 / 5 | 0 |
+| Measured · 1 µM | 1 / 5 | 0 |
+| Measured · Change | 1 / 5 | 0 |
+| ParticleGAN · 1 µM | 1 / 5 | 0 |
+| ParticleGAN · Change | 1 / 5 | 0 |
+| Projected · 1 µM | 1 / 5 | 0 |
+| Projected · 10 µM | 1 / 5 | 0 |
+| Projected · Change | 1 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Chemistry | 0 / 5 | 0 |
+| Measured · 10 µM | 0 / 5 | 0 |
+| ParticleGAN · 10 µM | 0 / 5 | 0 |
+| Plate | 0 / 5 | 0 |
+| Prefix · 1 µM | 0 / 5 | 0 |
+| Prefix · 10 µM | 0 / 5 | 0 |
+| Prefix · Change | 0 / 5 | 0 |
+| Reference · 1 µM | 0 / 5 | 0 |
+| Reference · 10 µM | 0 / 5 | 0 |
+| Reference · Change | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 
