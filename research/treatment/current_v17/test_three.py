@@ -5,11 +5,22 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from three_eval import CORE, DELETIONS, PG, cross, decide, evaluate
+from three_eval import CORE, DELETIONS, PG, cross, decide, evaluate, lab_coverage
 from three_read import FLAG
 
 
 class Decisions(unittest.TestCase):
+    def test_count_coverage_keeps_zero_and_excludes_missing(self):
+        t = pd.DataFrame(
+            {
+                "image": [True, False, False],
+                "rna": [True, False, True],
+                "low": [0.0, np.nan, 0.2],
+                "high": [1.1, 0, 1.9],
+            }
+        )
+        self.assertEqual(lab_coverage(t), {"image": 1, "rna": 2, "low": 2, "high": 3})
+
     def setUp(self):
         n = 48
         keys = [f"k{i:02d}" for i in range(n)]
