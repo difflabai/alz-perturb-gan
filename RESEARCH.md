@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
 
-**ParticleGAN caught seven low-energy readings, up from four.** A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. [See which changes helped](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md)
+**All three rankings picked the same four drugs. One beat placebo on our chosen memory test.** Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. [See the four results and their limits](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -58,6 +58,12 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**What did more trials tell us?** Only one of 15 small molecules had a clear positive result and five were unresolved. ParticleGAN with CellGemma found that one. The measured and compressed inputs did too. Donanemab slowed decline in two trials outside this small molecule test. [See all tests](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
+
+![With CellGemma all three inputs found 1 in 4. On target genes alone all found 0 in 5. Two ParticleGAN comparisons were open.](docs/more-trials.svg)
+
+**ParticleGAN caught seven low-energy readings, up from four.** A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. [See which changes helped](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md)
 
 **How well can the search learn a known answer?** We made a score from its 16 inputs using alternating positive and negative weights. The generated rules got 84.9% of the artificial pairs right. The starting rule got 85.1%. [See the model checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md)
 
@@ -1719,6 +1725,44 @@ A hit identifies low ATP at either reading. It is a laboratory warning. Retrospe
 | Warning / Negative mean | 2 / 20 | 0 |
 | Reading / Random search | 1 / 20 | 0 |
 | Reading / Negative mean | 0 / 20 | 0 |
+
+### Additional placebo comparisons · CellGemma and molecule
+
+Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Historical trial lookup. First matching dose, largest additional trial per parent. Distinct clinical outcomes. This does not establish safety or benefit for an individual. [Source](research/treatment/current_v17/MULTI_PLAN.md) · [Registered lists](research/rounds/2026-12-20-more-molecule/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma reversal with Compressed change | 1 / 4 | 0 |
+| CellGemma reversal with Measured change | 1 / 4 | 0 |
+| CellGemma reversal with ParticleGAN v21 | 1 / 4 | 0 |
+| Number of drugs | 1 / 4 | 0 |
+| CellGemma change with Compressed change | 0 / 4 | 1 |
+| CellGemma change with Measured change | 0 / 4 | 1 |
+| CellGemma change with ParticleGAN v21 | 0 / 4 | 1 |
+| Compressed change | 0 / 4 | 1 |
+| Enrollment | 0 / 4 | 0 |
+| Joint v17 | 0 / 4 | 1 |
+| Measured change | 0 / 4 | 1 |
+| Other indications | 0 / 4 | 3 |
+| ParticleGAN v21 | 0 / 4 | 2 |
+| Reference abundance | 0 / 4 | 2 |
+| Separate v17 | 0 / 4 | 2 |
+
+### Additional placebo comparisons · mapped targets
+
+Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Historical trial lookup. First matching dose, largest additional trial per parent. Distinct clinical outcomes. This does not establish safety or benefit for an individual. [Source](research/treatment/current_v17/MULTI_PLAN.md) · [Registered lists](research/rounds/2026-12-20-more-target/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Number of drugs | 1 / 5 | 0 |
+| Compressed change | 0 / 5 | 2 |
+| Enrollment | 0 / 5 | 0 |
+| Joint v17 | 0 / 5 | 2 |
+| Measured change | 0 / 5 | 1 |
+| Other indications | 0 / 5 | 3 |
+| ParticleGAN v21 | 0 / 5 | 2 |
+| Reference abundance | 0 / 5 | 2 |
+| Separate v17 | 0 / 5 | 2 |
 
 ### Alzheimer’s · flag a lower viable cell count
 

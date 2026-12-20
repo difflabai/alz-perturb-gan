@@ -14,7 +14,7 @@
 
 **One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](research/treatment/current_v17/AMYLOID.md)
 
-**ParticleGAN caught seven low-energy readings, up from four.** A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. [See which changes helped](research/treatment/current_v17/CONTROLLERS.md)
+**All three rankings picked the same four drugs. One beat placebo on our chosen memory test.** Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. [See the four results and their limits](research/treatment/current_v17/TRIALS.md)
 
 **What would change the answer?** Check whether a drug reaches brain cells at a level that preserves function across donors, then ask about memory and everyday independence.
 
@@ -24,6 +24,12 @@
 
 <details>
 <summary>Lab results, clinical studies and earlier model comparisons</summary>
+
+**What did more trials tell us?** Only one of 15 small molecules had a clear positive result and five were unresolved. ParticleGAN with CellGemma found that one. The measured and compressed inputs did too. Donanemab slowed decline in two trials outside this small molecule test. [See all tests](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
+
+![With CellGemma all three inputs found 1 in 4. On target genes alone all found 0 in 5. Two ParticleGAN comparisons were open.](docs/more-trials.svg)
+
+**ParticleGAN caught seven low-energy readings, up from four.** A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. [See which changes helped](research/treatment/current_v17/CONTROLLERS.md)
 
 **How well can the search learn a known answer?** We made a score from its 16 inputs using alternating positive and negative weights. The generated rules got 84.9% of the artificial pairs right. The starting rule got 85.1%. [See the model checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md)
 

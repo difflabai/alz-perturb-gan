@@ -1,4 +1,8 @@
-# Can we tell which changes in tau need a second look?
+# Did the Alzheimer’s picks help memory or everyday function?
+
+Galantamine was the one positive small molecule in this test. Three methods all found it. Slower decline appeared in two donanemab trials too, outside that model’s scope. We haven’t identified a new treatment. [Read the trial comparison](TRIALS.md)
+
+## Can we tell which changes in tau need a second look?
 
 **ParticleGAN went from four warnings to seven in 20 checks. Cell counts found eleven.** The best starting rule found eight. We’d keep measuring how many neurons survive before treating lower tau as good news. [Compare all the rules](CONTROLLERS.md)
 
