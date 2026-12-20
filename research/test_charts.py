@@ -13,7 +13,7 @@ import decision
 import explorer
 import figures
 from treatment.plate_order import rank_figure
-from build import Anchors, study
+from build import Anchors, clinical_chart, everyday_chart, study
 from charts import bars, read
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,7 +121,7 @@ class ReportTests(unittest.TestCase):
         study = (ROOT / "RESEARCH.md").read_text()
         treatments = (ROOT / "research/treatment/README.md").read_text()
         site = (ROOT / "docs/index.html").read_text()
-        names = ("decision.svg", "search.svg", "methods.svg", "order.svg")
+        names = ("everyday.svg", "decision.svg", "search.svg", "methods.svg", "order.svg")
         for name in names:
             self.assertEqual(site.count(f'src="{name}"'), 1)
             for doc in (root, study):
@@ -422,14 +422,19 @@ class MedicineTests(unittest.TestCase):
                 self.assertEqual(decision.outcome(r)[0], decision.MISS)
 
     def test_verdict_before_other_tests(self):
-        title = (
-            "No. One lab result needs a closer look."
-            if self.summary["study"] == "osteo"
-            else "No drug passed both lab checks."
-        )
+        title = "We found no new use for these drugs."
         site = (ROOT / "docs/index.html").read_text()
         self.assertIn(f"<h1>{title}</h1>", site)
-        self.assertLess(site.index(title), site.index('src="decision.svg"'))
+        self.assertLess(site.index(title), site.index('src="everyday.svg"'))
+        self.assertLess(site.index('src="everyday.svg"'), site.index('id="trial-question"'))
+        self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
+        self.assertIn(clinical_chart().table(), site)
+        self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())
+        self.assertIn('ParticleGAN 0.19.0', site)
+        self.assertIn('CellGemma', site)
+        self.assertIn('galantamine', site.lower())
+        self.assertIn('No drug passed both lab checks.', site)
+        self.assertEqual(site.count('id="checks"'), 1)
         self.assertEqual(site.count('<details class="evidence">'), 2)
         self.assertIn('<option value="name">Name (A–Z)</option>', site)
         positions = [
@@ -444,10 +449,17 @@ class MedicineTests(unittest.TestCase):
             "research/treatment/repurpose/README.md",
         ]:
             doc = (ROOT / path).read_text()
-            self.assertIn(title, doc[:220])
+            if "repurpose/" in path:
+                self.assertIn("No drug passed both lab checks.", doc[:220])
+            else:
+                self.assertIn(title, doc[:220])
             if "repurpose/" not in path:
                 alt = next(l for l in doc.splitlines() if l.startswith("!["))
-                self.assertIn("decision.svg", alt)
+                self.assertIn("everyday.svg", alt)
+                self.assertIn("No drug passed both lab checks.", doc)
+                self.assertIn("ParticleGAN 0.19.0", doc)
+                self.assertIn("CellGemma", doc)
+                alt = next(l for l in doc.splitlines() if l.startswith("![") and "decision.svg" in l)
                 for label, count in decision.results(
                     study.NAME, decision.current(explorer.expanded(self.rows))
                 ).rows:
