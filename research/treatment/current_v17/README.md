@@ -4,7 +4,7 @@
 
 ## Did repeating the search help?
 
-**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](ITERATION.md)
+**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](ITERATION.md) [What limited the search?](CHOICE.md)
 
 ## Can we recognize a drug in a second lab?
 
@@ -13,6 +13,10 @@
 ## Did the picks preserve everyday skills?
 
 **We found no new drug for keeping everyday skills.** Both versions of our model picked galantamine. It slowed decline a little on one daily activity scale. A second trial was inconclusive. We missed a weaker clue for resveratrol that needs independent confirmation. [See the four picks and what we missed](EVERYDAY.md)
+
+## Did any drug help people keep everyday skills in two trials?
+
+**No drug passed twice.** Of 17 drugs with a second trial, 15 missed at least one test and two are still unclear. [Compare the 17 pairs](RECOVERY.md)
 
 ## Did a drug pass the blood test in all three people?
 

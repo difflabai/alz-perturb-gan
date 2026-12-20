@@ -47,7 +47,7 @@
       </figcaption>
     </figure>
     <div class="context">
-      <p>We used Google’s <strong>CellGemma</strong> to rank drugs twice. One list used tissue patterns learned by <strong>ParticleGAN 0.19.0</strong>. The other used direct measurements. Each list picked four drugs. <strong>Adding ParticleGAN found no extra leads.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">Check the doses, missing results and harms</a></p>
+      <p>We used Google’s <strong>CellGemma</strong> to rank drugs twice. One list used tissue patterns learned by <strong>ParticleGAN 0.19.0</strong>. The other used direct measurements. Each list picked four drugs. <strong>Adding ParticleGAN found no extra leads.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">Check the doses, missing results and harms</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RECOVERY.md">Compare the 17 pairs</a></p>
 
     </div>
   </div>
@@ -169,7 +169,7 @@
 <p><img src="matched-retests.svg" alt="Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes." /></p>
 <p><strong>Predicting interference separately gave us 11 clear tau results in 20, up from nine.</strong> The other nine were unclear. The starting rule also got 11. No new medicine emerged. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPONENT.md">Compare the tau readings and controls</a></p>
 <p><img src="test-components.svg" alt="In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear." /></p>
-<p><strong>Extra training rounds left nine tau results unclear.</strong> ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md">See why nine stayed unclear</a></p>
+<p><strong>Extra training rounds left nine tau results unclear.</strong> ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md">See why nine stayed unclear</a> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CHOICE.md">What limited the search?</a></p>
 <p><img src="iteration.svg" alt="Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure." /></p>
 <p><strong>The blood model picked up differences between people with and without Alzheimer’s. It couldn’t reliably predict who progressed.</strong> We tested that question in 52 people with mild impairment. Adding either model to age and sex made the ordering slightly worse. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD.md">Compare diagnosis with later progression</a></p>
 <p><img src="blood-test.svg" alt="In 51 people with recorded age, age and sex ordered 74% of pairs correctly. Adding ParticleGAN gave 73% and 71% in two runs." /></p>
