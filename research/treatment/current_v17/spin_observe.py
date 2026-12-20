@@ -48,6 +48,8 @@ def aggregate(mat, groups, width, block=12000):
         if not len(ix):
             continue
         start, end = ptr[lo], ptr[hi]
+        if start == end:
+            continue
         val = mat["data"][start:end]
         col = mat["indices"][start:end]
         if (
@@ -149,10 +151,19 @@ def measured(folder, check=True):
 def contrast(wells, x, columns, keys, mode):
     """Pool control counts per arm, normalize using all genes, then equalize wells within drug."""
     marker, cut, half = VARIANTS[mode]
+    if (
+        not keys.is_unique
+        or len(wells) != len(x)
+        or not wells.index.equals(pd.RangeIndex(len(wells)))
+        or (wells.groupby("arm")[["batch", "marker"]].nunique() > 1).any(axis=None)
+    ):
+        raise ValueError("Ambiguous sample, label or control group")
     same = wells.marker.eq(marker)
     ctrl = wells[wells.control & same & (True if half is None else wells.half.eq(half))]
     totals = ctrl.groupby("arm").myeloid.sum()
     groups = totals[totals >= cut].index
+    if not len(groups):
+        raise ValueError("No eligible controls")
     pool = np.stack([x[ctrl.index[ctrl.arm == g]].sum(axis=0) for g in groups])
     data = wells[
         (~wells.control)
@@ -162,6 +173,8 @@ def contrast(wells, x, columns, keys, mode):
         & wells.arm.isin(groups)
     ].copy()
     data["used_controls"] = data.arm.map(totals)
+    if data.empty:
+        raise ValueError("No eligible drugs")
     control = groups.get_indexer(data.arm)
     ix = keys.get_indexer(data.inchikey)
     if min(control.min(), ix.min()) < 0 or not keys.is_unique:
