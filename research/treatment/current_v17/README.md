@@ -2,6 +2,10 @@
 
 **No drug passed the gene test at two plausible levels.** We could check 68 pairs of concentrations, but those pairs came from only 11 drugs. Trying other levels added no new drugs. [See every comparison](PLATES.md)
 
+## Did a drug pass the blood test in all three people?
+
+**Two of 121 compounds repeated a blood RNA change. Neither passed the full test.** One, SGC-CBP30, came close enough to help check how we measure the response. It’s a research tool. [Compare the 121 drugs](BLOOD_DRUGS.md)
+
 ## Can a blood test predict whose memory will worsen?
 
 **The blood model picked up differences between people with and without Alzheimer’s. It couldn’t reliably predict who progressed.** We tested that question in 52 people with mild impairment. Adding either model to age and sex made the ordering slightly worse. [Compare diagnosis with later progression](BLOOD.md)

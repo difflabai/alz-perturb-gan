@@ -79,6 +79,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![In 51 people with recorded age, age and sex ordered 74% of pairs correctly. Adding ParticleGAN gave 73% and 71% in two runs.](docs/blood-test.svg)
 
+**Two of 121 compounds repeated a blood RNA change. Neither passed the full test.** One, SGC-CBP30, came close enough to help check how we measure the response. It’s a research tool. [Compare the 121 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD_DRUGS.md)
+
+![Matching drugs in pairs on 107 shared drugs. Chance 50%, ParticleGAN and CellGemma 50.8%, another lab 64.2%, the other two donors 70.4%.](docs/blood-drugs.svg)
+
 **We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/THREE.md)
 
 **All nine flagged compounds looked good on amyloid. Seven had fewer than half as many surviving cells as the control.** This held across six new chemical families in one donor’s cells. A different lab found a weaker signal in the four compounds it checked. We’d require direct cell counts before trusting these marker changes. [Check the 121 added compounds and the other lab](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SURVIVAL.md)
@@ -1672,6 +1676,202 @@ At 2 µM, at least 20% lower Aβ42, no increase in Aβ42/Aβ40 and at least 90% 
 | no tau or ATP / Original best | 0 / 20 | 0 |
 | no tau or ATP / ParticleGAN 22 | 0 / 20 | 0 |
 | no tau or ATP / Random search | 0 / 20 | 0 |
+
+### Alzheimer’s · all blood tests · GSE63060
+
+A pass means an opposing gene change in all three people with a check on cell proportions at 1 µM. This cannot show treatment benefit. Ten choices from 121 drugs. Retrospective test. The two training studies use the same three blood donors for testing. [Source](research/treatment/current_v17/BLOOD_PLAN.md) · [Registered lists](research/rounds/2026-12-20-blood-all/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| All genes with CellGemma | 0 / 10 | 0 |
+| Alphabetical | 0 / 10 | 0 |
+| Compressed with CellGemma | 0 / 10 | 0 |
+| Control cells with CellGemma | 0 / 10 | 0 |
+| Control cells without blank correction | 0 / 10 | 0 |
+| Earlier tissue with CellGemma | 0 / 10 | 0 |
+| ParticleGAN with CellGemma | 0 / 10 | 0 |
+| ParticleGAN without blank correction | 0 / 10 | 0 |
+| Selected genes with CellGemma | 0 / 10 | 0 |
+
+### Alzheimer’s · all blood tests · GSE63061
+
+A pass means an opposing gene change in all three people with a check on cell proportions at 1 µM. This cannot show treatment benefit. Ten choices from 121 drugs. Retrospective test. The two training studies use the same three blood donors for testing. [Source](research/treatment/current_v17/BLOOD_PLAN.md) · [Registered lists](research/rounds/2026-12-20-blood-all-repeat/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| All genes with CellGemma | 0 / 10 | 0 |
+| Alphabetical | 0 / 10 | 0 |
+| Compressed with CellGemma | 0 / 10 | 0 |
+| Control cells with CellGemma | 0 / 10 | 0 |
+| Control cells without blank correction | 0 / 10 | 0 |
+| Earlier tissue with CellGemma | 0 / 10 | 0 |
+| ParticleGAN with CellGemma | 0 / 10 | 0 |
+| ParticleGAN without blank correction | 0 / 10 | 0 |
+| Selected genes with CellGemma | 0 / 10 | 0 |
+
+### Alzheimer’s · two screens at similar amounts · GSE63060
+
+A pass means an opposing gene change in all three people with a check on cell proportions at 1 µM. This cannot show treatment benefit. Ten choices from 107 drugs. Retrospective test. The two training studies use the same three blood donors for testing. [Source](research/treatment/current_v17/BLOOD_SECOND_PLAN.md) · [Registered lists](research/rounds/2026-12-20-blood-compare/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| All genes with CellGemma | 0 / 10 | 0 |
+| Alphabetical | 0 / 10 | 0 |
+| Average of starting finalists | 0 / 10 | 0 |
+| Best single score in training | 0 / 10 | 0 |
+| Best starting weights | 0 / 10 | 0 |
+| Compressed with CellGemma | 0 / 10 | 0 |
+| Control cells with CellGemma | 0 / 10 | 0 |
+| Control cells without blank correction | 0 / 10 | 0 |
+| Earlier tissue with CellGemma | 0 / 10 | 0 |
+| Equal weights | 0 / 10 | 0 |
+| LINCS with inferred genes, ParticleGAN | 0 / 10 | 0 |
+| LINCS with inferred genes, all | 0 / 10 | 0 |
+| LINCS with inferred genes, compressed | 0 / 10 | 0 |
+| LINCS with inferred genes, selected | 0 / 10 | 0 |
+| LINCS, ParticleGAN | 0 / 10 | 0 |
+| LINCS, all | 0 / 10 | 0 |
+| LINCS, compressed | 0 / 10 | 0 |
+| LINCS, selected | 0 / 10 | 0 |
+| Measured and CellGemma plus LINCS | 0 / 10 | 0 |
+| Measured pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN and CellGemma plus LINCS | 0 / 10 | 0 |
+| ParticleGAN pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN search, run 1 | 0 / 10 | 0 |
+| ParticleGAN search, run 2 | 0 / 10 | 0 |
+| ParticleGAN weight search | 0 / 10 | 0 |
+| ParticleGAN with CellGemma | 0 / 10 | 0 |
+| ParticleGAN without blank correction | 0 / 10 | 0 |
+| Proposals only, run 1 | 0 / 10 | 0 |
+| Proposals only, run 2 | 0 / 10 | 0 |
+| Proposed weights only | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| Selected genes with CellGemma | 0 / 10 | 0 |
+| Six inputs without generation | 0 / 10 | 0 |
+| Small changes to finalists | 0 / 10 | 0 |
+
+### Alzheimer’s · two screens at similar amounts · GSE63061
+
+A pass means an opposing gene change in all three people with a check on cell proportions at 1 µM. This cannot show treatment benefit. Ten choices from 107 drugs. Retrospective test. The two training studies use the same three blood donors for testing. [Source](research/treatment/current_v17/BLOOD_SECOND_PLAN.md) · [Registered lists](research/rounds/2026-12-20-blood-compare-repeat/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| All genes with CellGemma | 0 / 10 | 0 |
+| Alphabetical | 0 / 10 | 0 |
+| Average of starting finalists | 0 / 10 | 0 |
+| Best single score in training | 0 / 10 | 0 |
+| Best starting weights | 0 / 10 | 0 |
+| Compressed with CellGemma | 0 / 10 | 0 |
+| Control cells with CellGemma | 0 / 10 | 0 |
+| Control cells without blank correction | 0 / 10 | 0 |
+| Earlier tissue with CellGemma | 0 / 10 | 0 |
+| Equal weights | 0 / 10 | 0 |
+| LINCS with inferred genes, ParticleGAN | 0 / 10 | 0 |
+| LINCS with inferred genes, all | 0 / 10 | 0 |
+| LINCS with inferred genes, compressed | 0 / 10 | 0 |
+| LINCS with inferred genes, selected | 0 / 10 | 0 |
+| LINCS, ParticleGAN | 0 / 10 | 0 |
+| LINCS, all | 0 / 10 | 0 |
+| LINCS, compressed | 0 / 10 | 0 |
+| LINCS, selected | 0 / 10 | 0 |
+| Measured and CellGemma plus LINCS | 0 / 10 | 0 |
+| Measured pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN and CellGemma plus LINCS | 0 / 10 | 0 |
+| ParticleGAN pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN search, run 1 | 0 / 10 | 0 |
+| ParticleGAN search, run 2 | 0 / 10 | 0 |
+| ParticleGAN weight search | 0 / 10 | 0 |
+| ParticleGAN with CellGemma | 0 / 10 | 0 |
+| ParticleGAN without blank correction | 0 / 10 | 0 |
+| Proposals only, run 1 | 0 / 10 | 0 |
+| Proposals only, run 2 | 0 / 10 | 0 |
+| Proposed weights only | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| Selected genes with CellGemma | 0 / 10 | 0 |
+| Six inputs without generation | 0 / 10 | 0 |
+| Small changes to finalists | 0 / 10 | 0 |
+
+### Alzheimer’s · two screens at the same amount · GSE63060
+
+A pass means an opposing gene change in all three people with a check on cell proportions at 1 µM. This cannot show treatment benefit. Ten choices from 32 drugs. Retrospective test. The two training studies use the same three blood donors for testing. [Source](research/treatment/current_v17/BLOOD_SECOND_PLAN.md) · [Registered lists](research/rounds/2026-12-20-blood-exact/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| All genes with CellGemma | 0 / 10 | 0 |
+| Alphabetical | 0 / 10 | 0 |
+| Average of starting finalists | 0 / 10 | 0 |
+| Best single score in training | 0 / 10 | 0 |
+| Best starting weights | 0 / 10 | 0 |
+| Compressed with CellGemma | 0 / 10 | 0 |
+| Control cells with CellGemma | 0 / 10 | 0 |
+| Control cells without blank correction | 0 / 10 | 0 |
+| Earlier tissue with CellGemma | 0 / 10 | 0 |
+| Equal weights | 0 / 10 | 0 |
+| LINCS with inferred genes, ParticleGAN | 0 / 10 | 0 |
+| LINCS with inferred genes, all | 0 / 10 | 0 |
+| LINCS with inferred genes, compressed | 0 / 10 | 0 |
+| LINCS with inferred genes, selected | 0 / 10 | 0 |
+| LINCS, ParticleGAN | 0 / 10 | 0 |
+| LINCS, all | 0 / 10 | 0 |
+| LINCS, compressed | 0 / 10 | 0 |
+| LINCS, selected | 0 / 10 | 0 |
+| Measured and CellGemma plus LINCS | 0 / 10 | 0 |
+| Measured pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN and CellGemma plus LINCS | 0 / 10 | 0 |
+| ParticleGAN pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN search, run 1 | 0 / 10 | 0 |
+| ParticleGAN search, run 2 | 0 / 10 | 0 |
+| ParticleGAN weight search | 0 / 10 | 0 |
+| ParticleGAN with CellGemma | 0 / 10 | 0 |
+| ParticleGAN without blank correction | 0 / 10 | 0 |
+| Proposals only, run 1 | 0 / 10 | 0 |
+| Proposals only, run 2 | 0 / 10 | 0 |
+| Proposed weights only | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| Selected genes with CellGemma | 0 / 10 | 0 |
+| Six inputs without generation | 0 / 10 | 0 |
+| Small changes to finalists | 0 / 10 | 0 |
+
+### Alzheimer’s · two screens at the same amount · GSE63061
+
+A pass means an opposing gene change in all three people with a check on cell proportions at 1 µM. This cannot show treatment benefit. Ten choices from 32 drugs. Retrospective test. The two training studies use the same three blood donors for testing. [Source](research/treatment/current_v17/BLOOD_SECOND_PLAN.md) · [Registered lists](research/rounds/2026-12-20-blood-exact-repeat/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| All genes with CellGemma | 0 / 10 | 0 |
+| Alphabetical | 0 / 10 | 0 |
+| Average of starting finalists | 0 / 10 | 0 |
+| Best single score in training | 0 / 10 | 0 |
+| Best starting weights | 0 / 10 | 0 |
+| Compressed with CellGemma | 0 / 10 | 0 |
+| Control cells with CellGemma | 0 / 10 | 0 |
+| Control cells without blank correction | 0 / 10 | 0 |
+| Earlier tissue with CellGemma | 0 / 10 | 0 |
+| Equal weights | 0 / 10 | 0 |
+| LINCS with inferred genes, ParticleGAN | 0 / 10 | 0 |
+| LINCS with inferred genes, all | 0 / 10 | 0 |
+| LINCS with inferred genes, compressed | 0 / 10 | 0 |
+| LINCS with inferred genes, selected | 0 / 10 | 0 |
+| LINCS, ParticleGAN | 0 / 10 | 0 |
+| LINCS, all | 0 / 10 | 0 |
+| LINCS, compressed | 0 / 10 | 0 |
+| LINCS, selected | 0 / 10 | 0 |
+| Measured and CellGemma plus LINCS | 0 / 10 | 0 |
+| Measured pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN and CellGemma plus LINCS | 0 / 10 | 0 |
+| ParticleGAN pair with inferred genes | 0 / 10 | 0 |
+| ParticleGAN search, run 1 | 0 / 10 | 0 |
+| ParticleGAN search, run 2 | 0 / 10 | 0 |
+| ParticleGAN weight search | 0 / 10 | 0 |
+| ParticleGAN with CellGemma | 0 / 10 | 0 |
+| ParticleGAN without blank correction | 0 / 10 | 0 |
+| Proposals only, run 1 | 0 / 10 | 0 |
+| Proposals only, run 2 | 0 / 10 | 0 |
+| Proposed weights only | 0 / 10 | 0 |
+| Random search | 0 / 10 | 0 |
+| Selected genes with CellGemma | 0 / 10 | 0 |
+| Six inputs without generation | 0 / 10 | 0 |
+| Small changes to finalists | 0 / 10 | 0 |
 
 ### Alzheimer’s · which tests need a closer look?
 
