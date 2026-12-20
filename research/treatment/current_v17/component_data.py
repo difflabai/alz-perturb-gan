@@ -55,7 +55,7 @@ def inputs():
     req = v.pivot(index="sid", columns="aid", values="call").loc[t.sid, LATER]
     if not req.isin([YES, NO, OPEN]).all().all():
         raise ValueError("Missing component")
-    recorded = [ids.calls.require(row) for row in req.to_numpy()]
+    recorded = [ids.calls.require(list(row)) for row in req.to_numpy()]
     if not np.array_equal(recorded, y.result):
         raise ValueError("Unexpected requirement")
     labels = np.column_stack([y.result.eq(YES), req.eq(YES), y.result.ne(OPEN)])
