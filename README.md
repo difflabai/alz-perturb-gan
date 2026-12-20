@@ -37,6 +37,10 @@
 
 ![Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes.](docs/matched-retests.svg)
 
+**Predicting interference separately gave us 11 clear tau results in 20, up from nine.** The other nine were unclear. The starting rule also got 11. No new medicine emerged. [Compare the tau readings and controls](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPONENT.md)
+
+![In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear.](docs/test-components.svg)
+
 **We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/THREE.md)
 
 **All nine flagged compounds looked good on amyloid. Seven had fewer than half as many surviving cells as the control.** This held across six new chemical families in one donor’s cells. A different lab found a weaker signal in the four compounds it checked. We’d require direct cell counts before trusting these marker changes. [Check the 121 added compounds and the other lab](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SURVIVAL.md)
