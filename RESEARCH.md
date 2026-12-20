@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
-**We expanded the neural test from six chemical families to 45.** None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#batches) · [Which compounds counted?](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md)
+**The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.** The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. [See where the signals ranked](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -58,6 +58,8 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**We expanded the neural test from six chemical families to 45.** None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#batches) · [Which compounds counted?](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md)
 
 **We fixed a scoring problem that pushed 43 medicines to the bottom.** With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, [46 tests would tell us how far apart the models scored](https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz).
 
@@ -1522,6 +1524,38 @@ At the lowest earlier test amount below the original training range for each dru
 | Without CellGemma 22 · previous | 0 / 4 | 0 |
 | Without CellGemma 251 · lower | 0 / 4 | 0 |
 | Without CellGemma 251 · previous | 0 / 4 | 0 |
+
+### Alzheimer’s · changing what CellGemma sees
+
+Both tau changes with preserved cell energy at 5 µM. A replay on the original compounds, holding out related drugs. This compares laboratory rankings only. [Source](research/treatment/current_v17/CONTEXT_PLAN.md) · [Registered lists](research/rounds/2026-12-19-cell-context/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma prefix | 1 / 5 | 0 |
+| Chemistry | 1 / 5 | 0 |
+| Chemistry + RNA | 1 / 5 | 0 |
+| New CellGemma · ParticleGAN | 1 / 5 | 0 |
+| New CellGemma · measured | 1 / 5 | 0 |
+| RNA | 1 / 5 | 0 |
+| CellGemma generated | 0 / 5 | 0 |
+| CellGemma measured | 0 / 5 | 0 |
+| Combined with ParticleGAN | 0 / 5 | 0 |
+| Combined with measured cells | 0 / 5 | 0 |
+| Coverage | 0 / 5 | 0 |
+| Disease reversal | 0 / 5 | 0 |
+| New CellGemma · projected average | 0 / 5 | 0 |
+| New tissue · ParticleGAN | 0 / 5 | 0 |
+| New tissue · measured | 0 / 5 | 0 |
+| New tissue · projected average | 0 / 5 | 0 |
+| ParticleGAN reversal | 0 / 5 | 0 |
+| Reversal + New CellGemma · ParticleGAN | 0 / 5 | 0 |
+| Reversal + New CellGemma · measured | 0 / 5 | 0 |
+| Reversal + New CellGemma · projected average | 0 / 5 | 0 |
+| Three neighbors | 0 / 5 | 0 |
+| Tissue + New CellGemma · ParticleGAN | 0 / 5 | 0 |
+| Tissue + New CellGemma · measured | 0 / 5 | 0 |
+| Tissue + New CellGemma · projected average | 0 / 5 | 0 |
+| Training mean | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 
