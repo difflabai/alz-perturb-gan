@@ -97,7 +97,9 @@ def all_controls(w, folder, axis, cutoff, main):
         if (ix < 0).any():
             raise ValueError("Missing gene")
         x = data["values"][list(bv.GROUPS).index("myeloid")]
-        z = ch.log_cpm(x)[:, ix]
+        valid = x.sum(1) > 0
+        z = np.zeros((len(w), len(ix)))
+        z[valid] = ch.log_cpm(x[valid])[:, ix]
     eligible = set(main.loc[main.enough, "drug"])
     out = []
     for plate, s in w.groupby("plate"):
