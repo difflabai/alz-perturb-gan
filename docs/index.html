@@ -46,11 +46,10 @@
       </figcaption>
     </figure>
     <div class="context">
-      <p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
+      <p><strong>We found no new drug for keeping everyday skills.</strong> Both versions of our model picked galantamine. It slowed decline a little on one daily activity scale. A second trial was inconclusive. We missed a weaker clue for resveratrol that needs independent confirmation. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">See the four picks and what we missed</a></p>
+<p><img src="everyday.svg" alt="Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass." /></p>
+<p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
-<p><strong>We could tell drugs apart more often using the lab’s control cells.</strong> CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md">See the 57 drugs</a></p>
-<p><strong>One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.</strong> We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md">See where the other compounds fell short</a></p>
-<p><strong>All three rankings picked the same four drugs. One beat placebo on our chosen memory test.</strong> Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md">See the four results and their limits</a></p>
 
       <details id="checks">
         <summary>What were the two checks?</summary>
@@ -124,6 +123,9 @@
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
     </figure><p><strong>We checked the missing measurements.</strong> We found 23 drugs with a repeated level within our blood estimates. Only 11 had two sufficiently different levels. More measurements at the same level can’t fill this gap. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">Check each drug</a></p>
+<p><strong>We could tell drugs apart more often using the lab’s control cells.</strong> CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md">See the 57 drugs</a></p>
+<p><strong>One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.</strong> We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md">See where the other compounds fell short</a></p>
+<p><strong>All three rankings picked the same four drugs. One beat placebo on our chosen memory test.</strong> Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md">See the four results and their limits</a></p>
 <p><img src="repeat-levels.svg" alt="Eleven drugs had two repeated concentrations. None passed the gene check even on average." /></p>
 <p><strong>ParticleGAN found 3 repeat gene signals in 20 picks. The first reading found 5.</strong> Just 22 of 1,272 compounds were tested within the estimated blood limit. None of those 22 passed both readings. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RETEST.md">See which signals disappeared</a></p>
 <p><img src="retest-picks.svg" alt="Alzheimer’s repeat RNA hits in 20 choices. First reading 5, ParticleGAN 3 and fresh mixtures 2." /></p>
@@ -8968,6 +8970,201 @@
 <td>Reading / Negative mean</td>
 <td style="text-align: right;">0 / 20</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="daily-abilities--molecule-ranking" class="level3">
+<h3>Daily abilities · molecule ranking</h3>
+<p>Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. One selected placebo comparison per parent. Includes previously reviewed trials and secondary measures. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-everyday-structure/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CellGemma tissue · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue · compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue · measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · complete</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · complete</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>CellGemma tissue and blood · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma tissue and blood · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma tissue and blood · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma tissue difference · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue difference · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue difference · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="daily-abilities--target-ranking" class="level3">
+<h3>Daily abilities · target ranking</h3>
+<p>Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. One selected placebo comparison per parent. Includes previously reviewed trials and secondary measures. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-everyday-target/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,40 @@
+{
+  "environment": {
+    "attention": "sdpa",
+    "hardware": "NVIDIA RTX A6000",
+    "model": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "precision": "bfloat16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.25.1"
+  },
+  "source": {
+    "../generate.py": "bb265757ac76d13836e3a928fe10890a7dde5a7733209c6554be58bd5eafb8a5",
+    "blood/forecast.json": "bed29d99432f1cd062a52b8115e0593e69d289be7c8443a1a0e8e66ab508305d",
+    "blood/inputs.csv.gz": "ea9847c1ccf3f195aa285337a32484feb5a492c82f50c2d3594442346bb362df",
+    "blood_axes.py": "1e45593aa7f0354ad8851feee5ebd1c1a82694b7ac83bd1be8c0bef26f7c5bc0",
+    "blood_data.py": "d1dc74daf2f2cec02a5f2d6e93c5bd2813f52a0c9107530ba49eb827584f52b2",
+    "blood_first.py": "0621f77dffab62b41796712756422fe1116eb312076d94ef368d68c4312b387d",
+    "context/prompts.csv.gz": "56b266c8d7d878709561b9657c6272a90e9fb93f9a044e9a5b9e2d40953bfabb",
+    "context_forward.py": "385eeb95bf4f6d2b87c847e1987ae3e728b04b886386cc5ce1ceaeea850bb458",
+    "everyday/source.json": "d59d620e2af5b3ea9c565068c8af275aed26fc9a96b87c23f71432ecbb5cd9be",
+    "everyday_infer.py": "cb18f82c380033179fdfed8e4ff8fdf0d620732b05455dd9c3ea77de6d04f6d4",
+    "multi/vocabulary.csv.gz": "0f5cd8ff84a05a13799fe11f4011b4a5e9bf12ae9d1084e5113748ea4b1ed64a",
+    "multi_inputs.py": "402aa7ab843fd41fa885f4beadd4cc51cea9021d1cf04d6473d0b82e522d3b76"
+  },
+  "stats": "974c51476f377dac5483e77ae1a1bde2f3d192165bc1e9a0c1a225773986a920",
+  "vectors": {
+    "63060_complete": "e8a818bde4390d1b537e664cae5bcce785bf7fb5592787536b43c47916d1079a",
+    "63060_direct": "fb8c3008b5cb3017dd024fada3ca99e80419fffe55acc8c0cb37e7ce876e6e65",
+    "63060_generated": "1d8d669d54a9f688a79026a85cb00469f89393c0cae96abb1c7cc29de0ed9f26",
+    "63060_projected": "23fdfacca71b4fe2d43f102c8e2c20fceb7da8f77182655311c1727ae8244b4e",
+    "63061_complete": "6bbc4dbf3b1c0855d97dc2a428a43c13cfaf633f772019d091d60950899cd60f",
+    "63061_direct": "fec603a0c387ea0d35a5f43c31095f0d8d557ae3f3721d67b9589369c6214ac5",
+    "63061_generated": "061eaefd1d239facab34c2dc7f1965262bc8b764f7fe255a77375e47ef3d978d",
+    "63061_projected": "8b8cf495b48fb7f109ca4280f011c2fd84ab1dd0d31dad67d9bd84657faf885d",
+    "direct": "46742136c7b190100ceba5d13cc1706fd7123d34d037261e98d7f1ad83fb5de6",
+    "generated": "bc952a6a8d8fd494b7986e134361e41a7edaf7dd97deed5dd3d2ab33abf94746",
+    "projected": "c45e9e645a1e64ee0c239cc9c2b12d36cdf3e08b4ea80659440d2ee6edb829e8",
+    "reference": "50612d765957c38cd28ddb3db67dafa104631e48d72baa7699e5d78f5a015ecb",
+    "vehicle": "e97c0f3212e2eeca67754a6c55c3aa2b18fd6ef6538b6e0ccd72c572a54f18f5"
+  }
+}
