@@ -1,4 +1,8 @@
-# Did the two Alzheimer’s signals repeat together?
+# Can we tell which changes in tau need a second look?
+
+**ParticleGAN went from four warnings to seven in 20 checks. Cell counts found eleven.** The best starting rule found eight. We’d keep measuring how many neurons survive before treating lower tau as good news. [Compare all the rules](CONTROLLERS.md)
+
+## Did the two Alzheimer’s signals repeat together?
 
 **[One compound cleared both early cell tests out of 1,056. It missed the follow-up.](AMYLOID.md)** Chemical similarity found three of the 17 compounds that passed our amyloid and cell checks in 20 choices. ParticleGAN found none.
 

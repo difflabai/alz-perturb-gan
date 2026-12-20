@@ -16,7 +16,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
 
-**We found six small gene signals in a neural cell line.** We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. [See the six and the warnings](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md)
+**ParticleGAN caught seven low-energy readings, up from four.** A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. [See which changes helped](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -58,6 +58,12 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**How well can the search learn a known answer?** We made a score from its 16 inputs using alternating positive and negative weights. The generated rules got 84.9% of the artificial pairs right. The starting rule got 85.1%. [See the model checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md)
+
+![In 20 checks, the first ParticleGAN search caught 4 warnings, the full reading with retention 7, the best starting rule 8 and cell count 11.](docs/controller-check.svg)
+
+**We found six small gene signals in a neural cell line.** We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. [See the six and the warnings](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md)
 
 **In 20 choices, chemical similarity found three of the 17 compounds that passed our amyloid and cell checks. ParticleGAN found none.** Five of its choices lowered the markers, but all five had too few surviving cells.
 
@@ -1656,6 +1662,63 @@ A pass here means we correctly flagged low ATP at either reading. It is a labora
 | Shuffled training | 2 / 20 | 0 |
 | Simulated and chemistry | 2 / 20 | 0 |
 | CellGemma generated ridge | 1 / 20 | 0 |
+
+### Alzheimer’s · should we keep the first rule?
+
+A hit identifies low ATP at either reading. It is a laboratory warning. Retrospective check of training choices. Five places per held group of chemical families, 20 in total. [Source](research/treatment/current_v17/CONTROLLER_PLAN.md) · [Registered lists](research/rounds/2026-12-20-controllers/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Reading / Count at 3.33 | 11 / 20 | 0 |
+| Warning / Count at 3.33 | 11 / 20 | 0 |
+| Reading / Original best | 8 / 20 | 0 |
+| Reading / Local search 22 | 7 / 20 | 0 |
+| Reading / Local search with retention | 7 / 20 | 0 |
+| Reading / Local search with retention 22 | 7 / 20 | 0 |
+| Reading / Local search with retention 251 | 7 / 20 | 0 |
+| Reading / ParticleGAN with retention | 7 / 20 | 0 |
+| Reading / ParticleGAN with retention 22 | 7 / 20 | 0 |
+| Reading / ParticleGAN with retention 251 | 7 / 20 | 0 |
+| Reading / Random search with retention | 7 / 20 | 0 |
+| Reading / Random search with retention 22 | 7 / 20 | 0 |
+| Warning / Input mean | 7 / 20 | 0 |
+| Warning / Random search | 7 / 20 | 0 |
+| Reading / Random search with retention 251 | 6 / 20 | 0 |
+| Warning / Local search | 6 / 20 | 0 |
+| Warning / Local search with retention 251 | 6 / 20 | 0 |
+| Warning / Original best | 6 / 20 | 0 |
+| Warning / ParticleGAN with retention | 6 / 20 | 0 |
+| Warning / ParticleGAN with retention 22 | 6 / 20 | 0 |
+| Warning / Random search with retention 251 | 6 / 20 | 0 |
+| Reading / Local search | 5 / 20 | 0 |
+| Reading / ParticleGAN 251 | 5 / 20 | 0 |
+| Reading / Ridge | 5 / 20 | 0 |
+| Warning / Local search with retention | 5 / 20 | 0 |
+| Warning / ParticleGAN with retention 251 | 5 / 20 | 0 |
+| Reading / Local search 251 | 4 / 20 | 0 |
+| Reading / ParticleGAN 22 | 4 / 20 | 0 |
+| Warning / ParticleGAN | 4 / 20 | 0 |
+| Warning / ParticleGAN 22 | 4 / 20 | 0 |
+| Warning / Proposal mean | 4 / 20 | 0 |
+| Warning / Random search with retention | 4 / 20 | 0 |
+| Warning / Random search with retention 22 | 4 / 20 | 0 |
+| Warning / Ridge | 4 / 20 | 0 |
+| Reading / Example mean | 3 / 20 | 0 |
+| Reading / Input mean | 3 / 20 | 0 |
+| Reading / ParticleGAN | 3 / 20 | 0 |
+| Reading / Proposal mean | 3 / 20 | 0 |
+| Reading / Random search 22 | 3 / 20 | 0 |
+| Reading / Random search 251 | 3 / 20 | 0 |
+| Warning / Local search 22 | 3 / 20 | 0 |
+| Warning / Local search 251 | 3 / 20 | 0 |
+| Warning / Local search with retention 22 | 3 / 20 | 0 |
+| Warning / ParticleGAN 251 | 3 / 20 | 0 |
+| Warning / Random search 22 | 3 / 20 | 0 |
+| Warning / Random search 251 | 3 / 20 | 0 |
+| Warning / Example mean | 2 / 20 | 0 |
+| Warning / Negative mean | 2 / 20 | 0 |
+| Reading / Random search | 1 / 20 | 0 |
+| Reading / Negative mean | 0 / 20 | 0 |
 
 ### Alzheimer’s · flag a lower viable cell count
 

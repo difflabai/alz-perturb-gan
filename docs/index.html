@@ -50,7 +50,7 @@
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>Neither bumetanide nor sildenafil moved up our list.</strong> Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md">See the wider test</a></p>
 <p><strong>One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.</strong> We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md">See where the other compounds fell short</a></p>
-<p><strong>We found six small gene signals in a neural cell line.</strong> We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md">See the six and the warnings</a></p>
+<p><strong>ParticleGAN caught seven low-energy readings, up from four.</strong> A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md">See which changes helped</a></p>
 
       <details id="checks">
         <summary>What were the two checks?</summary>
@@ -123,7 +123,10 @@
         <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td>54.2%</td><td>55.7%</td></tr><tr><th scope="row">Other cells</th><td>54.4%</td><td>51.4%</td></tr><tr><th scope="row">Regression</th><td>51.1%</td><td>52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td>50.0%</td><td>55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td>51.5%</td><td>52.2%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
-    </figure><p><strong>In 20 choices, chemical similarity found three of the 17 compounds that passed our amyloid and cell checks. ParticleGAN found none.</strong> Five of its choices lowered the markers, but all five had too few surviving cells.</p>
+    </figure><p><strong>How well can the search learn a known answer?</strong> We made a score from its 16 inputs using alternating positive and negative weights. The generated rules got 84.9% of the artificial pairs right. The starting rule got 85.1%. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md">See the model checks</a></p>
+<p><img src="controller-check.svg" alt="In 20 checks, the first ParticleGAN search caught 4 warnings, the full reading with retention 7, the best starting rule 8 and cell count 11." /></p>
+<p><strong>We found six small gene signals in a neural cell line.</strong> We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md">See the six and the warnings</a></p>
+<p><strong>In 20 choices, chemical similarity found three of the 17 compounds that passed our amyloid and cell checks. ParticleGAN found none.</strong> Five of its choices lowered the markers, but all five had too few surviving cells.</p>
 <p><img src="amyloid-check.svg" alt="105 of 1,056 passed the amyloid marker checks, 17 also retained enough cells, one passed the first tau and energy test, and none cleared both follow-ups." /></p>
 <p><strong>Cell counts helped spot low energy in neurons.</strong> In 20 checks, counts from a different cell type flagged 11 compounds with low energy. ParticleGAN caught four. We’d keep measuring energy in neurons. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/WARNINGS.md">Compare the 20 checks</a></p>
 <p><strong>The first neuron reading picked three repeat signals in five tries.</strong> Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. <a href="#wider-tests">Compare five choices in human neurons</a></p>
@@ -7357,6 +7360,271 @@
 <tr>
 <td>CellGemma generated ridge</td>
 <td style="text-align: right;">1 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--should-we-keep-the-first-rule" class="level3">
+<h3>Alzheimer’s · should we keep the first rule?</h3>
+<p>A hit identifies low ATP at either reading. It is a laboratory warning. Retrospective check of training choices. Five places per held group of chemical families, 20 in total. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLER_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-controllers/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading / Count at 3.33</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Count at 3.33</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Original best</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Local search 22</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Local search with retention</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Local search with retention 22</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Local search with retention 251</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / ParticleGAN with retention</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / ParticleGAN with retention 22</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / ParticleGAN with retention 251</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Random search with retention</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Random search with retention 22</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Input mean</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Random search</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Random search with retention 251</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Local search</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Local search with retention 251</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Original best</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / ParticleGAN with retention</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / ParticleGAN with retention 22</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Random search with retention 251</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Local search</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / ParticleGAN 251</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Ridge</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Local search with retention</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / ParticleGAN with retention 251</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Local search 251</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / ParticleGAN 22</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / ParticleGAN</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / ParticleGAN 22</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Proposal mean</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Random search with retention</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Random search with retention 22</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Ridge</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Example mean</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Input mean</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / ParticleGAN</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Proposal mean</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Random search 22</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Random search 251</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Local search 22</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Local search 251</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Local search with retention 22</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / ParticleGAN 251</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Random search 22</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Random search 251</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Example mean</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Warning / Negative mean</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Random search</td>
+<td style="text-align: right;">1 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reading / Negative mean</td>
+<td style="text-align: right;">0 / 20</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
