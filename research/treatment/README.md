@@ -45,6 +45,10 @@
 
 ![In 51 people with recorded age, age and sex ordered 74% of pairs correctly. Adding ParticleGAN gave 73% and 71% in two runs.](../../docs/blood-test.svg)
 
+**Two of 121 compounds repeated a blood RNA change. Neither passed the full test.** One, SGC-CBP30, came close enough to help check how we measure the response. It’s a research tool. [Compare the 121 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD_DRUGS.md)
+
+![Matching drugs in pairs on 107 shared drugs. Chance 50%, ParticleGAN and CellGemma 50.8%, another lab 64.2%, the other two donors 70.4%.](../../docs/blood-drugs.svg)
+
 **We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/THREE.md)
 
 **All nine flagged compounds looked good on amyloid. Seven had fewer than half as many surviving cells as the control.** This held across six new chemical families in one donor’s cells. A different lab found a weaker signal in the four compounds it checked. We’d require direct cell counts before trusting these marker changes. [Check the 121 added compounds and the other lab](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SURVIVAL.md)
