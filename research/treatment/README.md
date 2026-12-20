@@ -29,6 +29,10 @@
 
 ![Eleven drugs had two repeated concentrations. None passed the gene check even on average.](../../docs/repeat-levels.svg)
 
+**ParticleGAN found 3 repeat gene signals in 20 picks. The first reading found 5.** Just 22 of 1,272 compounds were tested within the estimated blood limit. None of those 22 passed both readings. [See which signals disappeared](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RETEST.md)
+
+![Alzheimer’s repeat RNA hits in 20 choices. First reading 5, ParticleGAN 3 and fresh mixtures 2.](../../docs/retest-picks.svg)
+
 **The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](../../docs/paired-models.svg)
