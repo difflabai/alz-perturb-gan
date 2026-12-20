@@ -6,7 +6,7 @@
 
 **20 December 2026** · **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](research/treatment/current_v17/PLATES.md)
 
-**20 December 2026** · **Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md)
+**20 December 2026** · **Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md) [What limited the search?](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CHOICE.md)
 
 **20 December 2026** · **The Alzheimer’s panel helped tell drugs apart in blood.** In a test on 128 drugs, ParticleGAN’s search matched the right drug over a rival 56.2% of the time. A simpler rule got 57.6%. One result depended on the choice of control. It didn’t repeat in the second group of people. [Compare the labs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SPIN.md)
 
