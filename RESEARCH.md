@@ -63,6 +63,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Eleven drugs had two repeated concentrations. None passed the gene check even on average.](docs/repeat-levels.svg)
 
+**ParticleGAN found 3 repeat gene signals in 20 picks. The first reading found 5.** Just 22 of 1,272 compounds were tested within the estimated blood limit. None of those 22 passed both readings. [See which signals disappeared](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RETEST.md)
+
+![Alzheimer’s repeat RNA hits in 20 choices. First reading 5, ParticleGAN 3 and fresh mixtures 2.](docs/retest-picks.svg)
+
 **The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](docs/paired-models.svg)
@@ -1891,6 +1895,71 @@ Lower tau ratio and preserved ATP in the earlier screen. No patient outcomes. Pr
 | Single ridge | 0 / 20 | 0 |
 | Standalone E22 | 0 / 20 | 0 |
 | Standalone E22 22 | 0 / 20 | 0 |
+
+### Alzheimer’s · which first readings justify a retest?
+
+Above the fixed gene activity threshold on another plate. This does not establish a treatment effect. Retrospective development study. Hold out entire series and chemical families. Five choices per group, 20 in total. [Source](research/treatment/current_v17/RETEST_PLAN.md) · [Registered lists](research/rounds/2026-12-20-retest/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Average precision / Fresh | 6 / 20 | 0 |
+| Average precision / ParticleGAN | 5 / 20 | 0 |
+| Average precision / ParticleGAN 22 | 5 / 20 | 0 |
+| Average precision / ParticleGAN 251 | 5 / 20 | 0 |
+| Direct | 5 / 20 | 0 |
+| First and level | 5 / 20 | 0 |
+| Ordering / Forced ParticleGAN | 5 / 20 | 0 |
+| Solvent | 5 / 20 | 0 |
+| Without profiles / Fresh | 5 / 20 | 0 |
+| Without profiles / Local | 5 / 20 | 0 |
+| Average precision / Example mean | 4 / 20 | 0 |
+| Average precision / Forced ParticleGAN | 4 / 20 | 0 |
+| Average precision / Local | 4 / 20 | 0 |
+| Average precision / Starting winner | 4 / 20 | 0 |
+| Equal vote | 4 / 20 | 0 |
+| Example mean | 4 / 20 | 0 |
+| Generated | 4 / 20 | 0 |
+| Ordering / Example mean | 4 / 20 | 0 |
+| ParticleGAN 251 | 4 / 20 | 0 |
+| RNA 0.1 | 4 / 20 | 0 |
+| Without generated / Forced ParticleGAN | 4 / 20 | 0 |
+| Without generated / ParticleGAN | 4 / 20 | 0 |
+| Without generated / ParticleGAN 22 | 4 / 20 | 0 |
+| Without generated / ParticleGAN 251 | 4 / 20 | 0 |
+| Without profiles / Example mean | 4 / 20 | 0 |
+| Without profiles / Forced ParticleGAN | 4 / 20 | 0 |
+| Without profiles / ParticleGAN | 4 / 20 | 0 |
+| Without profiles / ParticleGAN 22 | 4 / 20 | 0 |
+| Without profiles / ParticleGAN 251 | 4 / 20 | 0 |
+| Without profiles / Starting winner | 4 / 20 | 0 |
+| Compressed | 3 / 20 | 0 |
+| Fitted mixture | 3 / 20 | 0 |
+| Forced ParticleGAN | 3 / 20 | 0 |
+| Local | 3 / 20 | 0 |
+| Ordering / Fresh | 3 / 20 | 0 |
+| Ordering / ParticleGAN | 3 / 20 | 0 |
+| Ordering / ParticleGAN 22 | 3 / 20 | 0 |
+| Ordering / ParticleGAN 251 | 3 / 20 | 0 |
+| Ordering / Starting winner | 3 / 20 | 0 |
+| ParticleGAN | 3 / 20 | 0 |
+| ParticleGAN 22 | 3 / 20 | 0 |
+| RNA event | 3 / 20 | 0 |
+| RNA neighbors | 3 / 20 | 0 |
+| Starting winner | 3 / 20 | 0 |
+| Without generated / Example mean | 3 / 20 | 0 |
+| Without generated / Fresh | 3 / 20 | 0 |
+| Without generated / Local | 3 / 20 | 0 |
+| Without generated / Starting winner | 3 / 20 | 0 |
+| Chemical ridge | 2 / 20 | 0 |
+| Fresh | 2 / 20 | 0 |
+| Ordering / Local | 2 / 20 | 0 |
+| RNA 1 | 2 / 20 | 0 |
+| RNA 10 | 1 / 20 | 0 |
+| RNA cubic | 1 / 20 | 0 |
+| RNA ranks | 1 / 20 | 0 |
+| RNA signs | 1 / 20 | 0 |
+| RNA quadratic | 0 / 20 | 0 |
+| RNA size | 0 / 20 | 0 |
 
 <!-- end follow-ups -->
 
