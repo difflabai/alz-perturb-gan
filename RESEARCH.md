@@ -71,6 +71,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes.](docs/matched-retests.svg)
 
+**Predicting interference separately gave us 11 clear tau results in 20, up from nine.** The other nine were unclear. The starting rule also got 11. No new medicine emerged. [Compare the tau readings and controls](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPONENT.md)
+
+![In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear.](docs/test-components.svg)
+
 **We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/THREE.md)
 
 **All nine flagged compounds looked good on amyloid. Seven had fewer than half as many surviving cells as the control.** This held across six new chemical families in one donor’s cells. A different lab found a weaker signal in the four compounds it checked. We’d require direct cell counts before trusting these marker changes. [Check the 121 added compounds and the other lab](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SURVIVAL.md)
@@ -1704,6 +1708,101 @@ A pass here means we correctly flagged low ATP at either reading. It is a labora
 | Shuffled training | 2 / 20 | 0 |
 | Simulated and chemistry | 2 / 20 | 0 |
 | CellGemma generated ridge | 1 / 20 | 0 |
+
+### Predicting separate control results
+
+Thioflavin T inhibition and inactive optical control. An unresolved result is never counted as a pass. Known outcomes, four held groups of families. Five choices each. [Source](research/treatment/current_v17/COMPONENT_PLAN.md) · [Registered lists](research/rounds/2026-12-20-components/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Full models only / Example mean | 14 / 20 | 6 |
+| Full models only / Fresh | 13 / 20 | 7 |
+| Full models only / Local | 13 / 20 | 7 |
+| Full models only / ParticleGAN | 13 / 20 | 7 |
+| Full models only / ParticleGAN 22 | 13 / 20 | 7 |
+| Full models only / ParticleGAN 251 | 13 / 20 | 7 |
+| Full models only / Starting winner | 13 / 20 | 7 |
+| Combined only / Example mean | 12 / 20 | 7 |
+| Combined only / Forced ParticleGAN | 12 / 20 | 7 |
+| Forced ParticleGAN | 12 / 20 | 8 |
+| Full models only / Forced ParticleGAN | 12 / 20 | 8 |
+| Joint First forest | 12 / 20 | 7 |
+| Joint Full forest | 12 / 20 | 7 |
+| Centered / Example mean | 11 / 20 | 9 |
+| Centered / Forced ParticleGAN | 11 / 20 | 9 |
+| Centered / Fresh | 11 / 20 | 9 |
+| Centered / Local | 11 / 20 | 9 |
+| Centered / ParticleGAN | 11 / 20 | 9 |
+| Centered / ParticleGAN 22 | 11 / 20 | 8 |
+| Centered / Starting winner | 11 / 20 | 8 |
+| Combined only / Local | 11 / 20 | 7 |
+| Equal vote | 11 / 20 | 8 |
+| Example mean | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Fresh | 11 / 20 | 9 |
+| Joint Full logistic | 11 / 20 | 8 |
+| Local | 11 / 20 | 9 |
+| Minimum Full forest | 11 / 20 | 7 |
+| Original inputs / Local | 11 / 20 | 9 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 22 | 11 / 20 | 9 |
+| ParticleGAN 251 | 11 / 20 | 8 |
+| Product Full forest | 11 / 20 | 9 |
+| Separate only / Example mean | 11 / 20 | 8 |
+| Separate only / Local | 11 / 20 | 7 |
+| Starting winner | 11 / 20 | 8 |
+| Average Full logistic | 10 / 20 | 10 |
+| Centered / ParticleGAN 251 | 10 / 20 | 10 |
+| Combined only / ParticleGAN | 10 / 20 | 9 |
+| Combined only / ParticleGAN 251 | 10 / 20 | 9 |
+| Combined only / Starting winner | 10 / 20 | 8 |
+| Forest | 10 / 20 | 9 |
+| Full logistic | 10 / 20 | 10 |
+| Full ridge | 10 / 20 | 10 |
+| Minimum Full logistic | 10 / 20 | 9 |
+| Original inputs / ParticleGAN 251 | 10 / 20 | 9 |
+| Product Full logistic | 10 / 20 | 10 |
+| Separate only / Forced ParticleGAN | 10 / 20 | 9 |
+| Separate only / ParticleGAN | 10 / 20 | 8 |
+| Separate only / ParticleGAN 22 | 10 / 20 | 8 |
+| Separate only / ParticleGAN 251 | 10 / 20 | 8 |
+| Stack forest | 10 / 20 | 10 |
+| Stack logistic | 10 / 20 | 9 |
+| Combined only / Fresh | 9 / 20 | 9 |
+| Combined only / ParticleGAN 22 | 9 / 20 | 9 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Joint First boosting | 9 / 20 | 9 |
+| Original inputs / Example mean | 9 / 20 | 9 |
+| Original inputs / Forced ParticleGAN | 9 / 20 | 10 |
+| Original inputs / Fresh | 9 / 20 | 9 |
+| Original inputs / ParticleGAN | 9 / 20 | 10 |
+| Original inputs / ParticleGAN 22 | 9 / 20 | 9 |
+| Original inputs / Starting winner | 9 / 20 | 9 |
+| Product consensus | 9 / 20 | 10 |
+| Separate only / Fresh | 9 / 20 | 9 |
+| Separate only / Starting winner | 9 / 20 | 9 |
+| Stack ridge | 9 / 20 | 9 |
+| Average First boosting | 8 / 20 | 11 |
+| Average First forest | 8 / 20 | 10 |
+| Minimum First forest | 8 / 20 | 8 |
+| Product First boosting | 8 / 20 | 10 |
+| Product First forest | 8 / 20 | 9 |
+| Average Full forest | 7 / 20 | 13 |
+| Minimum First boosting | 7 / 20 | 11 |
+| Minimum First logistic | 7 / 20 | 12 |
+| Shuffled / Fresh | 5 / 20 | 9 |
+| Shuffled / ParticleGAN 251 | 5 / 20 | 9 |
+| Shuffled / Starting winner | 5 / 20 | 9 |
+| Average First logistic | 4 / 20 | 13 |
+| Joint First logistic | 4 / 20 | 14 |
+| Product First logistic | 4 / 20 | 13 |
+| Shuffled / Local | 4 / 20 | 10 |
+| Shuffled / ParticleGAN | 4 / 20 | 10 |
+| Shuffled / ParticleGAN 22 | 4 / 20 | 11 |
+| Shuffled / Example mean | 2 / 20 | 5 |
+| Deposited score | 1 / 20 | 7 |
+| Readable | 1 / 20 | 11 |
+| Shuffled / Forced ParticleGAN | 0 / 20 | 9 |
 
 ### Alzheimer’s · should we keep the first rule?
 
