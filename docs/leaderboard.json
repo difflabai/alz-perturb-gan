@@ -52804,6 +52804,694 @@
         "research/treatment/current_v17/CONTEXT_PLAN.md": "53d02726be654c6e2f913b813270189d931afe10428753df4620040d47c931e6",
         "research/rounds/2026-12-19-cell-context/outcomes.csv": "b4932725a786af855945655f763927d8351a9d002babe57f846ca43ff4c2aead"
       }
+    },
+    {
+      "id": "2026-12-20-neural-counts",
+      "status": "Scored",
+      "design": "Retrospective. A hit means a warning. Five slots among 77 neural cell tests. Related molecules were excluded from each fit. The counts and lost wells rules also use measurements after exposure.",
+      "endpoint": "Warning from microscopy at 10 µM after 48 hours.",
+      "source": "research/treatment/current_v17/NEURAL_PLAN.md",
+      "title": "Alzheimer’s · flag a lower viable cell count",
+      "results": [
+        {
+          "method": "Counts · 10 µM",
+          "hits": 4,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.8,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "bosutinib (UBPYILGKFZZVDX-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ceritinib (VERWOWGGCGHDQE-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "pelitinib (WVUNYSQLFKLYNI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ponatinib (PHXJVRSECIGDHY-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Counts · 1 µM",
+          "hits": 3,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.6,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "a443654 (YWTBGJGMTBHQTM-IBGZPJMESA-N)",
+              "hit": true
+            },
+            {
+              "id": "torin2 (GUXXEUUYCAYESJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Lost RNA wells",
+          "hits": 3,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.6,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "ikk16 (BWZJBXAPRCVCKQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ldn-193189 (CDOVNWNANFFLFJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "(+)-jq1 (DNVXATUJJDPFDM-KRWDZBQOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "fedratinib (JOOXLOJCABQBSG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "dovitinib (KCOYQXZDFIIGCY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Measured · 1 µM",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "kw2449 (YYLKKYCXAOBSRM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Measured · Change",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "h89 (ZKZXNDJNWUTGDK-NSCUHMNNSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "(+)-jq1 (DNVXATUJJDPFDM-KRWDZBQOSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN · 1 µM",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "kw2449 (YYLKKYCXAOBSRM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN · Change",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "(+)-jq1 (DNVXATUJJDPFDM-KRWDZBQOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "mrt67307 (UKBGBACORPRCGG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "h89 (ZKZXNDJNWUTGDK-NSCUHMNNSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Projected · 1 µM",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "(+)-jq1 (DNVXATUJJDPFDM-KRWDZBQOSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Projected · 10 µM",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Projected · Change",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "(+)-jq1 (DNVXATUJJDPFDM-KRWDZBQOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "bortezomib (GXJABQQUPOEUTA-RDJZCZTQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "jwe-035 (PXGLIUGVLBRUBV-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Three neighbors",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "brivanib (WCWUXEGQKLTGDX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dovitinib (KCOYQXZDFIIGCY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "crizotinib (KTEIFNKAUNYNJU-GFCCVEGCSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Chemistry",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "azd-1480 (PDOQBOJDRPLBQU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Measured · 10 µM",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "kw2449 (YYLKKYCXAOBSRM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN · 10 µM",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "kw2449 (YYLKKYCXAOBSRM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Plate",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "neratinib (JWNPDZNEKVCWMY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "afatinib (ULXXDDBFHOBEHA-INIZCTEOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pelitinib (WVUNYSQLFKLYNI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Prefix · 1 µM",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "kw2449 (YYLKKYCXAOBSRM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Prefix · 10 µM",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "kw2449 (YYLKKYCXAOBSRM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Prefix · Change",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "enzastaurin (AXRCEOKUDYDWLF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reference · 1 µM",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "bortezomib (GXJABQQUPOEUTA-RDJZCZTQSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reference · 10 µM",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "bortezomib (GXJABQQUPOEUTA-RDJZCZTQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "palbociclib (AHJRHEGDXFFMBM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reference · Change",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "(+)-jq1 (DNVXATUJJDPFDM-KRWDZBQOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "mrt67307 (UKBGBACORPRCGG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dactolisib (JOGKUKXHTYWRGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-20-neural-counts/round.json": "f4d6d90a99cf2642add7bf50695d28a67e1d93de71ef9fe08541e5e8832b5b23",
+        "research/rounds/2026-12-20-neural-counts/picks.json": "b2732965ed75592e4c6d94e4962b59f3e7183694e5ffc334f972ad4d70f6d81a",
+        "research/treatment/current_v17/NEURAL_PLAN.md": "43fd4324e0dcbe6abb2dddf261f75aea55c8e5fa9e4f279ebdc760ef832e84ac",
+        "research/rounds/2026-12-20-neural-counts/outcomes.csv": "3fa698c65217a983de8b025f6f432dd943e6e201440219e26c3a79752f8297a4"
+      }
     }
   ]
 }
