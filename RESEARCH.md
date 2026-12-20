@@ -14,7 +14,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
 
-**The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
+**Cell counts helped spot low energy in neurons.** In 20 checks, counts from a different cell type flagged 11 compounds with low energy. ParticleGAN caught four. We’d keep measuring energy in neurons. [Compare the 20 checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/WARNINGS.md)
 
 **We found six small gene signals in a neural cell line.** We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. [See the six and the warnings](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md)
 
@@ -58,6 +58,8 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
 **The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.** The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. [See where the signals ranked](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md)
 
@@ -1558,6 +1560,46 @@ Both tau changes with preserved cell energy at 5 µM. A replay on the original c
 | Tissue + New CellGemma · measured | 0 / 5 | 0 |
 | Tissue + New CellGemma · projected average | 0 / 5 | 0 |
 | Training mean | 0 / 5 | 0 |
+
+### Alzheimer’s · which tests need a closer look?
+
+A pass here means we correctly flagged low ATP at either reading. It is a laboratory warning. Historical check. Five choices per held group of drug families. Finding a warning does not count as a treatment success. [Source](research/treatment/current_v17/WARNING_PLAN.md) · [Registered lists](research/rounds/2026-12-20-cell-warnings/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Count at 3.33 | 11 / 20 | 0 |
+| Average of 6 lab scores | 8 / 20 | 0 |
+| Count at 10 | 8 / 20 | 0 |
+| Lab and chemistry | 8 / 20 | 0 |
+| Average of 16 | 7 / 20 | 0 |
+| Chemistry ridge | 7 / 20 | 0 |
+| Image change | 7 / 20 | 0 |
+| RNA ridge | 7 / 20 | 0 |
+| Random search | 7 / 20 | 0 |
+| Image agreement | 6 / 20 | 0 |
+| Local search | 6 / 20 | 0 |
+| Original best | 6 / 20 | 0 |
+| CellGemma reference ridge | 5 / 20 | 0 |
+| Chemistry only | 5 / 20 | 0 |
+| All inputs ridge | 4 / 20 | 0 |
+| Chemistry neighbors | 4 / 20 | 0 |
+| ParticleGAN | 4 / 20 | 0 |
+| ParticleGAN 22 | 4 / 20 | 0 |
+| Availability only | 3 / 20 | 0 |
+| CellGemma generated length | 3 / 20 | 0 |
+| CellGemma measured length | 3 / 20 | 0 |
+| CellGemma projected length | 3 / 20 | 0 |
+| CellGemma reference length | 3 / 20 | 0 |
+| No generated profile | 3 / 20 | 0 |
+| ParticleGAN 251 | 3 / 20 | 0 |
+| Random order | 3 / 20 | 0 |
+| CellGemma measured ridge | 2 / 20 | 0 |
+| CellGemma projected ridge | 2 / 20 | 0 |
+| Example mean | 2 / 20 | 0 |
+| Image ridge | 2 / 20 | 0 |
+| Shuffled training | 2 / 20 | 0 |
+| Simulated and chemistry | 2 / 20 | 0 |
+| CellGemma generated ridge | 1 / 20 | 0 |
 
 ### Alzheimer’s · flag a lower viable cell count
 
