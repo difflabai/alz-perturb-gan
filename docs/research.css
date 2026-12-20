@@ -138,6 +138,38 @@ footer .wrap { padding-block: 1.5rem; font-size: .875rem; gap: .6rem 1.55rem; }
 footer span { margin-right: auto; }
 footer a { color: inherit; }
 @media (prefers-color-scheme: dark) { :root { --link: var(--dl-link); } }
+.priority {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4.25vw, 3.6rem);
+  border-bottom: 1px solid var(--dl-border);
+}
+.priority h2, .lab h2 { font-size: clamp(1.65rem, 2.65vw, 2.25rem); }
+.priority .eyebrow, .lab .eyebrow {
+  font-size: .93rem;
+  color: var(--dl-fg-muted);
+  margin-bottom: .6rem;
+  letter-spacing: .04em;
+}
+.lab { border-bottom: 1px solid var(--dl-border); }
+.lab .sources { margin-top: .7rem; }
+.lead figure { max-width: 30.5rem; justify-self: center; }
+.lead .context a { text-underline-offset: .2em; }
+.lead figcaption table { font-size: clamp(.6875rem, 1.3vw, .91rem); }
+.lead figcaption th, .lead figcaption td { padding: .55em .22em; overflow-wrap: anywhere; }
+.lead figcaption th:first-child { text-align: left; }
+@media (max-width: 59rem) {
+  .priority { display: block; }
+  .priority h2 { margin-bottom: 1rem; }
+}
+@media (max-width: 28rem) {
+  .lead figcaption table { table-layout: fixed; width: 100%; }
+  .lead figcaption th:first-child { width: 37%; }
+  .lead figcaption th:nth-child(2) { width: 16%; }
+  .lead figcaption th:nth-child(3) { width: 23%; }
+}
+
 @media (max-width: 59rem) {
   .wrap { width: min(39rem, calc(100% - 3rem)); }
   .comparison, .follow-up { display: block; }
@@ -155,7 +187,7 @@ footer a { color: inherit; }
   .brand img { width: 225px; margin-left: -1rem; }
   .programs { gap: .2rem .85rem; }
   .programs a { font-size: .84rem; }
-  .contents { gap: 0 .75rem; justify-content: space-between; font-size: .82rem; padding-block: .52rem; }
+  .contents { gap: 0 .45rem; justify-content: space-between; font-size: .8rem; padding-block: .52rem; }
   .lead .comparison { padding-top: 1.2rem; }
   .eyebrow { font-size: 1.08rem; margin-bottom: .65rem; }
   th, td { padding: .55rem .3rem; overflow-wrap: anywhere; }
@@ -169,7 +201,7 @@ footer a { color: inherit; }
 @media print {
   header, .contents, footer, .skip, figcaption { display: none; }
   body, .lead, .lead .eyebrow, .lead .context > p, .lead .context strong, #checks summary, a { background: white; color: black; }
-  .comparison, .follow-up { display: block; padding: 1rem 0; }
+  .comparison, .follow-up, .priority { display: block; padding: 1rem 0; }
   .lead, figure, tr { break-inside: avoid; }
   figure { max-width: 26rem; }
   h1, h2, h3 { break-after: avoid; }

@@ -9,6 +9,10 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
+from xml.etree import ElementTree as ET
+
+from charts import Chart
+from treatment.current_v17 import everyday_chart
 
 import decision
 import explorer
@@ -190,34 +194,76 @@ def chart_html(markdown, path, chart):
     </figure>"""
 
 
+def clinical_chart():
+    """Use the exact same locked trials for the image and its text alternative."""
+    (question, _, _), rows, k = everyday_chart.rows()
+    return Chart(
+        title=f"{question} · {k} picks each. Model uses ParticleGAN. Out means outside the list.",
+        subtitle="Both approaches used CellGemma.",
+        columns=("Drug", "Model", "Measured", "Trial result"),
+        rows=[
+            (drug, first or "Out", other or "Out", everyday_chart.RESULTS[result][0])
+            for drug, first, other, result in rows
+        ],
+        marks=[],
+        height=int(ET.fromstring(everyday_chart.render()).attrib["height"]),
+        source="current_v17/everyday/comparison.csv",
+    )
+
+
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
-    if name == "Drug search" and len(blocks) in (7, 8, 9, 10):
-        blocks[3:-2] = ["\n\n".join(blocks[3:-2])]
-    if len(blocks) != 6 or not blocks[0].startswith("### "):
-        raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
-    headline = escape(blocks[0][4:])
     if name == "Drug search":
-        _, opening, figure, meaning, checks, limit = blocks
+        if len(blocks) != 14 or any(not blocks[i].startswith("### ") for i in (0, 4, 7)):
+            raise ValueError("Expected trials, follow-up and lab screen. See research/PROTOCOL.md")
+        (
+            verdict, finding, comparison, trial_figure, follow, evidence, limits,
+            lab, counts, lab_figure, update, checks, scope, links,
+        ) = blocks
         return f"""
 <section class="lead" id="drug-search">
   <div class="wrap comparison">
     <div class="finding">
       <p class="eyebrow">{escape(title)}</p>
-      <h1>{headline}</h1>
-      {render(opening)}
+      <h1>{escape(verdict[4:])}</h1>
+      {render(finding)}
     </div>
-{chart_html(figure, path, chart)}
+{chart_html(trial_figure, "everyday.svg", clinical_chart())}
     <div class="context">
-      {render(meaning)}
-      <details id="checks">
-        <summary>What were the two checks?</summary>
-        {render(checks)}
-        {render(limit)}
-      </details>
+      {render(comparison)}
     </div>
   </div>
+</section>
+<section class="wrap priority" id="trial-question">
+  <div>
+    <p class="eyebrow">What we’d check next</p>
+    <h2>{escape(follow[4:])}</h2>
+  </div>
+  <div>
+    {render(evidence)}
+    {render(limits)}
+  </div>
+</section>
+<section class="wrap comparison lab" id="lab-result">
+  <div class="finding">
+    <p class="eyebrow">Separate lab screen</p>
+    <h2>{escape(lab[4:])}</h2>
+    {render(counts)}
+  </div>
+{chart_html(lab_figure, path, chart)}
+  <div class="context">
+    {render(update)}
+    <details id="checks">
+      <summary>What were the two lab checks?</summary>
+      {render(checks)}
+      {render(scope)}
+    </details>
+    <div class="sources">{render(links)}</div>
+  </div>
 </section>"""
+    if len(blocks) != 6 or not blocks[0].startswith("### "):
+        raise ValueError(f"Expected six blocks in {name}. See research/PROTOCOL.md")
+    headline = escape(blocks[0][4:])
     _, opening, takeaway, detail, figure, links = blocks
     anchor = name.lower().replace(" ", "-")
     model = name == "Model test"
@@ -355,6 +401,7 @@ def build():
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
         ROOT / "docs/people.svg": previous_figures.people().svg(),
         ROOT / "docs/candidates.svg": previous_figures.candidates().svg(),
+        ROOT / "docs/everyday.svg": everyday_chart.render(),
         md_path: md,
         ROOT / "docs/leaderboard.json": json.dumps(
             receipt, indent=2, ensure_ascii=False
