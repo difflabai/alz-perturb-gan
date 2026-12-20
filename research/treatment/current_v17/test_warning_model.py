@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import Mock
 
 import numpy as np
+
 import warning_model as m
 
 

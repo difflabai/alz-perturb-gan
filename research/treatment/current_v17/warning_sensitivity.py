@@ -1,6 +1,7 @@
 """Unplanned checks on the fixed warnings. Never change a prediction or a choice."""
 
 import argparse
+
 import numpy as np
 import pandas as pd
 
@@ -148,12 +149,12 @@ def remove(t, q):
         if how == "all" and not np.array_equal(top, t.chosen):
             raise ValueError("Ties in reconstructed weights")
         output.append(
-            dict(
-                check=how,
-                correct=ev.orientation(score, i, j).mean(),
-                found=int(y[top].sum()),
-                overlap=int((t.chosen & top).sum()),
-            )
+            {
+                "check": how,
+                "correct": ev.orientation(score, i, j).mean(),
+                "found": int(y[top].sum()),
+                "overlap": int((t.chosen & top).sum()),
+            }
         )
     return pd.DataFrame(output)
 

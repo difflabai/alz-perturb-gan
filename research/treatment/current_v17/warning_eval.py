@@ -2,8 +2,10 @@
 
 import argparse
 import json
+
 import numpy as np
 import pandas as pd
+
 import warning_fit as fit
 import warning_model as m
 import warning_sources as s
@@ -122,17 +124,17 @@ def evaluate(t, q, fraction, draws=B):
         part = credit[group[i] == k].mean(0) if flags[k] else np.full(n, np.nan)
         parts.append(
             pd.DataFrame(
-                dict(
-                    fraction=fraction,
-                    fold=k,
-                    rule=m.NAMES,
-                    n=int(ii.sum()),
-                    families=t.family[ii].nunique(),
-                    warnings=int(y[ii].sum()),
-                    pairs=flags[k],
-                    correct=part,
-                    found=y[ii] @ winners[ii],
-                )
+                {
+                    "fraction": fraction,
+                    "fold": k,
+                    "rule": m.NAMES,
+                    "n": int(ii.sum()),
+                    "families": t.family[ii].nunique(),
+                    "warnings": int(y[ii].sum()),
+                    "pairs": flags[k],
+                    "correct": part,
+                    "found": y[ii] @ winners[ii],
+                }
             )
         )
     return out, pd.concat(parts, ignore_index=True), winners
@@ -182,15 +184,15 @@ def coverage(t):
     ]:
         p = t[mask]
         rows.append(
-            dict(
-                group=key,
-                n=len(p),
-                families=p.family.nunique(),
-                warnings=int(p.flag.sum()),
-                warned_families=p.family[p.flag].nunique(),
-                earlier_target=int(p.slot.eq(1).sum()),
-                listed=int(p.usable_listing.sum()),
-            )
+            {
+                "group": key,
+                "n": len(p),
+                "families": p.family.nunique(),
+                "warnings": int(p.flag.sum()),
+                "warned_families": p.family[p.flag].nunique(),
+                "earlier_target": int(p.slot.eq(1).sum()),
+                "listed": int(p.usable_listing.sum()),
+            }
         )
     return pd.DataFrame(rows)
 

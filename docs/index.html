@@ -49,7 +49,7 @@
       <p><strong>All ten medicines tested at two amounts fell short.</strong> Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#matching">Compare the models</a> · <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz">Compare any pair</a> · <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma">Seven more at one amount</a></p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>Neither bumetanide nor sildenafil moved up our list.</strong> Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md">See the wider test</a></p>
-<p><strong>The first neuron reading picked three repeat signals in five tries.</strong> Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. <a href="#wider-tests">Compare five choices in human neurons</a></p>
+<p><strong>Cell counts helped spot low energy in neurons.</strong> In 20 checks, counts from a different cell type flagged 11 compounds with low energy. ParticleGAN caught four. We’d keep measuring energy in neurons. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/WARNINGS.md">Compare the 20 checks</a></p>
 <p><strong>We found six small gene signals in a neural cell line.</strong> We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md">See the six and the warnings</a></p>
 
       <details id="checks">
@@ -123,7 +123,8 @@
         <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td>54.2%</td><td>55.7%</td></tr><tr><th scope="row">Other cells</th><td>54.4%</td><td>51.4%</td></tr><tr><th scope="row">Regression</th><td>51.1%</td><td>52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td>50.0%</td><td>55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td>51.5%</td><td>52.2%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
-    </figure><p><strong>The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.</strong> The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md">See where the signals ranked</a></p>
+    </figure><p><strong>The first neuron reading picked three repeat signals in five tries.</strong> Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. <a href="#wider-tests">Compare five choices in human neurons</a></p>
+<p><strong>The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.</strong> The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md">See where the signals ranked</a></p>
 <p><strong>We expanded the neural test from six chemical families to 45.</strong> None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#batches">Compare the tests</a> · <a href="https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md">Which compounds counted?</a></p>
 <p><strong>We fixed a scoring problem that pushed 43 medicines to the bottom.</strong> With only ten measured results, every top-ten list includes the same drugs. For drugs with missing data, <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/plan.html#alz">46 tests would tell us how far apart the models scored</a>.</p>
 <p><strong>Restoring 90 drug measurements didn’t add new medicines to the test.</strong> We had plenty of examples of how the same cell lines reacted to other compounds. None in the first stage of training repeated the gene change at both amounts. <a href="https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/MATCHING.md">What we could learn</a> · <a href="https://difflabai.github.io/copd-perturb-gan/comparisons/#proposals">Earlier search</a></p>
@@ -6943,6 +6944,186 @@
 <tr>
 <td>Training mean</td>
 <td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--which-tests-need-a-closer-look" class="level3">
+<h3>Alzheimer’s · which tests need a closer look?</h3>
+<p>A pass here means we correctly flagged low ATP at either reading. It is a laboratory warning. Historical check. Five choices per held group of drug families. Finding a warning does not count as a treatment success. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/WARNING_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-cell-warnings/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count at 3.33</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Average of 6 lab scores</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Count at 10</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Lab and chemistry</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Average of 16</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry ridge</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Image change</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>RNA ridge</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Random search</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Image agreement</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Local search</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Original best</td>
+<td style="text-align: right;">6 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reference ridge</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry only</td>
+<td style="text-align: right;">5 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>All inputs ridge</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry neighbors</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 22</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Availability only</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma generated length</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma measured length</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma projected length</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reference length</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>No generated profile</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN 251</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Random order</td>
+<td style="text-align: right;">3 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma measured ridge</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma projected ridge</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Example mean</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Image ridge</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Shuffled training</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Simulated and chemistry</td>
+<td style="text-align: right;">2 / 20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma generated ridge</td>
+<td style="text-align: right;">1 / 20</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>

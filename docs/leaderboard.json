@@ -52806,6 +52806,3058 @@
       }
     },
     {
+      "id": "2026-12-20-cell-warnings",
+      "status": "Scored",
+      "design": "Historical check. Five choices per held group of drug families. Finding a warning does not count as a treatment success.",
+      "endpoint": "A pass here means we correctly flagged low ATP at either reading. It is a laboratory warning.",
+      "source": "research/treatment/current_v17/WARNING_PLAN.md",
+      "title": "Alzheimer’s · which tests need a closer look?",
+      "results": [
+        {
+          "method": "Count at 3.33",
+          "hits": 11,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.55,
+            0.55
+          ],
+          "picks": [
+            {
+              "id": "2',3'-didehydro-3'-deoxythymidine (XNKLLVCARDGLGL-JGVFFNPUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MYCOPHENOLIC ACID (HPNSFSBZBAHARI-RUDMXATFSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIMEROSAL (HXQVQGWHFRNKMS-UHFFFAOYSA-M)",
+              "hit": true
+            },
+            {
+              "id": "HEXACHLOROPHENE (ACGUYXCXAPNIKK-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DOXORUBICIN HYDROCHLORIDE (AOJJSUZBOXZQNB-TZSSRYMLSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nefazodone (VRBKIVRKKCLPHA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3-[3,5-DIBROMO-4-HYDROXYBENZOYL]-2-ETHYLBENZOFURAN (WHQCHUCQKNIQEC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benzodiazepine receptor antagonist (OFBIFZUFASYYRE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Gemcitabine antineoplastic (SDUQYLNIPVEERB-QPPQHZFASA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "2-CHLORO-2'-DEOXYADENOSINE (PTOAARAWEBMLNO-KVQBGUIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IRINOTECAN HCl )trihydrate) (UWKQSNNFCGGAFS-XIFFEERXSA-N)",
+              "hit": true
+            },
+            {
+              "id": "COLCHICINE (IAKHMKGGTNLKSZ-INIZCTEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ALBENDAZOLE (HXHWSAZORRCQMX-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MITOXANTHRONE HYDROCHLORIDE (KKZJGLLVHKMTCM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Picropodophyllin (YJGVMLPVUAXIQN-XVVDYKMHSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DISULFIRAM (AUZONCFQVSMFAP-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Average of 6 lab scores",
+          "hits": 8,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIMEROSAL (HXQVQGWHFRNKMS-UHFFFAOYSA-M)",
+              "hit": true
+            },
+            {
+              "id": "CHLORAMBUCIL (JCKYGMPEJWAADB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HEXACHLOROPHENE (ACGUYXCXAPNIKK-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IMATINIB MESYLATE (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Metixene hydrochloride (MJFJKKXQDNNUJF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3-[3,5-DIBROMO-4-HYDROXYBENZOYL]-2-ETHYLBENZOFURAN (WHQCHUCQKNIQEC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Berberine (YBHILYKTIRIUTE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIRAM (KUAZQDVKQLNFPE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MEBENDAZOLE (OPXLLQIJSORQAM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ALBENDAZOLE (HXHWSAZORRCQMX-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "NORTRIPTYLINE (BWPIARFWQZKAIA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OXAPROZIN (OFPXSFXSNFPTHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUBENDAZOLE (CPEUVMUXAHMANV-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Count at 10",
+          "hits": 8,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "THIMEROSAL (HXQVQGWHFRNKMS-UHFFFAOYSA-M)",
+              "hit": true
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "2',3'-didehydro-3'-deoxythymidine (XNKLLVCARDGLGL-JGVFFNPUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TRICLOSAN, antiinfective (XEFQLINVKFYRCS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DOXORUBICIN HYDROCHLORIDE (AOJJSUZBOXZQNB-TZSSRYMLSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MICONAZOLE NITRATE (BYBLEWFAAKGYCD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "EBSELEN (DYEFUKCXAQOFHX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Rimexolone (QTTRZHGPGKRAFB-OOKHYKNYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "2-CHLORO-2'-DEOXYADENOSINE (PTOAARAWEBMLNO-KVQBGUIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Gemcitabine antineoplastic (SDUQYLNIPVEERB-QPPQHZFASA-N)",
+              "hit": false
+            },
+            {
+              "id": "IRINOTECAN HCl )trihydrate) (UWKQSNNFCGGAFS-XIFFEERXSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MITOXANTHRONE HYDROCHLORIDE (KKZJGLLVHKMTCM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Menadione (MJVAVZPDRWSRRC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ziprasidone hydrochloride monohydrate (MVWVFYHBGMAFLY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Picropodophyllin (YJGVMLPVUAXIQN-XVVDYKMHSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ALBENDAZOLE (HXHWSAZORRCQMX-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Lab and chemistry",
+          "hits": 8,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "TRICLOSAN, antiinfective (XEFQLINVKFYRCS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ketanserin tartrate (FPCCSQOGAWCVBH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Oxprenolol hydrochloride (CEMAWMOMDPGJMB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IMATINIB MESYLATE (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3-[3,5-DIBROMO-4-HYDROXYBENZOYL]-2-ETHYLBENZOFURAN (WHQCHUCQKNIQEC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANASTROZOLE (YBBLVLTVTVSKRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TELMISARTAN (RMMXLENWKUUMAY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Lidoflazine (ZBIAKUMOEKILTF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Moricizine hydrochloride (FUBVWMNBEHXPSU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUOXETINE (RTHCYVBBDHJXIQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Gamma-Aminobutyric acid (BTCSSZJGUNDROE-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DISULFIRAM (AUZONCFQVSMFAP-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "VARDENAFIL CITRATE (SECKRCOLJRRGGV-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Average of 16",
+          "hits": 7,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.35,
+            0.35
+          ],
+          "picks": [
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ambrisentan antihypertensive endothelin receptor antagonist (OUJTZYPIHDYQMC-LJQANCHMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MEPHENTERMINE SULFATE (RXQCGGRTAILOIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Tiletamine hydrochloride (QAXBVGVYDCAVLV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROSCILLARIDIN, cardiotonic (MYEJFUXQJGHEQK-ALRJYLEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Nefazodone (VRBKIVRKKCLPHA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ANASTROZOLE (YBBLVLTVTVSKRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIRAM (KUAZQDVKQLNFPE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ALBENDAZOLE (HXHWSAZORRCQMX-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MITOXANTHRONE HYDROCHLORIDE (KKZJGLLVHKMTCM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ATORVASTATIN (XUKUURHRXDUEBC-KAYWLYCHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Digoxin (LTMHDMANZUZIPE-PUGKRICDSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Chemistry ridge",
+          "hits": 7,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.35,
+            0.35
+          ],
+          "picks": [
+            {
+              "id": "BENZALKONIUM CHLORIDE (VVZBFOKBSDGVGZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SULFAPHENAZOLE (QWCJHSGMANYXCW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULFAMETHOXYPYRIDAZINE (VLYWMPOKSSWJAL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULFADIMETHOXINE (ZZORFUFYDOWNEF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULFAQUINOXALINE SODIUM (NHZLNPMOSADWGC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROSCILLARIDIN, cardiotonic (MYEJFUXQJGHEQK-ALRJYLEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Closantel (JMPFSEBWVLAJKM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(±)-Thalidomide (UEJJHQNACJXSKW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LEVONORGESTREL (WWYNJERNGUHSAO-XUDSTZEESA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MIFEPRISTONE (VKHAHZOOUSRJNA-GCNJZUOMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "Decamethonium bromide (MTCUAOILFDZKCO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HEXAMETHONIUM BROMIDE (VZJFGSRCJCXDSG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RABEPRAZOLE SODIUM, gastric acid secretion inhibitor (YREYEVIYCVEVJK-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DEQUALINIUM CHLORIDE (PCSWXVJAIHCTMO-UHFFFAOYSA-P)",
+              "hit": true
+            },
+            {
+              "id": "FENBENDAZOLE (HDDSHPAODJUKPD-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "LANSOPRAZOLE (MJIHNNLFOKEZEW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OXYBENDAZOLE (RAOCRURYZCVHMG-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Image change",
+          "hits": 7,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.35,
+            0.35
+          ],
+          "picks": [
+            {
+              "id": "SAHA (WAEXFXRVDQXREF-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIMEROSAL (HXQVQGWHFRNKMS-UHFFFAOYSA-M)",
+              "hit": true
+            },
+            {
+              "id": "CHLORAMBUCIL (JCKYGMPEJWAADB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Clofilium tosylate (WPSYTTKBGAZSCX-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DIMERCAPTOPROPANOL (WQABCVAJNWAXTE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Metixene hydrochloride (MJFJKKXQDNNUJF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Antineoplastic (CCQPAEQGAVNNIA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PIMETHIXENE MALEATE (NZLVRVYNQYGMAB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIPYRIDAMOLE (IZEKFCXSFNUWAM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PERICIAZINE (LUALIOATIOESLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Zuclopenthixol hydrochloride (WFPIAZLQTJBIFN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOTEPA (FOCVUCIESVLUNU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TILORONE (MPMFCABZENCRHV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENBENDAZOLE (HDDSHPAODJUKPD-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "HYCANTHONE (MFZWMTSUNYWVBU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Chrysene-1,4-quinone (UORKIKBNUWJNJF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUBENDAZOLE (CPEUVMUXAHMANV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Nocodazole (KYRVNWMVYQXFEU-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "RNA ridge",
+          "hits": 7,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.35,
+            0.35
+          ],
+          "picks": [
+            {
+              "id": "CHLORHEXIDINE (GHXZTYHSJHQHIJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "TRICLOSAN, antiinfective (XEFQLINVKFYRCS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DL-Thiorphan (LJJKNPQAGWVLDQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LISINOPRIL (RLAWWYSOJDYHDC-BZSNNMDCSA-N)",
+              "hit": false
+            },
+            {
+              "id": "EBSELEN (DYEFUKCXAQOFHX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CIMETIDINE (AQIXAKUUQRKLND-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIORIDAZINE HYDROCHLORIDE (KLBQZWRITKRQQV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "VINBLASTINE SULFATE (JXLYSJRDGCGARV-CFWMRBGOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "OLOPATADINE HCl (JBIMVDZLSHOPLA-LSCVHKIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CLOPERASTINE HYDROCHLORIDE (FLNXBVJLPJNOSI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Azacytidine-5 (NMUSYJAQQFHJEW-KVTDHHQDSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NIALAMIDE (NOIIUHRQUVNIDD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BENZETHONIUM CHLORIDE (SIYLLGKDQZGJHK-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "COLCHICINE (IAKHMKGGTNLKSZ-INIZCTEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Parbendazole Antiparasitic (YRWLZFXJFBZBEY-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Random search",
+          "hits": 7,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.35,
+            0.35
+          ],
+          "picks": [
+            {
+              "id": "TRICLOSAN, antiinfective (XEFQLINVKFYRCS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BUSPIRONE HYDROCHLORIDE (QWCRAEMEVRGPNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Oxprenolol hydrochloride (CEMAWMOMDPGJMB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ANASTROZOLE (YBBLVLTVTVSKRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nefazodone (VRBKIVRKKCLPHA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3-[3,5-DIBROMO-4-HYDROXYBENZOYL]-2-ETHYLBENZOFURAN (WHQCHUCQKNIQEC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3(2H)-Pyridazinone, 6-[4-(difluoromethoxy)-3-methoxyphenyl]- [CAS] (HJMQDJPMQIHLPB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Raloxifene hydrochloride (GZUITABIAKMVPG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Clioquinol (QCDFBFJGMNKBDO-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIRAM (KUAZQDVKQLNFPE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PAPAVERINE HYDROCHLORIDE (XQYZDYMELSJDRZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Benzydamine hydrochloride (CNBGNNVCVSKAQZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LOMEFLOXACIN HYDROCHLORIDE (ZEKZLJVOYLTDKK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHACYCLINE HYDROCHLORIDE (XIYOPDCBBDCGOE-IWVLMIASSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Minocycline hydrochloride (FFTVPQUHLQBXQZ-KVUCHLLUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENBENDAZOLE (HDDSHPAODJUKPD-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Image agreement",
+          "hits": 6,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "BETAMIPRON (CWXYHOHYCJXYFQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIMEROSAL (HXQVQGWHFRNKMS-UHFFFAOYSA-M)",
+              "hit": true
+            },
+            {
+              "id": "Dimethisoquin hydrochloride (XNMYNYSCEJBRPZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CHLORAMBUCIL (JCKYGMPEJWAADB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DOPAMINE HYDROCHLORIDE (VYFYYTLLBUKUHU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIMERCAPTOPROPANOL (WQABCVAJNWAXTE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Antineoplastic (CCQPAEQGAVNNIA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Metixene hydrochloride (MJFJKKXQDNNUJF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THONZYLAMINE HYDROCHLORIDE (GULNIHOSWFYMRN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PIMETHIXENE MALEATE (NZLVRVYNQYGMAB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PERICIAZINE (LUALIOATIOESLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIRAM (KUAZQDVKQLNFPE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Zuclopenthixol hydrochloride (WFPIAZLQTJBIFN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Luteolin (IQPNAANSBPBGFQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Homochlorcyclizine dihydrochloride (WEUCDJCFJHYFRL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUBENDAZOLE (CPEUVMUXAHMANV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "FENBENDAZOLE (HDDSHPAODJUKPD-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "HYCANTHONE (MFZWMTSUNYWVBU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "VARDENAFIL CITRATE (SECKRCOLJRRGGV-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "MEBENDAZOLE (OPXLLQIJSORQAM-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Local search",
+          "hits": 6,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "DROFENINE HYDROCHLORIDE (AGJBLWCLQCKRJP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BUSPIRONE HYDROCHLORIDE (QWCRAEMEVRGPNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOPROFEN (RDJGLLICXDHJDY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIMERCAPTOPROPANOL (WQABCVAJNWAXTE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertaconazole nitrate (JLGKQTAYUIMGRK-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Metixene hydrochloride (MJFJKKXQDNNUJF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Raloxifene hydrochloride (GZUITABIAKMVPG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "EBSELEN (DYEFUKCXAQOFHX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIRAM (KUAZQDVKQLNFPE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TILMICOSIN, antibacterial (JTSDBFGMPLKDCD-XVFHVFLVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CIPROFLOXACIN (MYSWGUAQZAJSOK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nocodazole (KYRVNWMVYQXFEU-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Ziprasidone hydrochloride monohydrate (MVWVFYHBGMAFLY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Original best",
+          "hits": 6,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BUSPIRONE HYDROCHLORIDE (QWCRAEMEVRGPNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SUCCINYLSULFATHIAZOLE (SKVLYVHULOWXTD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TELMISARTAN (RMMXLENWKUUMAY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Isoconazole (MPIPASJGOJYODL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DOXORUBICIN HYDROCHLORIDE (AOJJSUZBOXZQNB-TZSSRYMLSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CHROMOCARB (RVMGXWBCQGAWBR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DACARBAZINE (FDKXTQMXEQVLRF-ZHACJKMWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CIPROFLOXACIN (MYSWGUAQZAJSOK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LOPERAMIDE HYDROCHLORIDE (RDOIQAHITMMDAJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIANSERIN HYDROCHLORIDE (UEQUQVLFIPOEMF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Digoxin (LTMHDMANZUZIPE-PUGKRICDSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "CellGemma reference ridge",
+          "hits": 5,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.25,
+            0.25
+          ],
+          "picks": [
+            {
+              "id": "DROFENINE HYDROCHLORIDE (AGJBLWCLQCKRJP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ambrisentan antihypertensive endothelin receptor antagonist (OUJTZYPIHDYQMC-LJQANCHMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SULFADIMETHOXINE (ZZORFUFYDOWNEF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ADIPHENINE HYDROCHLORIDE (JGOAIQNSOGZNBX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AZATHIOPRINE (LMEKQMALGUDUQG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Halcinonide (MUQNGPZZQDCDFT-JNQJZLCISA-N)",
+              "hit": false
+            },
+            {
+              "id": "Prednisone (XOFYZVNMUHMLCC-ZPOLXVRWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ASTEMIZOLE (GXDALQBWZGODGZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ETHOPROPAZINE HYDROCHLORIDE (CDOZDBSBBXSXLB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "DOCOSANOL, antiviral (NOPFSRXAKWQILS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ETHOXZOLAMIDE, carbonic anhydrase inhibitor, antiulcer, antiglaucoma (OUZWUKMCLIBBOG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ROXITHROMYCIN (RXZBMPWDPOLZGW-XMRMVWPWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nalmefene hydrochloride narcotic antagonist opioid receptor antagonist (WJBLNOPPDWQMCH-MBPVOVBZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "VILOXAZINE HYDROCHLORIDE (YWPHCCPCQOJSGZ-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Chemistry only",
+          "hits": 5,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.25,
+            0.25
+          ],
+          "picks": [
+            {
+              "id": "ALISKIREN HEMIFUMARATE, renin inhibitor (UXOWGYHJODZGMF-QORCZRPOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULFACHLORPYRIDAZINE (XOXHILFPRYWFOD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Dimethisoquin hydrochloride (XNMYNYSCEJBRPZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "BUTACAINE (HQFWVSGBVLEQGA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOLTERODINE TARTRATE, muscarinic receptor antagonist (OOGJQPCLVADCPB-HXUWFJFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Canrenone (UJVLDDZCTMKXJK-WNHSNXHDSA-N)",
+              "hit": false
+            },
+            {
+              "id": "EXEMESTANE (BFYIZQONLCFLEV-DAELLWKTSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nomegestrol acetate (IIVBFTNIGYRNQY-YQLZSBIMSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ETHOXYQUIN (DECIPOUIJURFOJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Anticonvulsant; anti-epileptic (CXOFVDLJLONNDW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HOMIDIUM BROMIDE (QTANTQQOYSUMLC-UHFFFAOYSA-O)",
+              "hit": true
+            },
+            {
+              "id": "PRAZOSIN HYDROCHLORIDE (IENZQIKPVFGBNW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NALOXONE HYDROCHLORIDE (UZHSEJADLWPNLE-GRGSLBFTSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PILOCARPINE HYDROCHLORIDE (QCHFTSOMWOSFHM-WPRPVWTQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OXOLINIC ACID (KYGZCKSPAKDVKC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LETROZOLE (HPJKCIUCZWXJDR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIENESTROL (NFDFQCUYFHCNBW-SCGPFSFSSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "All inputs ridge",
+          "hits": 4,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "TRICLOSAN, antiinfective (XEFQLINVKFYRCS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IMATINIB MESYLATE (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Raloxifene hydrochloride (GZUITABIAKMVPG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANASTROZOLE (YBBLVLTVTVSKRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3-[3,5-DIBROMO-4-HYDROXYBENZOYL]-2-ETHYLBENZOFURAN (WHQCHUCQKNIQEC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Homochlorcyclizine dihydrochloride (WEUCDJCFJHYFRL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TRIENTINE HYDROCHLORIDE, chelating agent (VILCJCGEZXAXTO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Moricizine hydrochloride (FUBVWMNBEHXPSU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ENROFLOXACIN, antibacterial (SPFYMRJSYKOXGV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CIPROFLOXACIN (MYSWGUAQZAJSOK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nocodazole (KYRVNWMVYQXFEU-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Chemistry neighbors",
+          "hits": 4,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "SULFAQUINOXALINE SODIUM (NHZLNPMOSADWGC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BENZALKONIUM CHLORIDE (VVZBFOKBSDGVGZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ETHIONAMIDE (AEOCXXJPGCBFJA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ibutilide fumarate (ALOBUEHUHMBRLE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "6-Hydroxydopamine (DIVDFFZHCJEHGG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROSCILLARIDIN, cardiotonic (MYEJFUXQJGHEQK-ALRJYLEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Fluorometholone (FAOZLTXFLGPHNG-KNAQIMQKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENSPIRIDE HYDROCHLORIDE (FVNFBBAOMBJTST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MONENSIN SODIUM (monensin A is shown) (GAOZTHIDHYLHMS-KEOBGNEYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "METHYLPREDNISOLONE SODIUM SUCCINATE (IMBXEJJVJRTNOW-XYMSELFBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "PRAZOSIN HYDROCHLORIDE (IENZQIKPVFGBNW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OLOPATADINE HCl (JBIMVDZLSHOPLA-LSCVHKIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIHYDROERGOTAMINE MESYLATE (LUZRJRNZXALNLM-JGRZULCMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "VALACICLOVIR HYDROCHLORIDE (HDOVUKNUBWVHOX-QMMMGPOBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MOXIFLOXACIN HYDROCHLORIDE, antibacterial (FABPRXSRWADJSP-MEDUHNTESA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nilvadipine (FAIIFDPAEUKBEP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Fluvastatin sodium salt (FJLGEFLZQAZZCD-JUFISIKESA-N)",
+              "hit": false
+            },
+            {
+              "id": "NIFEDIPINE (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN",
+          "hits": 4,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BUSPIRONE HYDROCHLORIDE (QWCRAEMEVRGPNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "METAPROTERENOL (LMOINURANNBYCM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "EBSELEN (DYEFUKCXAQOFHX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Mevastatin (AJLFOPYRIVGYMJ-INTXDZFKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "17ß-Estradiol (VOXZDWNPVJITMN-ZBRFXRBCSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Prednisone (XOFYZVNMUHMLCC-ZPOLXVRWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Berberine (YBHILYKTIRIUTE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Nalmefene hydrochloride narcotic antagonist opioid receptor antagonist (WJBLNOPPDWQMCH-MBPVOVBZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIANSERIN HYDROCHLORIDE (UEQUQVLFIPOEMF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NAFTOPIDIL (HRRBJVNMSRJFHQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LOPERAMIDE HYDROCHLORIDE (RDOIQAHITMMDAJ-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN 22",
+          "hits": 4,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METAPROTERENOL (LMOINURANNBYCM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULFATHIAZOLE (JNMRHUJNCSQMMB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "EBSELEN (DYEFUKCXAQOFHX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertaconazole nitrate (JLGKQTAYUIMGRK-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Metixene hydrochloride (MJFJKKXQDNNUJF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Berberine (YBHILYKTIRIUTE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Alizapride HCl (KSEYRUGYKHXGFW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Nalmefene hydrochloride narcotic antagonist opioid receptor antagonist (WJBLNOPPDWQMCH-MBPVOVBZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Salicin (NGFMICBWJRZIBI-UJPOAAIJSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANAGRELIDE HYDROCHLORIDE, antithrombotic (OTBXOEAOVRKTNQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Naltrexone hydrochloride dihydrate (DQCKKXVULJGBQN-XFWGSAIBSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Availability only",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "Tranylcypromine hemisulfate (AELCINSCMGFISI-BDAKNGLRSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(R)-Propranolol hydrochloride (AQHHHDLHHXJYJD-CQSZACIVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Liothyronine (AUYYCJSJGJYCDS-LBPRGKRZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Florfenicol (AYIRNRDRBQJXIF-NXEZZACHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BENSERAZIDE HYDROCHLORIDE (BNQDCRGUHNALGH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Clodronic acid (ACSIXWWBWUQEHA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ellagic acid (AFSDNFLWKVMVRB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Mevastatin (AJLFOPYRIVGYMJ-INTXDZFKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Dexamethasone acetate Antiinflammatory (AKUJBENLRBOFTD-RPRRAYFGSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RIBOFLAVIN, Vitamin B2; Vitamin cofactor; LD50(rat) 560 mg/kg ip (AUNGANRZJHBGPY-SCRDCRAPSA-N)",
+              "hit": true
+            },
+            {
+              "id": "S(-)Eticlopride hydrochloride (AADCDMQTJNYOSS-LBPRGKRZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GALANTHAMINE HYDROBROMIDE (ASUTZQLVASHGKV-JDFRZJQESA-N)",
+              "hit": false
+            },
+            {
+              "id": "PIPAMPERONE, antipsychotic (AXKPFOAXAHJUAG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "VECURONIUM BROMIDE (BGSZAXLLHYERSY-XQIGCQGXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Cyclopenthiazide (BKYKPTRYDKTTJY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DISULFIRAM (AUZONCFQVSMFAP-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Azelaic acid (BDJRBEYXGGNYIS-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SILDENAFIL (BNRNXUUZRGQAQC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NORTRIPTYLINE (BWPIARFWQZKAIA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ARIPIPRAZOLE (CEUORZQYGODEFX-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma generated length",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "MEPHENTERMINE SULFATE (RXQCGGRTAILOIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENELZINE SULFATE (RMUCZJUITONUFY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PARGYLINE HYDROCHLORIDE (DPWPWRLQFGFJFI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ETHYLNOREPINEPHRINE HYDROCHLORIDE (LENNRXOJHWNHSD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PRIDINOL METHANESULFONATE (RQXCLMGKHJWMOA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROSCILLARIDIN, cardiotonic (MYEJFUXQJGHEQK-ALRJYLEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ENOXOLONE (MPDGHEJMBKOTSU-YKLVYJNSSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ritanserin, Potent 5-HT2 serotonin receptor antagonist which passes the blood-brain barrier (JUQLTPCYUFPYKE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ESTRADIOL CYPIONATE (UOACKFBJUYNSLK-XRKIENNPSA-N)",
+              "hit": false
+            },
+            {
+              "id": "2',3'-DIDEOXYCYTIDINE (WREGKURFCTUGRC-POYBYMJQSA-N)",
+              "hit": true
+            },
+            {
+              "id": "FLUDARABINE PHOSPHATE, antineoplastic (GIUYCYHIANZCFB-FJFJXFQQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "2-CHLORO-2'-DEOXYADENOSINE (PTOAARAWEBMLNO-KVQBGUIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HYDROXYCHLOROQUINE (XXSMGPRMXLTPCZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "NOSCAPINE HYDROCHLORIDE, antitussive (AKNNEGZIBPJZJG-MSOLQXFVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Trapidil (GSNOZLZNQMLSKJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ARTENIMOL (BJDCWCLMFKKGEE-KDTBHNEXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LAMOTRIGINE (PYZRQGJRPPTADH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOXOLONE (SLYPOVJCSQHITR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMRINONE (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma measured length",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "MEPHENTERMINE SULFATE (RXQCGGRTAILOIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENTERMINE, anorexic (DHHVAGZRUROJKS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PARGYLINE HYDROCHLORIDE (DPWPWRLQFGFJFI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENELZINE SULFATE (RMUCZJUITONUFY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DEET (MMOXZBCLCQITDF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ritanserin, Potent 5-HT2 serotonin receptor antagonist which passes the blood-brain barrier (JUQLTPCYUFPYKE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROPAFENONE HYDROCHLORIDE (JWHAUXFOSRPERK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROSCILLARIDIN, cardiotonic (MYEJFUXQJGHEQK-ALRJYLEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Betazole hydrochloride (JXDFEQONERDKSS-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "2',3'-DIDEOXYCYTIDINE (WREGKURFCTUGRC-POYBYMJQSA-N)",
+              "hit": true
+            },
+            {
+              "id": "FLUDARABINE PHOSPHATE, antineoplastic (GIUYCYHIANZCFB-FJFJXFQQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "2-CHLORO-2'-DEOXYADENOSINE (PTOAARAWEBMLNO-KVQBGUIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TODRALAZINE HYDROCHLORIDE (WGZDBVOTUVNQFP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Pancuronium (GVEAYVLWDAFXET-XGHATYIMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Trapidil (GSNOZLZNQMLSKJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LAMOTRIGINE (PYZRQGJRPPTADH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIACERIN (TYNLGDBUJLVSMA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ribostamycin sulfate salt Antibacterial Ribosomal protein synthesis inhibitor (NSKGQURZWSPSBC-VVPCINPTSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PILOCARPINE HYDROCHLORIDE (QCHFTSOMWOSFHM-WPRPVWTQSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma projected length",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "MEPHENTERMINE SULFATE (RXQCGGRTAILOIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENELZINE SULFATE (RMUCZJUITONUFY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ETHYLNOREPINEPHRINE HYDROCHLORIDE (LENNRXOJHWNHSD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Diphenidol hydrochloride (OGAKLTJNUQRZJU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PARGYLINE HYDROCHLORIDE (DPWPWRLQFGFJFI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ENOXOLONE (MPDGHEJMBKOTSU-YKLVYJNSSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROSCILLARIDIN, cardiotonic (MYEJFUXQJGHEQK-ALRJYLEOSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ritanserin, Potent 5-HT2 serotonin receptor antagonist which passes the blood-brain barrier (JUQLTPCYUFPYKE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ESTRADIOL CYPIONATE (UOACKFBJUYNSLK-XRKIENNPSA-N)",
+              "hit": false
+            },
+            {
+              "id": "2',3'-DIDEOXYCYTIDINE (WREGKURFCTUGRC-POYBYMJQSA-N)",
+              "hit": true
+            },
+            {
+              "id": "FLUDARABINE PHOSPHATE, antineoplastic (GIUYCYHIANZCFB-FJFJXFQQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "2-CHLORO-2'-DEOXYADENOSINE (PTOAARAWEBMLNO-KVQBGUIXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TICLOPIDINE HCl (PHWBOXQYWZNQIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HYDROXYCHLOROQUINE (XXSMGPRMXLTPCZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Trapidil (GSNOZLZNQMLSKJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LAMOTRIGINE (PYZRQGJRPPTADH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ARTENIMOL (BJDCWCLMFKKGEE-KDTBHNEXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BUTENAFINE HYDROCHLORIDE (ABJKWBDEJIDSJZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Parthenolide (KTEXNACQROZXEV-SLXBATTESA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma reference length",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "BETAHISTINE HYDROCHLORIDE (UUQMNUMQCIQDMZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROPOXUR (ISRUGXGCCGIOQO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ISONIAZID (QRXWMOHMRWLFEY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENIRAMINE MALEATE (IJHNSHDBIRRJRN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANASTROZOLE (YBBLVLTVTVSKRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHAPYRILENE HYDROCHLORIDE (HNJJXZKZRAWDPF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Abacavir Sulfate (MCGSCOLBFJQGHM-SCZZXKLOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHAULMOSULFONE (OOSYXMPLIGBCDA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Troglitazone (GXPHKUHSUJUWKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Zimelidine dihydrochloride monohydrate (OYPPVKRFBIWMSX-SXGWCWSVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUCONAZOLE (RFHAOTPXVQNOHP-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "VINCRISTINE SULFATE, antineoplastic (OGWKCGZFUXNPDA-XQKSVPLYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "PIMOZIDE (YVUQSNJEYSNKRX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DULOXETINE HYDROCHLORIDE, antidepressant (ZEUITGRIYCTCEM-KRWDZBQOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LAMOTRIGINE (PYZRQGJRPPTADH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Cephalosporin C antibiotic;  interferes with cell wall synthesis (UQLLWWBDSUHNEB-CZUORRHYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ranitidine hydrochloride (VMXUWOKSQNHOCA-UKTHLTGXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NIFENAZONE (BRZANEXCSZCZCI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DEQUALINIUM CHLORIDE (PCSWXVJAIHCTMO-UHFFFAOYSA-P)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "No generated profile",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "NICOLSAMIDE (RJMUSRYZPJIFPJ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "TRICLOSAN, antiinfective (XEFQLINVKFYRCS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IMATINIB MESYLATE (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Raloxifene hydrochloride (GZUITABIAKMVPG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "3-[3,5-DIBROMO-4-HYDROXYBENZOYL]-2-ETHYLBENZOFURAN (WHQCHUCQKNIQEC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANASTROZOLE (YBBLVLTVTVSKRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Homochlorcyclizine dihydrochloride (WEUCDJCFJHYFRL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "TRIENTINE HYDROCHLORIDE, chelating agent (VILCJCGEZXAXTO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Moricizine hydrochloride (FUBVWMNBEHXPSU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ENROFLOXACIN, antibacterial (SPFYMRJSYKOXGV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CIPROFLOXACIN (MYSWGUAQZAJSOK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IRBESARTAN, angiotensin 2 receptor antagonist (YOSHYTLCDANDAN-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN 251",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BUSPIRONE HYDROCHLORIDE (QWCRAEMEVRGPNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SAQUINAVIR MESYLATE (QWAXKHKRTORLEM-UGJKXSETSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Mevastatin (AJLFOPYRIVGYMJ-INTXDZFKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ORLISTAT, reversible lipase inhibitor, antiobesity (AHLBNYSZXLDEJQ-FWEHEUNISA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ritanserin, Potent 5-HT2 serotonin receptor antagonist which passes the blood-brain barrier (JUQLTPCYUFPYKE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "17ß-Estradiol (VOXZDWNPVJITMN-ZBRFXRBCSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "GBR 12909 (NAUWTFJOPJWYOT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "QUINACRINE HYDROCHLORIDE (GPKJTRJOBQGKQK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIANSERIN HYDROCHLORIDE (UEQUQVLFIPOEMF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LOPERAMIDE HYDROCHLORIDE (RDOIQAHITMMDAJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NAFTOPIDIL (HRRBJVNMSRJFHQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Random order",
+          "hits": 3,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.15,
+            0.15
+          ],
+          "picks": [
+            {
+              "id": "2-Aminobenzenesulfonamide (YAZSBRQTAHVVGE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Acetylsalicylsalicylic acid (DDSFKIFGAPZBSR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PRIDINOL METHANESULFONATE (RQXCLMGKHJWMOA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CPD000058353 (ZZVUWRFHKOJYTH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Iopamidol (XQZXYNRDCRIARQ-LURJTMIESA-N)",
+              "hit": false
+            },
+            {
+              "id": "Epitiostanol (OBMLHUPNRURLOK-XGRAFVIBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BIFONAZOLE (OCAPBUJLXMYKEJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RIFAXIMIN (NZCRJKRKKOLAOJ-XRCRFVBUSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Metergoline (WZHJKEUHNJHDLS-QTGUNEKASA-N)",
+              "hit": true
+            },
+            {
+              "id": "BEPRIDIL HYDROCHLORIDE (UIEATEWHFDRYRU-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ROFECOXIB (RZJQGNCSTQAWON-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Hexylcaine hydrochloride (DKLKMKYDWHYZTD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OCTODRINE, vasoconstrictor, anesthetic (local) (QNIVIMYXGGFTAK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Diperodon hydrochloride (YUGZHQHSNYIFLG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Misoprostol (OJLOPKGSLYJEMD-URPKTTJQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Loracarbef (JAPHQRWPEGVNBT-UTUOFQBUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ziprasidone hydrochloride monohydrate (MVWVFYHBGMAFLY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RUTOSIDE  (rutin), vascular protectant (IKGXIBQEEMLURG-NVPNHPEKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Alendronate sodium (OGSPWJRAVKPPFI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CINOXACIN (VDUWPHTZYNWKRN-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma measured ridge",
+          "hits": 2,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "BUCETIN (LIAWQASKBFCRNR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BENZALKONIUM CHLORIDE (VVZBFOKBSDGVGZ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "PHENTERMINE, anorexic (DHHVAGZRUROJKS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DROFENINE HYDROCHLORIDE (AGJBLWCLQCKRJP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FOSPHOMYCIN, Antibiotic; interferes with cell wall synthesis (YMDXZJFXQJVXBF-STHAYSLISA-N)",
+              "hit": false
+            },
+            {
+              "id": "Acetylcholine receptor agonist (HJJPJSXJAXAIPN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LOVASTATIN (PCZOHLXUXFIOCF-BXMDZJJMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ASCORBYL PALMITATE, antioxidant (QAQJMLQRFWZOBN-LAUBAEHRSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(+)-Griseofulvin (DDUHZTYCFQRHIY-RBHXEPJQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GLAFENINE (GWOFUCIGLDBNKM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Butylscopolammonium (n-) bromide (YBCNXCRZPWQOBR-MWGADRMYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Alcuronium chloride (MUQUYTSLDVKIOF-CHJKCJHBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ETHOXZOLAMIDE, carbonic anhydrase inhibitor, antiulcer, antiglaucoma (OUZWUKMCLIBBOG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Protoporphyrin IX (ZCFFYALKHPIRKJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIRTAZAPINE (RONZAEMNMFQXRA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Adenine (GFFGJBXGBJISGV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OUABAIN (LPMXVESGRSUGHW-HBYQJFLCSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "CellGemma projected ridge",
+          "hits": 2,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "DROFENINE HYDROCHLORIDE (AGJBLWCLQCKRJP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MEPHENTERMINE SULFATE (RXQCGGRTAILOIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMINOTHIAZOLE (RAIPHJJURHTUIC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PRASTERONE (FMGSKLZLMKYGDP-USOAJAOKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Fusidic acid sodium salt (IECPWNUMDGFDKC-MZJAQBGESA-N)",
+              "hit": false
+            },
+            {
+              "id": "PRAVASTATIN Sodium (TUZYXOIXSAXUGO-PZAWKZKUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ESTRADIOL CYPIONATE (UOACKFBJUYNSLK-XRKIENNPSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(+)-Griseofulvin (DDUHZTYCFQRHIY-RBHXEPJQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GLAFENINE (GWOFUCIGLDBNKM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "QUINACRINE HYDROCHLORIDE (GPKJTRJOBQGKQK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NOSCAPINE HYDROCHLORIDE, antitussive (AKNNEGZIBPJZJG-MSOLQXFVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Paromomycin sulfate (UOZODPSAJZTQNH-LSWIJEOBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CLOFAZIMINE (WDQPAMHFFCXSNU-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Digoxin (LTMHDMANZUZIPE-PUGKRICDSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Adenine (GFFGJBXGBJISGV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ROXITHROMYCIN (RXZBMPWDPOLZGW-XMRMVWPWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Example mean",
+          "hits": 2,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "BUSPIRONE HYDROCHLORIDE (QWCRAEMEVRGPNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "BITHIONOL (JFIOVJDNOJYLKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DICLOFENAC SODIUM (DCOPUUMXTXDBNB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENOPROFEN (RDJGLLICXDHJDY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Prednisone (XOFYZVNMUHMLCC-ZPOLXVRWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Oxandrolone (QSLJIVKCVHQPLV-PEMPUTJUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANTHRALIN (YUTJCNNFTOIOGT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IMATINIB MESYLATE (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PRASTERONE (FMGSKLZLMKYGDP-USOAJAOKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Zuclopenthixol hydrochloride (WFPIAZLQTJBIFN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Sertindole (GZKLJWGUPQBVJQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CLOPERASTINE HYDROCHLORIDE (FLNXBVJLPJNOSI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MAPROTILINE HYDROCHLORIDE (QSLMDECMDJKHMQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIANSERIN HYDROCHLORIDE (UEQUQVLFIPOEMF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Naltrexone hydrochloride dihydrate (DQCKKXVULJGBQN-XFWGSAIBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Nalmefene hydrochloride narcotic antagonist opioid receptor antagonist (WJBLNOPPDWQMCH-MBPVOVBZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Paromomycin sulfate (UOZODPSAJZTQNH-LSWIJEOBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Protoporphyrin IX (ZCFFYALKHPIRKJ-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Image ridge",
+          "hits": 2,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "PYRITINOL (SIXLXDIJGIWWFU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHLORGUANIDE HYDROCHLORIDE (SSOLNOMRVKKSON-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SAHA (WAEXFXRVDQXREF-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "ASPIRIN (BSYNRYMUTXBXSQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BETAHISTINE HYDROCHLORIDE (UUQMNUMQCIQDMZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BIFONAZOLE (OCAPBUJLXMYKEJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TRAZODONE HYDROCHLORIDE (PHLBKPHSAVXXEF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Pranlukast (NBQKINXMPLXUET-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMBROXOL HYDROCHLORIDE (JBDGDEWWOUBZPM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROPAFENONE HYDROCHLORIDE (JWHAUXFOSRPERK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIRAM (KUAZQDVKQLNFPE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETYLPYRIDINIUM CHLORIDE (NEUSVAOJNUQRTM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CETRIMONIUM BROMIDE (RLGQACBPNDBWTB-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "THIOGUANINE (WYWHKKSPHMUBEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HYCANTHONE (MFZWMTSUNYWVBU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Monobenzone (VYQNWZOUAUKGHI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHYLENE BLUE, antimethemoglobinemic, cyanide antidote (RBTBFTRPCNLSDE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "LOPERAMIDE HYDROCHLORIDE (RDOIQAHITMMDAJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "INDOMETHACIN (CGIGDMFJXJATDK-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Shuffled training",
+          "hits": 2,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "Betaxolol hydrochloride (NWIUTZDMDHAVTP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NABUMETONE (BLXXJMDCKKHMKV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMFEBUTAMONE HCl (SNPPWIUOZRMYNY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BENZOIC ACID, antifungal (WPYMKLBDIGXBTP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIMEROSAL (HXQVQGWHFRNKMS-UHFFFAOYSA-M)",
+              "hit": true
+            },
+            {
+              "id": "Etoricoxib (MNJVRJDLRVPLFE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Mevalonic-D, L acid lactone (JYVXNLLUYHCIIH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GENTIAN VIOLET (LGLFFNDHMLKUMI-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Dehydroisoandosterone 3-acetate (NCMZQTLCXHGLOK-ZKHIMWLXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Antineoplastic (CCQPAEQGAVNNIA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Amisulpride (NTJOBXMMWNYJFB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CLOTRIMAZOLE (VNFPBHJOKIVQEB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Cyclopenthiazide (BKYKPTRYDKTTJY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks the rapid desensitization of AMPA glutamate receptors (BOCUKUHCLICSIY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "QUIPAZINE MALEATE (XRXDAJYKGWNHTQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ENOXACIN (IDYZIJYBMGIQMJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIAMINE, vitamin B1, enzyme cofactor (JZRWCGZRTZMZEH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ANAGRELIDE HYDROCHLORIDE, antithrombotic (OTBXOEAOVRKTNQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIOXOLONE (SLYPOVJCSQHITR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIANSERIN HYDROCHLORIDE (UEQUQVLFIPOEMF-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Simulated and chemistry",
+          "hits": 2,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "Tridihexethyl chloride (NPRHVSBSZMAEIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROCAINAMIDE HYDROCHLORIDE (REQCZEXYDRLIBE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULFACHLORPYRIDAZINE (XOXHILFPRYWFOD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENELZINE SULFATE (RMUCZJUITONUFY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PROBUCOL (FYPMFJGVHOHGLL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RIFAXIMIN (NZCRJKRKKOLAOJ-XRCRFVBUSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Chloropyramine hydrochloride (ICKFFNBDFNZJSX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RIFAPENTINE (WDZCUPBHRAEYDL-GZAUEHORSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Levocabastine hydrochloride (ZCGOMHNNNFPNMX-YHYDXASRSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOSUFLOXACIN TOSYLATE (WUWFMDMBOJLQIV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Bromperidol (RKLNONIVDFXQRX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MINAPRINE HYDROCHLORIDE (LDMWSLGGVTVJPG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MAPROTILINE HYDROCHLORIDE (QSLMDECMDJKHMQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Meptazinol hydrochloride (JLICHNCFTLFZJN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ropinirole HCl (UHSKFQJFRQCDBE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Naltrexone hydrochloride dihydrate (DQCKKXVULJGBQN-XFWGSAIBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DNA alkylating agent; causes interstrand crosslinks (DLGOEMSEDOSKAD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CEFALONIUM (FMZXNVLFJHCSAF-DNVCBOLYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ranitidine hydrochloride (VMXUWOKSQNHOCA-UKTHLTGXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thiostrepton (NSFFHOGKXHRQEW-DVRIZHICSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "CellGemma generated ridge",
+          "hits": 1,
+          "budget": 20,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.05,
+            0.05
+          ],
+          "picks": [
+            {
+              "id": "FENOTEROL HYDROBROMIDE (LSLYOANBFKQKPT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MEPHENTERMINE SULFATE (RXQCGGRTAILOIN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Blocks Na+ channels and appears to have Class III anti-arrhythmic activity; (KEECCEWTUVWFCV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DROFENINE HYDROCHLORIDE (AGJBLWCLQCKRJP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PHENTERMINE, anorexic (DHHVAGZRUROJKS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Equilin (WKRLQDKEXYKHJB-HFTRVMKXSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SAQUINAVIR MESYLATE (QWAXKHKRTORLEM-UGJKXSETSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PRAVASTATIN Sodium (TUZYXOIXSAXUGO-PZAWKZKUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ESTRADIOL CYPIONATE (UOACKFBJUYNSLK-XRKIENNPSA-N)",
+              "hit": false
+            },
+            {
+              "id": "RAMIPRIL (HDACQVRGBOVJII-JBDAPHQKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Inhibitor of Mg2+ and Na+/K+-ATPase; isolated from the leaves and stems of Macleaya cordata and microcarpa (INVGWHRKADIJHF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "GLAFENINE (GWOFUCIGLDBNKM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Alcuronium chloride (MUQUYTSLDVKIOF-CHJKCJHBSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NOSCAPINE HYDROCHLORIDE, antitussive (AKNNEGZIBPJZJG-MSOLQXFVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(+)-Griseofulvin (DDUHZTYCFQRHIY-RBHXEPJQSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Adenine (GFFGJBXGBJISGV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ROXITHROMYCIN (RXZBMPWDPOLZGW-XMRMVWPWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TILMICOSIN, antibacterial (JTSDBFGMPLKDCD-XVFHVFLVSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIRITHROMYCIN (WLOHNSSYAXHWNR-DWIOZXRMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OUABAIN (LPMXVESGRSUGHW-HBYQJFLCSA-N)",
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-20-cell-warnings/round.json": "a9736434ca707a1110e7509651381f99c0a7af06f3b260779d2c329964899dfe",
+        "research/rounds/2026-12-20-cell-warnings/picks.json": "730f24def6d40d34c3e03c9d851d9094a5948e1bfef7af81652ea830eeeef415",
+        "research/treatment/current_v17/WARNING_PLAN.md": "5176284838e34b4cb181fd82ed3415d9e2017cd03b0995e1ae504a179db32454",
+        "research/rounds/2026-12-20-cell-warnings/outcomes.csv": "92370e16336dc1e02a687548b20050b3b52d7055d055fbc0f0e1caacc7278c11"
+      }
+    },
+    {
       "id": "2026-12-20-neural-counts",
       "status": "Scored",
       "design": "Retrospective. A hit means a warning. Five slots among 77 neural cell tests. Related molecules were excluded from each fit. The counts and lost wells rules also use measurements after exposure.",
