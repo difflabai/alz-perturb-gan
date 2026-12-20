@@ -1,4 +1,8 @@
-# Neuronal responses identify a molecule more often than its useful dose
+# Did the two Alzheimer’s signals repeat together?
+
+**[One compound cleared both early cell tests out of 1,056. It missed the follow-up.](AMYLOID.md)** Chemical similarity found three of the 17 compounds that passed our amyloid and cell checks in 20 choices. ParticleGAN found none.
+
+## Neuronal responses identify a molecule more often than its useful dose
 
 [Did it hold up in Seattle?](SEATTLE.md) · [Run the current model](RELEASE.md#run-the-current-training-comparison) · [What fixed the shared model?](LABELS.md) · [ParticleGAN 0.19.0 refit](RELEASE.md) · [Did the new recipe help?](UPGRADE.md) · [Full RNA reconstruction](FULL_RNA.md) · [Held-donor errors outside the fitted genes](recon_summary.csv)
 
