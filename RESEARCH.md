@@ -67,6 +67,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Alzheimer’s repeat RNA hits in 20 choices. First reading 5, ParticleGAN 3 and fresh mixtures 2.](docs/retest-picks.svg)
 
+**All 20 ParticleGAN picks changed the second tau reading. Only nine clearly passed the control.** Separately, nifedipine passed in six submissions. The neuron tests disagreed on cell health, and the lab amount was well above a measured blood peak. [Check all six readings](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RECHECK.md)
+
+![Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes.](docs/matched-retests.svg)
+
 **The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](docs/paired-models.svg)
@@ -1965,6 +1969,127 @@ Lower tau ratio and preserved ATP in the earlier screen. No patient outcomes. Pr
 | Single ridge | 0 / 20 | 0 |
 | Standalone E22 | 0 / 20 | 0 |
 | Standalone E22 22 | 0 / 20 | 0 |
+
+### Matched laboratory retests · Thioflavin T inhibition and inactive optical control
+
+Thioflavin T inhibition and inactive optical control. Inconclusive stays unknown. Five per held group. Families are held out together. [Source](research/treatment/current_v17/RECHECK_FIT_PLAN.md) · [Registered lists](research/rounds/2026-12-20-recheck/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Published tokenizer / ParticleGAN 22 | 13 / 20 | 7 |
+| Morgan neighbors | 12 / 20 | 6 |
+| Pairs / Forced ParticleGAN | 12 / 20 | 8 |
+| Pairs / ParticleGAN 22 | 12 / 20 | 8 |
+| Scaled ChemBERTa | 12 / 20 | 5 |
+| Scaled Morgan neighbors | 12 / 20 | 6 |
+| ChemBERTa | 11 / 20 | 6 |
+| First logistic | 11 / 20 | 6 |
+| Forced ParticleGAN | 11 / 20 | 9 |
+| MACCS ridge | 11 / 20 | 9 |
+| Morgan ridge | 11 / 20 | 9 |
+| Pairs / Fresh | 11 / 20 | 9 |
+| Pairs / Local | 11 / 20 | 9 |
+| Pairs / ParticleGAN | 11 / 20 | 9 |
+| Pairs / ParticleGAN 251 | 11 / 20 | 9 |
+| Pairs / Starting winner | 11 / 20 | 9 |
+| Published tokenizer / Forced ParticleGAN | 11 / 20 | 9 |
+| Published tokenizer / ParticleGAN | 11 / 20 | 9 |
+| Published tokenizer / ParticleGAN 251 | 11 / 20 | 9 |
+| Scaled MACCS ridge | 11 / 20 | 9 |
+| Scaled Morgan ridge | 11 / 20 | 9 |
+| Without first / ParticleGAN | 11 / 20 | 9 |
+| Forest | 10 / 20 | 9 |
+| Full logistic | 10 / 20 | 10 |
+| Full ridge | 10 / 20 | 10 |
+| Published ChemBERTa | 10 / 20 | 7 |
+| Without first / Example mean | 10 / 20 | 10 |
+| Without first / Forced ParticleGAN | 10 / 20 | 10 |
+| Without first / Local | 10 / 20 | 10 |
+| Without first / ParticleGAN 22 | 10 / 20 | 10 |
+| Without first / ParticleGAN 251 | 10 / 20 | 10 |
+| Without first / Starting winner | 10 / 20 | 10 |
+| Without networks / Forced ParticleGAN | 10 / 20 | 10 |
+| Without networks / ParticleGAN 22 | 10 / 20 | 10 |
+| Example mean | 9 / 20 | 9 |
+| First ridge | 9 / 20 | 8 |
+| Local | 9 / 20 | 9 |
+| ParticleGAN | 9 / 20 | 9 |
+| ParticleGAN 251 | 9 / 20 | 9 |
+| Published tokenizer / Example mean | 9 / 20 | 9 |
+| Published tokenizer / Local | 9 / 20 | 9 |
+| Without networks / Fresh | 9 / 20 | 11 |
+| Without networks / Local | 9 / 20 | 11 |
+| Without networks / ParticleGAN | 9 / 20 | 11 |
+| Without networks / ParticleGAN 251 | 9 / 20 | 11 |
+| Without networks / Starting winner | 9 / 20 | 11 |
+| Without other screens / Local | 9 / 20 | 11 |
+| Fresh | 8 / 20 | 10 |
+| Pairs / Example mean | 8 / 20 | 9 |
+| ParticleGAN 22 | 8 / 20 | 10 |
+| Published tokenizer / Fresh | 8 / 20 | 10 |
+| Published tokenizer / Starting winner | 8 / 20 | 10 |
+| Starting winner | 8 / 20 | 10 |
+| Training winner | 8 / 20 | 10 |
+| Without other screens / Example mean | 8 / 20 | 10 |
+| Without other screens / Forced ParticleGAN | 8 / 20 | 12 |
+| Without other screens / Fresh | 8 / 20 | 10 |
+| Without other screens / ParticleGAN | 8 / 20 | 10 |
+| Without other screens / ParticleGAN 22 | 8 / 20 | 10 |
+| Without other screens / ParticleGAN 251 | 8 / 20 | 10 |
+| Without other screens / Starting winner | 8 / 20 | 10 |
+| Without first / Fresh | 7 / 20 | 13 |
+| Without networks / Example mean | 7 / 20 | 11 |
+| AID 1285 | 6 / 20 | 9 |
+| AID 588674 | 6 / 20 | 7 |
+| Scaled AID 1006 | 6 / 20 | 10 |
+| Scaled AID 1285 | 6 / 20 | 9 |
+| Scaled AID 588674 | 6 / 20 | 7 |
+| Original call | 5 / 20 | 5 |
+| Without structures / Forced ParticleGAN | 5 / 20 | 8 |
+| Without structures / Fresh | 5 / 20 | 10 |
+| Without structures / Local | 5 / 20 | 10 |
+| Without structures / ParticleGAN | 5 / 20 | 10 |
+| Without structures / ParticleGAN 22 | 5 / 20 | 10 |
+| Without structures / ParticleGAN 251 | 5 / 20 | 10 |
+| Without structures / Starting winner | 5 / 20 | 10 |
+| AID 1006 | 4 / 20 | 10 |
+| Availability | 4 / 20 | 6 |
+| First only / Fresh | 4 / 20 | 3 |
+| First only / Local | 4 / 20 | 3 |
+| First only / ParticleGAN | 4 / 20 | 3 |
+| First only / ParticleGAN 22 | 4 / 20 | 3 |
+| First only / ParticleGAN 251 | 4 / 20 | 3 |
+| First only / Starting winner | 4 / 20 | 3 |
+| Negative log AC50 | 4 / 20 | 3 |
+| Scaled Negative log AC50 | 4 / 20 | 3 |
+| Without structures / Example mean | 3 / 20 | 8 |
+| AID 1276 | 2 / 20 | 7 |
+| AID 720511 | 2 / 20 | 7 |
+| ALZ networks | 2 / 20 | 11 |
+| First only / Forced ParticleGAN | 2 / 20 | 5 |
+| Scaled AID 1276 | 2 / 20 | 6 |
+| Scaled AID 720511 | 2 / 20 | 7 |
+| Scaled ALZ networks | 2 / 20 | 11 |
+| Shuffled / Forced ParticleGAN | 2 / 20 | 4 |
+| Shuffled / Fresh | 2 / 20 | 9 |
+| Shuffled / Local | 2 / 20 | 8 |
+| Shuffled / ParticleGAN | 2 / 20 | 6 |
+| Shuffled / ParticleGAN 22 | 2 / 20 | 10 |
+| Shuffled / Starting winner | 2 / 20 | 9 |
+| AID 588342 | 1 / 20 | 13 |
+| Deposited score | 1 / 20 | 7 |
+| Equal vote | 1 / 20 | 12 |
+| First only / Example mean | 1 / 20 | 8 |
+| Fit quality | 1 / 20 | 3 |
+| Scaled AID 588342 | 1 / 20 | 12 |
+| Scaled Deposited score | 1 / 20 | 7 |
+| Scaled Fit quality | 1 / 20 | 3 |
+| Shuffled / ParticleGAN 251 | 1 / 20 | 8 |
+| Efficacy | 0 / 20 | 3 |
+| Inhibition | 0 / 20 | 5 |
+| Scaled Efficacy | 0 / 20 | 3 |
+| Scaled Inhibition | 0 / 20 | 5 |
+| Shuffled / Example mean | 0 / 20 | 6 |
 
 ### Alzheimer’s · which first readings justify a retest?
 
