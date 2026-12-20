@@ -94,6 +94,10 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear.](docs/test-components.svg)
 
+**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md)
+
+![Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure.](docs/iteration.svg)
+
 **The blood model picked up differences between people with and without Alzheimer’s. It couldn’t reliably predict who progressed.** We tested that question in 52 people with mild impairment. Adding either model to age and sex made the ordering slightly worse. [Compare diagnosis with later progression](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD.md)
 
 ![In 51 people with recorded age, age and sex ordered 74% of pairs correctly. Adding ParticleGAN gave 73% and 71% in two runs.](docs/blood-test.svg)
@@ -2201,6 +2205,71 @@ Alzheimer’s · a second tau and energy reading in a historical screen. Laborat
 | Image ridge | 0 / 20 | 0 |
 | Without first / Example mean | 0 / 20 | 0 |
 
+### Learning from the strongest proposals
+
+Thioflavin T inhibition and inactive optical control. A missing result does not count as a pass. Known results. Five picks in each of four groups of held chemical families. [Source](research/treatment/current_v17/ITERATION_PLAN.md) · [Registered lists](research/rounds/2026-12-20-iteration/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Covariance round 1 | 12 / 20 | 8 |
+| Covariance round 2 | 12 / 20 | 8 |
+| Joint First forest | 12 / 20 | 7 |
+| Joint Full forest | 12 / 20 | 7 |
+| Local | 12 / 20 | 8 |
+| Local round 2 | 12 / 20 | 8 |
+| Local round 3 | 12 / 20 | 8 |
+| Covariance | 11 / 20 | 9 |
+| Covariance round 3 | 11 / 20 | 9 |
+| Equal vote | 11 / 20 | 8 |
+| Example mean | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Fixed examples | 11 / 20 | 9 |
+| Fixed examples round 1 | 11 / 20 | 9 |
+| Fixed examples round 2 | 11 / 20 | 9 |
+| Fixed examples round 3 | 11 / 20 | 9 |
+| Fresh | 11 / 20 | 9 |
+| Fresh round 1 | 11 / 20 | 9 |
+| Fresh round 2 | 11 / 20 | 9 |
+| Joint Full logistic | 11 / 20 | 8 |
+| Local round 1 | 11 / 20 | 9 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 22 | 11 / 20 | 9 |
+| ParticleGAN 251 | 11 / 20 | 9 |
+| Previous component search | 11 / 20 | 9 |
+| Product Full forest | 11 / 20 | 9 |
+| Round 1 | 11 / 20 | 9 |
+| Round 2 | 11 / 20 | 9 |
+| Round 3 | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Average Full logistic | 10 / 20 | 10 |
+| Forest | 10 / 20 | 9 |
+| Fresh round 3 | 10 / 20 | 10 |
+| Full logistic | 10 / 20 | 10 |
+| Full ridge | 10 / 20 | 10 |
+| Minimum Full logistic | 10 / 20 | 9 |
+| Product Full logistic | 10 / 20 | 10 |
+| Stack forest | 10 / 20 | 10 |
+| Stack logistic | 10 / 20 | 9 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Joint First boosting | 9 / 20 | 9 |
+| Product consensus | 9 / 20 | 10 |
+| Stack ridge | 9 / 20 | 9 |
+| Average First boosting | 8 / 20 | 11 |
+| Average First forest | 8 / 20 | 10 |
+| Minimum First forest | 8 / 20 | 8 |
+| Product First boosting | 8 / 20 | 10 |
+| Product First forest | 8 / 20 | 9 |
+| Average Full forest | 7 / 20 | 13 |
+| Minimum First boosting | 7 / 20 | 11 |
+| Minimum First logistic | 7 / 20 | 12 |
+| Average First logistic | 4 / 20 | 13 |
+| Joint First logistic | 4 / 20 | 14 |
+| Product First logistic | 4 / 20 | 13 |
+| Shuffled | 4 / 20 | 9 |
+| Deposited score | 1 / 20 | 7 |
+| Readable | 1 / 20 | 11 |
+
 ### Additional placebo comparisons · CellGemma and molecule
 
 Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Historical trial lookup. First matching dose, largest additional trial per parent. Distinct clinical outcomes. This does not establish safety or benefit for an individual. [Source](research/treatment/current_v17/MULTI_PLAN.md) · [Registered lists](research/rounds/2026-12-20-more-molecule/picks.json)
@@ -2350,6 +2419,79 @@ Lower tau ratio and preserved ATP in the earlier screen. No patient outcomes. Pr
 | Single ridge | 0 / 20 | 0 |
 | Standalone E22 | 0 / 20 | 0 |
 | Standalone E22 22 | 0 / 20 | 0 |
+
+### Checking a local numerical repair
+
+Thioflavin T inhibition and inactive optical control. The incomplete primary fits remain in the first comparison. The previous reference rows are repeated for comparison. This diagnostic adds no measurements. [Source](research/treatment/current_v17/PRECISION_PLAN.md) · [Registered lists](research/rounds/2026-12-20-precision/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Covariance round 1 | 12 / 20 | 8 |
+| Covariance round 2 | 12 / 20 | 8 |
+| Joint First forest | 12 / 20 | 7 |
+| Joint Full forest | 12 / 20 | 7 |
+| Local | 12 / 20 | 8 |
+| Local round 2 | 12 / 20 | 8 |
+| Local round 3 | 12 / 20 | 8 |
+| Covariance | 11 / 20 | 9 |
+| Covariance round 3 | 11 / 20 | 9 |
+| Equal vote | 11 / 20 | 8 |
+| Example mean | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Fixed examples | 11 / 20 | 9 |
+| Fixed examples round 1 | 11 / 20 | 9 |
+| Fixed examples round 2 | 11 / 20 | 9 |
+| Fixed examples round 3 | 11 / 20 | 9 |
+| Fresh | 11 / 20 | 9 |
+| Fresh round 1 | 11 / 20 | 9 |
+| Fresh round 2 | 11 / 20 | 9 |
+| Joint Full logistic | 11 / 20 | 8 |
+| Local round 1 | 11 / 20 | 9 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 22 | 11 / 20 | 9 |
+| ParticleGAN 251 | 11 / 20 | 9 |
+| Precision fixed examples | 11 / 20 | 9 |
+| Precision repair | 11 / 20 | 9 |
+| Precision repair 22 | 11 / 20 | 9 |
+| Precision repair 251 | 11 / 20 | 9 |
+| Precision round 1 | 11 / 20 | 9 |
+| Precision round 2 | 11 / 20 | 9 |
+| Precision round 3 | 11 / 20 | 9 |
+| Previous component search | 11 / 20 | 9 |
+| Product Full forest | 11 / 20 | 9 |
+| Round 1 | 11 / 20 | 9 |
+| Round 2 | 11 / 20 | 9 |
+| Round 3 | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Average Full logistic | 10 / 20 | 10 |
+| Forest | 10 / 20 | 9 |
+| Fresh round 3 | 10 / 20 | 10 |
+| Full logistic | 10 / 20 | 10 |
+| Full ridge | 10 / 20 | 10 |
+| Minimum Full logistic | 10 / 20 | 9 |
+| Product Full logistic | 10 / 20 | 10 |
+| Stack forest | 10 / 20 | 10 |
+| Stack logistic | 10 / 20 | 9 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Joint First boosting | 9 / 20 | 9 |
+| Product consensus | 9 / 20 | 10 |
+| Stack ridge | 9 / 20 | 9 |
+| Average First boosting | 8 / 20 | 11 |
+| Average First forest | 8 / 20 | 10 |
+| Minimum First forest | 8 / 20 | 8 |
+| Product First boosting | 8 / 20 | 10 |
+| Product First forest | 8 / 20 | 9 |
+| Average Full forest | 7 / 20 | 13 |
+| Minimum First boosting | 7 / 20 | 11 |
+| Minimum First logistic | 7 / 20 | 12 |
+| Average First logistic | 4 / 20 | 13 |
+| Joint First logistic | 4 / 20 | 14 |
+| Precision shuffled | 4 / 20 | 9 |
+| Product First logistic | 4 / 20 | 13 |
+| Shuffled | 4 / 20 | 9 |
+| Deposited score | 1 / 20 | 7 |
+| Readable | 1 / 20 | 11 |
 
 ### Matched laboratory retests · Thioflavin T inhibition and inactive optical control
 
