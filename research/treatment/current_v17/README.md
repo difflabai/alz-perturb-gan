@@ -1,4 +1,8 @@
-# Did the Alzheimer’s picks help memory or everyday function?
+# Which drug caused which change?
+
+With untreated cells from the same study, CellGemma matched 66% of the gene changes to the right drug. With the ParticleGAN brain profile it got 45%. No treatment moved up. [See the drug comparison](PREDICTIONS.md)
+
+## Did the Alzheimer’s picks help memory or everyday function?
 
 Galantamine was the one positive small molecule in this test. Three methods all found it. Slower decline appeared in two donanemab trials too, outside that model’s scope. We haven’t identified a new treatment. [Read the trial comparison](TRIALS.md)
 
