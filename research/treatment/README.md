@@ -6,6 +6,10 @@
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
+**We found no new drug for keeping everyday skills.** Both versions of our model picked galantamine. It slowed decline a little on one daily activity scale. A second trial was inconclusive. We missed a weaker clue for resveratrol that needs independent confirmation. [See the four picks and what we missed](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md)
+
+![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](../../docs/everyday.svg)
+
 **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](current_v17/PLATES.md)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](matched_trials/README.md)

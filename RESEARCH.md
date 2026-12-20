@@ -8,15 +8,13 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
+**We found no new drug for keeping everyday skills.** Both versions of our model picked galantamine. It slowed decline a little on one daily activity scale. A second trial was inconclusive. We missed a weaker clue for resveratrol that needs independent confirmation. [See the four picks and what we missed](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md)
+
+![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](docs/everyday.svg)
+
 **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
-
-**We could tell drugs apart more often using the lab’s control cells.** CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. [See the 57 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
-
-**One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
-
-**All three rankings picked the same four drugs. One beat placebo on our chosen memory test.** Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. [See the four results and their limits](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
 
 1. **Gene activity.** Did the drug move gene activity away from the pattern we saw in brain cells from people with Alzheimer’s? We required a clear change at two drug levels within the estimated range in blood.
 2. **Cell growth.** At similar levels, did cells grow at least 80% as much as cells without the drug?
@@ -60,6 +58,12 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
 
 **We checked the missing measurements.** We found 23 drugs with a repeated level within our blood estimates. Only 11 had two sufficiently different levels. More measurements at the same level can’t fill this gap. [Check each drug](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
+
+**We could tell drugs apart more often using the lab’s control cells.** CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. [See the 57 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
+
+**One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
+
+**All three rankings picked the same four drugs. One beat placebo on our chosen memory test.** Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. [See the four results and their limits](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
 
 ![Eleven drugs had two repeated concentrations. None passed the gene check even on average.](docs/repeat-levels.svg)
 
@@ -2064,6 +2068,53 @@ A hit identifies low ATP at either reading. It is a laboratory warning. Retrospe
 | Warning / Negative mean | 2 / 20 | 0 |
 | Reading / Random search | 1 / 20 | 0 |
 | Reading / Negative mean | 0 / 20 | 0 |
+
+### Daily abilities · molecule ranking
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. One selected placebo comparison per parent. Includes previously reviewed trials and secondary measures. [Source](research/treatment/current_v17/EVERYDAY_PLAN.md) · [Registered lists](research/rounds/2026-12-20-everyday-structure/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| CellGemma tissue · ParticleGAN | 1 / 4 | 0 |
+| CellGemma tissue · compressed | 1 / 4 | 0 |
+| CellGemma tissue · measured | 1 / 4 | 1 |
+| Number of drugs | 1 / 4 | 0 |
+| Other indications | 1 / 4 | 1 |
+| Study size | 1 / 4 | 0 |
+| Alphabetical | 0 / 4 | 2 |
+| CellGemma blood 63060 · ParticleGAN | 0 / 4 | 2 |
+| CellGemma blood 63060 · complete | 0 / 4 | 0 |
+| CellGemma blood 63060 · compressed | 0 / 4 | 1 |
+| CellGemma blood 63060 · measured | 0 / 4 | 0 |
+| CellGemma blood 63061 · ParticleGAN | 0 / 4 | 0 |
+| CellGemma blood 63061 · complete | 0 / 4 | 3 |
+| CellGemma blood 63061 · compressed | 0 / 4 | 3 |
+| CellGemma blood 63061 · measured | 0 / 4 | 3 |
+| CellGemma tissue and blood · ParticleGAN | 0 / 4 | 1 |
+| CellGemma tissue and blood · compressed | 0 / 4 | 1 |
+| CellGemma tissue and blood · measured | 0 / 4 | 1 |
+| CellGemma tissue difference · ParticleGAN | 0 / 4 | 0 |
+| CellGemma tissue difference · compressed | 0 / 4 | 0 |
+| CellGemma tissue difference · measured | 0 / 4 | 2 |
+| Compressed target | 0 / 4 | 1 |
+| Measured target | 0 / 4 | 1 |
+| ParticleGAN target | 0 / 4 | 1 |
+| Reference target activity | 0 / 4 | 2 |
+
+### Daily abilities · target ranking
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. One selected placebo comparison per parent. Includes previously reviewed trials and secondary measures. [Source](research/treatment/current_v17/EVERYDAY_PLAN.md) · [Registered lists](research/rounds/2026-12-20-everyday-target/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Compressed target | 1 / 4 | 0 |
+| Measured target | 1 / 4 | 0 |
+| Number of drugs | 1 / 4 | 2 |
+| ParticleGAN target | 1 / 4 | 0 |
+| Study size | 1 / 4 | 0 |
+| Alphabetical | 0 / 4 | 3 |
+| Other indications | 0 / 4 | 2 |
+| Reference target activity | 0 / 4 | 1 |
 
 ### Alzheimer’s · a second tau and energy reading
 
