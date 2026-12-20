@@ -66,7 +66,7 @@ def discrimination(scores, y, idx, auc):
     if auc:
         n = ys.sum(-1)
         dif = (ordered * ys).sum(-1) - n * (n + 1) / 2
-        return dif / (n * (ys.shape[1] - n))
+        return dif / (n * (ys.shape[-1] - n))
     return rho(ordered, rankdata(ys, axis=-1))
 
 
@@ -100,13 +100,9 @@ def test(data, y, views, key, *, auc=True, strata=None, cov=None, extra=None):
         np.testing.assert_allclose(
             estimates, [roc_auc_score(y, v) for v in scores.T], atol=1e-12
         )
-    adj = (
-        partial(scores, y, np.asarray(cov, float))
-        if cov is not None
-        else np.full(len(cols), np.nan)
-    )
-    if "lower_FEV1" in cols:
-        adj[cols.index("lower_FEV1")] = np.nan
+    adj = np.full(len(cols), np.nan)
+    if cov is not None:
+        adj[: len(w)] = partial(scores[:, : len(w)], y, np.asarray(cov, float))
     table = pd.DataFrame(
         {
             "check": key,
