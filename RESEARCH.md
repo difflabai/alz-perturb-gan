@@ -12,7 +12,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
-**Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
+**We could tell drugs apart more often using the lab’s control cells.** CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. [See the 57 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
 
 **One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
 
@@ -58,6 +58,12 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**What should we give CellGemma?** Control cells from the experiment helped. Adding ParticleGAN’s brain profile to those cells made little difference. Asking for a longer list changed the order again. [See the comparison](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
+
+![Drug matching on the same plates. ParticleGAN with CellGemma 45%, control cells with CellGemma 66%, first lab reading 88%.](docs/gene-matching.svg)
+
+**Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
 
 **What did more trials tell us?** Only one of 15 small molecules had a clear positive result and five were unresolved. ParticleGAN with CellGemma found that one. The measured and compressed inputs did too. Donanemab slowed decline in two trials outside this small molecule test. [See all tests](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
 
