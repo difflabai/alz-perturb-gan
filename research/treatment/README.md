@@ -37,6 +37,10 @@
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](../../docs/paired-models.svg)
 
+**ParticleGAN found 10 second-test hits in 20 picks. A simple model picked 11.** Six compounds passed all four available readings. None had a verified match to the tested exposure in the brain. [See which six passed all four checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/FIRST.md)
+
+![In 20 retests, ParticleGAN found ten hits, the simple model eleven and ParticleGAN without the first reading two.](../../docs/first-reading.svg)
+
 **Earlier medicine list. All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
 
 **What should we give CellGemma?** Control cells from the experiment helped. Adding ParticleGAN’s brain profile to those cells made little difference. Asking for a longer list changed the order again. [See the comparison](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)

@@ -71,6 +71,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](docs/paired-models.svg)
 
+**ParticleGAN found 10 second-test hits in 20 picks. A simple model picked 11.** Six compounds passed all four available readings. None had a verified match to the tested exposure in the brain. [See which six passed all four checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/FIRST.md)
+
+![In 20 retests, ParticleGAN found ten hits, the simple model eleven and ParticleGAN without the first reading two.](docs/first-reading.svg)
+
 **Earlier medicine list. All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
 
 **What should we give CellGemma?** Control cells from the experiment helped. Adding ParticleGAN’s brain profile to those cells made little difference. Asking for a longer list changed the order again. [See the comparison](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
@@ -1745,6 +1749,72 @@ A hit identifies low ATP at either reading. It is a laboratory warning. Retrospe
 | Warning / Negative mean | 2 / 20 | 0 |
 | Reading / Random search | 1 / 20 | 0 |
 | Reading / Negative mean | 0 / 20 | 0 |
+
+### Alzheimer’s · a second tau and energy reading
+
+Alzheimer’s · a second tau and energy reading in a historical screen. Laboratory measurements only. Earlier measurement given to the method. Keep related drugs in the same held group. Five choices per group. [Source](research/treatment/current_v17/FIRST_PLAN.md) · [Registered lists](research/rounds/2026-12-20-first/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| First only / Local | 13 / 20 | 0 |
+| First only / Fresh | 11 / 20 | 0 |
+| First regression | 11 / 20 | 0 |
+| Similar first hits | 11 / 20 | 0 |
+| Similar first values | 11 / 20 | 0 |
+| Without CellGemma / Fresh | 11 / 20 | 0 |
+| Without CellGemma / Local | 11 / 20 | 0 |
+| Without CellGemma / ParticleGAN 22 | 11 / 20 | 0 |
+| Without CellGemma / Starting winner | 11 / 20 | 0 |
+| Example mean | 10 / 20 | 0 |
+| First only / Example mean | 10 / 20 | 0 |
+| First only / Forced ParticleGAN | 10 / 20 | 0 |
+| First only / ParticleGAN | 10 / 20 | 0 |
+| First only / ParticleGAN 22 | 10 / 20 | 0 |
+| First only / ParticleGAN 251 | 10 / 20 | 0 |
+| First only / Starting winner | 10 / 20 | 0 |
+| Fresh | 10 / 20 | 0 |
+| Local | 10 / 20 | 0 |
+| ParticleGAN | 10 / 20 | 0 |
+| ParticleGAN 22 | 10 / 20 | 0 |
+| ParticleGAN 251 | 10 / 20 | 0 |
+| Starting winner | 10 / 20 | 0 |
+| Without CellGemma / ParticleGAN | 10 / 20 | 0 |
+| Without CellGemma / ParticleGAN 251 | 10 / 20 | 0 |
+| Without generated / Fresh | 10 / 20 | 0 |
+| Without generated / Local | 10 / 20 | 0 |
+| Without generated / ParticleGAN | 10 / 20 | 0 |
+| Without generated / ParticleGAN 22 | 10 / 20 | 0 |
+| Without generated / ParticleGAN 251 | 10 / 20 | 0 |
+| Without generated / Starting winner | 10 / 20 | 0 |
+| First score | 9 / 20 | 0 |
+| Forced ParticleGAN | 9 / 20 | 0 |
+| Without CellGemma / Forced ParticleGAN | 9 / 20 | 0 |
+| Without generated / Forced ParticleGAN | 9 / 20 | 0 |
+| Ridge | 8 / 20 | 0 |
+| Without CellGemma / Example mean | 8 / 20 | 0 |
+| Without generated / Example mean | 8 / 20 | 0 |
+| Full regression | 7 / 20 | 0 |
+| Equal vote | 4 / 20 | 0 |
+| First detail A | 4 / 20 | 0 |
+| Count at 3.33 | 3 / 20 | 0 |
+| Without first / ParticleGAN 22 | 3 / 20 | 0 |
+| Chemistry ridge | 2 / 20 | 0 |
+| Count at 10 | 2 / 20 | 0 |
+| Without first / Forced ParticleGAN | 2 / 20 | 0 |
+| Without first / Local | 2 / 20 | 0 |
+| Without first / ParticleGAN | 2 / 20 | 0 |
+| CellGemma measured ridge | 1 / 20 | 0 |
+| CellGemma reference ridge | 1 / 20 | 0 |
+| Chemistry neighbors | 1 / 20 | 0 |
+| RNA ridge | 1 / 20 | 0 |
+| Without first / Fresh | 1 / 20 | 0 |
+| Without first / ParticleGAN 251 | 1 / 20 | 0 |
+| Without first / Starting winner | 1 / 20 | 0 |
+| CellGemma generated ridge | 0 / 20 | 0 |
+| CellGemma projected ridge | 0 / 20 | 0 |
+| First detail B | 0 / 20 | 0 |
+| Image ridge | 0 / 20 | 0 |
+| Without first / Example mean | 0 / 20 | 0 |
 
 ### Additional placebo comparisons · CellGemma and molecule
 
