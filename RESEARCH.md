@@ -14,7 +14,7 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 **Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
 
-**Cell counts helped spot low energy in neurons.** In 20 checks, counts from a different cell type flagged 11 compounds with low energy. ParticleGAN caught four. We’d keep measuring energy in neurons. [Compare the 20 checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/WARNINGS.md)
+**One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
 
 **We found six small gene signals in a neural cell line.** We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. [See the six and the warnings](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md)
 
@@ -58,6 +58,12 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**In 20 choices, chemical similarity found three of the 17 compounds that passed our amyloid and cell checks. ParticleGAN found none.** Five of its choices lowered the markers, but all five had too few surviving cells.
+
+![105 of 1,056 passed the amyloid marker checks, 17 also retained enough cells, one passed the first tau and energy test, and none cleared both follow-ups.](docs/amyloid-check.svg)
+
+**Cell counts helped spot low energy in neurons.** In 20 checks, counts from a different cell type flagged 11 compounds with low energy. ParticleGAN caught four. We’d keep measuring energy in neurons. [Compare the 20 checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/WARNINGS.md)
 
 **The first neuron reading picked three repeat signals in five tries.** Chemistry picked one. The combined model picked none. On later tests, some of the drugs we would have skipped did well. None has shown a memory benefit here. [Compare five choices in human neurons](#wider-tests)
 
@@ -1560,6 +1566,56 @@ Both tau changes with preserved cell energy at 5 µM. A replay on the original c
 | Tissue + New CellGemma · measured | 0 / 5 | 0 |
 | Tissue + New CellGemma · projected average | 0 / 5 | 0 |
 | Training mean | 0 / 5 | 0 |
+
+### Alzheimer’s · can tau and ATP guide an amyloid screen?
+
+At 2 µM, at least 20% lower Aβ42, no increase in Aβ42/Aβ40 and at least 90% cell survival. No clinical result. Retrospective comparison. Five slots in each of four held groups of drug families. [Source](research/treatment/current_v17/AMYLOID_PLAN.md) · [Registered lists](research/rounds/2026-12-20-amyloid/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Five neighbors | 3 / 20 | 0 |
+| Chemistry ridge | 2 / 20 | 0 |
+| Tau and ATP margin | 2 / 20 | 0 |
+| Three neighbors | 2 / 20 | 0 |
+| Earlier network | 1 / 20 | 0 |
+| Original best | 1 / 20 | 0 |
+| ParticleGAN 22 | 1 / 20 | 0 |
+| Random | 1 / 20 | 0 |
+| Ridge | 1 / 20 | 0 |
+| Tau only | 1 / 20 | 0 |
+| no CellGemma / Random search | 1 / 20 | 0 |
+| no generated | 1 / 20 | 0 |
+| no generated / Ridge | 1 / 20 | 0 |
+| no tau or ATP / ParticleGAN 251 | 1 / 20 | 0 |
+| no tau or ATP / Ridge | 1 / 20 | 0 |
+| ATP only | 0 / 20 | 0 |
+| Example mean | 0 / 20 | 0 |
+| Lab and chemistry | 0 / 20 | 0 |
+| Local search | 0 / 20 | 0 |
+| Other cell counts | 0 / 20 | 0 |
+| ParticleGAN | 0 / 20 | 0 |
+| ParticleGAN 251 | 0 / 20 | 0 |
+| Random search | 0 / 20 | 0 |
+| Survival neighbors | 0 / 20 | 0 |
+| no CellGemma | 0 / 20 | 0 |
+| no CellGemma / Example mean | 0 / 20 | 0 |
+| no CellGemma / Local search | 0 / 20 | 0 |
+| no CellGemma / Original best | 0 / 20 | 0 |
+| no CellGemma / ParticleGAN 22 | 0 / 20 | 0 |
+| no CellGemma / ParticleGAN 251 | 0 / 20 | 0 |
+| no CellGemma / Ridge | 0 / 20 | 0 |
+| no generated / Example mean | 0 / 20 | 0 |
+| no generated / Local search | 0 / 20 | 0 |
+| no generated / Original best | 0 / 20 | 0 |
+| no generated / ParticleGAN 22 | 0 / 20 | 0 |
+| no generated / ParticleGAN 251 | 0 / 20 | 0 |
+| no generated / Random search | 0 / 20 | 0 |
+| no tau or ATP | 0 / 20 | 0 |
+| no tau or ATP / Example mean | 0 / 20 | 0 |
+| no tau or ATP / Local search | 0 / 20 | 0 |
+| no tau or ATP / Original best | 0 / 20 | 0 |
+| no tau or ATP / ParticleGAN 22 | 0 / 20 | 0 |
+| no tau or ATP / Random search | 0 / 20 | 0 |
 
 ### Alzheimer’s · which tests need a closer look?
 
