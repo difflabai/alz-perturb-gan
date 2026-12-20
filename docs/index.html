@@ -169,6 +169,8 @@
 <p><img src="matched-retests.svg" alt="Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes." /></p>
 <p><strong>Predicting interference separately gave us 11 clear tau results in 20, up from nine.</strong> The other nine were unclear. The starting rule also got 11. No new medicine emerged. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPONENT.md">Compare the tau readings and controls</a></p>
 <p><img src="test-components.svg" alt="In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear." /></p>
+<p><strong>Extra training rounds left nine tau results unclear.</strong> ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md">See why nine stayed unclear</a></p>
+<p><img src="iteration.svg" alt="Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure." /></p>
 <p><strong>The blood model picked up differences between people with and without Alzheimer’s. It couldn’t reliably predict who progressed.</strong> We tested that question in 52 people with mild impairment. Adding either model to age and sex made the ordering slightly worse. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD.md">Compare diagnosis with later progression</a></p>
 <p><img src="blood-test.svg" alt="In 51 people with recorded age, age and sex ordered 74% of pairs correctly. Adding ParticleGAN gave 73% and 71% in two runs." /></p>
 <p><strong>Two of 121 compounds repeated a blood RNA change. Neither passed the full test.</strong> One, SGC-CBP30, came close enough to help check how we measure the response. It’s a research tool. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD_DRUGS.md">Compare the 121 drugs</a></p>
@@ -9517,6 +9519,311 @@
 </tbody>
 </table>
 </section>
+<section id="learning-from-the-strongest-proposals" class="level3">
+<h3>Learning from the strongest proposals</h3>
+<p>Thioflavin T inhibition and inactive optical control. A missing result does not count as a pass. Known results. Five picks in each of four groups of held chemical families. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-iteration/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covariance round 1</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Covariance round 2</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Joint First forest</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Joint Full forest</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Local</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Local round 2</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Local round 3</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Covariance</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Covariance round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Equal vote</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Example mean</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>First logistic</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fixed examples</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fixed examples round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fixed examples round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fixed examples round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Joint Full logistic</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Local round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Minimum Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 22</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 251</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Previous component search</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Starting winner</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Average Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh round 3</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Full ridge</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Minimum Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Stack forest</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Stack logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Earlier ParticleGAN</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Joint First boosting</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product consensus</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Stack ridge</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Average First boosting</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Average First forest</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Minimum First forest</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Product First boosting</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Product First forest</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Average Full forest</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Minimum First boosting</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Minimum First logistic</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Average First logistic</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Joint First logistic</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Product First logistic</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Shuffled</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Deposited score</td>
+<td style="text-align: right;">1 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td style="text-align: right;">1 / 20</td>
+<td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="additional-placebo-comparisons--cellgemma-and-molecule" class="level3">
 <h3>Additional placebo comparisons · CellGemma and molecule</h3>
 <p>Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Historical trial lookup. First matching dose, largest additional trial per parent. Distinct clinical outcomes. This does not establish safety or benefit for an individual. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MULTI_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-more-molecule/picks.json">Registered lists</a></p>
@@ -10163,6 +10470,351 @@
 <td>Standalone E22 22</td>
 <td style="text-align: right;">0 / 20</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="checking-a-local-numerical-repair" class="level3">
+<h3>Checking a local numerical repair</h3>
+<p>Thioflavin T inhibition and inactive optical control. The incomplete primary fits remain in the first comparison. The previous reference rows are repeated for comparison. This diagnostic adds no measurements. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PRECISION_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-precision/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covariance round 1</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Covariance round 2</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Joint First forest</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Joint Full forest</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Local</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Local round 2</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Local round 3</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Covariance</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Covariance round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Equal vote</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Example mean</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>First logistic</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fixed examples</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fixed examples round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fixed examples round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fixed examples round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Joint Full logistic</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Local round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Minimum Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 22</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 251</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision fixed examples</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision repair</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision repair 22</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision repair 251</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Previous component search</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 2</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 3</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Starting winner</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Average Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh round 3</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Full ridge</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Minimum Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product Full logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Stack forest</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Stack logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Earlier ParticleGAN</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Joint First boosting</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product consensus</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Stack ridge</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Average First boosting</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Average First forest</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Minimum First forest</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Product First boosting</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Product First forest</td>
+<td style="text-align: right;">8 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Average Full forest</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Minimum First boosting</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Minimum First logistic</td>
+<td style="text-align: right;">7 / 20</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Average First logistic</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Joint First logistic</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Precision shuffled</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product First logistic</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Shuffled</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Deposited score</td>
+<td style="text-align: right;">1 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td style="text-align: right;">1 / 20</td>
+<td style="text-align: right;">11</td>
 </tr>
 </tbody>
 </table>
