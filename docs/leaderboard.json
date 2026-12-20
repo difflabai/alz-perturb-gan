@@ -51988,6 +51988,822 @@
         "research/rounds/2026-12-18-lower-amounts/PROTOCOL.md": "851ca5580db6de3d86bcc03a1e566e2a640cef72309e5e5d08d4a24ba3bd5e64",
         "research/rounds/2026-12-18-lower-amounts/outcomes.csv": "7ffcaa8f618d1a144ca8ceef0985493c8a391cd7969068308d8b671fe76de5c2"
       }
+    },
+    {
+      "id": "2026-12-19-cell-context",
+      "status": "Scored",
+      "design": "A replay on the original compounds, holding out related drugs. This compares laboratory rankings only.",
+      "endpoint": "Both tau changes with preserved cell energy at 5 µM.",
+      "source": "research/treatment/current_v17/CONTEXT_PLAN.md",
+      "title": "Alzheimer’s · changing what CellGemma sees",
+      "results": [
+        {
+          "method": "CellGemma prefix",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Nefazodone (VRBKIVRKKCLPHA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Digoxin (LTMHDMANZUZIPE-PUGKRICDSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HEXYLRESORCINOL (WFJIVOKAWHGMBH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Chemistry",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Clofilium tosylate (WPSYTTKBGAZSCX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "QUINACRINE HYDROCHLORIDE (GPKJTRJOBQGKQK-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Chemistry + RNA",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "COLCHICINE (IAKHMKGGTNLKSZ-INIZCTEOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Zuclopenthixol hydrochloride (WFPIAZLQTJBIFN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHLORPROMAZINE (ZPEIMTDSQAKGNT-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "New CellGemma · ParticleGAN",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "OMEPRAZOLE (SUBDBMMJDZJVOS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "CPD000059133 (ZEWQUBUPAILYHI-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "New CellGemma · measured",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Tiletamine hydrochloride (QAXBVGVYDCAVLV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Digoxin (LTMHDMANZUZIPE-PUGKRICDSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Vatalanib (YCOYDOIWSSHVCK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "RNA",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "BENZETHONIUM CHLORIDE (SIYLLGKDQZGJHK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Mevastatin (AJLFOPYRIVGYMJ-INTXDZFKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HEXACHLOROPHENE (ACGUYXCXAPNIKK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Zuclopenthixol hydrochloride (WFPIAZLQTJBIFN-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma generated",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "CPD000059133 (ZEWQUBUPAILYHI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Tiletamine hydrochloride (QAXBVGVYDCAVLV-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "CellGemma measured",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "Tiletamine hydrochloride (QAXBVGVYDCAVLV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thioproperazine dimesylate (VZYCZNZBPPHOFY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined with ParticleGAN",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Serotonin hydrochloride (QZAYGJVTTNCVMB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined with measured cells",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Serotonin hydrochloride (QZAYGJVTTNCVMB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Coverage",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "IMATINIB MESYLATE (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Troglitazone (GXPHKUHSUJUWKP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MITOXANTHRONE HYDROCHLORIDE (KKZJGLLVHKMTCM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Disease reversal",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Adenosine 5'-monophosphate monohydrate (UDMBCSSLTHHNCD-KQYNXXCUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "New CellGemma · projected average",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Thonzonium bromide (IOYZYMQFUSNATM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Tiletamine hydrochloride (QAXBVGVYDCAVLV-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "QUINACRINE HYDROCHLORIDE (GPKJTRJOBQGKQK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "OMEPRAZOLE (SUBDBMMJDZJVOS-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "New tissue · ParticleGAN",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Adenosine 5'-monophosphate monohydrate (UDMBCSSLTHHNCD-KQYNXXCUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Methyldopate hydrochloride (SVEBYYWCXTVYCR-LBPRGKRZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Alfacalcidol (OFHCOWSQAMBJIW-AVJTYSNKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "New tissue · measured",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Adenosine 5'-monophosphate monohydrate (UDMBCSSLTHHNCD-KQYNXXCUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIFEPRISTONE (VKHAHZOOUSRJNA-GCNJZUOMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ACEXAMIC ACID (WDSCBUNMANHPFH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(+,-)-Synephrine (YRCWQPVGYLYSOX-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "New tissue · projected average",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Adenosine 5'-monophosphate monohydrate (UDMBCSSLTHHNCD-KQYNXXCUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Methyldopate hydrochloride (SVEBYYWCXTVYCR-LBPRGKRZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Serotonin hydrochloride (QZAYGJVTTNCVMB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MIFEPRISTONE (VKHAHZOOUSRJNA-GCNJZUOMSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN reversal",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Adenosine 5'-monophosphate monohydrate (UDMBCSSLTHHNCD-KQYNXXCUSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Articaine hydrochloride (QTGIAADRBBLJGA-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reversal + New CellGemma · ParticleGAN",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIAZOXIDE (GDLBFKVLRPITMI-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reversal + New CellGemma · measured",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Isradipine (HMJIYCCIJYRONP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TETRACAINE HYDROCHLORIDE (GKCBAIGFKIBETG-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reversal + New CellGemma · projected average",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIAZOXIDE (GDLBFKVLRPITMI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Three neighbors",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHLOROXINE (WDFKMLRRRCGAKS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHIOTHEPIN MALEATE (RLJFTICUTYVZDG-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Corynanthine (BLGXFZZNTVWLAY-SCYLSFHTSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENBENDAZOLE (HDDSHPAODJUKPD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Vincamine (RXPRRQLKFXBCSJ-GIVPXCGWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Tissue + New CellGemma · ParticleGAN",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TETRACAINE HYDROCHLORIDE (GKCBAIGFKIBETG-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Tissue + New CellGemma · measured",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMSACRINE, antineoplastic, immune suppressive (XCPGHVQEEXUHNC-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SIBUTRAMINE HCl (UNAANXDKBXWMLN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Tissue + New CellGemma · projected average",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "(S)-(+)-Camptothecin (VSJKWCGYPAHWDS-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOPOTECAN HCL (UCFGDBYHRUNTLO-QHCPKHFHSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SIBUTRAMINE HCl (UNAANXDKBXWMLN-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Training mean",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "Bretylium tosylate (AAQOQKQBGPPFNS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "HEXACHLOROPHENE (ACGUYXCXAPNIKK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Tranylcypromine hemisulfate (AELCINSCMGFISI-BDAKNGLRSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ETHIONAMIDE (AEOCXXJPGCBFJA-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ibutilide fumarate (ALOBUEHUHMBRLE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-19-cell-context/round.json": "6c473cdf4283d79f0362e2c806742549babee196450d0d966c82197220e10e3f",
+        "research/rounds/2026-12-19-cell-context/picks.json": "2774711b774a34f6a7e71c323aae623d1959e78d16ef99b632261966b8aeed7b",
+        "research/treatment/current_v17/CONTEXT_PLAN.md": "53d02726be654c6e2f913b813270189d931afe10428753df4620040d47c931e6",
+        "research/rounds/2026-12-19-cell-context/outcomes.csv": "b4932725a786af855945655f763927d8351a9d002babe57f846ca43ff4c2aead"
+      }
     }
   ]
 }

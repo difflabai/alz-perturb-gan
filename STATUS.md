@@ -1,8 +1,10 @@
 # Project status
 
-**Existing medicines · 19 December 2026**
+**Existing medicines · 20 December 2026**
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
+
+**20 December 2026** · **The model learned the older brain samples better. It still missed all seven neuron signals in its first ten picks.** The first signal ranked 460th of 1,086. Using the first lab reading to choose five retests found three signals. [See where the signals ranked](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTEXT.md)
 
 **19 December 2026** · **We expanded the neural test from six chemical families to 45.** None of the 46 additional compounds repeated the gene change at both amounts. ParticleGAN picked the stronger response 55.5% and 53.3% of the time. A simple average got 56.7% right. [Compare the tests](https://difflabai.github.io/copd-perturb-gan/comparisons/#batches) · [Which compounds counted?](https://github.com/difflabai/copd-perturb-gan/blob/main/research/treatment/measurement_plan/OUTSIDE.md)
 
