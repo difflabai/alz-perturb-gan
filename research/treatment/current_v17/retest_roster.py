@@ -2,9 +2,9 @@
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,8 +16,11 @@ import repeat_roster as rr
 from repeat_roster import ADD, DOSE, HERE, LEVEL, OLD, OUT, PLATE, D, read
 
 LUNG = Path(os.environ["LUNG"]) / "research/treatment"
-sys.path.insert(0, str(LUNG / "morphology"))
-import kernels
+module = importlib.util.spec_from_file_location(
+    "retest_chemistry", LUNG / "morphology" / "kernels.py"
+)
+kernels = importlib.util.module_from_spec(module)
+module.loader.exec_module(kernels)
 
 P = HERE / "retest"
 LINCS_SHA = "a71fca6de41dcc46a5063858be7e04155f3c09832c8b3fb35814f03db8d9fdff"
