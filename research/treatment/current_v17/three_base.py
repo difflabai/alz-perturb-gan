@@ -142,10 +142,20 @@ def assign(t):
     )
     load = np.zeros(4, int)
     groups = {}
+    if sizes.iloc[0] != 204 or len(sizes) != 345:
+        raise ValueError("Family graph changed")
+    reserved = [sizes.index[0], *sizes.index[sizes == 1][:32]]
+    for k in reserved:
+        groups[k] = 0
+        load[0] += sizes[k]
     for k, n in sizes.items():
+        if k in groups:
+            continue
         j = load.argmin()
         groups[k] = j
         load[j] += n
+    if list(load) != [236, 180, 179, 179] or min(pd.Series(groups).value_counts()) < 33:
+        raise ValueError("Grouping changed")
     if min(load) < 5:
         raise ValueError("Empty evaluation group")
     return t.assign(fold=t.family.map(groups), order=t.family.map(order))
