@@ -135,6 +135,55 @@ def norm(n):
     return re.sub(r"[\s\-_.,]", "", unicodedata.normalize("NFKC", n).casefold())
 
 
+SUFFIXES = frozenset(
+    [
+        "hydrochloride",
+        "dihydrochloride",
+        "trihydrochloride",
+        "hcl",
+        "dihcl",
+        "phosphate",
+        "sodium",
+        "disodium",
+        "maleate",
+        "tartrate",
+        "fumarate",
+        "calcium",
+        "ammonium",
+        "mesylate",
+        "mesilate",
+        "tosylate",
+        "ditosylate",
+        "potassium",
+        "citrate",
+        "acetate",
+        "hydrate",
+        "dihydrate",
+        "trihydrate",
+        "monohydrate",
+        "sulfate",
+        "sulphate",
+        "malate",
+        "hydrobromide",
+        "oxalate",
+        "succinate",
+        "benzoate",
+        "bromide",
+        "bisulfate",
+        "chloride",
+        "besylate",
+        "besilate",
+    ]
+)
+
+
+def parent_name(name):
+    words = name.split()
+    while len(words) > 1 and words[-1].casefold() in SUFFIXES:
+        words.pop()
+    return " ".join(words)
+
+
 def aliases(n):
     n = unicodedata.normalize("NFKC", n)
     # restrict variants to recognizable research codes and counter-ions
@@ -149,8 +198,7 @@ def aliases(n):
             if len(norm(s)) >= 5 and re.fullmatch("[a-zA-Z0-9-]+", s)
         ]
     for k in list(out):
-        pattern = r"(?i)(?:\s+(?:(?:di|tri)?hydrochloride|(?:di)?HCl|phosphate|(?:di)?sodium|maleate|tartrate|fumarate|calcium|ammonium|mesylate|mesilate|(?:di)?tosylate|potassium|citrate|acetate|hydrate|(?:di|tri|mono)?hydrate|sulfate|sulphate|malate|hydrobromide|oxalate|succinate|benzoate|bromide|bisulfate|chloride|besylate|besilate))+$"
-        if (a := re.sub(pattern, "", k).strip()) != k and len(a) > 4:
+        if (a := parent_name(k)) != k and len(a) > 4:
             out.append(a)
     return list(dict.fromkeys(norm(k) for k in out if len(norm(k)) > 1))
 

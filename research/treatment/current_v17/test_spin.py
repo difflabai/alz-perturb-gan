@@ -13,7 +13,7 @@ import spin_observe as obs
 import spin_score as sc
 import spin_stress as stress
 import spin_train as st
-from spin_screen import ROOT, load
+from spin_screen import ROOT, aliases, load, parent_name
 
 
 class Matrix(dict):
@@ -24,6 +24,19 @@ class Matrix(dict):
 
 
 class Counts(unittest.TestCase):
+    def test_parent_names(self):
+        self.assertEqual(
+            parent_name(" Test drug  dihydrochloride MONOHYDRATE "), "Test drug"
+        )
+        self.assertEqual(parent_name("Sodium compound"), "Sodium compound")
+        self.assertEqual(parent_name("Drug phosphate 2"), "Drug phosphate 2")
+        self.assertEqual(parent_name("Drug hydrate group"), "Drug hydrate group")
+        self.assertEqual(parent_name("Compound" + " hydrate" * 3000), "Compound")
+        self.assertIn(
+            "testcompound", aliases("Test Compound (ABC-01) disodium hydrate")
+        )
+        self.assertIn("abc01", aliases("Test Compound (ABC-01) disodium hydrate"))
+
     def test_sparse_blocks(self):
         x = np.arange(45).reshape(9, 5) * 10000000
         x[::2, 1] = 0
