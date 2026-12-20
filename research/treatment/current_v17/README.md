@@ -2,6 +2,10 @@
 
 **No drug passed the gene test at two plausible levels.** We could check 68 pairs of concentrations, but those pairs came from only 11 drugs. Trying other levels added no new drugs. [See every comparison](PLATES.md)
 
+## Could falling tau come with fewer cells?
+
+**We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](THREE.md)
+
 ## Does the tau result survive the interference check?
 
 **All 20 ParticleGAN picks changed the second tau reading. Only nine clearly passed the control.** Separately, nifedipine passed in six submissions. The neuron tests disagreed on cell health, and the lab amount was well above a measured blood peak. [Check all six readings](RECHECK.md)
