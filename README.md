@@ -37,6 +37,10 @@
 
 ![Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes.](docs/matched-retests.svg)
 
+**We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/THREE.md)
+
+![In 20 picks ParticleGAN found 11 low energy warnings in neurons. A cell count at 10 µM found 12. Neither result measures memory.](docs/three-checks.svg)
+
 **The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](docs/paired-models.svg)

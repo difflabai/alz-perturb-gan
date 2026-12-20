@@ -71,6 +71,10 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 
 ![Among 20 ParticleGAN picks nine passed, two failed and nine were unclear. A model of the first reading found 11 passes.](docs/matched-retests.svg)
 
+**We found a reason to double-check falling tau.** Eight compounds had low activity in both bone cells and neurons and a separate survival test. All eight fell below half the control value. They came from just three chemical families. [Compare the cell checks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/THREE.md)
+
+![In 20 picks ParticleGAN found 11 low energy warnings in neurons. A cell count at 10 µM found 12. Neither result measures memory.](docs/three-checks.svg)
+
 **The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
 
 ![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](docs/paired-models.svg)
@@ -2155,6 +2159,119 @@ Above the fixed gene activity threshold on another plate. This does not establis
 | RNA signs | 1 / 20 | 0 |
 | RNA quadratic | 0 / 20 | 0 |
 | RNA size | 0 / 20 | 0 |
+
+### Alzheimer’s · low energy in neurons · three cell screens
+
+Alzheimer’s · low energy in neurons. One hit means a laboratory warning that needs a tissue check. Four chemical family groups. Five picks per group. Other tissues supplied where stated. [Source](research/treatment/current_v17/THREE_FIT_PLAN.md) · [Registered lists](research/rounds/2026-12-20-three/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Count at 10 | 12 / 20 | 0 |
+| Fresh | 12 / 20 | 0 |
+| ParticleGAN 22 | 12 / 20 | 0 |
+| Starting winner | 12 / 20 | 0 |
+| Strongest individual | 12 / 20 | 0 |
+| Without CellGemma / Local | 12 / 20 | 0 |
+| Without CellGemma / Starting winner | 12 / 20 | 0 |
+| Without generated / Fresh | 12 / 20 | 0 |
+| Without generated / ParticleGAN | 12 / 20 | 0 |
+| Without generated / ParticleGAN 22 | 12 / 20 | 0 |
+| Without generated / ParticleGAN 251 | 12 / 20 | 0 |
+| Without generated / Starting winner | 12 / 20 | 0 |
+| Without other assays / Fresh | 12 / 20 | 0 |
+| Without other assays / Local | 12 / 20 | 0 |
+| Without other assays / ParticleGAN | 12 / 20 | 0 |
+| Without other assays / ParticleGAN 22 | 12 / 20 | 0 |
+| Without other assays / ParticleGAN 251 | 12 / 20 | 0 |
+| Without other assays / Starting winner | 12 / 20 | 0 |
+| ParticleGAN | 11 / 20 | 0 |
+| Count at 3.33 | 10 / 20 | 0 |
+| Local states only / Forced ParticleGAN | 10 / 20 | 0 |
+| Local states only / Fresh | 10 / 20 | 0 |
+| Local states only / Local | 10 / 20 | 0 |
+| Local states only / ParticleGAN | 10 / 20 | 0 |
+| Local states only / ParticleGAN 22 | 10 / 20 | 0 |
+| Local states only / ParticleGAN 251 | 10 / 20 | 0 |
+| Local states only / Starting winner | 10 / 20 | 0 |
+| Without CellGemma / Fresh | 10 / 20 | 0 |
+| Without CellGemma / ParticleGAN | 10 / 20 | 0 |
+| Without CellGemma / ParticleGAN 22 | 10 / 20 | 0 |
+| Without CellGemma / ParticleGAN 251 | 10 / 20 | 0 |
+| Without generated / Example mean | 10 / 20 | 0 |
+| Without generated / Forced ParticleGAN | 10 / 20 | 0 |
+| Without other assays / Forced ParticleGAN | 10 / 20 | 0 |
+| Local states only / Example mean | 9 / 20 | 0 |
+| Mean vote | 9 / 20 | 0 |
+| Other bone | 9 / 20 | 0 |
+| Other bone indicator | 9 / 20 | 0 |
+| Without generated / Local | 9 / 20 | 0 |
+| Example mean | 8 / 20 | 0 |
+| Forced ParticleGAN | 8 / 20 | 0 |
+| ParticleGAN 251 | 8 / 20 | 0 |
+| Two assay regression | 8 / 20 | 0 |
+| Local | 7 / 20 | 0 |
+| Max percentile | 7 / 20 | 0 |
+| Other assays only / Forced ParticleGAN | 7 / 20 | 0 |
+| Other assays only / Fresh | 7 / 20 | 0 |
+| Other assays only / Local | 7 / 20 | 0 |
+| Other assays only / ParticleGAN | 7 / 20 | 0 |
+| Other assays only / ParticleGAN 22 | 7 / 20 | 0 |
+| Other assays only / ParticleGAN 251 | 7 / 20 | 0 |
+| Other assays only / Starting winner | 7 / 20 | 0 |
+| Pairs / Example mean | 7 / 20 | 0 |
+| Pairs / Fresh | 7 / 20 | 0 |
+| Without CellGemma / Forced ParticleGAN | 7 / 20 | 0 |
+| Pairs / Forced ParticleGAN | 6 / 20 | 0 |
+| Pairs / Local | 6 / 20 | 0 |
+| Pairs / ParticleGAN | 6 / 20 | 0 |
+| Pairs / ParticleGAN 251 | 6 / 20 | 0 |
+| Pairs / Starting winner | 6 / 20 | 0 |
+| Regression without other assays | 6 / 20 | 0 |
+| Without other assays / Example mean | 6 / 20 | 0 |
+| Full regression | 5 / 20 | 0 |
+| Full ridge | 5 / 20 | 0 |
+| Other assays only / Example mean | 5 / 20 | 0 |
+| Pairs / ParticleGAN 22 | 5 / 20 | 0 |
+| Without CellGemma / Example mean | 5 / 20 | 0 |
+| CellGemma only / Example mean | 4 / 20 | 0 |
+| CellGemma projected | 4 / 20 | 0 |
+| Other air indicator | 4 / 20 | 0 |
+| RNA ridge | 4 / 20 | 0 |
+| Shuffled / ParticleGAN | 4 / 20 | 0 |
+| Shuffled / ParticleGAN 251 | 4 / 20 | 0 |
+| Without labs / Example mean | 4 / 20 | 0 |
+| Without labs / Forced ParticleGAN | 4 / 20 | 0 |
+| Without labs / Fresh | 4 / 20 | 0 |
+| Without labs / Local | 4 / 20 | 0 |
+| Without labs / ParticleGAN | 4 / 20 | 0 |
+| Without labs / ParticleGAN 22 | 4 / 20 | 0 |
+| Without labs / ParticleGAN 251 | 4 / 20 | 0 |
+| Without labs / Starting winner | 4 / 20 | 0 |
+| CellGemma air generated | 3 / 20 | 0 |
+| CellGemma bone generated | 3 / 20 | 0 |
+| CellGemma reference | 3 / 20 | 0 |
+| Chemistry neighbors | 3 / 20 | 0 |
+| Image ridge | 3 / 20 | 0 |
+| Mean percentile | 3 / 20 | 0 |
+| Other air | 3 / 20 | 0 |
+| Shuffled / Forced ParticleGAN | 3 / 20 | 0 |
+| Shuffled / Fresh | 3 / 20 | 0 |
+| Shuffled / Local | 3 / 20 | 0 |
+| Shuffled / ParticleGAN 22 | 3 / 20 | 0 |
+| Shuffled / Starting winner | 3 / 20 | 0 |
+| CellGemma only / Forced ParticleGAN | 2 / 20 | 0 |
+| CellGemma only / Fresh | 2 / 20 | 0 |
+| CellGemma only / Local | 2 / 20 | 0 |
+| CellGemma only / ParticleGAN | 2 / 20 | 0 |
+| CellGemma only / ParticleGAN 22 | 2 / 20 | 0 |
+| CellGemma only / ParticleGAN 251 | 2 / 20 | 0 |
+| CellGemma only / Starting winner | 2 / 20 | 0 |
+| Chemistry ridge | 2 / 20 | 0 |
+| Availability only | 1 / 20 | 0 |
+| CellGemma bone5 | 1 / 20 | 0 |
+| CellGemma direct | 1 / 20 | 0 |
+| CellGemma generated | 1 / 20 | 0 |
+| Shuffled / Example mean | 1 / 20 | 0 |
 
 <!-- end follow-ups -->
 
