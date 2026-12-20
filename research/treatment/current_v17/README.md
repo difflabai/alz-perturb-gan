@@ -1,4 +1,16 @@
-# Did the Alzheimer’s picks help memory or everyday function?
+# Could other drug levels reveal an Alzheimer’s lead?
+
+**No drug passed the gene test at two plausible levels.** We could check 68 pairs of concentrations, but those pairs came from only 11 drugs. Trying other levels added no new drugs. [See every comparison](PLATES.md)
+
+## Why did 80% accuracy in pairs produce no hits in the first 20?
+
+**The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare the model with simpler options](PAIRED.md)
+
+## Which drug caused which change?
+
+With untreated cells from the same study, CellGemma matched 66% of the gene changes to the right drug. With the ParticleGAN brain profile it got 45%. No treatment moved up. [See the drug comparison](PREDICTIONS.md)
+
+## Did the Alzheimer’s picks help memory or everyday function?
 
 Galantamine was the one positive small molecule in this test. Three methods all found it. Slower decline appeared in two donanemab trials too, outside that model’s scope. We haven’t identified a new treatment. [Read the trial comparison](TRIALS.md)
 

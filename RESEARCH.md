@@ -8,11 +8,11 @@ We could assess **10 of 193 medicines**. All ten fell short. We still need more 
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
-**All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
+**We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
 
-**Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
+**We could tell drugs apart more often using the lab’s control cells.** CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. [See the 57 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
 
 **One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.** We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. [See where the other compounds fell short](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md)
 
@@ -58,6 +58,22 @@ Each of 33 methods picked ten from the same 169 medicines. We compared the first
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**We checked the missing measurements.** We found 23 drugs with a repeated level within our blood estimates. Only 11 had two sufficiently different levels. More measurements at the same level can’t fill this gap. [Check each drug](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
+
+![Eleven drugs had two repeated concentrations. None passed the gene check even on average.](docs/repeat-levels.svg)
+
+**The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
+
+![ParticleGAN E22 ordered 80% of tau and ATP pairs correctly, but found none of the 13 matches in its top 20. The simpler model found one.](docs/paired-models.svg)
+
+**Earlier medicine list. All ten medicines tested at two amounts fell short.** Seven medicines from six families had enough matching measurements to compare. In 20 comparisons the two earlier ParticleGAN runs got 11 and eight right. Simple regression got 12. That’s too little data to choose a model. [Compare the models](https://difflabai.github.io/copd-perturb-gan/comparisons/#matching) · [Compare any pair](https://difflabai.github.io/copd-perturb-gan/comparisons/#compare?study=alz) · [Seven more at one amount](https://difflabai.github.io/copd-perturb-gan/comparisons/#gemma)
+
+**What should we give CellGemma?** Control cells from the experiment helped. Adding ParticleGAN’s brain profile to those cells made little difference. Asking for a longer list changed the order again. [See the comparison](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREDICTIONS.md)
+
+![Drug matching on the same plates. ParticleGAN with CellGemma 45%, control cells with CellGemma 66%, first lab reading 88%.](docs/gene-matching.svg)
+
+**Neither bumetanide nor sildenafil moved up our list.** Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. [See the wider test](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md)
 
 **What did more trials tell us?** Only one of 15 small molecules had a clear positive result and five were unresolved. ParticleGAN with CellGemma found that one. The measured and compressed inputs did too. Donanemab slowed decline in two trials outside this small molecule test. [See all tests](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md)
 
@@ -1791,6 +1807,90 @@ Warning from microscopy at 10 µM after 48 hours. Retrospective. A hit means a w
 | Reference · 1 µM | 0 / 5 | 0 |
 | Reference · 10 µM | 0 / 5 | 0 |
 | Reference · Change | 0 / 5 | 0 |
+
+### Low cell activity · paired ParticleGAN
+
+Low cell activity in the earlier screen. No patient outcomes. Predict two lab measurements. Hold out chemical families and select five per group. [Source](research/treatment/current_v17/PAIRED_PLAN.md) · [Registered lists](research/rounds/2026-12-20-paired/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Input Count at 3.33 | 11 / 20 | 0 |
+| Full lab average | 9 / 20 | 0 |
+| No generated state | 9 / 20 | 0 |
+| No generated state 251 | 9 / 20 | 0 |
+| Input Count at 10 | 8 / 20 | 0 |
+| Lab average | 8 / 20 | 0 |
+| No CellGemma at 100 | 8 / 20 | 0 |
+| Standalone E22 at 100 | 8 / 20 | 0 |
+| Input Image change | 7 / 20 | 0 |
+| No generated state at 100 | 7 / 20 | 0 |
+| ParticleGAN E22 251 | 7 / 20 | 0 |
+| ParticleGAN E22 at 100 | 7 / 20 | 0 |
+| ParticleGAN v21 search | 7 / 20 | 0 |
+| Squared error | 7 / 20 | 0 |
+| Standalone E22 | 7 / 20 | 0 |
+| Input Image agreement | 6 / 20 | 0 |
+| No generated state 22 | 6 / 20 | 0 |
+| ParticleGAN E22 | 6 / 20 | 0 |
+| ParticleGAN E22 22 | 6 / 20 | 0 |
+| Ridge | 6 / 20 | 0 |
+| Single ridge | 6 / 20 | 0 |
+| Squared error 22 | 6 / 20 | 0 |
+| Squared error 251 | 6 / 20 | 0 |
+| Squared error at 100 | 6 / 20 | 0 |
+| Standalone E22 251 | 6 / 20 | 0 |
+| Full single ridge | 5 / 20 | 0 |
+| Input CellGemma reference ridge | 5 / 20 | 0 |
+| No CellGemma | 5 / 20 | 0 |
+| No CellGemma 22 | 5 / 20 | 0 |
+| No CellGemma 251 | 5 / 20 | 0 |
+| Ridge with guard | 5 / 20 | 0 |
+| Standalone E22 22 | 5 / 20 | 0 |
+| Input CellGemma generated ridge | 4 / 20 | 0 |
+| Input Chemistry neighbors | 4 / 20 | 0 |
+| Input Chemistry ridge | 4 / 20 | 0 |
+| Input CellGemma generated length | 3 / 20 | 0 |
+| Input CellGemma measured length | 3 / 20 | 0 |
+| Input CellGemma measured ridge | 3 / 20 | 0 |
+| Input CellGemma projected length | 3 / 20 | 0 |
+| Input CellGemma projected ridge | 3 / 20 | 0 |
+| Input CellGemma reference length | 3 / 20 | 0 |
+| Input Image ridge | 3 / 20 | 0 |
+| Input RNA ridge | 3 / 20 | 0 |
+| Mean | 1 / 20 | 0 |
+
+### Lower tau ratio and preserved ATP · paired ParticleGAN
+
+Lower tau ratio and preserved ATP in the earlier screen. No patient outcomes. Predict two lab measurements. Hold out chemical families and select five per group. [Source](research/treatment/current_v17/PAIRED_PLAN.md) · [Registered lists](research/rounds/2026-12-20-paired-signals/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| No CellGemma | 1 / 20 | 0 |
+| No CellGemma 22 | 1 / 20 | 0 |
+| No CellGemma 251 | 1 / 20 | 0 |
+| No CellGemma at 100 | 1 / 20 | 0 |
+| No generated state at 100 | 1 / 20 | 0 |
+| ParticleGAN E22 at 100 | 1 / 20 | 0 |
+| Ridge | 1 / 20 | 0 |
+| Ridge with guard | 1 / 20 | 0 |
+| Squared error | 1 / 20 | 0 |
+| Squared error 22 | 1 / 20 | 0 |
+| Squared error 251 | 1 / 20 | 0 |
+| Squared error at 100 | 1 / 20 | 0 |
+| Standalone E22 251 | 1 / 20 | 0 |
+| Standalone E22 at 100 | 1 / 20 | 0 |
+| Lab average | 0 / 20 | 0 |
+| Mean | 0 / 20 | 0 |
+| No generated state | 0 / 20 | 0 |
+| No generated state 22 | 0 / 20 | 0 |
+| No generated state 251 | 0 / 20 | 0 |
+| ParticleGAN E22 | 0 / 20 | 0 |
+| ParticleGAN E22 22 | 0 / 20 | 0 |
+| ParticleGAN E22 251 | 0 / 20 | 0 |
+| ParticleGAN v21 search | 0 / 20 | 0 |
+| Single ridge | 0 / 20 | 0 |
+| Standalone E22 | 0 / 20 | 0 |
+| Standalone E22 22 | 0 / 20 | 0 |
 
 <!-- end follow-ups -->
 
