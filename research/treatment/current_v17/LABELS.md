@@ -61,9 +61,11 @@ We [set the decision rule](https://github.com/difflabai/alz-perturb-gan/blob/b97
 
 [Training fit](labels/agreement.csv) · [Every score](labels/scores.csv) · [Earlier checkpoints](labels/learning.csv) · [All decisions](labels/tests.csv) · [Treatment report](../README.md)
 
+[What changed with the release defaults?](DEFAULTS.md)
+
 ## Reproduce the check
 
-Use Python 3.11 and the [pinned environment](../requirements.txt) in this directory. The first two commands need only the published files. For refitting use the [release instructions](RELEASE.md) to set `CACHE` and `PROCESSED` and prepare the same private donor splits. Choose a fresh folder outside the repository for `CONTROL`.
+Use Python 3.11 and the [pinned environment](../requirements.txt) in this directory. The first two commands need only the published files. For refitting use the [release instructions](RELEASE.md) to set `CACHE` and `DATA` and prepare the same private donor splits. Choose a fresh folder outside the repository for `CONTROL`.
 
 ```sh
 python -B label_lock.py --lock --check
@@ -83,5 +85,5 @@ do
     python -B label_lock.py --cache "$CACHE" --arm "$arm" --seed "$seed" --check
   done
 done
-python -B label_score.py "$CACHE" "$PROCESSED" --check
+python -B label_score.py "$CACHE" "$DATA" --check
 ```
