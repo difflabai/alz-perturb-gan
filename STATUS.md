@@ -6,6 +6,8 @@
 
 **20 December 2026** · **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](research/treatment/current_v17/PLATES.md)
 
+**20 December 2026** · **ParticleGAN found 3 repeat gene signals in 20 picks. The first reading found 5.** Just 22 of 1,272 compounds were tested within the estimated blood limit. None of those 22 passed both readings. [See which signals disappeared](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RETEST.md)
+
 **20 December 2026** · **The paired model missed all 13 drugs that lowered the tau ratio while keeping cell energy above our cutoff.** It got 80% of pairs right. The closest match ranked 11th in its group, and we had only five places per group. [Compare 20 picks](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PAIRED.md)
 
 **20 December 2026** · **We could tell drugs apart more often using the lab’s control cells.** CellGemma matched 66% to the right gene changes, up from 45% with our brain model. A real first reading got 88%. This helps design a better test. It doesn’t tell us which drug protects memory. [See the 57 drugs](research/treatment/current_v17/PREDICTIONS.md)

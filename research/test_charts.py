@@ -20,6 +20,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_paired_model_records_are_available(self):
+        # Check on a fresh checkout too. A global runs/ ignore used to omit the fits.
+        base = ROOT / "research"
+        study = base / "treatment/current_v17"
+        records = json.loads((study / "paired/lock.json").read_text())
+        self.assertEqual(sum("/paired/runs/" in path for path in records), 88)
+        for name, digest in records.items():
+            with self.subTest(path=name):
+                self.assertEqual(sha256((base / name).read_bytes()).hexdigest(), digest)
+        for folder in ("retest", "first"):
+            receipt = study / folder / "lock.json"
+            if receipt.is_file():
+                runs = json.loads(receipt.read_text())["runs"]
+                self.assertTrue(runs)
+                for name, digest in runs.items():
+                    with self.subTest(study=folder, run=name):
+                        self.assertEqual(sha256((receipt.parent / "runs" / name).read_bytes()).hexdigest(), digest)
+
     def test_every_follow_up_is_accounted_for(self):
         html = (ROOT / "docs/follow.html").read_text()
         self.assertEqual(html, explorer.follow.page("https://github.com/difflabai/alz-perturb-gan"))
