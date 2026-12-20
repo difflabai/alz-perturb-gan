@@ -6,7 +6,7 @@
 
 We ranked **39 drugs**. Both lists picked **galantamine**, an existing treatment. In one two-year trial, people on it lost 8.2 points on a daily activities scale versus 10.8 on placebo. A second trial was inconclusive.
 
-We used Google’s **CellGemma** to rank drugs twice. One list used tissue patterns learned by **ParticleGAN 0.19.0**. The other used direct measurements. Each list picked four drugs. **Adding ParticleGAN found no extra leads.** [Check the doses, missing results and harms](research/treatment/current_v17/EVERYDAY.md)
+We used Google’s **CellGemma** to rank drugs twice. One list used tissue patterns learned by **ParticleGAN 0.19.0**. The other used direct measurements. Each list picked four drugs. **Adding ParticleGAN found no extra leads.** [Check the doses, missing results and harms](research/treatment/current_v17/EVERYDAY.md) · [Compare the 17 pairs](research/treatment/current_v17/RECOVERY.md)
 
 ![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](docs/everyday.svg)
 
@@ -94,7 +94,7 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear.](docs/test-components.svg)
 
-**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md)
+**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md) [What limited the search?](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CHOICE.md)
 
 ![Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure.](docs/iteration.svg)
 

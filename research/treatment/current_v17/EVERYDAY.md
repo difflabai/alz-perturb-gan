@@ -2,6 +2,8 @@
 
 **No new treatment. The two lists found the same small result with galantamine.** Here we asked whether people kept everyday abilities. A memory score or change on a scan couldn’t substitute for that.
 
+**No drug passed twice.** Of 17 drugs with a second trial, 15 missed at least one test and two are still unclear. [Compare the 17 pairs](RECOVERY.md)
+
 ![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](../../../docs/everyday.svg)
 
 ### How much did people retain?

@@ -2,7 +2,7 @@
 
 **We found no new use for these drugs.** We ranked **39 drugs**. Both lists picked **galantamine**, an existing treatment. In one two-year trial, people on it lost 8.2 points on a daily activities scale versus 10.8 on placebo. A second trial was inconclusive.
 
-We used Google’s **CellGemma** to rank drugs twice. One list used tissue patterns learned by **ParticleGAN 0.19.0**. The other used direct measurements. Each list picked four drugs. **Adding ParticleGAN found no extra leads.** [Check the doses, missing results and harms](current_v17/EVERYDAY.md)
+We used Google’s **CellGemma** to rank drugs twice. One list used tissue patterns learned by **ParticleGAN 0.19.0**. The other used direct measurements. Each list picked four drugs. **Adding ParticleGAN found no extra leads.** [Check the doses, missing results and harms](current_v17/EVERYDAY.md) · [Compare the 17 pairs](current_v17/RECOVERY.md)
 
 ![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](../../docs/everyday.svg)
 
