@@ -50,7 +50,7 @@
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>Neither bumetanide nor sildenafil moved up our list.</strong> Even the lowest lab levels were far above our free blood estimates. Adding 19,490 genes to the bumetanide check didn’t change that decision. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TREATED.md">See the wider test</a></p>
 <p><strong>One compound cleared both early Alzheimer’s cell tests. It missed the follow-up.</strong> We compared 1,056 compounds. Dichlorophene lowered an amyloid marker twice but failed the later tau and cell energy check. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AMYLOID.md">See where the other compounds fell short</a></p>
-<p><strong>ParticleGAN caught seven low-energy readings, up from four.</strong> A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md">See which changes helped</a></p>
+<p><strong>All three rankings picked the same four drugs. One beat placebo on our chosen memory test.</strong> Galantamine also did better in a second trial. The models recovered a known result. We still need a new lead that protects daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md">See the four results and their limits</a></p>
 
       <details id="checks">
         <summary>What were the two checks?</summary>
@@ -123,7 +123,10 @@
         <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td>54.2%</td><td>55.7%</td></tr><tr><th scope="row">Other cells</th><td>54.4%</td><td>51.4%</td></tr><tr><th scope="row">Regression</th><td>51.1%</td><td>52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td>50.0%</td><td>55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td>51.5%</td><td>52.2%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
-    </figure><p><strong>How well can the search learn a known answer?</strong> We made a score from its 16 inputs using alternating positive and negative weights. The generated rules got 84.9% of the artificial pairs right. The starting rule got 85.1%. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md">See the model checks</a></p>
+    </figure><p><strong>What did more trials tell us?</strong> Only one of 15 small molecules had a clear positive result and five were unresolved. ParticleGAN with CellGemma found that one. The measured and compressed inputs did too. Donanemab slowed decline in two trials outside this small molecule test. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TRIALS.md">See all tests</a></p>
+<p><img src="more-trials.svg" alt="With CellGemma all three inputs found 1 in 4. On target genes alone all found 0 in 5. Two ParticleGAN comparisons were open." /></p>
+<p><strong>ParticleGAN caught seven low-energy readings, up from four.</strong> A simple cell count found 11 in 20 checks of its own. The best starting rule found eight. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md">See which changes helped</a></p>
+<p><strong>How well can the search learn a known answer?</strong> We made a score from its 16 inputs using alternating positive and negative weights. The generated rules got 84.9% of the artificial pairs right. The starting rule got 85.1%. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CONTROLLERS.md">See the model checks</a></p>
 <p><img src="controller-check.svg" alt="In 20 checks, the first ParticleGAN search caught 4 warnings, the full reading with retention 7, the best starting rule 8 and cell count 11." /></p>
 <p><strong>We found six small gene signals in a neural cell line.</strong> We couldn’t verify that any of the six reaches the needed active level in the human brain. We also found that our RNA filter hid 14 of 16 warnings for low cell counts. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/NEURAL.md">See the six and the warnings</a></p>
 <p><strong>In 20 choices, chemical similarity found three of the 17 compounds that passed our amyloid and cell checks. ParticleGAN found none.</strong> Five of its choices lowered the markers, but all five had too few surviving cells.</p>
@@ -7626,6 +7629,156 @@
 <td>Reading / Negative mean</td>
 <td style="text-align: right;">0 / 20</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="additional-placebo-comparisons--cellgemma-and-molecule" class="level3">
+<h3>Additional placebo comparisons · CellGemma and molecule</h3>
+<p>Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Historical trial lookup. First matching dose, largest additional trial per parent. Distinct clinical outcomes. This does not establish safety or benefit for an individual. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MULTI_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-more-molecule/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CellGemma reversal with Compressed change</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reversal with Measured change</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reversal with ParticleGAN v21</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma change with Compressed change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma change with Measured change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma change with ParticleGAN v21</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Enrollment</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Joint v17</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN v21</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Reference abundance</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Separate v17</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="additional-placebo-comparisons--mapped-targets" class="level3">
+<h3>Additional placebo comparisons · mapped targets</h3>
+<p>Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Historical trial lookup. First matching dose, largest additional trial per parent. Distinct clinical outcomes. This does not establish safety or benefit for an individual. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MULTI_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-more-target/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Compressed change</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Enrollment</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Joint v17</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Measured change</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN v21</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Reference abundance</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Separate v17</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
