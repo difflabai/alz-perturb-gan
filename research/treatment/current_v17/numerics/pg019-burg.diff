@@ -1,0 +1,58 @@
+diff --git a/particlegan/_unified_v21/prior.py b/particlegan/_unified_v21/prior.py
+index e7a895cba..f66415cbc 100644
+--- a/particlegan/_unified_v21/prior.py
++++ b/particlegan/_unified_v21/prior.py
+@@ -206,6 +206,29 @@ def _cholesky_spd_safe(cov: torch.Tensor) -> torch.Tensor:
+     return torch.where((info != 0).view(-1, 1, 1), iso_var.sqrt() * eye_d.unsqueeze(0), chol)
+
+
++def _burg_gram_cholesky(whitened: torch.Tensor, eye: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
++    """Preserve the 0.001 ridge in the exact pullback if FP32 factorization fails."""
++    dim_x, dim_z = whitened.shape[-2:]
++
++    def factor(w: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
++        if dim_x <= dim_z:
++            gram = torch.bmm(w, w.transpose(-2, -1))
++        else:
++            gram = (float(dim_z) / float(dim_x)) * torch.bmm(w.transpose(-2, -1), w)
++        gram = 0.5 * (gram + gram.transpose(-2, -1))
++        return gram, torch.linalg.cholesky(gram + 1e-3 * eye.to(w.dtype).unsqueeze(0))
++
++    try:
++        return factor(whitened)
++    except torch.linalg.LinAlgError:
++        # Large, nearly dependent rows can round away the diagonal addition.
++        # Rebuild from W, not the rounded Gram. Keep the loss and its gradient
++        # on the same formula. A second failure must reach the caller.
++        if whitened.device.type not in ("cpu", "cuda") or whitened.dtype != torch.float32:
++            raise
++        return factor(whitened.double())
++
++
+ def _whitened_burg_pullback_v21(
+     gen_fn: Any,
+     mu_det: torch.Tensor,
+@@ -289,13 +312,8 @@ def _whitened_burg_pullback_v21(
+
+     if use_exact:
+         rank = min(dim_x, dim_z)
+-        if dim_x <= dim_z:
+-            gram = torch.bmm(whitened, whitened.transpose(-2, -1))
+-        else:
+-            gram = (float(dim_z) / float(dim_x)) * torch.bmm(whitened.transpose(-2, -1), whitened)
+-        gram = 0.5 * (gram + gram.transpose(-2, -1))
+         eye_r = torch.eye(rank, device=whitened.device, dtype=torch.float32)
+-        chol_g = torch.linalg.cholesky(gram + 1e-3 * eye_r.unsqueeze(0))
++        gram, chol_g = _burg_gram_cholesky(whitened, eye_r)
+         logdet = 2.0 * torch.diagonal(chol_g, dim1=-2, dim2=-1).clamp_min(1e-12).log().sum(dim=-1)
+         burg = (torch.diagonal(gram, dim1=-2, dim2=-1).sum(dim=-1) - logdet - float(rank) * (1.0 - math.log(1.001))) / float(rank)
+         burg_bi = 4.0 * (torch.sqrt(1.0 + 0.5 * burg.clamp_min(0.0)) - 1.0)
+@@ -303,7 +321,7 @@ def _whitened_burg_pullback_v21(
+             frob_err = (gram.detach() - eye_r.unsqueeze(0)).square().sum(dim=(-2, -1)).sqrt() / math.sqrt(float(rank))
+             burg_err = (2.0 * burg.detach().clamp_min(0.0)).sqrt()
+             err_hd = torch.maximum(frob_err, burg_err)
+-        return 4.5 * (w_sub * burg_bi).mean(), err_hd
++        return (4.5 * (w_sub * burg_bi).mean()).float(), err_hd.float()
+
+     scale = math.sqrt(float(dim_z))
+     vec_a = whitened[:, :, 0] * scale
