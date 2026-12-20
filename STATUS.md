@@ -6,6 +6,8 @@
 
 **20 December 2026** · **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](research/treatment/current_v17/PLATES.md)
 
+**20 December 2026** · **The blood model picked up differences between people with and without Alzheimer’s. It couldn’t reliably predict who progressed.** We tested that question in 52 people with mild impairment. Adding either model to age and sex made the ordering slightly worse. [Compare diagnosis with later progression](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD.md)
+
 **20 December 2026** · **Predicting interference separately gave us 11 clear tau results in 20, up from nine.** The other nine were unclear. The starting rule also got 11. No new medicine emerged. [Compare the tau readings and controls](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPONENT.md)
 
 **20 December 2026** · **All nine flagged compounds looked good on amyloid. Seven had fewer than half as many surviving cells as the control.** This held across six new chemical families in one donor’s cells. A different lab found a weaker signal in the four compounds it checked. We’d require direct cell counts before trusting these marker changes. [Check the 121 added compounds and the other lab](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SURVIVAL.md)

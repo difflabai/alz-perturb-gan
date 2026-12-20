@@ -1,0 +1,9 @@
+# Why we recomputed every prompt
+
+20 December 2026. The cached CellGemma calculation failed the pre-existing numerical check for the first osteoporosis vehicle prompt at 4,139 tokens. It assigned 0.59165280 probability to the signed genes on the panel. A complete forward pass gave 0.60170570. Their cosine was 0.999114. The absolute gap in mass was 0.010053, just above the 0.01 tolerance. We had no result on the expanded treatment outcomes. We stopped the cached COPD run during its second profile and excluded its vehicle predictions. We did not use the cache for Alzheimer’s.
+
+The second implementation used full branches but kept two positions at once. In the osteoporosis blank prompt at 4,097 tokens the combined calculation gave 0.44486915, compared with 0.42593432 for the reference computation. The cosine was 0.998851. That gap also exceeded 0.01. Keeping two positions can change the computation path in the installed model. We cannot attribute these discrepancies to caching alone. We stopped the corresponding COPD run before completing its first profile.
+
+Use **separate reference passes with one output position and no shared key/value cache for every disease**. Keep the model, precision, gene panel, blank, eligibility, drug order rule and numerical thresholds. Run the original prompt to predict signs and all four complete signed prompts to predict genes. Check probability calculations independently for every forecast by normalizing in double precision with log sums, keeping the original mass and cosine tolerances. Repeat the first drug and blank, reversing the batch order and requiring exact equality. Discard incomplete runs and use only the reference computation in the evaluation.
+
+The [test plan](BLOOD_PLAN.md), [additional checks](BLOOD_RULES.md) and [training comparisons](BLOOD_SUBSETS.md) stand. Keep the earlier attempts in this record to distinguish a numerical issue from a poor forecast.

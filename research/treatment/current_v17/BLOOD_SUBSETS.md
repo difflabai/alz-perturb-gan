@@ -1,0 +1,7 @@
+# Can the score survive a change in the training sample?
+
+20 December 2026. We noticed these differences in the training metadata while fitting the [blood models](BLOOD_PLAN.md). We have seen training-only summaries and coverage. No outside performance, new drug forecasts or scores in treated wells from this comparison have been checked yet. This is an extra sensitivity test. Keep the primary models and drug lists unchanged.
+
+People labeled with Alzheimer’s were older on average than controls in each training series. Separately for each of the two AddNeuroMed batches, pair each control with a distinct case of the same sex and within two years of age. Maximize pair count first, then minimize total absolute age difference. Retrain in these age-matched subsets only. Keep the outcome group at 52 people, using the same 51 where age is required. Differences may reflect the much smaller training sets.
+
+Use the same genes, sample-wise ranks, training-only preprocessing, hyperparameters, three stratified folds and both seeds. Only use the full size within each new subset. Report all attempts, the direct and compressed versions and the full measured difference. Use the [same outside outcomes](BLOOD_PLAN.md). These runs cannot promote a candidate, select a method or change the decision rule. Matching uses training metadata alone. Fit the principal components and decoder using only the training partition each time.
