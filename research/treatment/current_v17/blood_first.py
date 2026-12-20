@@ -101,37 +101,61 @@ def paths(head, tail, genes, signs, stop):
     }
 
 
+def reference(first, branch, vocab):
+    # Independent log-space sum over the four sign paths. Use float64 for
+    # normalization over the entire vocabulary, including unselected genes.
+    from scipy.special import logsumexp
+
+    ids, signs, _ = vocab
+    head = first.double().cpu().numpy()
+    tail = branch.double().cpu().numpy()
+    log_p = head[signs] - logsumexp(head)
+    log_gene = tail[:, ids] - logsumexp(tail, axis=1, keepdims=True)
+    joint = np.exp(log_p[:, None] + log_gene)
+    return joint[::2].sum(0) - joint[1::2].sum(0), joint.sum()
+
+
 def infer(net, tok, strg, vocab, device, validate):
     tokens = tok(strg, add_special_tokens=False, return_tensors="pt").to(device)
     signs = torch.tensor(vocab[1], device=device)[:, None]
     inputs = torch.cat([tokens.input_ids.expand(len(signs), -1), signs], 1)
-    # This is a causal model. The penultimate token predicts each sign,
-    # and the last token predicts each gene conditional on that sign.
-    # Run all four complete sequences with no shared key/value cache.
-    out = net(input_ids=inputs, use_cache=False, logits_to_keep=2).logits
-    if out.shape[:2] != (4, 2) or not torch.equal(
-        out[:, -2], out[0:1, -2].expand(4, -1)
-    ):
-        raise ValueError("Different pre-sign distributions")
-    first, branch = out[0, -2], out[:, -1]
-    v, info = paths(first, branch, *vocab)
+    # Use the two full reference passes separately. The signed branches
+    # share no KV cache and we never combine the final two positions.
+    first = net(**tokens, use_cache=False, logits_to_keep=1).logits[0, -1]
+    branch = net(input_ids=inputs, use_cache=False, logits_to_keep=1).logits[:, -1]
+    value, info = paths(first, branch, *vocab)
     info["tokens"] = tokens.input_ids.shape[1]
+    u, mass = reference(first, branch, vocab)
+    n = np.linalg.norm(value) * np.linalg.norm(u)
+    cosine = float(value @ u / n) if n else float(np.array_equal(u, value))
+    info["direct_cosine"] = cosine
+    info["direct_mass"] = mass
+    info["max_signed_error"] = float(abs(value - u).max())
+    if (
+        cosine < 0.97
+        or not np.isfinite(cosine)
+        or abs(mass - info["covered"]) > 0.01
+        or info["max_signed_error"] > 1e-5
+    ):
+        raise ValueError((cosine, info))
     if validate:
-        # Cross-check the indexed outputs against the two passes of the reference computation.
-        separate = net(**tokens, use_cache=False, logits_to_keep=1).logits[0, -1]
-        raw = net(input_ids=inputs, use_cache=False, logits_to_keep=1).logits[:, -1]
-        u, other = paths(separate, raw, *vocab)
-        n = np.linalg.norm(v) * np.linalg.norm(u)
-        cosine = float(v @ u / n) if n else float(np.array_equal(u, v))
-        info["direct_cosine"] = cosine
-        info["direct_mass"] = other["covered"]
-        if (
-            cosine < 0.97
-            or not np.isfinite(cosine)
-            or abs(other["covered"] - info["covered"]) > 0.01
-        ):
-            raise ValueError((cosine, info))
-    return v, info
+        # Repeat a full tokenization and both uncached forward passes.
+        repeated = tok.encode(strg, add_special_tokens=False, return_tensors="pt")
+        if not isinstance(repeated, torch.Tensor):
+            repeated = torch.tensor(repeated).reshape(1, -1)
+        if not torch.equal(repeated.cpu(), tokens.input_ids.cpu()):
+            raise ValueError("Changed tokenizer")
+        again = net(**tokens, use_cache=False, logits_to_keep=1).logits[0, -1]
+        reverse = (
+            net(input_ids=inputs.flip(0), use_cache=False, logits_to_keep=1)
+            .logits[:, -1]
+            .flip(0)
+        )
+        other, check = paths(again, reverse, *vocab)
+        np.testing.assert_array_equal(value, other)
+        if info["covered"] != check["covered"]:
+            raise ValueError("Different repeated forecast")
+    return value, info
 
 
 def text(name, structure, level, src, baseline):
@@ -242,7 +266,7 @@ def run(model, device, check=False):
                 )
             values, detail = seen[key]
             stats.append({**r, "new": fresh, **detail})
-            if fresh and len(seen) % 25 == 0:
+            if fresh and len(seen) % 10 == 0:
                 print(len(seen), "new inputs", flush=True)
             group.append(values)
         mat = np.stack(group)
