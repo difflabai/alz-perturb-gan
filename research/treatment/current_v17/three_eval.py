@@ -102,6 +102,11 @@ def followup(t, x):
     return y
 
 
+def lab_coverage(a):
+    """RNA and image are flags. Counts are continuous ratios, with missing reads."""
+    return {k: int(a[k].sum() if k in ("image", "rna") else a[k].count()) for k in LABS}
+
+
 def subsets(x):
     large = x.family.value_counts().idxmax()
     yield from [
@@ -239,7 +244,7 @@ def run(check):
                 hits=int(a.hit.sum()),
                 unknown=int(a.hit.isna().sum()),
                 possible=possible,
-                **{k: int(a[k].sum()) for k in LABS},
+                **lab_coverage(a),
                 **{"group" + str(k): int(v) for k, v in sizes.items()},
             )
         )
