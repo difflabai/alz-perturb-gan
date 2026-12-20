@@ -103,20 +103,24 @@ def paths(head, tail, genes, signs, stop):
 
 def infer(net, tok, strg, vocab, device, validate):
     tokens = tok(strg, add_special_tokens=False, return_tensors="pt").to(device)
-    out = net(**tokens, use_cache=True, logits_to_keep=1)
-    first = out.logits[0, -1]
     signs = torch.tensor(vocab[1], device=device)[:, None]
-    past = out.cache
-    past.batch_repeat_interleave(len(signs))
-    branch = net(input_ids=signs, cache=past, use_cache=True, logits_to_keep=1).logits[
-        :, -1
-    ]
+    inputs = torch.cat([tokens.input_ids.expand(len(signs), -1), signs], 1)
+    # This is a causal model. The penultimate token predicts each sign,
+    # and the last token predicts each gene conditional on that sign.
+    # Run all four complete sequences with no shared key/value cache.
+    out = net(input_ids=inputs, use_cache=False, logits_to_keep=2).logits
+    if out.shape[:2] != (4, 2) or not torch.equal(
+        out[:, -2], out[0:1, -2].expand(4, -1)
+    ):
+        raise ValueError("Different pre-sign distributions")
+    first, branch = out[0, -2], out[:, -1]
     v, info = paths(first, branch, *vocab)
     info["tokens"] = tokens.input_ids.shape[1]
     if validate:
-        inputs = torch.cat([tokens.input_ids.expand(len(signs), -1), signs], 1)
+        # Cross-check the indexed outputs against the two passes of the reference computation.
+        separate = net(**tokens, use_cache=False, logits_to_keep=1).logits[0, -1]
         raw = net(input_ids=inputs, use_cache=False, logits_to_keep=1).logits[:, -1]
-        u, other = paths(first, raw, *vocab)
+        u, other = paths(separate, raw, *vocab)
         n = np.linalg.norm(v) * np.linalg.norm(u)
         cosine = float(v @ u / n) if n else float(np.array_equal(u, v))
         info["direct_cosine"] = cosine
@@ -238,6 +242,8 @@ def run(model, device, check=False):
                 )
             values, detail = seen[key]
             stats.append({**r, "new": fresh, **detail})
+            if fresh and len(seen) % 25 == 0:
+                print(len(seen), "new inputs", flush=True)
             group.append(values)
         mat = np.stack(group)
         if mat.shape != (142, len(axes)) or mat.dtype != np.float32:
