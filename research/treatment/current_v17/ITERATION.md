@@ -4,6 +4,8 @@
 
 ![Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure.](../../../docs/iteration.svg)
 
+**Why did so little change?** With only positive weights, 44 of the 115 clear passes could never enter a top five. Other compounds beat them on every input. [What limited the search?](CHOICE.md)
+
 ## What passed?
 
 All 20 changed the [tau signal](https://pubchem.ncbi.nlm.nih.gov/bioassay/1460). For nine the [interference test](https://pubchem.ncbi.nlm.nih.gov/bioassay/1463) could not rule out a misleading signal. Eleven passed and also cleared the first screen. The two tau readings come from one experiment. **We need a clear control for the other nine.** None of this tests memory or everyday independence.

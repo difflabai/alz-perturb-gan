@@ -94,7 +94,7 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![In 20 picks the earlier model got nine clear tau results, the combined model 11 and the starting rule 11. Nine new picks stayed unclear.](docs/test-components.svg)
 
-**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md)
+**Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged. [See why nine stayed unclear](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ITERATION.md) [What limited the search?](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CHOICE.md)
 
 ![Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure.](docs/iteration.svg)
 
