@@ -1,4 +1,8 @@
-# Did comparing more treatments help?
+# Did longer predictions help us find drugs that preserve daily skills?
+
+**We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
+
+**Would we trust the other picks? No.** Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. [Check all four](FULL_DECODER.md) · [Earlier ranking](SECOND_GENE.md) · [Five other comparisons](COMPARATORS.md)
 
 **Neither pick improved daily function clearly.** Out of five drugs the model and measured data picked the same two. Nearly all participants in one trial lacked full follow-up. Two trials favored higher-strength rivastigmine patches on daily activities. The model can’t distinguish doses. [Compare the trials and harms](COMPARATORS.md)
 

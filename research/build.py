@@ -12,7 +12,7 @@ from string import Template
 from xml.etree import ElementTree as ET
 
 from charts import Chart
-from treatment.current_v17 import comparators_chart, everyday_chart, second_gene_chart
+from treatment.current_v17 import comparators_chart, everyday_chart, full_chart, second_gene_chart
 
 import decision
 import explorer
@@ -195,7 +195,7 @@ def chart_html(markdown, path, chart):
     </figure>"""
 
 
-LEAD = "second-gene.svg" if comparators_chart.STUDY == "alz" else "comparators.svg"
+LEAD = "daily-skills.svg" if comparators_chart.STUDY == "alz" else "comparators.svg"
 
 
 def clinical_chart():
@@ -211,18 +211,14 @@ def clinical_chart():
             height=int(ET.fromstring(comparators_chart.render()).attrib["height"]),
             source="current_v17/comparators/results.csv",
         )
-    (question, _, _, _, _), rows, n, k = second_gene_chart.rows()
     return Chart(
-        title=f"{question} · {k} picks per list from {n} drugs",
-        subtitle="Before and Now show ParticleGAN ranks with one and two genes. Measured uses two genes without ParticleGAN.",
-        columns=("Drug", "Before", "Now", "Measured", "Trial"),
-        rows=[
-            (name, earlier, current, control, second_gene_chart.RESULTS[grade][0])
-            for name, earlier, current, control, grade in rows
-        ],
+        title="Our four picks for daily skills among 39 medicines",
+        subtitle="Lower ranks come first. Model and Tissue both use CellGemma.",
+        columns=("Medicine", "Model", "Tissue", "Trial result"),
+        rows=full_chart.headline_rows(),
         marks=[],
-        height=int(ET.fromstring(second_gene_chart.render()).attrib["height"]),
-        source="current_v17/second_gene/display.csv",
+        height=int(ET.fromstring(full_chart.headline()).attrib["height"]),
+        source="current_v17/full_decoder/picks.csv",
     )
 
 
@@ -418,6 +414,8 @@ def build():
         ROOT / "docs/candidates.svg": previous_figures.candidates().svg(),
         ROOT / "docs/everyday.svg": everyday_chart.render(),
         ROOT / "docs/comparators.svg": comparators_chart.render(),
+        ROOT / "docs/decoder.svg": full_chart.render(),
+        ROOT / "docs/daily-skills.svg": full_chart.headline(),
         ROOT / "docs/second-gene.svg": second_gene_chart.render(),
         md_path: md,
         ROOT / "docs/leaderboard.json": json.dumps(
