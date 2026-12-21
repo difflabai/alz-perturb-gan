@@ -12,7 +12,7 @@ from string import Template
 from xml.etree import ElementTree as ET
 
 from charts import Chart
-from treatment.current_v17 import everyday_chart
+from treatment.current_v17 import everyday_chart, second_gene_chart
 
 import decision
 import explorer
@@ -196,18 +196,18 @@ def chart_html(markdown, path, chart):
 
 def clinical_chart():
     """Use the exact same locked trials for the image and its text alternative."""
-    (question, _, _), rows, k = everyday_chart.rows()
+    (question, _, _, _, _), rows, n, k = second_gene_chart.rows()
     return Chart(
-        title=f"{question} · {k} picks each. Model uses ParticleGAN. Out means outside the list.",
-        subtitle="Both approaches used CellGemma.",
-        columns=("Drug", "Model", "Measured", "Trial result"),
+        title=f"{question} · {k} picks per list from {n} drugs",
+        subtitle="Before and Now show ParticleGAN ranks with one and two genes. Measured uses two genes without ParticleGAN.",
+        columns=("Drug", "Before", "Now", "Measured", "Trial"),
         rows=[
-            (drug, first or "Out", other or "Out", everyday_chart.RESULTS[result][0])
-            for drug, first, other, result in rows
+            (name, earlier, current, control, second_gene_chart.RESULTS[grade][0])
+            for name, earlier, current, control, grade in rows
         ],
         marks=[],
-        height=int(ET.fromstring(everyday_chart.render()).attrib["height"]),
-        source="current_v17/everyday/comparison.csv",
+        height=int(ET.fromstring(second_gene_chart.render()).attrib["height"]),
+        source="current_v17/second_gene/display.csv",
     )
 
 
@@ -228,7 +228,7 @@ def feature(name, body, path, chart, title, models):
       <h1>{escape(verdict[4:])}</h1>
       {render(finding)}
     </div>
-{chart_html(trial_figure, "everyday.svg", clinical_chart())}
+{chart_html(trial_figure, "second-gene.svg", clinical_chart())}
     <div class="context">
       {render(comparison)}
     </div>
@@ -402,6 +402,7 @@ def build():
         ROOT / "docs/people.svg": previous_figures.people().svg(),
         ROOT / "docs/candidates.svg": previous_figures.candidates().svg(),
         ROOT / "docs/everyday.svg": everyday_chart.render(),
+        ROOT / "docs/second-gene.svg": second_gene_chart.render(),
         md_path: md,
         ROOT / "docs/leaderboard.json": json.dumps(
             receipt, indent=2, ensure_ascii=False

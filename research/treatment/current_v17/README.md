@@ -18,6 +18,8 @@
 
 **No drug passed twice.** Of 17 drugs with a second trial, 15 missed at least one test and two are still unclear. [Compare the 17 pairs](RECOVERY.md)
 
+**Resveratrol rose from 28th to 3rd of 39.** Reading a second gene brought it into the top four with or without ParticleGAN. It fell to 13th when we subtracted the response in reference tissue. [Compare both directions](SECOND_GENE.md)
+
 ## Did a drug pass the blood test in all three people?
 
 **Two of 121 compounds repeated a blood RNA change. Neither passed the full test.** One, SGC-CBP30, came close enough to help check how we measure the response. It’s a research tool. [Compare the 121 drugs](BLOOD_DRUGS.md)
