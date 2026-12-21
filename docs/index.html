@@ -166,6 +166,8 @@
 <p><img src="synapse.svg" alt="Only resveratrol and C 646 passed one of the two culture tests. Eight of ten readings are missing at the chosen concentration." /></p>
 <p><strong>Changing the notation changed the answer.</strong> At the average level measured in spinal fluid, resveratrol ranked 14th of 52. Writing the same chemical structure another valid way dropped it to 42nd. The model can’t choose which form to test. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RESVERATROL.md">See what changed</a></p>
 <p><img src="resveratrol.svg" alt="Among the same 51 other drugs, resveratrol fell from second at our original model concentration to 14th at its average spinal fluid level. Keeping that level fixed and changing how we wrote the same structure moved it to 42nd." /></p>
+<p><strong>Candesartan deserves a closer look for people with high blood pressure and mild cognitive impairment.</strong> Our model and an earlier study both picked it over lisinopril. People on candesartan finished a timed task faster. At a year the groups recalled almost the same number of words, and no clear advantage showed up in daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE.md">Check the memory result</a></p>
+<p><img src="memory.svg" alt="In CALIBREX, the candesartan group started lower on a word test. A year later the adjusted averages were 7.77 words with candesartan and 7.75 with lisinopril. More people left the lisinopril group." /></p>
 <p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
 <p><strong>Neither familiar tau hit could reach our original top five.</strong> Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ATTAINABLE.md">What our search could reach</a></p>
@@ -15311,6 +15313,131 @@
 <td>Opposite</td>
 <td style="text-align: right;">1 / 10</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="which-drug-would-we-check-for-better-memory-retention" class="level3">
+<h3>Which drug would we check for better memory retention?</h3>
+<p>A clear difference in final 12-month memory retention in CALIBREX that survives the missing-outcome check. Retrospective. One slot from two existing blood pressure medicines. Study results were already public. This measures retention on a word test, not Alzheimer’s prevention. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-pressure-memory/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compressed · Both signs</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Even points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · First gene replay</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Negative only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Odd points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Positive only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Subtract reference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Both signs</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Even points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · First gene replay</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Negative only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Odd points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Positive only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Subtract reference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Both signs</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Even points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · First gene replay</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Negative only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Odd points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Positive only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Subtract reference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Pilot preference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
