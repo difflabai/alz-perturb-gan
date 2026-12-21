@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import calibration_chart, inverse_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import calibration_chart, inverse_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, full_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_vitamin_chart(self):
+        self.assertIn("current_v17/VITAMIN.md", (ROOT / "docs/index.html").read_text())
+        image = vitamin_chart.render()
+        self.assertEqual((ROOT / "docs/vitamin.svg").read_text(), image)
+        self.assertEqual(ET.fromstring(image).get("role"), "img")
+        self.assertIn("Only vitamin E cleared our placebo test.", image)
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual(site.count('src="vitamin.svg"'), 1)
+        self.assertLess(site.index('id="vitamin-e"'), site.index('id="diabetes-medicines"'))
+        for row in vitamin_chart.table():
+            self.assertEqual(len(row), 4)
+            for field in row:
+                self.assertIn(str(field), site)
+
     def test_other_trials_chart(self):
         self.assertIn("current_v17/OTHER_TRIALS.md", (ROOT / "docs/index.html").read_text())
         image = other_trials_chart.render()
