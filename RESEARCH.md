@@ -106,6 +106,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![Thinking scores favored all three medicines. Daily skills clearly declined more slowly only with donanemab in these studies. The model missed the size and sometimes the direction of the differences.](docs/linked.svg)
 
+**In six more trials, we missed two warning signs.** Our forecasts slightly favored lanabecestat and an immune globulin product. The trial estimates went the other way, with considerable uncertainty. Thinking scores alone gave us little information about everyday skills. [See where the forecasts failed](research/treatment/current_v17/OTHER_TRIALS.md)
+
+![In three examples the model underestimated the size of the trial differences. For lanabecestat it also missed the direction. That trial stopped early.](docs/other-trials.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
