@@ -53,6 +53,8 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
+**Neither familiar tau hit could reach our original top five.** Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. [What our search could reach](research/treatment/current_v17/ATTAINABLE.md)
+
 [Did feedback help?](research/treatment/current_v17/ITERATION.md) · [What happened in a second lab?](research/treatment/current_v17/SPIN.md) · [More model tests](research/treatment/current_v17/README.md) · [Earlier results](HISTORY.md)
 
 <details>
