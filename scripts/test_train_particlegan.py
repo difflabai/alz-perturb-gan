@@ -49,24 +49,23 @@ class TrainingTest(unittest.TestCase):
             (["--recipe", "unified_v17", "--workers", "1"], "v17-mixed"),
         ]:
             files, summary = self.execute(*extra)
-            self.assertEqual(files[0], ("label_lock.py", "--lock", "--check"))
+            self.assertEqual(files[0], ("active_train.py", "--lock"))
             self.assertEqual(
                 files[1][:3],
-                ("refit_inputs.py", "current_v17", Path(self.data.name).resolve()),
+                ("active_train.py", "--prepare", Path(self.data.name).resolve()),
             )
             cache = files[1][-1]
             self.assertCountEqual(
                 files[2:-1],
                 [
                     (
-                        "label_lock.py",
+                        "active_train.py",
                         "--cache",
                         cache,
                         "--arm",
                         arm,
                         "--seed",
                         s,
-                        "--check",
                     )
                     for s in ("22", "251")
                 ],
@@ -87,7 +86,7 @@ class TrainingTest(unittest.TestCase):
             entry.run(
                 self.parse(["--verify-only", "--source", self.data.name + "/missing"])
             )
-            launch.assert_called_once_with("label_lock.py", "--lock", "--check")
+            launch.assert_called_once_with("active_train.py", "--lock")
 
     def test_reject_bad_run(self):
         with (
@@ -120,10 +119,10 @@ class TrainingTest(unittest.TestCase):
             ),
             patch.object(subprocess, "run") as command,
         ):
-            entry.invoke("label_lock.py", "--lock", "--check")
+            entry.invoke("active_train.py", "--lock")
             args, kw = command.call_args
             self.assertEqual(
-                args[0], [sys.executable, "-B", "label_lock.py", "--lock", "--check"]
+                args[0], [sys.executable, "-B", "active_train.py", "--lock"]
             )
             self.assertEqual(kw["cwd"], entry.STUDY)
             self.assertEqual(kw["env"]["OMP_NUM_THREADS"], "1")
