@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alzheimer’s · We found no new use for these drugs. · DiffLab</title>
-<meta name="description" content="We ranked 39 drugs. Both lists picked galantamine, an existing treatment. In one two-year trial, people on it lost 8.2 points on a daily activities scale versus 10.8 on placebo. A second trial was inconclusive.">
+<meta name="description" content="Resveratrol rose from 28th to 3rd of 39 when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when galantamine dropped out. Both results came from secondary tests.">
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
@@ -33,21 +33,21 @@
     <div class="finding">
       <p class="eyebrow">Did we find a new use for a drug in Alzheimer’s?</p>
       <h1>We found no new use for these drugs.</h1>
-      <p>We ranked <strong>39 drugs</strong>. Both lists picked <strong>galantamine</strong>, an existing treatment. In one two-year trial, people on it lost 8.2 points on a daily activities scale versus 10.8 on placebo. A second trial was inconclusive.</p>
+      <p><strong>Resveratrol rose from 28th to 3rd of 39</strong> when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when <strong>galantamine</strong> dropped out. Both results came from secondary tests.</p>
 
     </div>
 
     <figure>
-      <a class="enlarge" href="everyday.svg" aria-label="Open full-size chart. Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.">
-        <img src="everyday.svg" width="540" height="618" alt="Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.">
+      <a class="enlarge" href="second-gene.svg" aria-label="Open full-size chart. Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.">
+        <img src="second-gene.svg" width="540" height="741" alt="Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>Everyday activities · 4 picks each. Model uses ParticleGAN. Out means outside the list.</caption><thead><tr><th scope="col">Drug</th><th scope="col">Model</th><th scope="col">Measured</th><th scope="col">Trial result</th></tr></thead><tbody><tr><th scope="row">Galantamine</th><td>3</td><td>4</td><td>Signal</td></tr><tr><th scope="row">Elenbecestat</th><td>1</td><td>1</td><td>Unclear</td></tr><tr><th scope="row">Valiltramiprosate</th><td>2</td><td>2</td><td>Unclear</td></tr><tr><th scope="row">Memantine</th><td>4</td><td>Out</td><td>Unclear</td></tr><tr><th scope="row">Levetiracetam</th><td>Out</td><td>3</td><td>Missing test</td></tr></tbody></table></details>
-        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/everyday/comparison.csv">Source data</a>
+        <details><summary>View as a table</summary><table><caption>Daily activities · 4 picks per list from 39 drugs</caption><thead><tr><th scope="col">Drug</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Measured</th><th scope="col">Trial</th></tr></thead><tbody><tr><th scope="row">Resveratrol</th><td>28</td><td>3</td><td>4</td><td>Signal</td></tr><tr><th scope="row">Nicotinamide</th><td>16</td><td>1</td><td>2</td><td>Miss</td></tr><tr><th scope="row">Lornoxicam</th><td>35</td><td>2</td><td>3</td><td>Missing</td></tr><tr><th scope="row">Latrepirdine</th><td>23</td><td>4</td><td>5</td><td>Missing</td></tr><tr><th scope="row">Scyllo-inositol</th><td>6</td><td>11</td><td>1</td><td>Miss</td></tr><tr><th scope="row">Galantamine</th><td>3</td><td>12</td><td>12</td><td>Signal</td></tr><tr><th scope="row">Elenbecestat</th><td>1</td><td>14</td><td>17</td><td>Miss</td></tr><tr><th scope="row">Memantine</th><td>4</td><td>23</td><td>24</td><td>Miss</td></tr><tr><th scope="row">Valiltramiprosate</th><td>2</td><td>24</td><td>25</td><td>Miss</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/second_gene/display.csv">Source data</a>
       </figcaption>
     </figure>
     <div class="context">
-      <p>We used Google’s <strong>CellGemma</strong> to rank drugs twice. One list used tissue patterns learned by <strong>ParticleGAN 0.19.0</strong>. The other used direct measurements. Each list picked four drugs. <strong>Adding ParticleGAN found no extra leads.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">Check the doses, missing results and harms</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RECOVERY.md">Compare the 17 pairs</a></p>
+      <p>We asked Google’s <strong>CellGemma</strong> which drugs might shift gene activity toward a healthier pattern. We now read both increases and decreases. One list uses tissue patterns learned by <strong>ParticleGAN 0.19.0</strong>, the other uses measurements. <strong>Measured tissue ranked resveratrol fourth.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Compare all 39 drugs</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">First test</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RECOVERY.md">Repeat trials</a></p>
 
     </div>
   </div>
@@ -58,7 +58,7 @@
     <h2>Can the resveratrol result be repeated safely?</h2>
   </div>
   <div>
-    <p>Our model ranked <strong>resveratrol</strong> 28th of 39 with ParticleGAN. In a safety study, the daily activity score fell by <strong>6.3 points versus 9.2 on placebo</strong> over a year. This was a secondary finding. People on resveratrol also lost weight.</p>
+    <p>In a safety study of <strong>resveratrol</strong>, the daily activity score fell by <strong>6.3 points versus 9.2 on placebo</strong> over a year. This was a secondary finding. People on resveratrol also lost weight.</p>
 
     <p>A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">Review the evidence and risks</a></p>
 
@@ -11705,6 +11705,446 @@
 <td>RNA size</td>
 <td style="text-align: right;">0 / 20</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="second-gene--daily-abilities--molecule-ranking" class="level3">
+<h3>Second gene · Daily abilities · molecule ranking</h3>
+<p>Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Development comparison on previously observed trials with the same labels and budget. Do not combine panels. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-second-daily/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both signs · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Both signs · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Both signs · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>CellGemma tissue · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue · compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue · measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Even points · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Even points · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Even points · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>First gene replay · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First gene replay · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>First gene replay · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Negative only · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Negative only · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Negative only · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Odd points · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Odd points · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Odd points · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Positive only · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · complete</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma blood 63060 · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · complete</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>CellGemma blood 63061 · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>CellGemma tissue and blood · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma tissue and blood · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma tissue and blood · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma tissue difference · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue difference · compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma tissue difference · measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Positive only · Measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Positive only · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Subtract reference · Compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Subtract reference · Measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Subtract reference · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="second-gene--additional-placebo-comparisons--cellgemma-and-molecule" class="level3">
+<h3>Second gene · Additional placebo comparisons · CellGemma and molecule</h3>
+<p>Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Development comparison on previously observed trials with the same labels and budget. Do not combine panels. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-20-second-primary/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both signs · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Both signs · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Both signs · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reversal with Compressed change</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reversal with Measured change</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma reversal with ParticleGAN v21</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Even points · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Even points · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First gene replay · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First gene replay · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First gene replay · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Negative only · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Negative only · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Negative only · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Odd points · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Odd points · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Odd points · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Positive only · Compressed</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Positive only · Measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Positive only · ParticleGAN</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CellGemma change with Compressed change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma change with Measured change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>CellGemma change with ParticleGAN v21</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Enrollment</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Even points · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Joint v17</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured change</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN v21</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Reference abundance</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Separate v17</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Subtract reference · Compressed</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Subtract reference · Measured</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Subtract reference · ParticleGAN</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>

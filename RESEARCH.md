@@ -4,15 +4,15 @@
 
 ### We found no new use for these drugs.
 
-We ranked **39 drugs**. Both lists picked **galantamine**, an existing treatment. In one two-year trial, people on it lost 8.2 points on a daily activities scale versus 10.8 on placebo. A second trial was inconclusive.
+**Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-We used Google’s **CellGemma** to rank drugs twice. One list used tissue patterns learned by **ParticleGAN 0.19.0**. The other used direct measurements. Each list picked four drugs. **Adding ParticleGAN found no extra leads.** [Check the doses, missing results and harms](research/treatment/current_v17/EVERYDAY.md) · [Compare the 17 pairs](research/treatment/current_v17/RECOVERY.md)
+We asked Google’s **CellGemma** which drugs might shift gene activity toward a healthier pattern. We now read both increases and decreases. One list uses tissue patterns learned by **ParticleGAN 0.19.0**, the other uses measurements. **Measured tissue ranked resveratrol fourth.** [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [First test](research/treatment/current_v17/EVERYDAY.md) · [Repeat trials](research/treatment/current_v17/RECOVERY.md)
 
-![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](docs/everyday.svg)
+![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
 
 ### Can the resveratrol result be repeated safely?
 
-Our model ranked **resveratrol** 28th of 39 with ParticleGAN. In a safety study, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
+In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
 
 A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](research/treatment/current_v17/EVERYDAY.md)
 
@@ -2678,6 +2678,102 @@ Above the fixed gene activity threshold on another plate. This does not establis
 | RNA signs | 1 / 20 | 0 |
 | RNA quadratic | 0 / 20 | 0 |
 | RNA size | 0 / 20 | 0 |
+
+### Second gene · Daily abilities · molecule ranking
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Development comparison on previously observed trials with the same labels and budget. Do not combine panels. [Source](research/treatment/current_v17/SECOND_GENE_PLAN.md) · [Registered lists](research/rounds/2026-12-20-second-daily/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Both signs · Compressed | 1 / 4 | 2 |
+| Both signs · Measured | 1 / 4 | 1 |
+| Both signs · ParticleGAN | 1 / 4 | 2 |
+| CellGemma tissue · ParticleGAN | 1 / 4 | 0 |
+| CellGemma tissue · compressed | 1 / 4 | 0 |
+| CellGemma tissue · measured | 1 / 4 | 1 |
+| Even points · Compressed | 1 / 4 | 1 |
+| Even points · Measured | 1 / 4 | 1 |
+| Even points · ParticleGAN | 1 / 4 | 1 |
+| First gene replay · Compressed | 1 / 4 | 0 |
+| First gene replay · Measured | 1 / 4 | 1 |
+| First gene replay · ParticleGAN | 1 / 4 | 0 |
+| Negative only · Compressed | 1 / 4 | 1 |
+| Negative only · Measured | 1 / 4 | 1 |
+| Negative only · ParticleGAN | 1 / 4 | 1 |
+| Number of drugs | 1 / 4 | 0 |
+| Odd points · Compressed | 1 / 4 | 2 |
+| Odd points · Measured | 1 / 4 | 1 |
+| Odd points · ParticleGAN | 1 / 4 | 2 |
+| Other indications | 1 / 4 | 1 |
+| Positive only · Compressed | 1 / 4 | 0 |
+| Study size | 1 / 4 | 0 |
+| Alphabetical | 0 / 4 | 2 |
+| CellGemma blood 63060 · ParticleGAN | 0 / 4 | 2 |
+| CellGemma blood 63060 · complete | 0 / 4 | 0 |
+| CellGemma blood 63060 · compressed | 0 / 4 | 1 |
+| CellGemma blood 63060 · measured | 0 / 4 | 0 |
+| CellGemma blood 63061 · ParticleGAN | 0 / 4 | 0 |
+| CellGemma blood 63061 · complete | 0 / 4 | 3 |
+| CellGemma blood 63061 · compressed | 0 / 4 | 3 |
+| CellGemma blood 63061 · measured | 0 / 4 | 3 |
+| CellGemma tissue and blood · ParticleGAN | 0 / 4 | 1 |
+| CellGemma tissue and blood · compressed | 0 / 4 | 1 |
+| CellGemma tissue and blood · measured | 0 / 4 | 1 |
+| CellGemma tissue difference · ParticleGAN | 0 / 4 | 0 |
+| CellGemma tissue difference · compressed | 0 / 4 | 0 |
+| CellGemma tissue difference · measured | 0 / 4 | 2 |
+| Compressed target | 0 / 4 | 1 |
+| Measured target | 0 / 4 | 1 |
+| ParticleGAN target | 0 / 4 | 1 |
+| Positive only · Measured | 0 / 4 | 1 |
+| Positive only · ParticleGAN | 0 / 4 | 0 |
+| Reference target activity | 0 / 4 | 2 |
+| Subtract reference · Compressed | 0 / 4 | 0 |
+| Subtract reference · Measured | 0 / 4 | 0 |
+| Subtract reference · ParticleGAN | 0 / 4 | 1 |
+
+### Second gene · Additional placebo comparisons · CellGemma and molecule
+
+Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Development comparison on previously observed trials with the same labels and budget. Do not combine panels. [Source](research/treatment/current_v17/SECOND_GENE_PLAN.md) · [Registered lists](research/rounds/2026-12-20-second-primary/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Both signs · Compressed | 1 / 4 | 0 |
+| Both signs · Measured | 1 / 4 | 0 |
+| Both signs · ParticleGAN | 1 / 4 | 0 |
+| CellGemma reversal with Compressed change | 1 / 4 | 0 |
+| CellGemma reversal with Measured change | 1 / 4 | 0 |
+| CellGemma reversal with ParticleGAN v21 | 1 / 4 | 0 |
+| Even points · Compressed | 1 / 4 | 0 |
+| Even points · Measured | 1 / 4 | 0 |
+| First gene replay · Compressed | 1 / 4 | 0 |
+| First gene replay · Measured | 1 / 4 | 0 |
+| First gene replay · ParticleGAN | 1 / 4 | 0 |
+| Negative only · Compressed | 1 / 4 | 0 |
+| Negative only · Measured | 1 / 4 | 0 |
+| Negative only · ParticleGAN | 1 / 4 | 0 |
+| Number of drugs | 1 / 4 | 0 |
+| Odd points · Compressed | 1 / 4 | 0 |
+| Odd points · Measured | 1 / 4 | 0 |
+| Odd points · ParticleGAN | 1 / 4 | 0 |
+| Positive only · Compressed | 1 / 4 | 0 |
+| Positive only · Measured | 1 / 4 | 0 |
+| Positive only · ParticleGAN | 1 / 4 | 0 |
+| CellGemma change with Compressed change | 0 / 4 | 1 |
+| CellGemma change with Measured change | 0 / 4 | 1 |
+| CellGemma change with ParticleGAN v21 | 0 / 4 | 1 |
+| Compressed change | 0 / 4 | 1 |
+| Enrollment | 0 / 4 | 0 |
+| Even points · ParticleGAN | 0 / 4 | 0 |
+| Joint v17 | 0 / 4 | 1 |
+| Measured change | 0 / 4 | 1 |
+| Other indications | 0 / 4 | 3 |
+| ParticleGAN v21 | 0 / 4 | 2 |
+| Reference abundance | 0 / 4 | 2 |
+| Separate v17 | 0 / 4 | 2 |
+| Subtract reference · Compressed | 0 / 4 | 2 |
+| Subtract reference · Measured | 0 / 4 | 1 |
+| Subtract reference · ParticleGAN | 0 / 4 | 1 |
 
 ### Alzheimer’s · low energy in neurons · three cell screens
 

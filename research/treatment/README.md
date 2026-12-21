@@ -1,14 +1,14 @@
 # Did we find a new use for a drug in Alzheimer’s?
 
-**We found no new use for these drugs.** We ranked **39 drugs**. Both lists picked **galantamine**, an existing treatment. In one two-year trial, people on it lost 8.2 points on a daily activities scale versus 10.8 on placebo. A second trial was inconclusive.
+**We found no new use for these drugs.** **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-We used Google’s **CellGemma** to rank drugs twice. One list used tissue patterns learned by **ParticleGAN 0.19.0**. The other used direct measurements. Each list picked four drugs. **Adding ParticleGAN found no extra leads.** [Check the doses, missing results and harms](current_v17/EVERYDAY.md) · [Compare the 17 pairs](current_v17/RECOVERY.md)
+We asked Google’s **CellGemma** which drugs might shift gene activity toward a healthier pattern. We now read both increases and decreases. One list uses tissue patterns learned by **ParticleGAN 0.19.0**, the other uses measurements. **Measured tissue ranked resveratrol fourth.** [Compare all 39 drugs](current_v17/SECOND_GENE.md) · [First test](current_v17/EVERYDAY.md) · [Repeat trials](current_v17/RECOVERY.md)
 
-![Both lists found the same small galantamine result in four choices. Three other ParticleGAN picks didn’t pass.](../../docs/everyday.svg)
+![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](../../docs/second-gene.svg)
 
 ## Can the resveratrol result be repeated safely?
 
-Our model ranked **resveratrol** 28th of 39 with ParticleGAN. In a safety study, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
+In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
 
 A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](current_v17/EVERYDAY.md)
 
