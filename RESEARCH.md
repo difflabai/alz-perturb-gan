@@ -10,6 +10,12 @@
 
 ![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](docs/daily-skills.svg)
 
+### Did either diabetes drug help people think?
+
+**Neither showed a clear benefit.** Dapagliflozin ranked third of nine and empagliflozin ranked last. We checked both against thinking tests in people, including results missing from the trial registry. The studies lasted four and twelve weeks. They can’t tell us who stays independent longer. [See what the tests measured](research/treatment/current_v17/METABOLIC.md)
+
+![Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.](docs/metabolic.svg)
+
 ### Can the resveratrol result be repeated safely?
 
 In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
@@ -87,6 +93,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 **Changing the notation changed the answer.** At the average level measured in spinal fluid, resveratrol ranked 14th of 52. Writing the same chemical structure another valid way dropped it to 42nd. The model can’t choose which form to test. [See what changed](research/treatment/current_v17/RESVERATROL.md)
 
 ![Among the same 51 other drugs, resveratrol fell from second at our original model concentration to 14th at its average spinal fluid level. Keeping that level fixed and changing how we wrote the same structure moved it to 42nd.](docs/resveratrol.svg)
+
+**Candesartan deserves a closer look for people with high blood pressure and mild cognitive impairment.** Our model and an earlier study both picked it over lisinopril. People on candesartan finished a timed task faster. At a year the groups recalled almost the same number of words, and no clear advantage showed up in daily life. [Check the memory result](research/treatment/current_v17/MEMORY_PRESSURE.md)
+
+![In CALIBREX, the candesartan group started lower on a word test. A year later the adjusted averages were 7.77 words with candesartan and 7.75 with lisinopril. More people left the lisinopril group.](docs/memory.svg)
 
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
@@ -2992,6 +3002,42 @@ Alzheimer’s · low energy in neurons. One hit means a laboratory warning that 
 | CellGemma generated | 1 / 20 | 0 |
 | Shuffled / Example mean | 1 / 20 | 0 |
 
+### Which medicine in each of 13 trials had fewer serious reports?
+
+An exact two-sided 95% interval below equal odds for the chosen medicine on “Dementia Alzheimer's type”. Retain all missing or inconclusive outcomes. Development comparison. One decision per trial. Same medicines may recur. A tie uses a slot and stays unresolved. Do not treat slots as independent treatments. [Source](research/treatment/current_v17/ADDITIONAL_PLAN.md) · [Registered lists](research/rounds/2026-12-21-additional-pairs/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Alphabetical | 0 / 13 | 13 |
+| Compressed target | 0 / 13 | 13 |
+| Compressed · Both signs | 0 / 13 | 13 |
+| Compressed · Even points | 0 / 13 | 13 |
+| Compressed · First gene replay | 0 / 13 | 13 |
+| Compressed · Negative only | 0 / 13 | 13 |
+| Compressed · Odd points | 0 / 13 | 13 |
+| Compressed · Positive only | 0 / 13 | 13 |
+| Compressed · Subtract reference | 0 / 13 | 13 |
+| Measured target | 0 / 13 | 13 |
+| Measured · Both signs | 0 / 13 | 13 |
+| Measured · Even points | 0 / 13 | 13 |
+| Measured · First gene replay | 0 / 13 | 13 |
+| Measured · Negative only | 0 / 13 | 13 |
+| Measured · Odd points | 0 / 13 | 13 |
+| Measured · Positive only | 0 / 13 | 13 |
+| Measured · Subtract reference | 0 / 13 | 13 |
+| Number of drugs | 0 / 13 | 13 |
+| Other indications | 0 / 13 | 13 |
+| ParticleGAN target | 0 / 13 | 13 |
+| ParticleGAN · Both signs | 0 / 13 | 13 |
+| ParticleGAN · Even points | 0 / 13 | 13 |
+| ParticleGAN · First gene replay | 0 / 13 | 13 |
+| ParticleGAN · Negative only | 0 / 13 | 13 |
+| ParticleGAN · Odd points | 0 / 13 | 13 |
+| ParticleGAN · Positive only | 0 / 13 | 13 |
+| ParticleGAN · Subtract reference | 0 / 13 | 13 |
+| Reference target activity | 0 / 13 | 13 |
+| Study size | 0 / 13 | 13 |
+
 ### Testing a fifth choice by agreement
 
 Thioflavin T inhibition and inactive optical control. A missing result earns no pass. Retrospective. Five choices per held group of chemical families. Earlier assay results were known. [Source](research/treatment/current_v17/AGREEMENT_PLAN.md) · [Registered lists](research/rounds/2026-12-21-agreement/picks.json)
@@ -3492,6 +3538,86 @@ A positive mean direct brain RNA score at both concentrations. Retrospective. Sa
 | Combined · measured | 2 / 10 | 0 |
 | Difference | 2 / 10 | 0 |
 | Opposite | 1 / 10 | 0 |
+
+### Which three of nine small molecules merit a closer look at serious event reports?
+
+Fewer serious reports coded “Dementia Alzheimer's type” in at least two informative trials, with a pooled upper 95% odds ratio limit below one. Retrospective. Trials for other conditions. Unknown includes absent or inconclusive reports. A flag only merits review. Target ties use alphabetical order. [Source](research/treatment/current_v17/METABOLIC_PLAN.md) · [Registered lists](research/rounds/2026-12-21-metabolic-molecule/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Alphabetical | 0 / 3 | 2 |
+| Compressed target | 0 / 3 | 3 |
+| Compressed · Both signs | 0 / 3 | 2 |
+| Compressed · Even points | 0 / 3 | 2 |
+| Compressed · First gene replay | 0 / 3 | 3 |
+| Compressed · Negative only | 0 / 3 | 2 |
+| Compressed · Odd points | 0 / 3 | 2 |
+| Compressed · Positive only | 0 / 3 | 3 |
+| Compressed · Subtract reference | 0 / 3 | 3 |
+| Measured target | 0 / 3 | 3 |
+| Measured · Both signs | 0 / 3 | 2 |
+| Measured · Even points | 0 / 3 | 2 |
+| Measured · First gene replay | 0 / 3 | 3 |
+| Measured · Negative only | 0 / 3 | 2 |
+| Measured · Odd points | 0 / 3 | 2 |
+| Measured · Positive only | 0 / 3 | 3 |
+| Measured · Subtract reference | 0 / 3 | 3 |
+| Number of drugs | 0 / 3 | 3 |
+| Other indications | 0 / 3 | 3 |
+| ParticleGAN target | 0 / 3 | 3 |
+| ParticleGAN · Both signs | 0 / 3 | 2 |
+| ParticleGAN · Even points | 0 / 3 | 2 |
+| ParticleGAN · First gene replay | 0 / 3 | 3 |
+| ParticleGAN · Negative only | 0 / 3 | 2 |
+| ParticleGAN · Odd points | 0 / 3 | 2 |
+| ParticleGAN · Positive only | 0 / 3 | 3 |
+| ParticleGAN · Subtract reference | 0 / 3 | 2 |
+| Reference target activity | 0 / 3 | 3 |
+| Study size | 0 / 3 | 2 |
+
+### Which three of all 15 medicines merit a closer look at serious event reports?
+
+Fewer serious reports coded “Dementia Alzheimer's type” in at least two informative trials, with a pooled upper 95% odds ratio limit below one. Retrospective. Trials for other conditions. Unknown includes absent or inconclusive reports. A flag only merits review. Target ties use alphabetical order. [Source](research/treatment/current_v17/METABOLIC_PLAN.md) · [Registered lists](research/rounds/2026-12-21-metabolic-target/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Alphabetical | 0 / 3 | 2 |
+| Compressed target | 0 / 3 | 3 |
+| Measured target | 0 / 3 | 3 |
+| Number of drugs | 0 / 3 | 3 |
+| Other indications | 0 / 3 | 1 |
+| ParticleGAN target | 0 / 3 | 3 |
+| Reference target activity | 0 / 3 | 3 |
+| Study size | 0 / 3 | 1 |
+
+### Which drug would we check for better memory retention?
+
+A clear difference in final 12-month memory retention in CALIBREX that survives the missing-outcome check. Retrospective. One slot from two existing blood pressure medicines. Study results were already public. This measures retention on a word test, not Alzheimer’s prevention. [Source](research/treatment/current_v17/MEMORY_PRESSURE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-pressure-memory/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Compressed · Both signs | 0 / 1 | 1 |
+| Compressed · Even points | 0 / 1 | 1 |
+| Compressed · First gene replay | 0 / 1 | 1 |
+| Compressed · Negative only | 0 / 1 | 1 |
+| Compressed · Odd points | 0 / 1 | 1 |
+| Compressed · Positive only | 0 / 1 | 1 |
+| Compressed · Subtract reference | 0 / 1 | 1 |
+| Measured · Both signs | 0 / 1 | 1 |
+| Measured · Even points | 0 / 1 | 1 |
+| Measured · First gene replay | 0 / 1 | 1 |
+| Measured · Negative only | 0 / 1 | 1 |
+| Measured · Odd points | 0 / 1 | 1 |
+| Measured · Positive only | 0 / 1 | 1 |
+| Measured · Subtract reference | 0 / 1 | 1 |
+| ParticleGAN · Both signs | 0 / 1 | 1 |
+| ParticleGAN · Even points | 0 / 1 | 1 |
+| ParticleGAN · First gene replay | 0 / 1 | 1 |
+| ParticleGAN · Negative only | 0 / 1 | 1 |
+| ParticleGAN · Odd points | 0 / 1 | 1 |
+| ParticleGAN · Positive only | 0 / 1 | 1 |
+| ParticleGAN · Subtract reference | 0 / 1 | 1 |
+| Pilot preference | 0 / 1 | 1 |
 
 ### Which five compounds would we pick if medicines had their own slots?
 

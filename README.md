@@ -6,6 +6,12 @@
 
 ![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](docs/daily-skills.svg)
 
+## Did either diabetes drug help people think?
+
+**Neither showed a clear benefit.** Dapagliflozin ranked third of nine and empagliflozin ranked last. We checked both against thinking tests in people, including results missing from the trial registry. The studies lasted four and twelve weeks. They can’t tell us who stays independent longer. [See what the tests measured](research/treatment/current_v17/METABOLIC.md)
+
+![Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.](docs/metabolic.svg)
+
 ## Can the resveratrol result be repeated safely?
 
 In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
@@ -15,6 +21,8 @@ A smaller trial used a different regimen and was inconclusive. We’d check dail
 **We still can’t confirm any of our first five picks in two neuron cultures.** Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. [See every pick and the exposure gap](research/treatment/current_v17/SYNAPSE.md)
 
 **Changing the notation changed the answer.** At the average level measured in spinal fluid, resveratrol ranked 14th of 52. Writing the same chemical structure another valid way dropped it to 42nd. The model can’t choose which form to test. [See what changed](research/treatment/current_v17/RESVERATROL.md)
+
+**Candesartan deserves a closer look for people with high blood pressure and mild cognitive impairment.** Our model and an earlier study both picked it over lisinopril. People on candesartan finished a timed task faster. At a year the groups recalled almost the same number of words, and no clear advantage showed up in daily life. [Check the memory result](research/treatment/current_v17/MEMORY_PRESSURE.md)
 
 [Open the report](https://difflabai.github.io/alz-perturb-gan/) · [Look up 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Compare the three searches](https://difflabai.github.io/copd-perturb-gan/searches/)
 

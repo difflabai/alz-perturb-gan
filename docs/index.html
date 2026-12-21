@@ -52,6 +52,19 @@
     </div>
   </div>
 </section>
+<section class="wrap priority" id="diabetes-medicines">
+  <div>
+    <p class="eyebrow">Looking for a new use</p>
+    <h2>Did either diabetes drug help people think?</h2>
+    <p><strong>Neither showed a clear benefit.</strong> Dapagliflozin ranked third of nine and empagliflozin ranked last. We checked both against thinking tests in people, including results missing from the trial registry. The studies lasted four and twelve weeks. They can’t tell us who stays independent longer. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/METABOLIC.md">See what the tests measured</a></p>
+
+  </div>
+  <figure>
+    <a class="enlarge" href="metabolic.svg" aria-label="Open full-size chart. Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.">
+      <img src="metabolic.svg" width="540" height="506" alt="Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.">
+    </a>
+  </figure>
+</section>
 <section class="wrap priority" id="trial-question">
   <div>
     <p class="eyebrow">What we’d check next</p>
@@ -166,6 +179,8 @@
 <p><img src="synapse.svg" alt="Only resveratrol and C 646 passed one of the two culture tests. Eight of ten readings are missing at the chosen concentration." /></p>
 <p><strong>Changing the notation changed the answer.</strong> At the average level measured in spinal fluid, resveratrol ranked 14th of 52. Writing the same chemical structure another valid way dropped it to 42nd. The model can’t choose which form to test. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RESVERATROL.md">See what changed</a></p>
 <p><img src="resveratrol.svg" alt="Among the same 51 other drugs, resveratrol fell from second at our original model concentration to 14th at its average spinal fluid level. Keeping that level fixed and changing how we wrote the same structure moved it to 42nd." /></p>
+<p><strong>Candesartan deserves a closer look for people with high blood pressure and mild cognitive impairment.</strong> Our model and an earlier study both picked it over lisinopril. People on candesartan finished a timed task faster. At a year the groups recalled almost the same number of words, and no clear advantage showed up in daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE.md">Check the memory result</a></p>
+<p><img src="memory.svg" alt="In CALIBREX, the candesartan group started lower on a word test. A year later the adjusted averages were 7.77 words with candesartan and 7.75 with lisinopril. More people left the lisinopril group." /></p>
 <p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
 <p><strong>Neither familiar tau hit could reach our original top five.</strong> Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ATTAINABLE.md">What our search could reach</a></p>
@@ -13050,6 +13065,166 @@
 </tbody>
 </table>
 </section>
+<section id="which-medicine-in-each-of-13-trials-had-fewer-serious-reports" class="level3">
+<h3>Which medicine in each of 13 trials had fewer serious reports?</h3>
+<p>An exact two-sided 95% interval below equal odds for the chosen medicine on “Dementia Alzheimer's type”. Retain all missing or inconclusive outcomes. Development comparison. One decision per trial. Same medicines may recur. A tie uses a slot and stays unresolved. Do not treat slots as independent treatments. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ADDITIONAL_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-additional-pairs/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · Both signs</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · Even points</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · First gene replay</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · Negative only</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · Odd points</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · Positive only</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Compressed · Subtract reference</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · Both signs</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · Even points</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · First gene replay</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · Negative only</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · Odd points</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · Positive only</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Measured · Subtract reference</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · Both signs</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · Even points</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · First gene replay</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · Negative only</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · Odd points</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · Positive only</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>ParticleGAN · Subtract reference</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">0 / 13</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="testing-a-fifth-choice-by-agreement" class="level3">
 <h3>Testing a fifth choice by agreement</h3>
 <p>Thioflavin T inhibition and inactive optical control. A missing result earns no pass. Retrospective. Five choices per held group of chemical families. Earlier assay results were known. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/AGREEMENT_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-agreement/picks.json">Registered lists</a></p>
@@ -15311,6 +15486,346 @@
 <td>Opposite</td>
 <td style="text-align: right;">1 / 10</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="which-three-of-nine-small-molecules-merit-a-closer-look-at-serious-event-reports" class="level3">
+<h3>Which three of nine small molecules merit a closer look at serious event reports?</h3>
+<p>Fewer serious reports coded “Dementia Alzheimer's type” in at least two informative trials, with a pooled upper 95% odds ratio limit below one. Retrospective. Trials for other conditions. Unknown includes absent or inconclusive reports. A flag only merits review. Target ties use alphabetical order. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/METABOLIC_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-metabolic-molecule/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Compressed · Both signs</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed · Even points</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed · First gene replay</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Compressed · Negative only</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed · Odd points</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed · Positive only</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Compressed · Subtract reference</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Measured · Both signs</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Measured · Even points</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Measured · First gene replay</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Measured · Negative only</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Measured · Odd points</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Measured · Positive only</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Measured · Subtract reference</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN · Both signs</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ParticleGAN · Even points</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ParticleGAN · First gene replay</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN · Negative only</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ParticleGAN · Odd points</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ParticleGAN · Positive only</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>ParticleGAN · Subtract reference</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="which-three-of-all-15-medicines-merit-a-closer-look-at-serious-event-reports" class="level3">
+<h3>Which three of all 15 medicines merit a closer look at serious event reports?</h3>
+<p>Fewer serious reports coded “Dementia Alzheimer's type” in at least two informative trials, with a pooled upper 95% odds ratio limit below one. Retrospective. Trials for other conditions. Unknown includes absent or inconclusive reports. A flag only merits review. Target ties use alphabetical order. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/METABOLIC_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-metabolic-target/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="which-drug-would-we-check-for-better-memory-retention" class="level3">
+<h3>Which drug would we check for better memory retention?</h3>
+<p>A clear difference in final 12-month memory retention in CALIBREX that survives the missing-outcome check. Retrospective. One slot from two existing blood pressure medicines. Study results were already public. This measures retention on a word test, not Alzheimer’s prevention. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-pressure-memory/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compressed · Both signs</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Even points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · First gene replay</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Negative only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Odd points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Positive only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Compressed · Subtract reference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Both signs</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Even points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · First gene replay</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Negative only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Odd points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Positive only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Subtract reference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Both signs</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Even points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · First gene replay</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Negative only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Odd points</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Positive only</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Subtract reference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Pilot preference</td>
+<td style="text-align: right;">0 / 1</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>

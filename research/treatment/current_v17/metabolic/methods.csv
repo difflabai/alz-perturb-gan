@@ -1,0 +1,38 @@
+panel,method,title,primary,distinct,boundary_tie,first_three
+target,generated,ParticleGAN target,True,3,True,alogliptin|linagliptin|omarigliptin
+target,direct,Measured target,False,4,True,alogliptin|linagliptin|omarigliptin
+target,projected,Compressed target,False,3,True,alogliptin|linagliptin|omarigliptin
+target,abundance,Reference target activity,False,3,True,alogliptin|linagliptin|omarigliptin
+target,other,Other indications,False,3,True,albiglutide|dulaglutide|exenatide
+target,popularity,Number of drugs,False,3,True,alogliptin|linagliptin|omarigliptin
+target,enrolled,Study size,False,15,False,dapagliflozin|semaglutide|empagliflozin
+target,alphabetical,Alphabetical,False,15,False,albiglutide|alogliptin|canagliflozin
+molecule,generated,ParticleGAN target,False,2,True,alogliptin|linagliptin|omarigliptin
+molecule,direct,Measured target,False,3,True,alogliptin|linagliptin|omarigliptin
+molecule,projected,Compressed target,False,2,True,alogliptin|linagliptin|omarigliptin
+molecule,abundance,Reference target activity,False,2,True,alogliptin|linagliptin|omarigliptin
+molecule,other,Other indications,False,2,True,alogliptin|linagliptin|omarigliptin
+molecule,popularity,Number of drugs,False,2,True,alogliptin|linagliptin|omarigliptin
+molecule,enrolled,Study size,False,9,False,dapagliflozin|empagliflozin|saxagliptin
+molecule,alphabetical,Alphabetical,False,9,False,alogliptin|canagliflozin|dapagliflozin
+molecule,balanced_generated,ParticleGAN · Both signs,True,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,balanced_direct,Measured · Both signs,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,balanced_projected,Compressed · Both signs,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,positive_generated,ParticleGAN · Positive only,False,9,False,canagliflozin|omarigliptin|alogliptin
+molecule,positive_direct,Measured · Positive only,False,9,False,canagliflozin|alogliptin|omarigliptin
+molecule,positive_projected,Compressed · Positive only,False,9,False,canagliflozin|omarigliptin|alogliptin
+molecule,negative_generated,ParticleGAN · Negative only,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,negative_direct,Measured · Negative only,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,negative_projected,Compressed · Negative only,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,odd_generated,ParticleGAN · Odd points,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,odd_direct,Measured · Odd points,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,odd_projected,Compressed · Odd points,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,even_generated,ParticleGAN · Even points,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,even_direct,Measured · Even points,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,even_projected,Compressed · Even points,False,9,False,alogliptin|sotagliflozin|dapagliflozin
+molecule,adjusted_generated,ParticleGAN · Subtract reference,False,9,False,saxagliptin|sitagliptin|linagliptin
+molecule,adjusted_direct,Measured · Subtract reference,False,9,False,alogliptin|saxagliptin|omarigliptin
+molecule,adjusted_projected,Compressed · Subtract reference,False,9,False,saxagliptin|sotagliflozin|linagliptin
+molecule,uncached_generated,ParticleGAN · First gene replay,False,9,False,canagliflozin|omarigliptin|sotagliflozin
+molecule,uncached_direct,Measured · First gene replay,False,9,False,canagliflozin|omarigliptin|alogliptin
+molecule,uncached_projected,Compressed · First gene replay,False,9,False,canagliflozin|omarigliptin|alogliptin
