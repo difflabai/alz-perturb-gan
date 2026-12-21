@@ -2,6 +2,8 @@
 
 **Existing medicines · 21 December 2026**
 
+**21 December 2026** · **Our third choice, resveratrol, passed one test at about 6,300 times the average spinal fluid concentration in a human trial.** The second culture result is missing. None of our five choices has a confirmed pair. [Compare the picks and the doses](research/treatment/current_v17/SYNAPSE.md)
+
 **21 December 2026** · **Neither pick improved daily function clearly.** Out of five drugs the model and measured data picked the same two. Nearly all participants in one trial lacked full follow-up. Two trials favored higher-strength rivastigmine patches on daily activities. The model can’t distinguish doses. [Additional trials](research/treatment/current_v17/COMPARATORS.md)
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)

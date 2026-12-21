@@ -2,7 +2,7 @@
 
 **We found no new use for these drugs.** **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN 0.19.0** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
+Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
 
 ![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
 
@@ -11,6 +11,8 @@ Google’s **CellGemma** ranked resveratrol third with brain cell patterns learn
 In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
 
 A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](research/treatment/current_v17/EVERYDAY.md)
+
+**We still can’t confirm any of our first five picks in two neuron cultures.** Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. [See every pick and the exposure gap](research/treatment/current_v17/SYNAPSE.md)
 
 [Open the report](https://difflabai.github.io/alz-perturb-gan/) · [Look up 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Compare the three searches](https://difflabai.github.io/copd-perturb-gan/searches/)
 
@@ -37,7 +39,9 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 ## What did ParticleGAN add?
 
-**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](research/treatment/current_v17/LABELS.md) · [See the errors and repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison)
+**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](research/treatment/current_v17/LABELS.md) · [See the errors and repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly.
+
+**The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](research/treatment/current_v17/RIDGE.md)
 
 **Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](research/treatment/current_v17/COMPARATORS.md)
 

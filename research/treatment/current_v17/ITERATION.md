@@ -8,6 +8,8 @@
 
 **Why did so little change?** With only positive weights, 44 of the 115 clear passes could never enter a top five. Other compounds beat them on every input. [What limited the search?](CHOICE.md)
 
+**The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](RIDGE.md)
+
 ## What passed?
 
 All 20 changed the [tau signal](https://pubchem.ncbi.nlm.nih.gov/bioassay/1460). For nine the [interference test](https://pubchem.ncbi.nlm.nih.gov/bioassay/1463) could not rule out a misleading signal. Eleven passed and also cleared the first screen. The two tau readings come from one experiment. **We need a clear control for the other nine.** None of this tests memory or everyday independence.
