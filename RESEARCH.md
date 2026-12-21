@@ -88,6 +88,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![Among the same 51 other drugs, resveratrol fell from second at our original model concentration to 14th at its average spinal fluid level. Keeping that level fixed and changing how we wrote the same structure moved it to 42nd.](docs/resveratrol.svg)
 
+**Candesartan deserves a closer look for people with high blood pressure and mild cognitive impairment.** Our model and an earlier study both picked it over lisinopril. People on candesartan finished a timed task faster. At a year the groups recalled almost the same number of words, and no clear advantage showed up in daily life. [Check the memory result](research/treatment/current_v17/MEMORY_PRESSURE.md)
+
+![In CALIBREX, the candesartan group started lower on a word test. A year later the adjusted averages were 7.77 words with candesartan and 7.75 with lisinopril. More people left the lisinopril group.](docs/memory.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
@@ -3492,6 +3496,35 @@ A positive mean direct brain RNA score at both concentrations. Retrospective. Sa
 | Combined · measured | 2 / 10 | 0 |
 | Difference | 2 / 10 | 0 |
 | Opposite | 1 / 10 | 0 |
+
+### Which drug would we check for better memory retention?
+
+A clear difference in final 12-month memory retention in CALIBREX that survives the missing-outcome check. Retrospective. One slot from two existing blood pressure medicines. Study results were already public. This measures retention on a word test, not Alzheimer’s prevention. [Source](research/treatment/current_v17/MEMORY_PRESSURE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-pressure-memory/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Compressed · Both signs | 0 / 1 | 1 |
+| Compressed · Even points | 0 / 1 | 1 |
+| Compressed · First gene replay | 0 / 1 | 1 |
+| Compressed · Negative only | 0 / 1 | 1 |
+| Compressed · Odd points | 0 / 1 | 1 |
+| Compressed · Positive only | 0 / 1 | 1 |
+| Compressed · Subtract reference | 0 / 1 | 1 |
+| Measured · Both signs | 0 / 1 | 1 |
+| Measured · Even points | 0 / 1 | 1 |
+| Measured · First gene replay | 0 / 1 | 1 |
+| Measured · Negative only | 0 / 1 | 1 |
+| Measured · Odd points | 0 / 1 | 1 |
+| Measured · Positive only | 0 / 1 | 1 |
+| Measured · Subtract reference | 0 / 1 | 1 |
+| ParticleGAN · Both signs | 0 / 1 | 1 |
+| ParticleGAN · Even points | 0 / 1 | 1 |
+| ParticleGAN · First gene replay | 0 / 1 | 1 |
+| ParticleGAN · Negative only | 0 / 1 | 1 |
+| ParticleGAN · Odd points | 0 / 1 | 1 |
+| ParticleGAN · Positive only | 0 / 1 | 1 |
+| ParticleGAN · Subtract reference | 0 / 1 | 1 |
+| Pilot preference | 0 / 1 | 1 |
 
 ### Which five compounds would we pick if medicines had their own slots?
 
