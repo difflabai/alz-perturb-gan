@@ -61,7 +61,7 @@ from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
-from treatment.current_v17 import calibration_chart, inverse_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import calibration_chart, inverse_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -225,12 +225,16 @@ def clinical_chart():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 14 or any(not blocks[i].startswith("### ") for i in (0, 4, 7)):
+        if len(blocks) != 17 or any(not blocks[i].startswith("### ") for i in (0, 4, 7, 10)):
             raise ValueError("Expected trials, follow-up and lab screen. See research/PROTOCOL.md")
         (
-            verdict, finding, comparison, trial_figure, follow, evidence, limits,
+            verdict, finding, comparison, trial_figure, metabolic_head, metabolic_text, metabolic_figure,
+            follow, evidence, limits,
             lab, counts, lab_figure, update, checks, scope, links,
         ) = blocks
+        if not metabolic_figure.startswith("![") or not metabolic_figure.endswith("](docs/metabolic.svg)"):
+            raise ValueError("Missing diabetes medicine comparison")
+        metabolic_alt = escape(metabolic_figure[2:metabolic_figure.rindex("](")])
         return f"""
 <section class="lead" id="drug-search">
   <div class="wrap comparison">
@@ -244,6 +248,18 @@ def feature(name, body, path, chart, title, models):
       {render(comparison)}
     </div>
   </div>
+</section>
+<section class="wrap priority" id="diabetes-medicines">
+  <div>
+    <p class="eyebrow">Looking for a new use</p>
+    <h2>{escape(metabolic_head[4:])}</h2>
+    {render(metabolic_text)}
+  </div>
+  <figure>
+    <a class="enlarge" href="metabolic.svg" aria-label="Open full-size chart. {metabolic_alt}">
+      <img src="metabolic.svg" width="540" height="506" alt="{metabolic_alt}">
+    </a>
+  </figure>
 </section>
 <section class="wrap priority" id="trial-question">
   <div>
@@ -432,6 +448,7 @@ def build():
         ),
         ROOT / "docs/order.svg": rank_figure.chart().svg(),
         ROOT / "docs/inverse.svg": inverse_chart.render(),
+        ROOT / "docs/metabolic.svg": metabolic_chart.render(),
         ROOT / "docs/memory.svg": memory_chart.render(),
         ROOT / "docs/resveratrol.svg": resveratrol_chart.render(),
         ROOT / "docs/prior-use.svg": prior_chart.render(),
