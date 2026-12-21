@@ -88,6 +88,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
 
+**Neither familiar tau hit could reach our original top five.** Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. [What our search could reach](research/treatment/current_v17/ATTAINABLE.md)
+
+![Of 115 lab passes, 52 could reach the top five in their group. The starting rules reached 39. The extra ParticleGAN proposals added none.](docs/attainable.svg)
+
 **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
@@ -3147,6 +3151,36 @@ Nominal superiority on the selected patient outcome. Harms and clinical size ass
 | ParticleGAN target | 0 / 3 | 1 |
 | Reference target activity | 0 / 3 | 1 |
 | Study size | 0 / 3 | 1 |
+
+### Can four inputs help ParticleGAN choose what to measure?
+
+Thioflavin T inhibition and inactive optical control. We proposed combinations in four directions learned inside the training set. Each control had the same budget. Each method chose five compounds in each group of held-out families. [Source](research/treatment/current_v17/DIRECTIONS_PLAN.md) · [Registered lists](research/rounds/2026-12-21-directions/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Local directions | 13 / 20 | 7 |
+| Untrained directions | 13 / 20 | 7 |
+| Four directions | 12 / 20 | 8 |
+| Gaussian directions | 12 / 20 | 8 |
+| Joint Full forest | 12 / 20 | 7 |
+| Local | 12 / 20 | 8 |
+| Covariance | 11 / 20 | 9 |
+| First four-direction round | 11 / 20 | 8 |
+| First logistic | 11 / 20 | 6 |
+| Fixed examples | 11 / 20 | 9 |
+| Fresh | 11 / 20 | 9 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 0.19.1 | 11 / 20 | 9 |
+| Previous component search | 11 / 20 | 9 |
+| Product Full forest | 11 / 20 | 9 |
+| Round 1 | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Forest | 10 / 20 | 9 |
+| Stack logistic | 10 / 20 | 9 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Shuffled | 4 / 20 | 9 |
+| Shuffled directions | 4 / 20 | 9 |
 
 ### Alzheimer’s · extending the search · all compounds
 
