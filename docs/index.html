@@ -8,7 +8,7 @@
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=patient-20">
+<link rel="stylesheet" href="research.css?v=patient-21">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -42,12 +42,12 @@
         <img src="second-gene.svg" width="540" height="741" alt="Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>Daily activities · 4 picks per list from 39 drugs</caption><thead><tr><th scope="col">Drug</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Measured</th><th scope="col">Trial</th></tr></thead><tbody><tr><th scope="row">Resveratrol</th><td>28</td><td>3</td><td>4</td><td>Signal</td></tr><tr><th scope="row">Nicotinamide</th><td>16</td><td>1</td><td>2</td><td>Miss</td></tr><tr><th scope="row">Lornoxicam</th><td>35</td><td>2</td><td>3</td><td>Missing</td></tr><tr><th scope="row">Latrepirdine</th><td>23</td><td>4</td><td>5</td><td>Missing</td></tr><tr><th scope="row">Scyllo-inositol</th><td>6</td><td>11</td><td>1</td><td>Miss</td></tr><tr><th scope="row">Galantamine</th><td>3</td><td>12</td><td>12</td><td>Signal</td></tr><tr><th scope="row">Elenbecestat</th><td>1</td><td>14</td><td>17</td><td>Miss</td></tr><tr><th scope="row">Memantine</th><td>4</td><td>23</td><td>24</td><td>Miss</td></tr><tr><th scope="row">Valiltramiprosate</th><td>2</td><td>24</td><td>25</td><td>Miss</td></tr></tbody></table></details>
+        <details><summary>View as a table</summary><table><caption>Daily activities · 4 picks per list from 39 drugs</caption><thead><tr><th scope="col">Drug</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Measured</th><th scope="col">Trial</th></tr></thead><tbody><tr><th scope="row">Resveratrol</th><td data-label="Before">28</td><td data-label="Now">3</td><td data-label="Measured">4</td><td data-label="Trial">Signal</td></tr><tr><th scope="row">Nicotinamide</th><td data-label="Before">16</td><td data-label="Now">1</td><td data-label="Measured">2</td><td data-label="Trial">Miss</td></tr><tr><th scope="row">Lornoxicam</th><td data-label="Before">35</td><td data-label="Now">2</td><td data-label="Measured">3</td><td data-label="Trial">Missing</td></tr><tr><th scope="row">Latrepirdine</th><td data-label="Before">23</td><td data-label="Now">4</td><td data-label="Measured">5</td><td data-label="Trial">Missing</td></tr><tr><th scope="row">Scyllo-inositol</th><td data-label="Before">6</td><td data-label="Now">11</td><td data-label="Measured">1</td><td data-label="Trial">Miss</td></tr><tr><th scope="row">Galantamine</th><td data-label="Before">3</td><td data-label="Now">12</td><td data-label="Measured">12</td><td data-label="Trial">Signal</td></tr><tr><th scope="row">Elenbecestat</th><td data-label="Before">1</td><td data-label="Now">14</td><td data-label="Measured">17</td><td data-label="Trial">Miss</td></tr><tr><th scope="row">Memantine</th><td data-label="Before">4</td><td data-label="Now">23</td><td data-label="Measured">24</td><td data-label="Trial">Miss</td></tr><tr><th scope="row">Valiltramiprosate</th><td data-label="Before">2</td><td data-label="Now">24</td><td data-label="Measured">25</td><td data-label="Trial">Miss</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/second_gene/display.csv">Source data</a>
       </figcaption>
     </figure>
     <div class="context">
-      <p>We asked Google’s <strong>CellGemma</strong> which drugs might shift gene activity toward a healthier pattern. We now read both increases and decreases. One list uses tissue patterns learned by <strong>ParticleGAN 0.19.0</strong>, the other uses measurements. <strong>Measured tissue ranked resveratrol fourth.</strong> <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Compare all 39 drugs</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">First test</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RECOVERY.md">Repeat trials</a></p>
+      <p>Google’s <strong>CellGemma</strong> ranked resveratrol third with brain cell patterns learned by <strong>ParticleGAN 0.19.0</strong> and fourth with measured cells. We then found five more drug comparisons. Both lists picked <strong>MK-7622</strong> and <strong>lanabecestat</strong>. Neither showed a clear benefit. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Compare all 39 drugs</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">Five more comparisons</a></p>
 
     </div>
   </div>
@@ -77,7 +77,7 @@
         <img src="decision.svg" width="540" height="336" alt="Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>Alzheimer’s · 193 medicines reviewed</caption><thead><tr><th scope="col">Result</th><th scope="col">Medicines</th></tr></thead><tbody><tr><th scope="row">Passed both checks</th><td>0</td></tr><tr><th scope="row">Fell short</th><td>10</td></tr><tr><th scope="row">Too little data</th><td>183</td></tr></tbody></table></details>
+        <details><summary>View as a table</summary><table><caption>Alzheimer’s · 193 medicines reviewed</caption><thead><tr><th scope="col">Result</th><th scope="col">Medicines</th></tr></thead><tbody><tr><th scope="row">Passed both checks</th><td data-label="Medicines">0</td></tr><tr><th scope="row">Fell short</th><td data-label="Medicines">10</td></tr><tr><th scope="row">Too little data</th><td data-label="Medicines">183</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_peaks/current.csv">Source data</a>
       </figcaption>
     </figure>
@@ -116,7 +116,7 @@
         <img src="search.svg" width="540" height="493" alt="Eight RNA hits also had human neuron measurements. None reduced Aβ42 to 80% of control. Trazodone reached 93.7% and irbesartan came closest at 82.6%.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>No overlap at the amyloid target</caption><thead><tr><th scope="col">Medicine</th><th scope="col">Aβ42</th><th scope="col">Cell count</th></tr></thead><tbody><tr><th scope="row">Irbesartan</th><td>82.6%</td><td>96.9%</td></tr><tr><th scope="row">Hydroxychloroquine</th><td>84.1%</td><td>84.4%</td></tr><tr><th scope="row">Donepezil</th><td>84.5%</td><td>95.7%</td></tr><tr><th scope="row">Metformin</th><td>89.2%</td><td>95.9%</td></tr><tr><th scope="row">Trazodone</th><td>93.7%</td><td>106.6%</td></tr><tr><th scope="row">Venlafaxine</th><td>94.7%</td><td>98.6%</td></tr><tr><th scope="row">Metoprolol</th><td>100.4%</td><td>88.5%</td></tr><tr><th scope="row">Acamprosate</th><td>135.9%</td><td>98.8%</td></tr></tbody></table></details>
+        <details><summary>View as a table</summary><table><caption>No overlap at the amyloid target</caption><thead><tr><th scope="col">Medicine</th><th scope="col">Aβ42</th><th scope="col">Cell count</th></tr></thead><tbody><tr><th scope="row">Irbesartan</th><td data-label="Aβ42">82.6%</td><td data-label="Cell count">96.9%</td></tr><tr><th scope="row">Hydroxychloroquine</th><td data-label="Aβ42">84.1%</td><td data-label="Cell count">84.4%</td></tr><tr><th scope="row">Donepezil</th><td data-label="Aβ42">84.5%</td><td data-label="Cell count">95.7%</td></tr><tr><th scope="row">Metformin</th><td data-label="Aβ42">89.2%</td><td data-label="Cell count">95.9%</td></tr><tr><th scope="row">Trazodone</th><td data-label="Aβ42">93.7%</td><td data-label="Cell count">106.6%</td></tr><tr><th scope="row">Venlafaxine</th><td data-label="Aβ42">94.7%</td><td data-label="Cell count">98.6%</td></tr><tr><th scope="row">Metoprolol</th><td data-label="Aβ42">100.4%</td><td data-label="Cell count">88.5%</td></tr><tr><th scope="row">Acamprosate</th><td data-label="Aβ42">135.9%</td><td data-label="Cell count">98.8%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/repurpose/views.csv.gz">Source data</a>
       </figcaption>
     </figure>
@@ -129,7 +129,7 @@
   <h2>Did training with ParticleGAN help?</h2>
   <p>After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/LABELS.md">What we fixed in ParticleGAN</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison">Repeat the training</a></p>
 
-  <div class="question"><p><strong>Both lists found the same possible benefit.</strong> CellGemma ranked resveratrol third with ParticleGAN and fourth with measured tissue.</p>
+  <div class="question"><p><strong>Both lists found the same possible benefit with resveratrol.</strong> On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">What changed with dose?</a></p>
 </div>
   <details class="evidence">
     <summary>Compare model results</summary>
@@ -141,7 +141,7 @@
         <img src="methods.svg" width="540" height="455" alt="Both ParticleGAN runs found zero repeat signals in ten picks. Models using one or two other cell types each found one. Both found belinostat, which had a growth warning.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>Which gene changes repeated?</caption><thead><tr><th scope="col">Ranking</th><th scope="col">Repeated gene changes</th><th scope="col">Of those, growth warnings</th></tr></thead><tbody><tr><th scope="row">ParticleGAN</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">ParticleGAN again</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">Chemical neighbors</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">CellGemma · drug</th><td>0 of 10</td><td>0</td></tr><tr><th scope="row">One other cell type</th><td>1 of 10</td><td>1</td></tr><tr><th scope="row">Two other cell types</th><td>1 of 10</td><td>1</td></tr></tbody></table></details>
+        <details><summary>View as a table</summary><table><caption>Which gene changes repeated?</caption><thead><tr><th scope="col">Ranking</th><th scope="col">Repeated gene changes</th><th scope="col">Of those, growth warnings</th></tr></thead><tbody><tr><th scope="row">ParticleGAN</th><td data-label="Repeated gene changes">0 of 10</td><td data-label="Of those, growth warnings">0</td></tr><tr><th scope="row">ParticleGAN again</th><td data-label="Repeated gene changes">0 of 10</td><td data-label="Of those, growth warnings">0</td></tr><tr><th scope="row">Chemical neighbors</th><td data-label="Repeated gene changes">0 of 10</td><td data-label="Of those, growth warnings">0</td></tr><tr><th scope="row">CellGemma · drug</th><td data-label="Repeated gene changes">0 of 10</td><td data-label="Of those, growth warnings">0</td></tr><tr><th scope="row">One other cell type</th><td data-label="Repeated gene changes">1 of 10</td><td data-label="Of those, growth warnings">1</td></tr><tr><th scope="row">Two other cell types</th><td data-label="Repeated gene changes">1 of 10</td><td data-label="Of those, growth warnings">1</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/shared_tests/methods.csv">Source data</a>
       </figcaption>
     </figure>
@@ -153,7 +153,7 @@
         <img src="order.svg" width="540" height="414" alt="Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.">
       </a>
       <figcaption>
-        <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td>54.2%</td><td>55.7%</td></tr><tr><th scope="row">Other cells</th><td>54.4%</td><td>51.4%</td></tr><tr><th scope="row">Regression</th><td>51.1%</td><td>52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td>50.0%</td><td>55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td>51.5%</td><td>52.2%</td></tr></tbody></table></details>
+        <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td data-label="High level">54.2%</td><td data-label="Lower levels">55.7%</td></tr><tr><th scope="row">Other cells</th><td data-label="High level">54.4%</td><td data-label="Lower levels">51.4%</td></tr><tr><th scope="row">Regression</th><td data-label="High level">51.1%</td><td data-label="Lower levels">52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td data-label="High level">50.0%</td><td data-label="Lower levels">55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td data-label="High level">51.5%</td><td data-label="Lower levels">52.2%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
     </figure><p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
@@ -777,7 +777,7 @@
     </div>
     <p><strong>Can we trust one reading?</strong> We checked every drug level with usable samples on at least two lab plates, including levels above the estimated blood range. We chose one plate by its ID. When it met the gene target, we asked if the average on the remaining plates did too. Each bar counts drug levels, so one medicine can appear several times.</p>
     <p>73 of 1,286 solvent wells crossed the threshold. The chart measures agreement in the lab. It cannot tell us whether a medicine helps people.</p>
-    <details><summary>See the numbers</summary><div class="table-scroll"><table><caption>How often did a promising result repeat?</caption><thead><tr><th scope="col">Search</th><th scope="col">First above target</th><th scope="col">Repeated</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>19</td><td>8</td></tr><tr><th scope="row">Bone</th><td>36</td><td>23</td></tr><tr><th scope="row">Brain</th><td>24</td><td>3</td></tr></tbody></table></div></details>
+    <details><summary>See the numbers</summary><div class="table-scroll"><table><caption>How often did a promising result repeat?</caption><thead><tr><th scope="col">Search</th><th scope="col">First above target</th><th scope="col">Repeated</th></tr></thead><tbody><tr><th scope="row">Lung</th><td data-label="First above target">19</td><td data-label="Repeated">8</td></tr><tr><th scope="row">Bone</th><td data-label="First above target">36</td><td data-label="Repeated">23</td></tr><tr><th scope="row">Brain</th><td data-label="First above target">24</td><td data-label="Repeated">3</td></tr></tbody></table></div></details>
     <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/individual_wells/README.md">Which results changed?</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/individual_wells/overview.csv">Chart data</a> · <a href="individual.csv" download>By medicine after identity checks (CSV)</a> · <a href="individual-levels.csv" download>By level (CSV)</a> · <a href="#flags">What about rejected samples?</a></p>
   </details>
   <details id="flags">
@@ -808,7 +808,7 @@
     </div>
     <p>For bicalutamide, bosutinib, nilotinib and temozolomide, Sanger had growth data near both levels. We still need to check brain cells.</p>
     <p>We filtered for estimated blood levels after scoring the original lists. The last row combines models without generated cell profiles. The chart shows the ParticleGAN run that finished without a restart.</p>
-    <details><summary>See the numbers</summary><div class="table-scroll"><table><caption>Warnings found in ten checks</caption><thead><tr><th scope="col">Study</th><th scope="col">How we chose</th><th scope="col">Warnings in 10</th></tr></thead><tbody><tr><th scope="row">NCI and CTRP</th><td>One reading</td><td>2</td></tr><tr><th scope="row">NCI and CTRP</th><td>Growth curve</td><td>6</td></tr><tr><th scope="row">NCI and CTRP</th><td>ParticleGAN</td><td>6</td></tr><tr><th scope="row">NCI and CTRP</th><td>Other models combined</td><td>7</td></tr><tr><th scope="row">Sanger</th><td>One reading</td><td>1</td></tr><tr><th scope="row">Sanger</th><td>Growth curve</td><td>2</td></tr><tr><th scope="row">Sanger</th><td>ParticleGAN</td><td>2</td></tr><tr><th scope="row">Sanger</th><td>Other models combined</td><td>2</td></tr></tbody></table></div></details>
+    <details><summary>See the numbers</summary><div class="table-scroll"><table><caption>Warnings found in ten checks</caption><thead><tr><th scope="col">Study</th><th scope="col">How we chose</th><th scope="col">Warnings in 10</th></tr></thead><tbody><tr><th scope="row">NCI and CTRP</th><td data-label="How we chose">One reading</td><td data-label="Warnings in 10">2</td></tr><tr><th scope="row">NCI and CTRP</th><td data-label="How we chose">Growth curve</td><td data-label="Warnings in 10">6</td></tr><tr><th scope="row">NCI and CTRP</th><td data-label="How we chose">ParticleGAN</td><td data-label="Warnings in 10">6</td></tr><tr><th scope="row">NCI and CTRP</th><td data-label="How we chose">Other models combined</td><td data-label="Warnings in 10">7</td></tr><tr><th scope="row">Sanger</th><td data-label="How we chose">One reading</td><td data-label="Warnings in 10">1</td></tr><tr><th scope="row">Sanger</th><td data-label="How we chose">Growth curve</td><td data-label="Warnings in 10">2</td></tr><tr><th scope="row">Sanger</th><td data-label="How we chose">ParticleGAN</td><td data-label="Warnings in 10">2</td></tr><tr><th scope="row">Sanger</th><td data-label="How we chose">Other models combined</td><td data-label="Warnings in 10">2</td></tr></tbody></table></div></details>
     <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/growth_transfer/README.md">Which tests could change?</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/growth_transfer/scores.csv">Source data</a> · <a href="warning-data.csv" download>All scores (CSV)</a></p>
   </details>
   <details id="blood-data">
@@ -13460,6 +13460,221 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="daily-abilities--additional-controls--molecule" class="level3">
+<h3>Daily abilities · Additional controls · molecule</h3>
+<p>Nominal superiority on the selected patient outcome. Harms and clinical size assessed separately. Retrospective comparison of interventions with matched placebo or common background. Select the largest trial per drug. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-comparators-molecule/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Both signs · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Both signs · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Both signs · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Even points · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Even points · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Even points · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First gene replay · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>First gene replay · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>First gene replay · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Negative only · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Negative only · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Negative only · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Odd points · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Odd points · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Odd points · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Positive only · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Positive only · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Positive only · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Subtract reference · Compressed</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Subtract reference · Measured</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Subtract reference · ParticleGAN</td>
+<td style="text-align: right;">0 / 2</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="daily-abilities--additional-controls--target" class="level3">
+<h3>Daily abilities · Additional controls · target</h3>
+<p>Nominal superiority on the selected patient outcome. Harms and clinical size assessed separately. Retrospective comparison of interventions with matched placebo or common background. Select the largest trial per drug. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-comparators-target/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabetical</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Compressed target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Number of drugs</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Other indications</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ParticleGAN target</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Reference target activity</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Study size</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 <!-- end follow-ups -->
 
 </section>
@@ -13470,7 +13685,7 @@
   </section>
 </main>
 <footer><div class="wrap">
-  <span>Report updated · 20 December 2026</span>
+  <span>Report updated · 21 December 2026</span>
   <a href="https://github.com/difflabai/alz-perturb-gan">Project repository ↗</a>
   <a href="#report-start">Back to top ↑</a>
 </div></footer>
