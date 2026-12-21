@@ -2,13 +2,13 @@
 
 ## Drug search
 
-### We found no new use for these drugs.
+### Two picks showed slower loss of daily skills.
 
-**Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
+**We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
 
-Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
+**Would we trust the other picks? No.** Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. [Check all four](research/treatment/current_v17/FULL_DECODER.md) · [Earlier ranking](research/treatment/current_v17/SECOND_GENE.md) · [Five other comparisons](research/treatment/current_v17/COMPARATORS.md)
 
-![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
+![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](docs/daily-skills.svg)
 
 ### Can the resveratrol result be repeated safely?
 
@@ -3155,6 +3155,192 @@ Nominal superiority on the selected patient outcome. Harms and clinical size ass
 | ParticleGAN target | 0 / 3 | 1 |
 | Reference target activity | 0 / 3 | 1 |
 | Study size | 0 / 3 | 1 |
+
+### Longer responses · Daily abilities · molecule ranking
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective comparison on known outcomes with frozen daily and primary panels. Do not combine panels. [Source](research/treatment/current_v17/FULL_DECODER_PLAN.md) · [Registered lists](research/rounds/2026-12-21-decoder-daily/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| 1,024 tokens · Measured · Seed 61 | 2 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Mean vector | 2 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Seed 127 | 2 / 4 | 0 |
+| 8,192 tokens · ParticleGAN | 2 / 4 | 0 |
+| 8,192 tokens · ParticleGAN · Seed 127 | 2 / 4 | 0 |
+| 1,024 tokens · Compressed | 1 / 4 | 0 |
+| 1,024 tokens · Compressed · Mean vector | 1 / 4 | 0 |
+| 1,024 tokens · Compressed · Seed 127 | 1 / 4 | 0 |
+| 1,024 tokens · Compressed · Seed 293 | 1 / 4 | 1 |
+| 1,024 tokens · Compressed · Seed 61 | 1 / 4 | 0 |
+| 1,024 tokens · Measured | 1 / 4 | 1 |
+| 1,024 tokens · Measured · Mean vector | 1 / 4 | 0 |
+| 1,024 tokens · Measured · Seed 127 | 1 / 4 | 2 |
+| 1,024 tokens · Measured · Seed 293 | 1 / 4 | 1 |
+| 1,024 tokens · ParticleGAN | 1 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Seed 293 | 1 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Seed 61 | 1 / 4 | 2 |
+| 8,192 tokens · Compressed | 1 / 4 | 1 |
+| 8,192 tokens · Compressed · Mean vector | 1 / 4 | 1 |
+| 8,192 tokens · Compressed · Seed 127 | 1 / 4 | 0 |
+| 8,192 tokens · Compressed · Seed 293 | 1 / 4 | 2 |
+| 8,192 tokens · Compressed · Seed 61 | 1 / 4 | 1 |
+| 8,192 tokens · Measured | 1 / 4 | 1 |
+| 8,192 tokens · Measured · Mean vector | 1 / 4 | 1 |
+| 8,192 tokens · Measured · Seed 127 | 1 / 4 | 0 |
+| 8,192 tokens · Measured · Seed 61 | 1 / 4 | 1 |
+| 8,192 tokens · ParticleGAN · Mean vector | 1 / 4 | 0 |
+| 8,192 tokens · ParticleGAN · Seed 293 | 1 / 4 | 0 |
+| 8,192 tokens · ParticleGAN · Seed 61 | 1 / 4 | 1 |
+| Both signs · Compressed | 1 / 4 | 2 |
+| Both signs · Measured | 1 / 4 | 1 |
+| Both signs · ParticleGAN | 1 / 4 | 2 |
+| CellGemma tissue · ParticleGAN | 1 / 4 | 0 |
+| CellGemma tissue · compressed | 1 / 4 | 0 |
+| CellGemma tissue · measured | 1 / 4 | 1 |
+| Even points · Compressed | 1 / 4 | 1 |
+| Even points · Measured | 1 / 4 | 1 |
+| Even points · ParticleGAN | 1 / 4 | 1 |
+| First gene replay · Compressed | 1 / 4 | 0 |
+| First gene replay · Measured | 1 / 4 | 1 |
+| First gene replay · ParticleGAN | 1 / 4 | 0 |
+| Negative only · Compressed | 1 / 4 | 1 |
+| Negative only · Measured | 1 / 4 | 1 |
+| Negative only · ParticleGAN | 1 / 4 | 1 |
+| Number of drugs | 1 / 4 | 0 |
+| Odd points · Compressed | 1 / 4 | 2 |
+| Odd points · Measured | 1 / 4 | 1 |
+| Odd points · ParticleGAN | 1 / 4 | 2 |
+| Other indications | 1 / 4 | 1 |
+| Positive only · Compressed | 1 / 4 | 0 |
+| Signed presence · Compressed · Seed 127 | 1 / 4 | 1 |
+| Signed presence · Measured · Seed 61 | 1 / 4 | 1 |
+| Study size | 1 / 4 | 0 |
+| 8,192 tokens · Measured · Seed 293 | 0 / 4 | 0 |
+| Alphabetical | 0 / 4 | 2 |
+| CellGemma blood 63060 · ParticleGAN | 0 / 4 | 2 |
+| CellGemma blood 63060 · complete | 0 / 4 | 0 |
+| CellGemma blood 63060 · compressed | 0 / 4 | 1 |
+| CellGemma blood 63060 · measured | 0 / 4 | 0 |
+| CellGemma blood 63061 · ParticleGAN | 0 / 4 | 0 |
+| CellGemma blood 63061 · complete | 0 / 4 | 3 |
+| CellGemma blood 63061 · compressed | 0 / 4 | 3 |
+| CellGemma blood 63061 · measured | 0 / 4 | 3 |
+| CellGemma tissue and blood · ParticleGAN | 0 / 4 | 1 |
+| CellGemma tissue and blood · compressed | 0 / 4 | 1 |
+| CellGemma tissue and blood · measured | 0 / 4 | 1 |
+| CellGemma tissue difference · ParticleGAN | 0 / 4 | 0 |
+| CellGemma tissue difference · compressed | 0 / 4 | 0 |
+| CellGemma tissue difference · measured | 0 / 4 | 2 |
+| Compressed target | 0 / 4 | 1 |
+| Measured target | 0 / 4 | 1 |
+| ParticleGAN target | 0 / 4 | 1 |
+| Positive only · Measured | 0 / 4 | 1 |
+| Positive only · ParticleGAN | 0 / 4 | 0 |
+| Reference target activity | 0 / 4 | 2 |
+| Signed presence · Compressed | 0 / 4 | 1 |
+| Signed presence · Compressed · Mean vector | 0 / 4 | 1 |
+| Signed presence · Compressed · Seed 293 | 0 / 4 | 1 |
+| Signed presence · Compressed · Seed 61 | 0 / 4 | 1 |
+| Signed presence · Measured | 0 / 4 | 2 |
+| Signed presence · Measured · Mean vector | 0 / 4 | 1 |
+| Signed presence · Measured · Seed 127 | 0 / 4 | 2 |
+| Signed presence · Measured · Seed 293 | 0 / 4 | 0 |
+| Signed presence · ParticleGAN | 0 / 4 | 1 |
+| Signed presence · ParticleGAN · Mean vector | 0 / 4 | 1 |
+| Signed presence · ParticleGAN · Seed 127 | 0 / 4 | 2 |
+| Signed presence · ParticleGAN · Seed 293 | 0 / 4 | 2 |
+| Signed presence · ParticleGAN · Seed 61 | 0 / 4 | 1 |
+| Subtract reference · Compressed | 0 / 4 | 0 |
+| Subtract reference · Measured | 0 / 4 | 0 |
+| Subtract reference · ParticleGAN | 0 / 4 | 1 |
+
+### Longer responses · Additional placebo comparisons · CellGemma and molecule
+
+Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Retrospective comparison on known outcomes with frozen daily and primary panels. Do not combine panels. [Source](research/treatment/current_v17/FULL_DECODER_PLAN.md) · [Registered lists](research/rounds/2026-12-21-decoder-primary/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| 1,024 tokens · Compressed | 1 / 4 | 0 |
+| 1,024 tokens · Compressed · Mean vector | 1 / 4 | 0 |
+| 1,024 tokens · Compressed · Seed 293 | 1 / 4 | 1 |
+| 1,024 tokens · Compressed · Seed 61 | 1 / 4 | 0 |
+| 1,024 tokens · Measured · Mean vector | 1 / 4 | 1 |
+| 1,024 tokens · Measured · Seed 61 | 1 / 4 | 0 |
+| 1,024 tokens · ParticleGAN | 1 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Mean vector | 1 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Seed 127 | 1 / 4 | 0 |
+| 1,024 tokens · ParticleGAN · Seed 61 | 1 / 4 | 1 |
+| 8,192 tokens · Compressed | 1 / 4 | 1 |
+| 8,192 tokens · Compressed · Mean vector | 1 / 4 | 1 |
+| 8,192 tokens · Compressed · Seed 293 | 1 / 4 | 1 |
+| 8,192 tokens · Compressed · Seed 61 | 1 / 4 | 1 |
+| 8,192 tokens · Measured | 1 / 4 | 1 |
+| 8,192 tokens · Measured · Mean vector | 1 / 4 | 1 |
+| 8,192 tokens · Measured · Seed 127 | 1 / 4 | 1 |
+| 8,192 tokens · Measured · Seed 293 | 1 / 4 | 1 |
+| 8,192 tokens · Measured · Seed 61 | 1 / 4 | 1 |
+| 8,192 tokens · ParticleGAN | 1 / 4 | 0 |
+| 8,192 tokens · ParticleGAN · Mean vector | 1 / 4 | 0 |
+| 8,192 tokens · ParticleGAN · Seed 127 | 1 / 4 | 0 |
+| Both signs · Compressed | 1 / 4 | 0 |
+| Both signs · Measured | 1 / 4 | 0 |
+| Both signs · ParticleGAN | 1 / 4 | 0 |
+| CellGemma reversal with Compressed change | 1 / 4 | 0 |
+| CellGemma reversal with Measured change | 1 / 4 | 0 |
+| CellGemma reversal with ParticleGAN v21 | 1 / 4 | 0 |
+| Even points · Compressed | 1 / 4 | 0 |
+| Even points · Measured | 1 / 4 | 0 |
+| First gene replay · Compressed | 1 / 4 | 0 |
+| First gene replay · Measured | 1 / 4 | 0 |
+| First gene replay · ParticleGAN | 1 / 4 | 0 |
+| Negative only · Compressed | 1 / 4 | 0 |
+| Negative only · Measured | 1 / 4 | 0 |
+| Negative only · ParticleGAN | 1 / 4 | 0 |
+| Number of drugs | 1 / 4 | 0 |
+| Odd points · Compressed | 1 / 4 | 0 |
+| Odd points · Measured | 1 / 4 | 0 |
+| Odd points · ParticleGAN | 1 / 4 | 0 |
+| Positive only · Compressed | 1 / 4 | 0 |
+| Positive only · Measured | 1 / 4 | 0 |
+| Positive only · ParticleGAN | 1 / 4 | 0 |
+| Signed presence · Compressed · Mean vector | 1 / 4 | 1 |
+| Signed presence · Compressed · Seed 127 | 1 / 4 | 1 |
+| Signed presence · ParticleGAN · Seed 61 | 1 / 4 | 0 |
+| 1,024 tokens · Compressed · Seed 127 | 0 / 4 | 0 |
+| 1,024 tokens · Measured | 0 / 4 | 1 |
+| 1,024 tokens · Measured · Seed 127 | 0 / 4 | 0 |
+| 1,024 tokens · Measured · Seed 293 | 0 / 4 | 1 |
+| 1,024 tokens · ParticleGAN · Seed 293 | 0 / 4 | 0 |
+| 8,192 tokens · Compressed · Seed 127 | 0 / 4 | 1 |
+| 8,192 tokens · ParticleGAN · Seed 293 | 0 / 4 | 1 |
+| 8,192 tokens · ParticleGAN · Seed 61 | 0 / 4 | 1 |
+| CellGemma change with Compressed change | 0 / 4 | 1 |
+| CellGemma change with Measured change | 0 / 4 | 1 |
+| CellGemma change with ParticleGAN v21 | 0 / 4 | 1 |
+| Compressed change | 0 / 4 | 1 |
+| Enrollment | 0 / 4 | 0 |
+| Even points · ParticleGAN | 0 / 4 | 0 |
+| Joint v17 | 0 / 4 | 1 |
+| Measured change | 0 / 4 | 1 |
+| Other indications | 0 / 4 | 3 |
+| ParticleGAN v21 | 0 / 4 | 2 |
+| Reference abundance | 0 / 4 | 2 |
+| Separate v17 | 0 / 4 | 2 |
+| Signed presence · Compressed | 0 / 4 | 2 |
+| Signed presence · Compressed · Seed 293 | 0 / 4 | 1 |
+| Signed presence · Compressed · Seed 61 | 0 / 4 | 2 |
+| Signed presence · Measured | 0 / 4 | 2 |
+| Signed presence · Measured · Mean vector | 0 / 4 | 3 |
+| Signed presence · Measured · Seed 127 | 0 / 4 | 2 |
+| Signed presence · Measured · Seed 293 | 0 / 4 | 2 |
+| Signed presence · Measured · Seed 61 | 0 / 4 | 1 |
+| Signed presence · ParticleGAN | 0 / 4 | 1 |
+| Signed presence · ParticleGAN · Mean vector | 0 / 4 | 1 |
+| Signed presence · ParticleGAN · Seed 127 | 0 / 4 | 2 |
+| Signed presence · ParticleGAN · Seed 293 | 0 / 4 | 2 |
+| Subtract reference · Compressed | 0 / 4 | 2 |
+| Subtract reference · Measured | 0 / 4 | 1 |
+| Subtract reference · ParticleGAN | 0 / 4 | 1 |
 
 ### Can four inputs help ParticleGAN choose what to measure?
 
