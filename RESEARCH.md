@@ -6,7 +6,7 @@
 
 **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-We asked Google’s **CellGemma** which drugs might shift gene activity toward a healthier pattern. We now read both increases and decreases. One list uses tissue patterns learned by **ParticleGAN 0.19.0**, the other uses measurements. **Measured tissue ranked resveratrol fourth.** [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [First test](research/treatment/current_v17/EVERYDAY.md) · [Repeat trials](research/treatment/current_v17/RECOVERY.md)
+Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN 0.19.0** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
 
 ![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
 
@@ -52,7 +52,7 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. [What we fixed in ParticleGAN](research/treatment/current_v17/LABELS.md) · [Repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison)
 
-**Both lists found the same possible benefit.** CellGemma ranked resveratrol third with ParticleGAN and fourth with measured tissue.
+**Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](research/treatment/current_v17/COMPARATORS.md)
 
 **Neither ParticleGAN run found a repeat gene change in ten picks.** Models using other cells found one, belinostat. Cell growth was low and the change didn’t hold up at a lower level. We could compare 169 medicines at one high lab level. Only eight had repeat measurements at two levels within the blood estimates. None passed. Eight is too few to compare lists of ten. Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate. In a separate check, we compared the same samples with all three patterns. Both earlier matches held up. Both had growth warnings.
 
@@ -3052,6 +3052,57 @@ Thioflavin T inhibition and inactive optical control. A missing result earns no 
 | Shuffled change | 3 / 20 | 11 |
 | Deposited score | 1 / 20 | 7 |
 | Readable | 1 / 20 | 11 |
+
+### Daily abilities · Additional controls · molecule
+
+Nominal superiority on the selected patient outcome. Harms and clinical size assessed separately. Retrospective comparison of interventions with matched placebo or common background. Select the largest trial per drug. [Source](research/treatment/current_v17/COMPARATORS_PLAN.md) · [Registered lists](research/rounds/2026-12-21-comparators-molecule/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Alphabetical | 0 / 2 | 2 |
+| Both signs · Compressed | 0 / 2 | 0 |
+| Both signs · Measured | 0 / 2 | 0 |
+| Both signs · ParticleGAN | 0 / 2 | 0 |
+| Compressed target | 0 / 2 | 2 |
+| Even points · Compressed | 0 / 2 | 0 |
+| Even points · Measured | 0 / 2 | 0 |
+| Even points · ParticleGAN | 0 / 2 | 0 |
+| First gene replay · Compressed | 0 / 2 | 1 |
+| First gene replay · Measured | 0 / 2 | 1 |
+| First gene replay · ParticleGAN | 0 / 2 | 1 |
+| Measured target | 0 / 2 | 2 |
+| Negative only · Compressed | 0 / 2 | 0 |
+| Negative only · Measured | 0 / 2 | 0 |
+| Negative only · ParticleGAN | 0 / 2 | 0 |
+| Number of drugs | 0 / 2 | 1 |
+| Odd points · Compressed | 0 / 2 | 0 |
+| Odd points · Measured | 0 / 2 | 0 |
+| Odd points · ParticleGAN | 0 / 2 | 0 |
+| Other indications | 0 / 2 | 1 |
+| ParticleGAN target | 0 / 2 | 2 |
+| Positive only · Compressed | 0 / 2 | 1 |
+| Positive only · Measured | 0 / 2 | 1 |
+| Positive only · ParticleGAN | 0 / 2 | 1 |
+| Reference target activity | 0 / 2 | 2 |
+| Study size | 0 / 2 | 1 |
+| Subtract reference · Compressed | 0 / 2 | 1 |
+| Subtract reference · Measured | 0 / 2 | 1 |
+| Subtract reference · ParticleGAN | 0 / 2 | 1 |
+
+### Daily abilities · Additional controls · target
+
+Nominal superiority on the selected patient outcome. Harms and clinical size assessed separately. Retrospective comparison of interventions with matched placebo or common background. Select the largest trial per drug. [Source](research/treatment/current_v17/COMPARATORS_PLAN.md) · [Registered lists](research/rounds/2026-12-21-comparators-target/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Alphabetical | 0 / 3 | 2 |
+| Compressed target | 0 / 3 | 1 |
+| Measured target | 0 / 3 | 1 |
+| Number of drugs | 0 / 3 | 2 |
+| Other indications | 0 / 3 | 2 |
+| ParticleGAN target | 0 / 3 | 1 |
+| Reference target activity | 0 / 3 | 1 |
+| Study size | 0 / 3 | 1 |
 
 <!-- end follow-ups -->
 

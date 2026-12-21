@@ -2,7 +2,7 @@
 
 **We found no new use for these drugs.** **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-We asked Google’s **CellGemma** which drugs might shift gene activity toward a healthier pattern. We now read both increases and decreases. One list uses tissue patterns learned by **ParticleGAN 0.19.0**, the other uses measurements. **Measured tissue ranked resveratrol fourth.** [Compare all 39 drugs](current_v17/SECOND_GENE.md) · [First test](current_v17/EVERYDAY.md) · [Repeat trials](current_v17/RECOVERY.md)
+Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN 0.19.0** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](current_v17/SECOND_GENE.md) · [Five more comparisons](current_v17/COMPARATORS.md)
 
 ![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](../../docs/second-gene.svg)
 
@@ -36,6 +36,8 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 </details>
 
 ## What did ParticleGAN add?
+
+**Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](current_v17/COMPARATORS.md)
 
 After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. [What we fixed in ParticleGAN](current_v17/LABELS.md) · [Repeat the training](current_v17/RELEASE.md#run-the-current-training-comparison)
 

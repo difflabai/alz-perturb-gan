@@ -75,7 +75,10 @@ class Chart:
         )
         rows = []
         for label, *values in self.rows:
-            cells = "".join(f"<td>{escape(str(value))}</td>" for value in values)
+            cells = "".join(
+                f'<td data-label="{escape(key)}">{escape(str(value))}</td>'
+                for key, value in zip(self.columns[1:], values, strict=True)
+            )
             rows.append(f'<tr><th scope="row">{escape(label)}</th>{cells}</tr>')
         return (
             f"<table><caption>{escape(self.title)}</caption><thead><tr>{headings}</tr></thead>"
