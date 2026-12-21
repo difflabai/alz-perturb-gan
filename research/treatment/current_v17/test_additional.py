@@ -3,6 +3,7 @@
 import unittest
 from types import SimpleNamespace
 
+import numpy as np
 import pandas as pd
 
 from iteration_scope import local_imports
@@ -181,6 +182,39 @@ class TrialTests(unittest.TestCase):
         self.assertTrue(v.gain_max.eq(0).all())
         self.assertEqual(r[r.removed == "all repeated pairs"].informative.sum(), 0)
         self.assertFalse(v.advance.any())
+
+    def test_family(self):
+        from iteration_scope import local_imports
+
+        with local_imports():
+            import additional_family as f
+        grid = pd.DataFrame(
+            [
+                {
+                    "project": d,
+                    "method": m,
+                    "p": 0.005,
+                    "informative": 1,
+                    "budget": 13,
+                    "clear": 1,
+                    "wrong": 2,
+                    "unknown": 10,
+                }
+                for d in f.ENV
+                for m in rank.METHODS
+            ]
+        )
+        grid.loc[1:, ["p", "informative"]] = [np.nan, 0]
+        self.assertAlmostEqual(f.validate(grid).holm.iloc[0], 0.435)
+        self.assertTrue(f.validate(grid).holm.iloc[1:].eq(1).all())
+        with self.assertRaises(ValueError):
+            f.validate(grid.iloc[1:])
+        with self.assertRaises(ValueError):
+            f.validate(grid.assign(budget=12))
+        with self.assertRaises(ValueError):
+            f.validate(grid.assign(method=rank.MAIN))
+        with self.assertRaises(ValueError):
+            f.validate(grid.assign(p=0.2))
 
 
 if __name__ == "__main__":
