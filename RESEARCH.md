@@ -102,6 +102,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![The same molecule, lornoxicam, ranked second and 38th. Nicotinamide and resveratrol were always in the top four.](docs/notation.svg)
 
+**Our model missed the difference between thinking and daily life.** In 41 trials, using thinking scores to predict daily skills was less accurate than assuming no difference between groups. Nicotinamide ranked first in our shorter cell model test. Its trial showed no clear benefit for daily activities. [Compare three medicines](research/treatment/current_v17/LINKED.md)
+
+![Thinking scores favored all three medicines. Daily skills clearly declined more slowly only with donanemab in these studies. The model missed the size and sometimes the direction of the differences.](docs/linked.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
