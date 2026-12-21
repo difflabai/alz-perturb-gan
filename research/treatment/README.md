@@ -2,7 +2,7 @@
 
 **We found no new use for these drugs.** **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN 0.19.0** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](current_v17/SECOND_GENE.md) · [Five more comparisons](current_v17/COMPARATORS.md)
+Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](current_v17/SECOND_GENE.md) · [Five more comparisons](current_v17/COMPARATORS.md)
 
 ![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](../../docs/second-gene.svg)
 
@@ -37,7 +37,9 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 ## What did ParticleGAN add?
 
-**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](current_v17/LABELS.md) · [See the errors and repeat the training](current_v17/RELEASE.md#run-the-current-training-comparison)
+**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](current_v17/LABELS.md) · [See the errors and repeat the training](current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly.
+
+**The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](current_v17/RIDGE.md)
 
 **Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](current_v17/COMPARATORS.md)
 

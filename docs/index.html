@@ -47,7 +47,7 @@
       </figcaption>
     </figure>
     <div class="context">
-      <p>Google’s <strong>CellGemma</strong> ranked resveratrol third with brain cell patterns learned by <strong>ParticleGAN 0.19.0</strong> and fourth with measured cells. We then found five more drug comparisons. Both lists picked <strong>MK-7622</strong> and <strong>lanabecestat</strong>. Neither showed a clear benefit. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Compare all 39 drugs</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">Five more comparisons</a></p>
+      <p>Google’s <strong>CellGemma</strong> ranked resveratrol third with brain cell patterns learned by <strong>ParticleGAN</strong> and fourth with measured cells. We then found five more drug comparisons. Both lists picked <strong>MK-7622</strong> and <strong>lanabecestat</strong>. Neither showed a clear benefit. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Compare all 39 drugs</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">Five more comparisons</a></p>
 
     </div>
   </div>
@@ -127,7 +127,7 @@
 </section>
 <section id="model-test">
   <h2>Did training with ParticleGAN help?</h2>
-  <p><strong>ParticleGAN 0.19.1 reproduced all 18 current fits.</strong> For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/LABELS.md">What we fixed</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison">See the errors and repeat the training</a></p>
+  <p><strong>ParticleGAN 0.19.1 reproduced all 18 current fits.</strong> For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/LABELS.md">What we fixed</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison">See the errors and repeat the training</a> The tissue profiles from ParticleGAN 0.19.0 matched exactly. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RIDGE.md">All 20 compound picks also stayed the same</a>. A simpler rule found 12 passes against our 11.</p>
 
   <div class="question"><p><strong>Both lists found the same possible benefit with resveratrol.</strong> On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">What changed with dose?</a></p>
 </div>
@@ -14285,6 +14285,86 @@
 <td>Opposite</td>
 <td style="text-align: right;">1 / 10</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="does-particlegan-0191-change-which-compounds-we-would-test" class="level3">
+<h3>Does ParticleGAN 0.19.1 change which compounds we would test?</h3>
+<p>Thioflavin T inhibition and inactive optical control. We repeated the same four-round search and varied when the calculation switched precision. Shuffled controls break the training association. The same measurements are reused. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RIDGE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-ridge/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joint Full forest</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Earlier precision switch</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>First logistic</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Minimum Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 0.19.1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision fixed examples</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Precision repair</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Starting winner</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Stack logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Earlier precision switch shuffled</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 0.19.1 shuffled</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
 </tr>
 </tbody>
 </table>
