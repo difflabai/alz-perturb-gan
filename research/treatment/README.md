@@ -6,6 +6,12 @@
 
 ![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](../../docs/daily-skills.svg)
 
+## Did either diabetes drug help people think?
+
+**Neither showed a clear benefit.** Dapagliflozin ranked third of nine and empagliflozin ranked last. We checked both against thinking tests in people, including results missing from the trial registry. The studies lasted four and twelve weeks. They can’t tell us who stays independent longer. [See what the tests measured](current_v17/METABOLIC.md)
+
+![Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.](../../docs/metabolic.svg)
+
 ## Can the resveratrol result be repeated safely?
 
 In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.

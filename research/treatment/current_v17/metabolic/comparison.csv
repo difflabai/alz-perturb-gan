@@ -1,0 +1,38 @@
+panel,method,title,primary,confirmed,unknown,failed,overlap,gain,gain_min,gain_max,tie,tie_min,tie_max,lead,advances
+molecule,abundance,Reference target activity,False,0,3,0,1,0,-2,1,True,0,0,False,False
+molecule,adjusted_direct,Measured · Subtract reference,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,adjusted_generated,ParticleGAN · Subtract reference,False,0,2,1,0,0,-2,2,False,0,0,False,False
+molecule,adjusted_projected,Compressed · Subtract reference,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,alphabetical,Alphabetical,False,0,2,1,2,0,-1,1,False,0,0,False,False
+molecule,balanced_direct,Measured · Both signs,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,balanced_generated,ParticleGAN · Both signs,True,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,balanced_projected,Compressed · Both signs,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,direct,Measured target,False,0,3,0,1,0,-2,1,True,0,0,False,False
+molecule,enrolled,Study size,False,0,2,1,1,0,-2,2,False,0,0,False,False
+molecule,even_direct,Measured · Even points,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,even_generated,ParticleGAN · Even points,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,even_projected,Compressed · Even points,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,generated,ParticleGAN target,False,0,3,0,1,0,-2,1,True,0,0,False,False
+molecule,negative_direct,Measured · Negative only,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,negative_generated,ParticleGAN · Negative only,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,negative_projected,Compressed · Negative only,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,odd_direct,Measured · Odd points,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,odd_generated,ParticleGAN · Odd points,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,odd_projected,Compressed · Odd points,False,0,2,1,3,0,0,0,False,0,0,False,False
+molecule,other,Other indications,False,0,3,0,1,0,-2,1,True,0,0,False,False
+molecule,popularity,Number of drugs,False,0,3,0,1,0,-2,1,True,0,0,False,False
+molecule,positive_direct,Measured · Positive only,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,positive_generated,ParticleGAN · Positive only,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,positive_projected,Compressed · Positive only,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,projected,Compressed target,False,0,3,0,1,0,-2,1,True,0,0,False,False
+molecule,uncached_direct,Measured · First gene replay,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,uncached_generated,ParticleGAN · First gene replay,False,0,3,0,1,0,-2,1,False,0,0,False,False
+molecule,uncached_projected,Compressed · First gene replay,False,0,3,0,1,0,-2,1,False,0,0,False,False
+target,abundance,Reference target activity,False,0,3,0,3,0,0,0,True,0,0,False,False
+target,alphabetical,Alphabetical,False,0,2,1,1,0,-1,2,False,0,0,False,False
+target,direct,Measured target,False,0,3,0,3,0,0,0,True,0,0,False,False
+target,enrolled,Study size,False,0,1,2,0,0,-1,3,False,0,0,False,False
+target,generated,ParticleGAN target,True,0,3,0,3,0,0,0,True,0,0,False,False
+target,other,Other indications,False,0,1,2,0,0,-1,3,True,0,0,False,False
+target,popularity,Number of drugs,False,0,3,0,3,0,0,0,True,0,0,False,False
+target,projected,Compressed target,False,0,3,0,3,0,0,0,True,0,0,False,False
