@@ -2,6 +2,8 @@
 
 **Existing medicines · 21 December 2026**
 
+**21 December 2026** · **Yes, in one comparison with placebo.** ParticleGAN and CellGemma picked vitamin E over memantine. A simpler method picked it too. People on vitamin E lost 3.15 fewer points on a 78-point daily activity scale than those on placebo. The direct comparison with memantine was inconclusive. Our pick changed when we entered the form in the capsule. This finding does not support starting supplements. [See the limits and safety concerns](research/treatment/current_v17/VITAMIN.md)
+
 **21 December 2026** · **In six more trials, we missed two warning signs.** Our forecasts slightly favored lanabecestat and an immune globulin product. The trial estimates went the other way, with considerable uncertainty. Thinking scores alone gave us little information about everyday skills. [See where the forecasts failed](research/treatment/current_v17/OTHER_TRIALS.md)
 
 **21 December 2026** · **Our model missed the difference between thinking and daily life.** In 41 trials, using thinking scores to predict daily skills was less accurate than assuming no difference between groups. Nicotinamide ranked first in our shorter cell model test. Its trial showed no clear benefit for daily activities. [Compare three medicines](research/treatment/current_v17/LINKED.md)

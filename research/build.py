@@ -61,7 +61,7 @@ from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
-from treatment.current_v17 import calibration_chart, inverse_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import calibration_chart, inverse_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -225,15 +225,25 @@ def clinical_chart():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 17 or any(not blocks[i].startswith("### ") for i in (0, 4, 7, 10)):
+        if len(blocks) != 20 or any(not blocks[i].startswith("### ") for i in (0, 4, 7, 10, 13)):
             raise ValueError("Expected trials, follow-up and lab screen. See research/PROTOCOL.md")
         (
-            verdict, finding, comparison, trial_figure, metabolic_head, metabolic_text, metabolic_figure,
+            verdict, finding, comparison, trial_figure, extra_head, extra_text, extra_figure,
+            metabolic_head, metabolic_text, metabolic_figure,
             follow, evidence, limits,
             lab, counts, lab_figure, update, checks, scope, links,
         ) = blocks
         if not metabolic_figure.startswith("![") or not metabolic_figure.endswith("](docs/metabolic.svg)"):
             raise ValueError("Missing diabetes medicine comparison")
+        extra = Chart(
+            title=vitamin_chart.TITLE,
+            subtitle="The trial compared each add-on with placebo. Positive values favor the add-on.",
+            columns=("Add-on", "Points kept", "95% interval", "Adjusted P"),
+            rows=vitamin_chart.table(),
+            marks=[],
+            height=vitamin_chart.HEIGHT,
+            source="current_v17/vitamin/effects.csv",
+        )
         metabolic_alt = escape(metabolic_figure[2:metabolic_figure.rindex("](")])
         return f"""
 <section class="lead" id="drug-search">
@@ -248,6 +258,14 @@ def feature(name, body, path, chart, title, models):
       {render(comparison)}
     </div>
   </div>
+</section>
+<section class="wrap priority" id="vitamin-e">
+  <div>
+    <p class="eyebrow">An Alzheimer’s treatment comparison</p>
+    <h2>{escape(extra_head[4:])}</h2>
+    {render(extra_text)}
+  </div>
+{chart_html(extra_figure, "vitamin.svg", extra)}
 </section>
 <section class="wrap priority" id="diabetes-medicines">
   <div>
@@ -448,6 +466,7 @@ def build():
         ),
         ROOT / "docs/order.svg": rank_figure.chart().svg(),
         ROOT / "docs/inverse.svg": inverse_chart.render(),
+        ROOT / "docs/vitamin.svg": vitamin_chart.render(),
         ROOT / "docs/other-trials.svg": other_trials_chart.render(),
         ROOT / "docs/linked.svg": linked_chart.render(),
         ROOT / "docs/notation.svg": notation_chart.render(),

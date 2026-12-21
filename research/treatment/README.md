@@ -6,6 +6,12 @@
 
 ![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](../../docs/daily-skills.svg)
 
+## Did we pick the add-on that slowed loss of daily skills?
+
+**Yes, in one comparison with placebo.** ParticleGAN and CellGemma picked vitamin E over memantine. A simpler method picked it too. People on vitamin E lost 3.15 fewer points on a 78-point daily activity scale than those on placebo. The direct comparison with memantine was inconclusive. Our pick changed when we entered the form in the capsule. This finding does not support starting supplements. [See the limits and safety concerns](current_v17/VITAMIN.md)
+
+![On the daily activity scale, vitamin E preserved 3.15 points versus placebo, memantine 1.98 and the combination 1.76. Only the vitamin E interval excluded zero. All groups declined.](../../docs/vitamin.svg)
+
 ## Did either diabetes drug help people think?
 
 **Neither showed a clear benefit.** Dapagliflozin ranked third of nine and empagliflozin ranked last. We checked both against thinking tests in people, including results missing from the trial registry. The studies lasted four and twelve weeks. They can’t tell us who stays independent longer. [See what the tests measured](current_v17/METABOLIC.md)
