@@ -6,7 +6,7 @@
 
 **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN 0.19.0** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
+Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
 
 ![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
 
@@ -50,7 +50,7 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ### Did training with ParticleGAN help?
 
-**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](research/treatment/current_v17/LABELS.md) · [See the errors and repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison)
+**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](research/treatment/current_v17/LABELS.md) · [See the errors and repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly. [All 20 compound picks also stayed the same](research/treatment/current_v17/RIDGE.md). A simpler rule found 12 passes against our 11.
 
 **Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](research/treatment/current_v17/COMPARATORS.md)
 
@@ -3264,6 +3264,26 @@ A positive mean direct brain RNA score at both concentrations. Retrospective. Sa
 | Combined · measured | 2 / 10 | 0 |
 | Difference | 2 / 10 | 0 |
 | Opposite | 1 / 10 | 0 |
+
+### Does ParticleGAN 0.19.1 change which compounds we would test?
+
+Thioflavin T inhibition and inactive optical control. We repeated the same four-round search and varied when the calculation switched precision. Shuffled controls break the training association. The same measurements are reused. [Source](research/treatment/current_v17/RIDGE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-ridge/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Joint Full forest | 12 / 20 | 7 |
+| Earlier precision switch | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 0.19.1 | 11 / 20 | 9 |
+| Precision fixed examples | 11 / 20 | 9 |
+| Precision repair | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Forest | 10 / 20 | 9 |
+| Stack logistic | 10 / 20 | 9 |
+| Earlier precision switch shuffled | 4 / 20 | 9 |
+| ParticleGAN 0.19.1 shuffled | 4 / 20 | 9 |
 
 ### Structure of neurons with and without microglia
 

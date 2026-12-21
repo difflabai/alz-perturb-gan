@@ -11,6 +11,8 @@ Lower is better within each row. The second row uses the energy score for predic
 
 We found a crash in a separate search that combines predictions from several models. Our [fix](https://github.com/HyperGAN/ParticleGAN/pull/760) is in the [released code](https://github.com/HyperGAN/ParticleGAN/blob/1391eca6a39564977f554a5855e14d64332d0349/particlegan/_unified_v21/prior.py#L209-L229). It retries one failed calculation in double precision. The [numerical example](numerics/README.md) preserves the original failure.
 
+**The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](RIDGE.md)
+
 ## Run the current training comparison
 
 From the repository root, install the [treatment environment](../requirements.txt) with Python 3.11. Use the [training command](../../../scripts/train_particlegan.py) to verify the saved generators without private data or to refit from the PsychAD `psychad-neurons.h5ad` input in `data`. See [study inputs](README.md). Set `--source` to a different folder if needed.
