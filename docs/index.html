@@ -168,6 +168,8 @@
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
 <p><strong>Neither familiar tau hit could reach our original top five.</strong> Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ATTAINABLE.md">What our search could reach</a></p>
 <p><img src="attainable.svg" alt="Of 115 lab passes, 52 could reach the top five in their group. The starting rules reached 39. The extra ParticleGAN proposals added none." /></p>
+<p><strong>No confirmed pass in the new top five.</strong> Four results were unclear. The three passes further down the list all had low cell energy in at least two human neuron readings. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PRIOR_USE.md">See the five choices and the safety checks</a></p>
+<p><img src="prior-use.svg" alt="One of the five missed the optical control and four were unclear. The original score found one pass." /></p>
 <p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>We checked the missing measurements.</strong> We found 23 drugs with a repeated level within our blood estimates. Only 11 had two sufficiently different levels. More measurements at the same level can’t fill this gap. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">Check each drug</a></p>
@@ -14417,6 +14419,261 @@
 <td>Opposite</td>
 <td style="text-align: right;">1 / 10</td>
 <td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="which-five-compounds-would-we-pick-if-medicines-had-their-own-slots" class="level3">
+<h3>Which five compounds would we pick if medicines had their own slots?</h3>
+<p>Thioflavin T inhibition and inactive optical control. Retrospective. We reserved every candidate family across all groups and compared five choices per rule. Clinical and historical database matches can include experimental or withdrawn compounds. The smaller product subset and earlier search are reported separately. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PRIOR_USE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-prior-use/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deposited score</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Joint Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Joint Full logistic</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Local</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Minimum Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Product Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Average Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Joint Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Joint Full logistic</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Minimum Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Product Full forest</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Covariance</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Equal vote</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Example mean</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Fixed examples</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Fresh</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Joint First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Joint First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Joint First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Minimum First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Minimum First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Minimum First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Minimum Full logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Product First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Product First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Product First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Product Full logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Product consensus</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Average First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Average First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Average First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Average Full logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Joint First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Joint First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Joint First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Minimum First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Minimum First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Minimum First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Minimum Full logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Product First boosting</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Product First forest</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Raw Product First logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Product Full logistic</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Raw Product consensus</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Round 1</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Shuffled</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Starting winner</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
 </tr>
 </tbody>
 </table>

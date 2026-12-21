@@ -8,7 +8,8 @@ export PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES=""
 export PYTHONPATH=..:../trial_effects
 python -B prior_rank.py --check
 python -B prior_evaluate.py --check
-python -B -m unittest test_prior_use
+python -B prior_context.py --check
+python -B -m unittest test_prior_use test_prior_context
 ```
 
 For a full independent re-extraction, use the same [ChEMBL 37 database](https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/) as the first study. Set `CHDC` to its SQLite file. Keep the [US and Canadian product archives](../repurpose/REPLAY.md) together in `PRODUCTS`. Set `MED` to a separate folder and keep the following DrugCentral downloads there.
@@ -26,3 +27,5 @@ python -B prior_search.py "$W" --check
 ```
 
 Set `W` to the published [ParticleGAN 0.19.1 wheel](https://pypi.org/project/particlegan/0.19.1/#files). Repeating every fit costs considerably more time than checking the saved proposals. The last command rebuilds 56 fits with two seeds and 1,200 steps per batch. [Training inputs](prior_use/inputs.json) and [locked choices](prior_use/lock.json) have separate receipts. The ranking check reconstructs the training matrices, verifies the actual examples supplied in each round, replays the controls and checks the resulting orders byte for byte. It never uses held calls to decide which score to keep.
+
+The last context table is descriptive. After grading, we joined the available measurements by the full chemical key from each study. A name, partial structure, family or shared target cannot create a link. We label the source form when a parent represents a salt. Blank entries in the other studies mean we could not verify a matched measurement. The table has no effect on training, eligibility or the primary laboratory decisions.

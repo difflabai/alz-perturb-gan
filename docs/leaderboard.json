@@ -154878,6 +154878,1558 @@
       }
     },
     {
+      "id": "2026-12-21-prior-use",
+      "status": "Scored",
+      "design": "Retrospective. We reserved every candidate family across all groups and compared five choices per rule. Clinical and historical database matches can include experimental or withdrawn compounds. The smaller product subset and earlier search are reported separately.",
+      "endpoint": "Thioflavin T inhibition and inactive optical control.",
+      "source": "research/treatment/current_v17/PRIOR_USE_PLAN.md",
+      "title": "Which five compounds would we pick if medicines had their own slots?",
+      "results": [
+        {
+          "method": "Deposited score",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.2,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26756757 (NEBCAMAQXZIVRE-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Joint Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Joint Full logistic",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Local",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Minimum Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Product Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Raw Average Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Raw Joint Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Joint Full logistic",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Minimum Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Raw Product Full forest",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.2,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 855613 (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Covariance",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Equal vote",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Example mean",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Fixed examples",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Fresh",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Joint First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Joint First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Joint First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Minimum First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Minimum First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 8139932 (QBKSWRVVCFFDOT-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Minimum First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Minimum Full logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Product First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Product First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Product First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Product Full logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Product consensus",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Average First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Average First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Average First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Average Full logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Joint First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Joint First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Joint First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Minimum First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Minimum First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 8139932 (QBKSWRVVCFFDOT-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Minimum First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Minimum Full logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Product First boosting",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Product First forest",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Product First logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215403 (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26752261 (VMWNQDUVQKEIOC-CYBMUJFWSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Raw Product Full logistic",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215339 (SFLSHLFXELFNJZ-QMMMGPOBSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Raw Product consensus",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.6
+          ],
+          "picks": [
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26747815 (VCMMXZQDRFWYSE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Round 1",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Shuffled",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26731887 (WEVYNIUIFUYDGI-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 29215259 (XREUEWVEMYWFFA-CSKJXFQVSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754418 (UCTWMZQNUQWSLP-VIFPVBQESA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 26719864 (NQPDXQQQCQDHHW-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Starting winner",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 4,
+          "yield_bounds": [
+            0.0,
+            0.8
+          ],
+          "picks": [
+            {
+              "id": "SID 26747307 (LNTHITQWFMADLM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SID 11114203 (FXNFHKRTJBSTCS-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26753213 (GCHPUOHXXCNSQL-UHFFFAOYSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 26754328 (HKGWQUVGHPDEBZ-OLZOCXBDSA-N)",
+              "hit": null
+            },
+            {
+              "id": "SID 11533005 (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": null
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-21-prior-use/round.json": "cc3a8161e76a7a2a193c35760613f03a83bb4c4dca5db486f7e58fb2a9e88a63",
+        "research/rounds/2026-12-21-prior-use/picks.json": "b0119d29dfa854fab084ec98fef8962cd347a0c88cbdbf4618c871904f80dde4",
+        "research/treatment/current_v17/PRIOR_USE_PLAN.md": "bfd701055a59edff7ff1c63f7acb782b749c3a79094484e6c71480b766b17a69",
+        "research/rounds/2026-12-21-prior-use/outcomes.csv": "84fa2694a72274cdd424bfb73f7b2967a60fec7d6012ae0799f73459580b57d5"
+      }
+    },
+    {
       "id": "2026-12-21-ridge",
       "status": "Scored",
       "design": "We repeated the same four-round search and varied when the calculation switched precision. Shuffled controls break the training association. The same measurements are reused.",
