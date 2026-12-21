@@ -166,6 +166,8 @@
 <p><img src="synapse.svg" alt="Only resveratrol and C 646 passed one of the two culture tests. Eight of ten readings are missing at the chosen concentration." /></p>
 <p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
+<p><strong>Neither familiar tau hit could reach our original top five.</strong> Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/ATTAINABLE.md">What our search could reach</a></p>
+<p><img src="attainable.svg" alt="Of 115 lab passes, 52 could reach the top five in their group. The starting rules reached 39. The extra ParticleGAN proposals added none." /></p>
 <p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
 <p><strong>We checked the missing measurements.</strong> We found 23 drugs with a repeated level within our blood estimates. Only 11 had two sufficiently different levels. More measurements at the same level can’t fill this gap. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">Check each drug</a></p>
@@ -13800,6 +13802,136 @@
 <td>Study size</td>
 <td style="text-align: right;">0 / 3</td>
 <td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="can-four-inputs-help-particlegan-choose-what-to-measure" class="level3">
+<h3>Can four inputs help ParticleGAN choose what to measure?</h3>
+<p>Thioflavin T inhibition and inactive optical control. We proposed combinations in four directions learned inside the training set. Each control had the same budget. Each method chose five compounds in each group of held-out families. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/DIRECTIONS_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-directions/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local directions</td>
+<td style="text-align: right;">13 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Untrained directions</td>
+<td style="text-align: right;">13 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Four directions</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Gaussian directions</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Joint Full forest</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Local</td>
+<td style="text-align: right;">12 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Covariance</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>First four-direction round</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>First logistic</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Fixed examples</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Fresh</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Minimum Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>ParticleGAN</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>ParticleGAN 0.19.1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Previous component search</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Product Full forest</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Round 1</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Starting winner</td>
+<td style="text-align: right;">11 / 20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Forest</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Stack logistic</td>
+<td style="text-align: right;">10 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Earlier ParticleGAN</td>
+<td style="text-align: right;">9 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Shuffled</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Shuffled directions</td>
+<td style="text-align: right;">4 / 20</td>
+<td style="text-align: right;">9</td>
 </tr>
 </tbody>
 </table>
