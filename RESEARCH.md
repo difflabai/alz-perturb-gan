@@ -98,6 +98,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![In CALIBREX, the candesartan group started lower on a word test. A year later the adjusted averages were 7.77 words with candesartan and 7.75 with lisinopril. More people left the lisinopril group.](docs/memory.svg)
 
+**Two of four picks stayed on every list.** We used the shorter model answer and wrote the same 39 molecules three ways. Nicotinamide stayed first despite no clear daily benefit. Resveratrol stayed near the top. Averaging the three answers brought galantamine back into the first four. [Check all three lists](research/treatment/current_v17/NOTATION.md)
+
+![The same molecule, lornoxicam, ranked second and 38th. Nicotinamide and resveratrol were always in the top four.](docs/notation.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
@@ -3589,6 +3593,214 @@ Fewer serious reports coded “Dementia Alzheimer's type” in at least two info
 | ParticleGAN target | 0 / 3 | 3 |
 | Reference target activity | 0 / 3 | 3 |
 | Study size | 0 / 3 | 1 |
+
+### Equivalent notation · Daily abilities · molecule ranking
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Sensitivity on existing outcomes. Same parents and budget. Three input strings are still one drug. The mean combines prediction vectors before scoring. [Source](research/treatment/current_v17/NOTATION_PLAN.md) · [Registered lists](research/rounds/2026-12-21-notation-daily/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Compressed · Both signs · A and B | 2 / 4 | 1 |
+| Compressed · Both signs · Canonical and B | 2 / 4 | 1 |
+| Compressed · Both signs · Mean of three | 2 / 4 | 1 |
+| Compressed · Both signs · Rewrite B | 2 / 4 | 1 |
+| Compressed · Negative only · A and B | 2 / 4 | 1 |
+| Compressed · Negative only · Worst rank | 2 / 4 | 1 |
+| Measured · Both signs · A and B | 2 / 4 | 1 |
+| Measured · Both signs · Canonical and B | 2 / 4 | 0 |
+| Measured · Negative only · Worst rank | 2 / 4 | 0 |
+| ParticleGAN · Both signs · A and B | 2 / 4 | 0 |
+| ParticleGAN · Both signs · Canonical and A | 2 / 4 | 1 |
+| ParticleGAN · Both signs · Canonical and B | 2 / 4 | 1 |
+| ParticleGAN · Both signs · Mean of three | 2 / 4 | 1 |
+| ParticleGAN · Both signs · Rewrite B | 2 / 4 | 1 |
+| ParticleGAN · Both signs · Worst rank | 2 / 4 | 0 |
+| ParticleGAN · Negative only · Mean of three | 2 / 4 | 1 |
+| ParticleGAN · Negative only · Rewrite A | 2 / 4 | 0 |
+| ParticleGAN · Negative only · Worst rank | 2 / 4 | 1 |
+| Compressed · Both signs · Canonical | 1 / 4 | 2 |
+| Compressed · Both signs · Canonical and A | 1 / 4 | 2 |
+| Compressed · Both signs · Rewrite A | 1 / 4 | 1 |
+| Compressed · Both signs · Worst rank | 1 / 4 | 1 |
+| Compressed · Negative only · Canonical | 1 / 4 | 1 |
+| Compressed · Negative only · Canonical and A | 1 / 4 | 1 |
+| Compressed · Negative only · Canonical and B | 1 / 4 | 2 |
+| Compressed · Negative only · Mean of three | 1 / 4 | 1 |
+| Compressed · Negative only · Rewrite A | 1 / 4 | 1 |
+| Compressed · Positive only · Canonical | 1 / 4 | 0 |
+| Compressed · Subtract reference · A and B | 1 / 4 | 1 |
+| Compressed · Subtract reference · Mean of three | 1 / 4 | 1 |
+| Compressed · Subtract reference · Rewrite A | 1 / 4 | 1 |
+| Compressed · Subtract reference · Worst rank | 1 / 4 | 1 |
+| Measured · Both signs · Canonical | 1 / 4 | 1 |
+| Measured · Both signs · Canonical and A | 1 / 4 | 1 |
+| Measured · Both signs · Mean of three | 1 / 4 | 1 |
+| Measured · Both signs · Rewrite A | 1 / 4 | 1 |
+| Measured · Both signs · Rewrite B | 1 / 4 | 2 |
+| Measured · Both signs · Worst rank | 1 / 4 | 1 |
+| Measured · Negative only · Canonical | 1 / 4 | 1 |
+| Measured · Negative only · Canonical and A | 1 / 4 | 1 |
+| Measured · Negative only · Canonical and B | 1 / 4 | 1 |
+| Measured · Negative only · Mean of three | 1 / 4 | 1 |
+| Measured · Negative only · Rewrite A | 1 / 4 | 1 |
+| Measured · Subtract reference · A and B | 1 / 4 | 0 |
+| Measured · Subtract reference · Mean of three | 1 / 4 | 0 |
+| Measured · Subtract reference · Rewrite A | 1 / 4 | 0 |
+| Measured · Subtract reference · Worst rank | 1 / 4 | 0 |
+| ParticleGAN · Both signs · Canonical | 1 / 4 | 2 |
+| ParticleGAN · Both signs · Rewrite A | 1 / 4 | 1 |
+| ParticleGAN · Negative only · A and B | 1 / 4 | 1 |
+| ParticleGAN · Negative only · Canonical | 1 / 4 | 1 |
+| ParticleGAN · Negative only · Canonical and A | 1 / 4 | 2 |
+| ParticleGAN · Negative only · Canonical and B | 1 / 4 | 1 |
+| ParticleGAN · Negative only · Rewrite B | 1 / 4 | 1 |
+| ParticleGAN · Positive only · Mean of three | 1 / 4 | 1 |
+| ParticleGAN · Positive only · Worst rank | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · A and B | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · Canonical and A | 1 / 4 | 0 |
+| ParticleGAN · Subtract reference · Canonical and B | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · Mean of three | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · Rewrite A | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · Rewrite B | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · Worst rank | 1 / 4 | 0 |
+| Study size | 1 / 4 | 0 |
+| Compressed · Negative only · Rewrite B | 0 / 4 | 2 |
+| Compressed · Positive only · A and B | 0 / 4 | 2 |
+| Compressed · Positive only · Canonical and A | 0 / 4 | 1 |
+| Compressed · Positive only · Canonical and B | 0 / 4 | 1 |
+| Compressed · Positive only · Mean of three | 0 / 4 | 1 |
+| Compressed · Positive only · Rewrite A | 0 / 4 | 2 |
+| Compressed · Positive only · Rewrite B | 0 / 4 | 2 |
+| Compressed · Positive only · Worst rank | 0 / 4 | 2 |
+| Compressed · Subtract reference · Canonical | 0 / 4 | 0 |
+| Compressed · Subtract reference · Canonical and A | 0 / 4 | 1 |
+| Compressed · Subtract reference · Canonical and B | 0 / 4 | 2 |
+| Compressed · Subtract reference · Rewrite B | 0 / 4 | 3 |
+| Measured · Negative only · A and B | 0 / 4 | 2 |
+| Measured · Negative only · Rewrite B | 0 / 4 | 2 |
+| Measured · Positive only · A and B | 0 / 4 | 1 |
+| Measured · Positive only · Canonical | 0 / 4 | 1 |
+| Measured · Positive only · Canonical and A | 0 / 4 | 0 |
+| Measured · Positive only · Canonical and B | 0 / 4 | 2 |
+| Measured · Positive only · Mean of three | 0 / 4 | 1 |
+| Measured · Positive only · Rewrite A | 0 / 4 | 0 |
+| Measured · Positive only · Rewrite B | 0 / 4 | 2 |
+| Measured · Positive only · Worst rank | 0 / 4 | 1 |
+| Measured · Subtract reference · Canonical | 0 / 4 | 0 |
+| Measured · Subtract reference · Canonical and A | 0 / 4 | 0 |
+| Measured · Subtract reference · Canonical and B | 0 / 4 | 0 |
+| Measured · Subtract reference · Rewrite B | 0 / 4 | 1 |
+| ParticleGAN · Positive only · A and B | 0 / 4 | 2 |
+| ParticleGAN · Positive only · Canonical | 0 / 4 | 0 |
+| ParticleGAN · Positive only · Canonical and A | 0 / 4 | 1 |
+| ParticleGAN · Positive only · Canonical and B | 0 / 4 | 1 |
+| ParticleGAN · Positive only · Rewrite A | 0 / 4 | 2 |
+| ParticleGAN · Positive only · Rewrite B | 0 / 4 | 1 |
+| ParticleGAN · Subtract reference · Canonical | 0 / 4 | 1 |
+
+### Equivalent notation · Additional placebo comparisons · CellGemma and molecule
+
+Favorable estimate on one specified primary measure with a two-sided P below 0.05 or a 95% interval excluding no effect. Sensitivity on existing outcomes. Same parents and budget. Three input strings are still one drug. The mean combines prediction vectors before scoring. [Source](research/treatment/current_v17/NOTATION_PLAN.md) · [Registered lists](research/rounds/2026-12-21-notation-primary/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Compressed · Both signs · A and B | 1 / 4 | 1 |
+| Compressed · Both signs · Canonical | 1 / 4 | 0 |
+| Compressed · Both signs · Canonical and A | 1 / 4 | 0 |
+| Compressed · Both signs · Canonical and B | 1 / 4 | 0 |
+| Compressed · Both signs · Mean of three | 1 / 4 | 0 |
+| Compressed · Both signs · Rewrite A | 1 / 4 | 1 |
+| Compressed · Both signs · Rewrite B | 1 / 4 | 1 |
+| Compressed · Both signs · Worst rank | 1 / 4 | 0 |
+| Compressed · Negative only · A and B | 1 / 4 | 1 |
+| Compressed · Negative only · Canonical | 1 / 4 | 0 |
+| Compressed · Negative only · Canonical and A | 1 / 4 | 0 |
+| Compressed · Negative only · Canonical and B | 1 / 4 | 0 |
+| Compressed · Negative only · Mean of three | 1 / 4 | 0 |
+| Compressed · Negative only · Rewrite A | 1 / 4 | 0 |
+| Compressed · Negative only · Rewrite B | 1 / 4 | 2 |
+| Compressed · Negative only · Worst rank | 1 / 4 | 1 |
+| Compressed · Positive only · Canonical | 1 / 4 | 0 |
+| Compressed · Positive only · Canonical and A | 1 / 4 | 1 |
+| Compressed · Positive only · Canonical and B | 1 / 4 | 1 |
+| Compressed · Positive only · Mean of three | 1 / 4 | 1 |
+| Compressed · Positive only · Worst rank | 1 / 4 | 1 |
+| Measured · Both signs · A and B | 1 / 4 | 1 |
+| Measured · Both signs · Canonical | 1 / 4 | 0 |
+| Measured · Both signs · Canonical and A | 1 / 4 | 0 |
+| Measured · Both signs · Canonical and B | 1 / 4 | 0 |
+| Measured · Both signs · Mean of three | 1 / 4 | 0 |
+| Measured · Both signs · Rewrite A | 1 / 4 | 1 |
+| Measured · Both signs · Rewrite B | 1 / 4 | 2 |
+| Measured · Both signs · Worst rank | 1 / 4 | 0 |
+| Measured · Negative only · A and B | 1 / 4 | 0 |
+| Measured · Negative only · Canonical | 1 / 4 | 0 |
+| Measured · Negative only · Canonical and A | 1 / 4 | 0 |
+| Measured · Negative only · Canonical and B | 1 / 4 | 0 |
+| Measured · Negative only · Mean of three | 1 / 4 | 0 |
+| Measured · Negative only · Rewrite A | 1 / 4 | 0 |
+| Measured · Negative only · Rewrite B | 1 / 4 | 1 |
+| Measured · Negative only · Worst rank | 1 / 4 | 0 |
+| Measured · Positive only · Canonical | 1 / 4 | 0 |
+| Measured · Positive only · Canonical and B | 1 / 4 | 0 |
+| Measured · Positive only · Rewrite B | 1 / 4 | 0 |
+| ParticleGAN · Both signs · A and B | 1 / 4 | 1 |
+| ParticleGAN · Both signs · Canonical | 1 / 4 | 0 |
+| ParticleGAN · Both signs · Canonical and A | 1 / 4 | 0 |
+| ParticleGAN · Both signs · Canonical and B | 1 / 4 | 0 |
+| ParticleGAN · Both signs · Mean of three | 1 / 4 | 0 |
+| ParticleGAN · Both signs · Rewrite A | 1 / 4 | 1 |
+| ParticleGAN · Both signs · Rewrite B | 1 / 4 | 1 |
+| ParticleGAN · Both signs · Worst rank | 1 / 4 | 0 |
+| ParticleGAN · Negative only · A and B | 1 / 4 | 1 |
+| ParticleGAN · Negative only · Canonical | 1 / 4 | 0 |
+| ParticleGAN · Negative only · Canonical and A | 1 / 4 | 0 |
+| ParticleGAN · Negative only · Canonical and B | 1 / 4 | 0 |
+| ParticleGAN · Negative only · Mean of three | 1 / 4 | 0 |
+| ParticleGAN · Negative only · Rewrite A | 1 / 4 | 0 |
+| ParticleGAN · Negative only · Rewrite B | 1 / 4 | 1 |
+| ParticleGAN · Negative only · Worst rank | 1 / 4 | 1 |
+| ParticleGAN · Positive only · Canonical | 1 / 4 | 0 |
+| ParticleGAN · Positive only · Canonical and A | 1 / 4 | 1 |
+| ParticleGAN · Positive only · Canonical and B | 1 / 4 | 0 |
+| ParticleGAN · Positive only · Mean of three | 1 / 4 | 1 |
+| ParticleGAN · Positive only · Worst rank | 1 / 4 | 1 |
+| ParticleGAN · Subtract reference · Rewrite A | 1 / 4 | 1 |
+| Compressed · Positive only · A and B | 0 / 4 | 2 |
+| Compressed · Positive only · Rewrite A | 0 / 4 | 2 |
+| Compressed · Positive only · Rewrite B | 0 / 4 | 2 |
+| Compressed · Subtract reference · A and B | 0 / 4 | 2 |
+| Compressed · Subtract reference · Canonical | 0 / 4 | 2 |
+| Compressed · Subtract reference · Canonical and A | 0 / 4 | 2 |
+| Compressed · Subtract reference · Canonical and B | 0 / 4 | 1 |
+| Compressed · Subtract reference · Mean of three | 0 / 4 | 1 |
+| Compressed · Subtract reference · Rewrite A | 0 / 4 | 1 |
+| Compressed · Subtract reference · Rewrite B | 0 / 4 | 0 |
+| Compressed · Subtract reference · Worst rank | 0 / 4 | 1 |
+| Measured · Positive only · A and B | 0 / 4 | 1 |
+| Measured · Positive only · Canonical and A | 0 / 4 | 1 |
+| Measured · Positive only · Mean of three | 0 / 4 | 1 |
+| Measured · Positive only · Rewrite A | 0 / 4 | 1 |
+| Measured · Positive only · Worst rank | 0 / 4 | 1 |
+| Measured · Subtract reference · A and B | 0 / 4 | 1 |
+| Measured · Subtract reference · Canonical | 0 / 4 | 1 |
+| Measured · Subtract reference · Canonical and A | 0 / 4 | 1 |
+| Measured · Subtract reference · Canonical and B | 0 / 4 | 0 |
+| Measured · Subtract reference · Mean of three | 0 / 4 | 1 |
+| Measured · Subtract reference · Rewrite A | 0 / 4 | 1 |
+| Measured · Subtract reference · Rewrite B | 0 / 4 | 0 |
+| Measured · Subtract reference · Worst rank | 0 / 4 | 2 |
+| ParticleGAN · Positive only · A and B | 0 / 4 | 2 |
+| ParticleGAN · Positive only · Rewrite A | 0 / 4 | 2 |
+| ParticleGAN · Positive only · Rewrite B | 0 / 4 | 2 |
+| ParticleGAN · Subtract reference · A and B | 0 / 4 | 1 |
+| ParticleGAN · Subtract reference · Canonical | 0 / 4 | 1 |
+| ParticleGAN · Subtract reference · Canonical and A | 0 / 4 | 1 |
+| ParticleGAN · Subtract reference · Canonical and B | 0 / 4 | 1 |
+| ParticleGAN · Subtract reference · Mean of three | 0 / 4 | 2 |
+| ParticleGAN · Subtract reference · Rewrite B | 0 / 4 | 0 |
+| ParticleGAN · Subtract reference · Worst rank | 0 / 4 | 2 |
+| Study size | 0 / 4 | 0 |
 
 ### Which drug would we check for better memory retention?
 
