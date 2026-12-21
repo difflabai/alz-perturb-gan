@@ -2,6 +2,10 @@
 
 **Neither pick improved daily function clearly.** Out of five drugs the model and measured data picked the same two. Nearly all participants in one trial lacked full follow-up. Two trials favored higher-strength rivastigmine patches on daily activities. The model can’t distinguish doses. [Compare the trials and harms](COMPARATORS.md)
 
+**ParticleGAN 0.19.1 reproduced all 18 current fits.** Measured cells still gave the more accurate prediction for new donors. [See the errors and run the comparison](RELEASE.md) The tissue profiles from ParticleGAN 0.19.0 matched exactly.
+
+**The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](RIDGE.md)
+
 ## Did real measurements help the model?
 
 **All 22 positive RNA results came from the same plate.** Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. [What we learned from the repeats](CALIBRATION.md)
@@ -10,6 +14,8 @@
 
 **We ranked all 1,516 drugs and missed every tau signal in our first five.** Our first signal ranked 195th. Using the first lab reading for both tau and cell energy found four in five. Using tau alone gave us five drugs with low cell energy. [Which comparisons did we recover?](EXPANDED.md)
 
+**We still can’t confirm any of our first five picks in two neuron cultures.** Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. [See every pick and the exposure gap](SYNAPSE.md)
+
 ## Could other drug levels reveal an Alzheimer’s lead?
 
 **No drug passed the gene test at two plausible levels.** We could check 68 pairs of concentrations, but those pairs came from only 11 drugs. Trying other levels added no new drugs. [See every comparison](PLATES.md)
@@ -17,6 +23,8 @@
 ## Did a wider search find a treatment for Alzheimer’s?
 
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](SIGNED.md)
+
+**Neither familiar tau hit could reach our original top five.** Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. [What our search could reach](ATTAINABLE.md)
 
 ## Did repeating the search help?
 
@@ -140,7 +148,7 @@ The longer predictions ordered 7/12 favorable versus adverse pairs using the obs
 
 ## Replay
 
-Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements.txt), including ParticleGAN 0.19.0 and the [explicit ALZ v17 recipe](../formulation.json). The [archived recipe](../formulation.source.json) retains the original release. The current runner checks 0.19.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
+Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements-0.19.0.txt), including ParticleGAN 0.19.0 and the [explicit ALZ v17 recipe](../formulation.json). The [archived recipe](../formulation.source.json) retains the original release. The current runner checks 0.19.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

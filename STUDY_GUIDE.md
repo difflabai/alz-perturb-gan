@@ -6,7 +6,7 @@
 
 ## Setup
 
-Install [the current environment](requirements.txt) with Python 3.11 and `python -m pip install -r requirements.txt`. The [treatment comparison](research/treatment/current_v17/README.md) uses [ParticleGAN 0.19.0](https://pypi.org/project/particlegan/0.19.0/) with the explicitly selected [ALZ Unified v17 settings](research/treatment/formulation.json). The [archived ALZ specification](research/treatment/formulation.source.json) preserves the original release metadata. The active file differs only in release and wheel hash. [All cell profile refits](research/treatment/current_v17/RELEASE.md) matched the previous release exactly. Separate [historical environments](envs/README.md) preserve the original checkpoint and smoke-test versions.
+Install [the current environment](requirements.txt) with Python 3.11 and `python -m pip install -r requirements.txt`. The [treatment comparison](research/treatment/current_v17/README.md) uses [ParticleGAN 0.19.1](https://pypi.org/project/particlegan/0.19.1/) with [the same ALZ settings](research/treatment/formulation.active.json) as the other two projects. The donor comparison defaults to Unified v21. Use `--recipe unified_v17` for the original ALZ recipe. The [archived ALZ specification](research/treatment/formulation.source.json) preserves the original release metadata. The active file differs only in release and wheel hash. [The current donor and tissue refits](research/treatment/current_v17/RELEASE.md) matched the previous release exactly. For earlier experiments tied to 0.19.0 use the [archived environment](research/treatment/requirements-0.19.0.txt). Separate [historical environments](envs/README.md) preserve the original checkpoint and smoke-test versions.
 
 [Research overview](RESEARCH.md) · [Candidate leaderboard](RESEARCH.md#candidate-leaderboard) · [Benchmark leaderboard](RESEARCH.md#benchmark-leaderboard) · [Interactive report](https://difflabai.github.io/alz-perturb-gan/)
 
@@ -150,7 +150,7 @@ The screen retains 614 stable exploratory signals, 107 with primary ROSMAP suppo
 | Remaining `src/alz_perturb_gan/` modules, `results/smoke_results.json`, `pyproject.toml` | Earlier synthetic perturbation/decision-model experiment |
 | `runs/`, `artifacts/`, `data/` | Local only and git-ignored: fits and outputs, isolated ParticleGAN releases, raw cells |
 
-The original perturbation smoke experiment used ParticleGAN 0.8.0 on synthetic data. Its [archived description](docs/archive/early-perturbation-smoke.md) and the [older microglia experiments](envs/README.md) have separate reproduction environments. The current root package uses ParticleGAN 0.19.0 and the ALZ Unified v17 recipe. Run `PYTHONPATH=src python -B research/treatment/test_package.py` to check a synthetic training step.
+The original perturbation smoke experiment used ParticleGAN 0.8.0 on synthetic data. Its [archived description](docs/archive/early-perturbation-smoke.md) and the [older microglia experiments](envs/README.md) have separate reproduction environments. The current root package uses ParticleGAN 0.19.1 and the ALZ Unified v17 recipe. Run `PYTHONPATH=src python -B research/treatment/test_package.py` to check a synthetic training step.
 
 All versioned research history is preserved. Raw cell data, local environments, model checkpoints, and machine credentials are not included. Original research runners require their recorded data/environment setup; not every historical script is a portable command-line tool. The report itself is portable.
 

@@ -7,7 +7,6 @@ from importlib.metadata import version
 from pathlib import Path
 
 import torch
-
 from alz_perturb_gan.data import make_synthetic
 from alz_perturb_gan.gan import RECIPE, RELEASE, train_gan_decision
 
@@ -17,7 +16,7 @@ ROOT = TREATMENT.parents[1]
 
 class CurrentPackage(unittest.TestCase):
     def test_versions(self):
-        self.assertEqual(version("particlegan"), "0.19.0")
+        self.assertEqual(version("particlegan"), "0.19.1")
         self.assertEqual(RELEASE, version("particlegan"))
         pin = f"particlegan=={RELEASE}"
         package = tomllib.loads((ROOT / "pyproject.toml").read_text())
@@ -28,8 +27,9 @@ class CurrentPackage(unittest.TestCase):
         torch.set_num_threads(1)
         data = make_synthetic(seed=22, cells_per=3)
         obj = train_gan_decision(data, steps=3, seed=22)
-        cfg = json.loads((TREATMENT / "formulation.json").read_text())
+        cfg = json.loads((TREATMENT / "formulation.active.json").read_text())
         self.assertEqual(RECIPE, "unified_v17")
+        self.assertEqual(cfg["release"], RELEASE)
         self.assertEqual(RECIPE, cfg["recipe"])
         for key, value in {**cfg["settings"], **cfg["variants"]["primary"]}.items():
             if key == "prior_sigma":

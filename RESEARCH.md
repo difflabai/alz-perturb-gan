@@ -6,7 +6,7 @@
 
 **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
 
-Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN 0.19.0** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
+Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
 
 ![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
 
@@ -14,7 +14,7 @@ Google’s **CellGemma** ranked resveratrol third with brain cell patterns learn
 
 In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
 
-A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](research/treatment/current_v17/EVERYDAY.md)
+A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](research/treatment/current_v17/EVERYDAY.md) **Resveratrol passed in one neuron culture** at about 6,300 times the average spinal fluid concentration of resveratrol in that trial. [Compare the two cell cultures](research/treatment/current_v17/SYNAPSE.md)
 
 ### No drug passed both lab checks.
 
@@ -50,7 +50,7 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ### Did training with ParticleGAN help?
 
-After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. [What we fixed in ParticleGAN](research/treatment/current_v17/LABELS.md) · [Repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison)
+**ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](research/treatment/current_v17/LABELS.md) · [See the errors and repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly. [All 20 compound picks also stayed the same](research/treatment/current_v17/RIDGE.md). A simpler rule found 12 passes against our 11.
 
 **Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](research/treatment/current_v17/COMPARATORS.md)
 
@@ -80,9 +80,17 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![Of 13 signals among 1,516 drugs, the best came 195th after we combined scores.](docs/expanded.svg)
 
+**We still can’t confirm any of our first five picks in two neuron cultures.** Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. [See every pick and the exposure gap](research/treatment/current_v17/SYNAPSE.md)
+
+![Only resveratrol and C 646 passed one of the two culture tests. Eight of ten readings are missing at the chosen concentration.](docs/synapse.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
+
+**Neither familiar tau hit could reach our original top five.** Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. [What our search could reach](research/treatment/current_v17/ATTAINABLE.md)
+
+![Of 115 lab passes, 52 could reach the top five in their group. The starting rules reached 39. The extra ParticleGAN proposals added none.](docs/attainable.svg)
 
 **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
 
@@ -3144,6 +3152,36 @@ Nominal superiority on the selected patient outcome. Harms and clinical size ass
 | Reference target activity | 0 / 3 | 1 |
 | Study size | 0 / 3 | 1 |
 
+### Can four inputs help ParticleGAN choose what to measure?
+
+Thioflavin T inhibition and inactive optical control. We proposed combinations in four directions learned inside the training set. Each control had the same budget. Each method chose five compounds in each group of held-out families. [Source](research/treatment/current_v17/DIRECTIONS_PLAN.md) · [Registered lists](research/rounds/2026-12-21-directions/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Local directions | 13 / 20 | 7 |
+| Untrained directions | 13 / 20 | 7 |
+| Four directions | 12 / 20 | 8 |
+| Gaussian directions | 12 / 20 | 8 |
+| Joint Full forest | 12 / 20 | 7 |
+| Local | 12 / 20 | 8 |
+| Covariance | 11 / 20 | 9 |
+| First four-direction round | 11 / 20 | 8 |
+| First logistic | 11 / 20 | 6 |
+| Fixed examples | 11 / 20 | 9 |
+| Fresh | 11 / 20 | 9 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 0.19.1 | 11 / 20 | 9 |
+| Previous component search | 11 / 20 | 9 |
+| Product Full forest | 11 / 20 | 9 |
+| Round 1 | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Forest | 10 / 20 | 9 |
+| Stack logistic | 10 / 20 | 9 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Shuffled | 4 / 20 | 9 |
+| Shuffled directions | 4 / 20 | 9 |
+
 ### Alzheimer’s · extending the search · all compounds
 
 Both tau checks with cell energy preserved at 5 µM Retrospective. Hold out whole chemical families. Compare five picks on exactly the same drugs. [Source](research/treatment/current_v17/EXPANDED_PLAN.md) · [Registered lists](research/rounds/2026-12-21-expanded-all/picks.json)
@@ -3260,6 +3298,74 @@ A positive mean direct brain RNA score at both concentrations. Retrospective. Sa
 | Combined · measured | 2 / 10 | 0 |
 | Difference | 2 / 10 | 0 |
 | Opposite | 1 / 10 | 0 |
+
+### Does ParticleGAN 0.19.1 change which compounds we would test?
+
+Thioflavin T inhibition and inactive optical control. We repeated the same four-round search and varied when the calculation switched precision. Shuffled controls break the training association. The same measurements are reused. [Source](research/treatment/current_v17/RIDGE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-ridge/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Joint Full forest | 12 / 20 | 7 |
+| Earlier precision switch | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN | 11 / 20 | 9 |
+| ParticleGAN 0.19.1 | 11 / 20 | 9 |
+| Precision fixed examples | 11 / 20 | 9 |
+| Precision repair | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Forest | 10 / 20 | 9 |
+| Stack logistic | 10 / 20 | 9 |
+| Earlier precision switch shuffled | 4 / 20 | 9 |
+| ParticleGAN 0.19.1 shuffled | 4 / 20 | 9 |
+
+### Structure of neurons with and without microglia
+
+Dendrites and synapses both protected at 12.5 µM with no adverse axon or available neuron signal, in both cultures. Retrospective, 52 compounds and five slots. All chemical training families related to the test compounds were removed. No patient outcomes here. [Source](research/treatment/current_v17/SYNAPSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-synapse-bassil/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Amyloid and survival neighbors | 0 / 5 | 3 |
+| Chemistry + Compressed · CellGemma | 0 / 5 | 5 |
+| Chemistry + Compressed · Reference removed | 0 / 5 | 3 |
+| Chemistry + Measured · CellGemma | 0 / 5 | 4 |
+| Chemistry + Measured · Reference removed | 0 / 5 | 3 |
+| Chemistry + ParticleGAN · CellGemma | 0 / 5 | 5 |
+| Chemistry + ParticleGAN · Reference removed | 0 / 5 | 4 |
+| Chemistry alone | 0 / 5 | 3 |
+| Compressed · CellGemma | 0 / 5 | 4 |
+| Compressed · Reference removed | 0 / 5 | 4 |
+| Lower molecular weight | 0 / 5 | 4 |
+| Measured · CellGemma | 0 / 5 | 4 |
+| Measured · Reference removed | 0 / 5 | 4 |
+| ParticleGAN · CellGemma | 0 / 5 | 4 |
+| ParticleGAN · Reference removed | 0 / 5 | 5 |
+| Tau and ATP neighbors | 0 / 5 | 4 |
+| Tau and ATP network | 0 / 5 | 4 |
+
+### Three measures in a separate disease model
+
+Day-30 cell markers and impedance in Sanfilippo syndrome type A. Each score must be at least 0.25 and positive in each half. Retrospective, 52 compounds and five slots. All chemical training families related to the test compounds were removed. No patient outcomes here. [Source](research/treatment/current_v17/SYNAPSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-synapse-greenberg/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Amyloid and survival neighbors | 1 / 5 | 0 |
+| Compressed · CellGemma | 1 / 5 | 1 |
+| Lower molecular weight | 1 / 5 | 1 |
+| Measured · CellGemma | 1 / 5 | 1 |
+| Measured · Reference removed | 1 / 5 | 0 |
+| ParticleGAN · CellGemma | 1 / 5 | 1 |
+| ParticleGAN · Reference removed | 1 / 5 | 1 |
+| Chemistry + Compressed · CellGemma | 0 / 5 | 0 |
+| Chemistry + Compressed · Reference removed | 0 / 5 | 0 |
+| Chemistry + Measured · CellGemma | 0 / 5 | 0 |
+| Chemistry + Measured · Reference removed | 0 / 5 | 0 |
+| Chemistry + ParticleGAN · CellGemma | 0 / 5 | 0 |
+| Chemistry + ParticleGAN · Reference removed | 0 / 5 | 0 |
+| Chemistry alone | 0 / 5 | 0 |
+| Compressed · Reference removed | 0 / 5 | 1 |
+| Tau and ATP neighbors | 0 / 5 | 0 |
+| Tau and ATP network | 0 / 5 | 0 |
 
 <!-- end follow-ups -->
 

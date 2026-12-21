@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import calibration_chart, inverse_chart, expanded_chart
+from treatment.current_v17 import calibration_chart, inverse_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_attainable_chart(self):
+        self.assertIn("current_v17/ATTAINABLE.md", (ROOT / "docs/index.html").read_text())
+        image = attainable_chart.render()
+        self.assertEqual((ROOT / "docs/attainable.svg").read_text(), image)
+        self.assertEqual(ET.fromstring(image).get("role"), "img")
+        self.assertIn("Alzheimer’s", image)
+        self.assertIn("52 could reach", image)
+        self.assertIn("ParticleGAN added none", image)
+
+    def test_synapse_chart(self):
+        self.assertIn("current_v17/SYNAPSE.md", (ROOT / "docs/index.html").read_text())
+        image = synapse_chart.render()
+        self.assertEqual((ROOT / "docs/synapse.svg").read_text(), image)
+        self.assertEqual(ET.fromstring(image).get("role"), "img")
+        self.assertEqual(image.count(">Missing</text>"), 8)
+        self.assertIn("Theophylline", image)
+
     def test_expanded_chart(self):
         self.assertIn("current_v17/EXPANDED.md", (ROOT / "docs/index.html").read_text())
         image = expanded_chart.render()
@@ -480,6 +497,7 @@ class MedicineTests(unittest.TestCase):
             self.assertEqual(sum(row[j] <= k for row in chart.rows), k)
             self.assertTrue(all(1 <= row[j] <= n for row in chart.rows))
         self.assertIn('ParticleGAN 0.19.0', site)
+        self.assertIn('ParticleGAN 0.19.1 reproduced all 18 current fits.', site)
         self.assertIn('CellGemma', site)
         self.assertIn('galantamine', site.lower())
         self.assertIn('No drug passed both lab checks.', site)
@@ -507,6 +525,7 @@ class MedicineTests(unittest.TestCase):
                 self.assertIn("second-gene.svg", alt)
                 self.assertIn("No drug passed both lab checks.", doc)
                 self.assertIn("ParticleGAN 0.19.0", doc)
+                self.assertIn("ParticleGAN 0.19.1 reproduced all 18 current fits.", doc)
                 self.assertIn("CellGemma", doc)
                 alt = next(l for l in doc.splitlines() if l.startswith("![") and "decision.svg" in l)
                 for label, count in decision.results(
