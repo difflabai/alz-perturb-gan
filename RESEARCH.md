@@ -10,6 +10,12 @@
 
 ![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](docs/daily-skills.svg)
 
+### Did our model spot a benefit from donepezil?
+
+**It caught the direction and missed the size.** We found two overlooked comparisons. At 24 weeks people on donepezil scored about 3½ points better than those on placebo on a 100-point daily skills scale. Our forecasts were under one point. Each study still allowed no difference. In one study, more people left the donepezil group after an adverse event. [Check the trials and our separate galantamine results](research/treatment/current_v17/DAD.md)
+
+![Donepezil at 24 weeks. We predicted 0.68 and 0.60 points above placebo. The studies reported 3.6 and 3.4 points. Both 95% intervals include zero.](docs/dad.svg)
+
 ### Did we pick the add-on that slowed loss of daily skills?
 
 **Yes, in one comparison with placebo.** ParticleGAN and CellGemma picked vitamin E over memantine. A simpler method picked it too. People on vitamin E lost 3.15 fewer points on a 78-point daily activity scale than those on placebo. The direct comparison with memantine was inconclusive. Our pick changed when we entered the form in the capsule. This finding does not support starting supplements. [See the limits and safety concerns](research/treatment/current_v17/VITAMIN.md)
