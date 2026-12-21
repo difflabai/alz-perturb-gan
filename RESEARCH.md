@@ -76,6 +76,10 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![Only seven of 13 tau signals could be ranked. The first was second with the forward model and chemistry but 249th with both directions.](docs/inverse.svg)
 
+**We ranked all 1,516 drugs and missed every tau signal in our first five.** Our first signal ranked 195th. Using the first lab reading for both tau and cell energy found four in five. Using tau alone gave us five drugs with low cell energy. [Which comparisons did we recover?](research/treatment/current_v17/EXPANDED.md)
+
+![Of 13 signals among 1,516 drugs, the best came 195th after we combined scores.](docs/expanded.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
@@ -3139,6 +3143,57 @@ Nominal superiority on the selected patient outcome. Harms and clinical size ass
 | ParticleGAN target | 0 / 3 | 1 |
 | Reference target activity | 0 / 3 | 1 |
 | Study size | 0 / 3 | 1 |
+
+### Alzheimer’s · extending the search · all compounds
+
+Both tau checks with cell energy preserved at 5 µM Retrospective. Hold out whole chemical families. Compare five picks on exactly the same drugs. [Source](research/treatment/current_v17/EXPANDED_PLAN.md) · [Registered lists](research/rounds/2026-12-21-expanded-all/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Chemistry | 1 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Chemistry estimates only | 0 / 5 | 0 |
+| Chemistry fill | 0 / 5 | 0 |
+| Estimates only | 0 / 5 | 0 |
+| Forward | 0 / 5 | 0 |
+| Forward + chemistry estimates only | 0 / 5 | 0 |
+| Forward + chemistry fill | 0 / 5 | 0 |
+| Forward + estimates only | 0 / 5 | 0 |
+| Forward + first layer | 0 / 5 | 0 |
+| Forward + hidden | 0 / 5 | 0 |
+| Forward + hidden · compressed tissue | 0 / 5 | 0 |
+| Forward + hidden · measured tissue | 0 / 5 | 0 |
+| Forward + landmarks | 0 / 5 | 0 |
+| Forward + opposite | 0 / 5 | 0 |
+| Forward + output | 0 / 5 | 0 |
+| Forward + shuffled | 0 / 5 | 0 |
+| Hidden | 0 / 5 | 0 |
+| Opposite | 0 / 5 | 0 |
+
+### Alzheimer’s · extending the search · compounds with measured RNA
+
+Both tau checks with cell energy preserved at 5 µM Retrospective. Hold out whole chemical families. Compare five picks on exactly the same drugs. [Source](research/treatment/current_v17/EXPANDED_PLAN.md) · [Registered lists](research/rounds/2026-12-21-expanded-near/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Chemistry | 1 / 5 | 0 |
+| Forward | 1 / 5 | 0 |
+| Chemistry estimates only | 0 / 5 | 0 |
+| Earlier combination | 0 / 5 | 0 |
+| Estimates only | 0 / 5 | 0 |
+| Forward + chemistry estimates only | 0 / 5 | 0 |
+| Forward + estimates only | 0 / 5 | 0 |
+| Forward + first layer | 0 / 5 | 0 |
+| Forward + hidden | 0 / 5 | 0 |
+| Forward + hidden · compressed tissue | 0 / 5 | 0 |
+| Forward + hidden · measured tissue | 0 / 5 | 0 |
+| Forward + landmarks | 0 / 5 | 0 |
+| Forward + opposite | 0 / 5 | 0 |
+| Forward + output | 0 / 5 | 0 |
+| Forward + shuffled | 0 / 5 | 0 |
+| Hidden | 0 / 5 | 0 |
+| Opposite | 0 / 5 | 0 |
+| Three neighbors | 0 / 5 | 0 |
 
 ### Alzheimer’s · reverse drug search · daily
 
