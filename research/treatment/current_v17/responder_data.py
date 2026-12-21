@@ -42,18 +42,18 @@ def reviewed():
 
 
 def labels(rr):
-    parts = [set(x["ingredients"].split("|")) for x in rr]
-    if any(not g or "" in g for g in parts):
-        raise ValueError("Empty ingredient")
-    for j, g in enumerate(parts):
-        for k in range(j):
-            if g & parts[k]:
-                joined = g | parts[k]
-                for u in range(j + 1):
-                    if parts[u] & joined:
-                        parts[u] = joined
-                g = joined
-    return ["|".join(sorted(g)) for g in parts]
+    """Return full connected components, including indirect links through combinations."""
+    owner = {}
+    for r in rr:
+        group = set(r["ingredients"].split("|"))
+        if "" in group:
+            raise ValueError("Empty ingredient")
+        # Resolve every component before changing any links. Overwriting one
+        # too early can drop another member when a new row joins two groups.
+        joined = group.union(*(owner.get(part, set()) for part in group))
+        for part in joined:
+            owner[part] = joined
+    return ["|".join(sorted(owner[r["ingredients"].split("|")[0]])) for r in rr]
 
 
 def observation(m, r, axis, j=0):
