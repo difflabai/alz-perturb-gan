@@ -116,7 +116,7 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![In CALIBREX, the candesartan group started lower on a word test. A year later the adjusted averages were 7.77 words with candesartan and 7.75 with lisinopril. More people left the lisinopril group.](docs/memory.svg)
 
-**Two of four picks stayed on every list.** We used the shorter model answer and wrote the same 39 molecules three ways. Nicotinamide stayed first despite no clear daily benefit. Resveratrol stayed near the top. Averaging the three answers brought galantamine back into the first four. [Check all three lists](research/treatment/current_v17/NOTATION.md)
+**Two of four picks stayed on every list.** We used the shorter model answer and wrote the same 39 molecules three ways. Nicotinamide stayed first despite no clear daily benefit. Resveratrol stayed near the top. Averaging the three answers brought galantamine back into the first four. [Check all three lists](research/treatment/current_v17/NOTATION.md) · [Our rounding check](research/treatment/current_v17/PRECISION.md)
 
 ![The same molecule, lornoxicam, ranked second and 38th. Nicotinamide and resveratrol were always in the top four.](docs/notation.svg)
 
