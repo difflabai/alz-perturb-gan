@@ -68,6 +68,18 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
 
+**All 22 positive RNA results came from the same plate.** Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. [What we learned from the repeats](research/treatment/current_v17/CALIBRATION.md)
+
+![Plate two had 22 of 36 positive results. Using differences at 1 µM left two. Shifting the other way gave plate one nine positives in 21 instead of zero.](docs/calibration-plates.svg)
+
+**Adding reverse search cost us a lab signal.** Suloctidil fell from second to 340th out of 750. The first five missed every tau signal. In the separate test of daily activities, the new list found the same result with galantamine as the simpler searches. [Which drugs dropped out?](research/treatment/current_v17/INVERSE.md)
+
+![Only seven of 13 tau signals could be ranked. The first was second with the forward model and chemistry but 249th with both directions.](docs/inverse.svg)
+
+**We ranked all 1,516 drugs and missed every tau signal in our first five.** Our first signal ranked 195th. Using the first lab reading for both tau and cell energy found four in five. Using tau alone gave us five drugs with low cell energy. [Which comparisons did we recover?](research/treatment/current_v17/EXPANDED.md)
+
+![Of 13 signals among 1,516 drugs, the best came 195th after we combined scores.](docs/expanded.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
@@ -3053,6 +3065,34 @@ Thioflavin T inhibition and inactive optical control. A missing result earns no 
 | Deposited score | 1 / 20 | 7 |
 | Readable | 1 / 20 | 11 |
 
+### Alzheimer’s · learning neural RNA
+
+A positive mean direct brain RNA score at both concentrations. Retrospective. Pick five in each of two held-out blocks. Remove related drugs from training. [Source](research/treatment/current_v17/CALIBRATION_PLAN.md) · [Registered lists](research/rounds/2026-12-21-calibration/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Raw Compressed | 5 / 10 | 0 |
+| Chemistry | 4 / 10 | 0 |
+| Chemistry + Compressed | 4 / 10 | 0 |
+| Chemistry + Measured | 4 / 10 | 0 |
+| Chemistry + ParticleGAN | 4 / 10 | 0 |
+| Chemistry + Tissue | 4 / 10 | 0 |
+| Chemistry + Vehicle | 4 / 10 | 0 |
+| Projection | 4 / 10 | 0 |
+| Raw Measured | 4 / 10 | 0 |
+| Raw ParticleGAN | 4 / 10 | 0 |
+| Raw Tissue | 4 / 10 | 0 |
+| Raw Vehicle | 4 / 10 | 0 |
+| Shuffled training | 4 / 10 | 0 |
+| Fit Tissue | 3 / 10 | 0 |
+| Three neighbors | 3 / 10 | 0 |
+| Amount | 2 / 10 | 0 |
+| Fit Compressed | 2 / 10 | 0 |
+| Fit Measured | 2 / 10 | 0 |
+| Fit ParticleGAN | 2 / 10 | 0 |
+| Fit Vehicle | 2 / 10 | 0 |
+| Training mean | 2 / 10 | 0 |
+
 ### Daily abilities · Additional controls · molecule
 
 Nominal superiority on the selected patient outcome. Harms and clinical size assessed separately. Retrospective comparison of interventions with matched placebo or common background. Select the largest trial per drug. [Source](research/treatment/current_v17/COMPARATORS_PLAN.md) · [Registered lists](research/rounds/2026-12-21-comparators-molecule/picks.json)
@@ -3103,6 +3143,123 @@ Nominal superiority on the selected patient outcome. Harms and clinical size ass
 | ParticleGAN target | 0 / 3 | 1 |
 | Reference target activity | 0 / 3 | 1 |
 | Study size | 0 / 3 | 1 |
+
+### Alzheimer’s · extending the search · all compounds
+
+Both tau checks with cell energy preserved at 5 µM Retrospective. Hold out whole chemical families. Compare five picks on exactly the same drugs. [Source](research/treatment/current_v17/EXPANDED_PLAN.md) · [Registered lists](research/rounds/2026-12-21-expanded-all/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Chemistry | 1 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Chemistry estimates only | 0 / 5 | 0 |
+| Chemistry fill | 0 / 5 | 0 |
+| Estimates only | 0 / 5 | 0 |
+| Forward | 0 / 5 | 0 |
+| Forward + chemistry estimates only | 0 / 5 | 0 |
+| Forward + chemistry fill | 0 / 5 | 0 |
+| Forward + estimates only | 0 / 5 | 0 |
+| Forward + first layer | 0 / 5 | 0 |
+| Forward + hidden | 0 / 5 | 0 |
+| Forward + hidden · compressed tissue | 0 / 5 | 0 |
+| Forward + hidden · measured tissue | 0 / 5 | 0 |
+| Forward + landmarks | 0 / 5 | 0 |
+| Forward + opposite | 0 / 5 | 0 |
+| Forward + output | 0 / 5 | 0 |
+| Forward + shuffled | 0 / 5 | 0 |
+| Hidden | 0 / 5 | 0 |
+| Opposite | 0 / 5 | 0 |
+
+### Alzheimer’s · extending the search · compounds with measured RNA
+
+Both tau checks with cell energy preserved at 5 µM Retrospective. Hold out whole chemical families. Compare five picks on exactly the same drugs. [Source](research/treatment/current_v17/EXPANDED_PLAN.md) · [Registered lists](research/rounds/2026-12-21-expanded-near/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Chemistry | 1 / 5 | 0 |
+| Forward | 1 / 5 | 0 |
+| Chemistry estimates only | 0 / 5 | 0 |
+| Earlier combination | 0 / 5 | 0 |
+| Estimates only | 0 / 5 | 0 |
+| Forward + chemistry estimates only | 0 / 5 | 0 |
+| Forward + estimates only | 0 / 5 | 0 |
+| Forward + first layer | 0 / 5 | 0 |
+| Forward + hidden | 0 / 5 | 0 |
+| Forward + hidden · compressed tissue | 0 / 5 | 0 |
+| Forward + hidden · measured tissue | 0 / 5 | 0 |
+| Forward + landmarks | 0 / 5 | 0 |
+| Forward + opposite | 0 / 5 | 0 |
+| Forward + output | 0 / 5 | 0 |
+| Forward + shuffled | 0 / 5 | 0 |
+| Hidden | 0 / 5 | 0 |
+| Opposite | 0 / 5 | 0 |
+| Three neighbors | 0 / 5 | 0 |
+
+### Alzheimer’s · reverse drug search · daily
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. Same compounds and slots for each ranking, frozen before grading. [Source](research/treatment/current_v17/INVERSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-inverse-daily/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Blank | 1 / 4 | 1 |
+| Combined | 1 / 4 | 2 |
+| Combined unscaled | 1 / 4 | 1 |
+| Combined · measured | 1 / 4 | 2 |
+| Combined · projected average | 1 / 4 | 1 |
+| Enrollment | 1 / 4 | 0 |
+| Forward | 1 / 4 | 2 |
+| Forward · measured | 1 / 4 | 2 |
+| Forward · projected average | 1 / 4 | 1 |
+| Reverse · measured | 1 / 4 | 2 |
+| Difference | 0 / 4 | 2 |
+| Opposite | 0 / 4 | 2 |
+| Reverse | 0 / 4 | 3 |
+| Reverse · projected average | 0 / 4 | 3 |
+| Unscaled | 0 / 4 | 3 |
+
+### Alzheimer’s · reverse drug search · lab
+
+Both tau checks with cell energy preserved at 5 µM Retrospective. Same compounds and slots for each ranking, frozen before grading. [Source](research/treatment/current_v17/INVERSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-inverse-lab/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Chemistry | 1 / 5 | 0 |
+| Forward | 1 / 5 | 0 |
+| Forward · measured | 1 / 5 | 0 |
+| Forward · projected average | 1 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Blank | 0 / 5 | 0 |
+| Combined | 0 / 5 | 0 |
+| Combined unscaled | 0 / 5 | 0 |
+| Combined · measured | 0 / 5 | 0 |
+| Combined · projected average | 0 / 5 | 0 |
+| Difference | 0 / 5 | 0 |
+| Opposite | 0 / 5 | 0 |
+| Reverse | 0 / 5 | 0 |
+| Reverse · measured | 0 / 5 | 0 |
+| Reverse · projected average | 0 / 5 | 0 |
+| Unscaled | 0 / 5 | 0 |
+
+### Alzheimer’s · reverse drug search · rna
+
+A positive mean direct brain RNA score at both concentrations. Retrospective. Same compounds and slots for each ranking, frozen before grading. [Source](research/treatment/current_v17/INVERSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-inverse-rna/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Blank | 4 / 10 | 0 |
+| Chemistry | 4 / 10 | 0 |
+| Forward | 4 / 10 | 0 |
+| Forward · measured | 4 / 10 | 0 |
+| Forward · projected average | 4 / 10 | 0 |
+| Three neighbors | 4 / 10 | 0 |
+| Combined · projected average | 3 / 10 | 0 |
+| Reverse | 3 / 10 | 0 |
+| Reverse · measured | 3 / 10 | 0 |
+| Reverse · projected average | 3 / 10 | 0 |
+| Combined | 2 / 10 | 0 |
+| Combined · measured | 2 / 10 | 0 |
+| Difference | 2 / 10 | 0 |
+| Opposite | 1 / 10 | 0 |
 
 <!-- end follow-ups -->
 
