@@ -55,6 +55,8 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 **Neither familiar tau hit could reach our original top five.** Nifedipine and daunorubicin passed both later checks. No mix of our 16 scores could put either in its group’s top five. Nine other familiar compounds still have unclear results. [What our search could reach](research/treatment/current_v17/ATTAINABLE.md)
 
+**No confirmed pass in the new top five.** Four results were unclear. The three passes further down the list all had low cell energy in at least two human neuron readings. [See the five choices and the safety checks](research/treatment/current_v17/PRIOR_USE.md)
+
 [Did feedback help?](research/treatment/current_v17/ITERATION.md) · [What happened in a second lab?](research/treatment/current_v17/SPIN.md) · [More model tests](research/treatment/current_v17/README.md) · [Earlier results](HISTORY.md)
 
 <details>
