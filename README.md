@@ -24,6 +24,8 @@ A smaller trial used a different regimen and was inconclusive. We’d check dail
 
 **Candesartan deserves a closer look for people with high blood pressure and mild cognitive impairment.** Our model and an earlier study both picked it over lisinopril. People on candesartan finished a timed task faster. At a year the groups recalled almost the same number of words, and no clear advantage showed up in daily life. [Check the memory result](research/treatment/current_v17/MEMORY_PRESSURE.md)
 
+**Two of four picks stayed on every list.** We used the shorter model answer and wrote the same 39 molecules three ways. Nicotinamide stayed first despite no clear daily benefit. Resveratrol stayed near the top. Averaging the three answers brought galantamine back into the first four. [Check all three lists](research/treatment/current_v17/NOTATION.md)
+
 [Open the report](https://difflabai.github.io/alz-perturb-gan/) · [Look up 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Compare the three searches](https://difflabai.github.io/copd-perturb-gan/searches/)
 
 ## Did the lab screen find a lead?
