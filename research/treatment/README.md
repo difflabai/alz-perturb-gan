@@ -39,6 +39,8 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. [What we fixed in ParticleGAN](current_v17/LABELS.md) · [Repeat the training](current_v17/RELEASE.md#run-the-current-training-comparison)
 
+**Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](current_v17/SIGNED.md)
+
 [Did feedback help?](current_v17/ITERATION.md) · [What happened in a second lab?](current_v17/SPIN.md) · [More model tests](current_v17/README.md) · [Earlier results](../../HISTORY.md)
 
 <details>

@@ -1,5 +1,7 @@
 # Did ParticleGAN learn to make better picks from its own results?
 
+[What happened when we allowed negative weights?](SIGNED.md)
+
 **Extra training rounds left nine tau results unclear.** ParticleGAN kept 19 of its first 20 compounds. Eleven passed after one or four rounds. A random forest got 12 passes and seven unclear results. No new medicine emerged.
 
 ![Eleven of 20 passed after one or four rounds and nine remained unclear. A random forest had 12 passes, seven unclear and one failure.](../../../docs/iteration.svg)
