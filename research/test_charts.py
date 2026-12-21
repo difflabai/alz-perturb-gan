@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import calibration_chart, inverse_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import calibration_chart, inverse_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, full_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_resveratrol_chart(self):
+        self.assertIn("current_v17/RESVERATROL.md", (ROOT / "docs/index.html").read_text())
+        image = resveratrol_chart.render()
+        self.assertEqual((ROOT / "docs/resveratrol.svg").read_text(), image)
+        self.assertEqual(ET.fromstring(image).get("role"), "img")
+        self.assertIn("resveratrol among 52", image)
+        self.assertEqual([r[1] for r in resveratrol_chart.read()], [2,14,15,15,42])
+
     def test_long_decoder(self):
         self.assertIn("current_v17/FULL_DECODER.md", (ROOT / "docs/index.html").read_text())
         image = full_chart.render()
