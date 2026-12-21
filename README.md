@@ -1,10 +1,10 @@
 # Did we find a new use for a drug in Alzheimer’s?
 
-**We found no new use for these drugs.** **Resveratrol rose from 28th to 3rd of 39** when we changed how we read the model. We picked up a possible benefit for daily activities, but we lost another one when **galantamine** dropped out. Both results came from secondary tests.
+**Two picks showed slower loss of daily skills.** **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
 
-Google’s **CellGemma** ranked resveratrol third with brain cell patterns learned by **ParticleGAN** and fourth with measured cells. We then found five more drug comparisons. Both lists picked **MK-7622** and **lanabecestat**. Neither showed a clear benefit. [Compare all 39 drugs](research/treatment/current_v17/SECOND_GENE.md) · [Five more comparisons](research/treatment/current_v17/COMPARATORS.md)
+**Would we trust the other picks? No.** Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. [Check all four](research/treatment/current_v17/FULL_DECODER.md) · [Earlier ranking](research/treatment/current_v17/SECOND_GENE.md) · [Five other comparisons](research/treatment/current_v17/COMPARATORS.md)
 
-![Resveratrol moved from 28th to 3rd with ParticleGAN and came fourth with measured tissue. Galantamine fell from third to 12th. Each list had one possible benefit.](docs/second-gene.svg)
+![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](docs/daily-skills.svg)
 
 ## Can the resveratrol result be repeated safely?
 
