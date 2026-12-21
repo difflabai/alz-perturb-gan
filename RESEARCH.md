@@ -14,7 +14,7 @@
 
 In a safety study of **resveratrol**, the daily activity score fell by **6.3 points versus 9.2 on placebo** over a year. This was a secondary finding. People on resveratrol also lost weight.
 
-A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](research/treatment/current_v17/EVERYDAY.md) **Resveratrol passed in one neuron culture** at about 6,300 times the average spinal fluid concentration of resveratrol in that trial. [Compare the two cell cultures](research/treatment/current_v17/SYNAPSE.md)
+A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. [Review the evidence and risks](research/treatment/current_v17/EVERYDAY.md) **Resveratrol passed in one neuron culture** at about 6,300 times the average spinal fluid concentration of resveratrol in that trial. [Compare the two cell cultures](research/treatment/current_v17/SYNAPSE.md) · [Why the model couldn’t distinguish the forms](research/treatment/current_v17/RESVERATROL.md)
 
 ### No drug passed both lab checks.
 
@@ -83,6 +83,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 **We still can’t confirm any of our first five picks in two neuron cultures.** Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. [See every pick and the exposure gap](research/treatment/current_v17/SYNAPSE.md)
 
 ![Only resveratrol and C 646 passed one of the two culture tests. Eight of ten readings are missing at the chosen concentration.](docs/synapse.svg)
+
+**Changing the notation changed the answer.** At the average level measured in spinal fluid, resveratrol ranked 14th of 52. Writing the same chemical structure another valid way dropped it to 42nd. The model can’t choose which form to test. [See what changed](research/treatment/current_v17/RESVERATROL.md)
+
+![Among the same 51 other drugs, resveratrol fell from second at our original model concentration to 14th at its average spinal fluid level. Keeping that level fixed and changing how we wrote the same structure moved it to 42nd.](docs/resveratrol.svg)
 
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 

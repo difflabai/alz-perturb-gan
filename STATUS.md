@@ -2,6 +2,8 @@
 
 **Existing medicines · 21 December 2026**
 
+**21 December 2026** · **Changing the notation changed the answer.** At the average level measured in spinal fluid, resveratrol ranked 14th of 52. Writing the same chemical structure another valid way dropped it to 42nd. The model can’t choose which form to test. [See what changed](research/treatment/current_v17/RESVERATROL.md)
+
 **21 December 2026** · **Two picks showed slower loss of daily skills.** The 39-drug ranking found resveratrol and galantamine. Removing repeated genes changed all four picks. The second pick, semagacestat, worsened function at the higher dose in its trial. [What we learned](research/treatment/current_v17/FULL_DECODER.md)
 
 **21 December 2026** · **Our third choice, resveratrol, passed one test at about 6,300 times the average spinal fluid concentration in a human trial.** The second culture result is missing. None of our five choices has a confirmed pair. [Compare the picks and the doses](research/treatment/current_v17/SYNAPSE.md)
