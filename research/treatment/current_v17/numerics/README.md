@@ -2,7 +2,9 @@
 
 ParticleGAN 0.19.0 sometimes stopped in the middle of training on finite examples. A small number added for stability vanished when the numbers were large. Changing the precision of that calculation let us test the failure on the same data without changing the search budget.
 
-[All failures](failures.json) · [Released search](../ITERATION_PLAN.md) · [Repair plan](../PRECISION_PLAN.md) · [Fit records](../iteration/precision/fits.csv) · [Proposed upstream fix](https://github.com/HyperGAN/ParticleGAN/pull/760)
+[All failures](failures.json) · [Released search](../ITERATION_PLAN.md) · [Repair plan](../PRECISION_PLAN.md) · [Fit records](../iteration/precision/fits.csv) · [Merged fix in ParticleGAN 0.19.1](https://github.com/HyperGAN/ParticleGAN/pull/760)
+
+The [current release](../RELEASE.md) includes the fix. To reproduce the original error use the [0.19.0 environment](../../requirements-0.19.0.txt).
 
 ## Reproduce the error
 

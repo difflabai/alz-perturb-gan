@@ -18,4 +18,4 @@ Start with [the current treatment decisions](research/treatment/README.md). Keep
 
 Use `scripts/train_particlegan.py` for the [current training comparison](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison). It gives both groups equal space in each update and passes labels on every draw.
 
-For new ParticleGAN inference, check the latest stable release (0.19.0 on 19 December 2026) and select the ALZ `unified_v17` formulation explicitly when using its checkpoints. Preserve the training version for historical reproduction. The [earlier PR index](research/treatment/previous.csv) preserves the experimental history. Start new independent reviews from `main`.
+For new ParticleGAN inference, check the latest stable release (0.19.1 on 21 December 2026) and select the ALZ `unified_v17` formulation explicitly when using its checkpoints. Preserve the training version for historical reproduction. The [earlier PR index](research/treatment/previous.csv) preserves the experimental history. Start new independent reviews from `main`.

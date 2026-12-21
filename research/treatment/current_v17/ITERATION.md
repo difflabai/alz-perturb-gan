@@ -90,6 +90,6 @@ python -B iteration_chart.py --check
 python -B -m unittest test_iteration test_iteration_chart
 ```
 
-Add `--refit` to the first two checks to retrain. For the diagnostic, add `--refit --wheel /path/to/particlegan-0.19.0-py3-none-any.whl` to the third check. It verifies the package, applies the [local patch](numerics/pg019-burg.diff) in a temporary copy and retrains only failed runs or those whose starting examples changed. There are 14 generator fits per training split because the feedback and fixed-example searches share the first round. Each fit uses 1,200 updates when it completes. The separate synthetic check uses no assay data.
+Use the [0.19.0 environment](../requirements-0.19.0.txt) for this archived experiment. Add `--refit` to the first two checks to retrain. For the diagnostic, add `--refit --wheel /path/to/particlegan-0.19.0-py3-none-any.whl` to the third check. It verifies the package, applies the [local patch](numerics/pg019-burg.diff) in a temporary copy and retrains only failed runs or those whose starting examples changed. There are 14 generator fits per training split because the feedback and fixed-example searches share the first round. Each fit uses 1,200 updates when it completes. The separate synthetic check uses no assay data.
 
 </details>

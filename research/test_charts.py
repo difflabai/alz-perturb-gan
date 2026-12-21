@@ -480,6 +480,7 @@ class MedicineTests(unittest.TestCase):
             self.assertEqual(sum(row[j] <= k for row in chart.rows), k)
             self.assertTrue(all(1 <= row[j] <= n for row in chart.rows))
         self.assertIn('ParticleGAN 0.19.0', site)
+        self.assertIn('ParticleGAN 0.19.1 reproduced all 18 current fits.', site)
         self.assertIn('CellGemma', site)
         self.assertIn('galantamine', site.lower())
         self.assertIn('No drug passed both lab checks.', site)
@@ -507,6 +508,7 @@ class MedicineTests(unittest.TestCase):
                 self.assertIn("second-gene.svg", alt)
                 self.assertIn("No drug passed both lab checks.", doc)
                 self.assertIn("ParticleGAN 0.19.0", doc)
+                self.assertIn("ParticleGAN 0.19.1 reproduced all 18 current fits.", doc)
                 self.assertIn("CellGemma", doc)
                 alt = next(l for l in doc.splitlines() if l.startswith("![") and "decision.svg" in l)
                 for label, count in decision.results(
