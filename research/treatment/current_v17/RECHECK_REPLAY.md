@@ -2,7 +2,7 @@
 
 20 December 2026 · [Study design](RECHECK_PLAN.md) · [Family holdout and decision rule](RECHECK_FIT_PLAN.md) · [Results](RECHECK.md)
 
-Check out [COPD](https://github.com/difflabai/copd-perturb-gan), [osteoporosis](https://github.com/difflabai/osteoporosis-perturb-gan) and [Alzheimer’s](https://github.com/difflabai/alz-perturb-gan) together. Export LUNG, BONE and NEURON as absolute checkout roots in that order. Use the [current environment](README.md) with Python 3.11, RDKit, PyTorch, scikit-learn, transformers, tokenizers and the published ParticleGAN 0.19.0 wheel. Each directory contains its own stored scores, selections, fit details and outcomes. Run these blocks from `research/treatment/current_v17` in each study.
+Check out [COPD](https://github.com/difflabai/copd-perturb-gan), [osteoporosis](https://github.com/difflabai/osteoporosis-perturb-gan) and [Alzheimer’s](https://github.com/difflabai/alz-perturb-gan) together. Export LUNG, BONE and NEURON as absolute checkout roots in that order. Use the [archived environment](../requirements-0.19.0.txt) with Python 3.11, RDKit, PyTorch, scikit-learn, transformers, tokenizers and the published ParticleGAN 0.19.0 wheel. Each directory contains its own stored scores, selections, fit details and outcomes. Run these blocks from `research/treatment/current_v17` in each study.
 
 ```bash
 export PYTHONPATH="..:../trial_effects"

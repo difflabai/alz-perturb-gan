@@ -47,7 +47,7 @@ This is a retrospective comparison. We knew earlier results. We recorded the [se
 <details>
 <summary>Reproduce the results</summary>
 
-In this directory, use Python 3.11 and [the pinned environment](../requirements.txt). These commands use only published files.
+In this directory, use Python 3.11 and [the pinned environment](../requirements-0.19.0.txt). These commands use only published files.
 
 ```bash
 python -B -m unittest test_recipe_defaults
