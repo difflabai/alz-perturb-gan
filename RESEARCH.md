@@ -92,6 +92,10 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 ![Of 115 lab passes, 52 could reach the top five in their group. The starting rules reached 39. The extra ParticleGAN proposals added none.](docs/attainable.svg)
 
+**No confirmed pass in the new top five.** Four results were unclear. The three passes further down the list all had low cell energy in at least two human neuron readings. [See the five choices and the safety checks](research/treatment/current_v17/PRIOR_USE.md)
+
+![One of the five missed the optical control and four were unclear. The original score found one pass.](docs/prior-use.svg)
+
 **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
 
 **Rosiglitazone didn’t show a consistent benefit.** Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. [Compare the two trials](#matched-trials)
@@ -3298,6 +3302,61 @@ A positive mean direct brain RNA score at both concentrations. Retrospective. Sa
 | Combined · measured | 2 / 10 | 0 |
 | Difference | 2 / 10 | 0 |
 | Opposite | 1 / 10 | 0 |
+
+### Which five compounds would we pick if medicines had their own slots?
+
+Thioflavin T inhibition and inactive optical control. Retrospective. We reserved every candidate family across all groups and compared five choices per rule. Clinical and historical database matches can include experimental or withdrawn compounds. The smaller product subset and earlier search are reported separately. [Source](research/treatment/current_v17/PRIOR_USE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-prior-use/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Deposited score | 1 / 5 | 2 |
+| Joint Full forest | 1 / 5 | 3 |
+| Joint Full logistic | 1 / 5 | 3 |
+| Local | 1 / 5 | 3 |
+| Minimum Full forest | 1 / 5 | 3 |
+| Product Full forest | 1 / 5 | 3 |
+| Raw Average Full forest | 1 / 5 | 3 |
+| Raw Joint Full forest | 1 / 5 | 3 |
+| Raw Joint Full logistic | 1 / 5 | 3 |
+| Raw Minimum Full forest | 1 / 5 | 3 |
+| Raw Product Full forest | 1 / 5 | 3 |
+| Covariance | 0 / 5 | 4 |
+| Equal vote | 0 / 5 | 4 |
+| Example mean | 0 / 5 | 4 |
+| Fixed examples | 0 / 5 | 4 |
+| Fresh | 0 / 5 | 4 |
+| Joint First boosting | 0 / 5 | 4 |
+| Joint First forest | 0 / 5 | 3 |
+| Joint First logistic | 0 / 5 | 4 |
+| Minimum First boosting | 0 / 5 | 4 |
+| Minimum First forest | 0 / 5 | 4 |
+| Minimum First logistic | 0 / 5 | 4 |
+| Minimum Full logistic | 0 / 5 | 4 |
+| ParticleGAN | 0 / 5 | 4 |
+| Product First boosting | 0 / 5 | 4 |
+| Product First forest | 0 / 5 | 3 |
+| Product First logistic | 0 / 5 | 4 |
+| Product Full logistic | 0 / 5 | 4 |
+| Product consensus | 0 / 5 | 3 |
+| Raw Average First boosting | 0 / 5 | 4 |
+| Raw Average First forest | 0 / 5 | 3 |
+| Raw Average First logistic | 0 / 5 | 4 |
+| Raw Average Full logistic | 0 / 5 | 4 |
+| Raw Joint First boosting | 0 / 5 | 4 |
+| Raw Joint First forest | 0 / 5 | 3 |
+| Raw Joint First logistic | 0 / 5 | 4 |
+| Raw Minimum First boosting | 0 / 5 | 4 |
+| Raw Minimum First forest | 0 / 5 | 4 |
+| Raw Minimum First logistic | 0 / 5 | 4 |
+| Raw Minimum Full logistic | 0 / 5 | 4 |
+| Raw Product First boosting | 0 / 5 | 4 |
+| Raw Product First forest | 0 / 5 | 3 |
+| Raw Product First logistic | 0 / 5 | 4 |
+| Raw Product Full logistic | 0 / 5 | 4 |
+| Raw Product consensus | 0 / 5 | 3 |
+| Round 1 | 0 / 5 | 4 |
+| Shuffled | 0 / 5 | 4 |
+| Starting winner | 0 / 5 | 4 |
 
 ### Does ParticleGAN 0.19.1 change which compounds we would test?
 
