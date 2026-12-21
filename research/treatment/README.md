@@ -6,6 +6,12 @@
 
 ![Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.](../../docs/daily-skills.svg)
 
+## Can thinking tests predict everyday skills?
+
+**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped.
+
+![Daily activity prediction error was 3.99 for ParticleGAN versus 3.89 for no difference. With at least 20 people in each group, it was 1.86 versus 1.85.](../../docs/outside.svg)
+
 ## Did our model spot a benefit from donepezil?
 
 **It caught the direction and missed the size.** We found two overlooked comparisons. At 24 weeks people on donepezil scored about 3½ points better than those on placebo on a 100-point daily skills scale. Our forecasts were under one point. Each study still allowed no difference. In one study, more people left the donepezil group after an adverse event. [Check the trials and our separate galantamine results](current_v17/DAD.md)

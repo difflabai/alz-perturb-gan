@@ -61,7 +61,7 @@ from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
-from treatment.current_v17 import calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -225,7 +225,22 @@ def clinical_chart():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 23 or any(not blocks[i].startswith("### ") for i in (0, 4, 7, 10, 13, 16)):
+        if len(blocks) != 26:
+            raise ValueError("Missing additional study comparison")
+        outside_head, outside_text, outside_figure = blocks[4:7]
+        del blocks[4:7]
+        if not outside_head.startswith("### ") or not outside_figure.endswith("](docs/outside.svg)"):
+            raise ValueError("Check the out-of-panel trial chart")
+        outside = Chart(
+            title=outside_chart.TITLE,
+            subtitle='Average daily activity error on a 100-point scale. Lower is better. We required the stated minimum in each group for both tests.',
+            columns=('Group size', 'Our model', 'No difference'),
+            rows=outside_chart.table(),
+            marks=[],
+            height=outside_chart.HEIGHT,
+            source="current_v17/outside/influence.csv",
+        )
+        if any(not blocks[i].startswith("### ") for i in (0, 4, 7, 10, 13, 16)):
             raise ValueError("Expected trials, follow-up and lab screen. See research/PROTOCOL.md")
         (
             verdict, finding, comparison, trial_figure, dad_head, dad_text, dad_figure,
@@ -270,6 +285,14 @@ def feature(name, body, path, chart, title, models):
       {render(comparison)}
     </div>
   </div>
+</section>
+<section class="wrap priority" id="extra-trials">
+  <div>
+    <p class="eyebrow">Another 25 trials</p>
+    <h2>{escape(outside_head[4:])}</h2>
+    {render(outside_text)}
+  </div>
+{chart_html(outside_figure, "outside.svg", outside)}
 </section>
 <section class="wrap priority" id="donepezil">
   <div>
@@ -464,6 +487,7 @@ def build():
     html = report(md, charts, medicines)
     return {
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
+        ROOT / "docs/outside.svg": outside_chart.render(),
         ROOT / "docs/people.svg": previous_figures.people().svg(),
         ROOT / "docs/candidates.svg": previous_figures.candidates().svg(),
         ROOT / "docs/everyday.svg": everyday_chart.render(),
