@@ -180,7 +180,9 @@ def verify(f, m, b):
     baseline_table = pd.concat(
         [baseline(k) for k in dict.fromkeys(x[0] for x in order)], ignore_index=True
     )
-    pd.testing.assert_frame_equal(b, baseline_table, check_exact=True)
+    pd.testing.assert_frame_equal(
+        b.astype({"zero": "float64"}), baseline_table, check_exact=True
+    )
     for table in [f, m]:
         if (
             set(table[GROUP].itertuples(index=False, name=None)) != set(order)
