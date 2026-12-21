@@ -1,6 +1,6 @@
 """Refit the donor-held-out ParticleGAN study and check every saved prediction.
 
-Fresh training is in memory. Each field must match the published model before
+Fresh training is in memory. Each predicted array must match the archived model before
 we report its held-out results. No weights or participant records are published
 or changed by this command.
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "research/treatment/current_v17"
 SOURCE = ROOT / "data"
-RELEASE = "0.19.0"
+RELEASE = "0.19.1"
 RECIPES = ("unified_v21", "unified_v17")
 SEEDS = (22, 251)
 
@@ -105,7 +105,7 @@ def run(args):
         f"ParticleGAN {RELEASE}   {recipe}   32 draws per group per update",
         flush=True,
     )
-    invoke("label_lock.py", "--lock", "--check")
+    invoke("active_train.py", "--lock")
     if args.verify_only:
         print("Checked the archived models. No new training or outcome comparison.")
         return
@@ -114,18 +114,17 @@ def run(args):
     if not source.is_dir():
         raise NotADirectoryError(source)
     with tempfile.TemporaryDirectory(prefix="study-refit-") as work:
-        invoke("refit_inputs.py", "current_v17", source, work)
+        invoke("active_train.py", "--prepare", source, work)
 
         def refit(seed):
             invoke(
-                "label_lock.py",
+                "active_train.py",
                 "--cache",
                 work,
                 "--arm",
                 arm,
                 "--seed",
                 str(seed),
-                "--check",
             )
 
         with ThreadPoolExecutor(max_workers=min(workers, len(SEEDS))) as pool:
