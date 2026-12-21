@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import calibration_chart
+from treatment.current_v17 import calibration_chart, inverse_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_inverse_search(self):
+        self.assertIn("current_v17/INVERSE.md", (ROOT / "docs/index.html").read_text())
+        image = inverse_chart.render()
+        self.assertEqual((ROOT / "docs/inverse.svg").read_text(), image)
+        self.assertEqual(ET.fromstring(image).get("role"), "img")
+        n, found, lost, tests = inverse_chart.rows()
+        self.assertEqual((n, found, lost), (750, 7, 6))
+        self.assertEqual(tests["Combined"]["hits"], "0")
+        self.assertEqual({r["slots"] for r in tests.values()}, {"5"})
+
     def test_assay_calibration(self):
         self.assertIn("current_v17/CALIBRATION.md", (ROOT / "docs/index.html").read_text())
         image = calibration_chart.render()

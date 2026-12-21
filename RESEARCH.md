@@ -72,6 +72,10 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![Plate two had 22 of 36 positive results. Using differences at 1 µM left two. Shifting the other way gave plate one nine positives in 21 instead of zero.](docs/calibration-plates.svg)
 
+**Adding reverse search cost us a lab signal.** Suloctidil fell from second to 340th out of 750. The first five missed every tau signal. In the separate test of daily activities, the new list found the same result with galantamine as the simpler searches. [Which drugs dropped out?](research/treatment/current_v17/INVERSE.md)
+
+![Only seven of 13 tau signals could be ranked. The first was second with the forward model and chemistry but 249th with both directions.](docs/inverse.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
@@ -3135,6 +3139,72 @@ Nominal superiority on the selected patient outcome. Harms and clinical size ass
 | ParticleGAN target | 0 / 3 | 1 |
 | Reference target activity | 0 / 3 | 1 |
 | Study size | 0 / 3 | 1 |
+
+### Alzheimer’s · reverse drug search · daily
+
+Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. Same compounds and slots for each ranking, frozen before grading. [Source](research/treatment/current_v17/INVERSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-inverse-daily/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Blank | 1 / 4 | 1 |
+| Combined | 1 / 4 | 2 |
+| Combined unscaled | 1 / 4 | 1 |
+| Combined · measured | 1 / 4 | 2 |
+| Combined · projected average | 1 / 4 | 1 |
+| Enrollment | 1 / 4 | 0 |
+| Forward | 1 / 4 | 2 |
+| Forward · measured | 1 / 4 | 2 |
+| Forward · projected average | 1 / 4 | 1 |
+| Reverse · measured | 1 / 4 | 2 |
+| Difference | 0 / 4 | 2 |
+| Opposite | 0 / 4 | 2 |
+| Reverse | 0 / 4 | 3 |
+| Reverse · projected average | 0 / 4 | 3 |
+| Unscaled | 0 / 4 | 3 |
+
+### Alzheimer’s · reverse drug search · lab
+
+Both tau checks with cell energy preserved at 5 µM Retrospective. Same compounds and slots for each ranking, frozen before grading. [Source](research/treatment/current_v17/INVERSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-inverse-lab/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Chemistry | 1 / 5 | 0 |
+| Forward | 1 / 5 | 0 |
+| Forward · measured | 1 / 5 | 0 |
+| Forward · projected average | 1 / 5 | 0 |
+| Three neighbors | 1 / 5 | 0 |
+| Blank | 0 / 5 | 0 |
+| Combined | 0 / 5 | 0 |
+| Combined unscaled | 0 / 5 | 0 |
+| Combined · measured | 0 / 5 | 0 |
+| Combined · projected average | 0 / 5 | 0 |
+| Difference | 0 / 5 | 0 |
+| Opposite | 0 / 5 | 0 |
+| Reverse | 0 / 5 | 0 |
+| Reverse · measured | 0 / 5 | 0 |
+| Reverse · projected average | 0 / 5 | 0 |
+| Unscaled | 0 / 5 | 0 |
+
+### Alzheimer’s · reverse drug search · rna
+
+A positive mean direct brain RNA score at both concentrations. Retrospective. Same compounds and slots for each ranking, frozen before grading. [Source](research/treatment/current_v17/INVERSE_PLAN.md) · [Registered lists](research/rounds/2026-12-21-inverse-rna/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Blank | 4 / 10 | 0 |
+| Chemistry | 4 / 10 | 0 |
+| Forward | 4 / 10 | 0 |
+| Forward · measured | 4 / 10 | 0 |
+| Forward · projected average | 4 / 10 | 0 |
+| Three neighbors | 4 / 10 | 0 |
+| Combined · projected average | 3 / 10 | 0 |
+| Reverse | 3 / 10 | 0 |
+| Reverse · measured | 3 / 10 | 0 |
+| Reverse · projected average | 3 / 10 | 0 |
+| Combined | 2 / 10 | 0 |
+| Combined · measured | 2 / 10 | 0 |
+| Difference | 2 / 10 | 0 |
+| Opposite | 1 / 10 | 0 |
 
 <!-- end follow-ups -->
 
