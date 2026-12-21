@@ -158,6 +158,8 @@
       </figcaption>
     </figure><p><strong>All 22 positive RNA results came from the same plate.</strong> Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CALIBRATION.md">What we learned from the repeats</a></p>
 <p><img src="calibration-plates.svg" alt="Plate two had 22 of 36 positive results. Using differences at 1 µM left two. Shifting the other way gave plate one nine positives in 21 instead of zero." /></p>
+<p><strong>Adding reverse search cost us a lab signal.</strong> Suloctidil fell from second to 340th out of 750. The first five missed every tau signal. In the separate test of daily activities, the new list found the same result with galantamine as the simpler searches. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/INVERSE.md">Which drugs dropped out?</a></p>
+<p><img src="inverse.svg" alt="Only seven of 13 tau signals could be ranked. The first was second with the forward model and chemistry but 249th with both directions." /></p>
 <p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
 <p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
@@ -13794,6 +13796,276 @@
 <td>Study size</td>
 <td style="text-align: right;">0 / 3</td>
 <td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--reverse-drug-search--daily" class="level3">
+<h3>Alzheimer’s · reverse drug search · daily</h3>
+<p>Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate. Retrospective. Same compounds and slots for each ranking, frozen before grading. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/INVERSE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-inverse-daily/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blank</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Combined</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Combined unscaled</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Combined · measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Combined · projected average</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Enrollment</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Forward · measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Forward · projected average</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Reverse · measured</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Opposite</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Reverse · projected average</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Unscaled</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--reverse-drug-search--lab" class="level3">
+<h3>Alzheimer’s · reverse drug search · lab</h3>
+<p>Both tau checks with cell energy preserved at 5 µM Retrospective. Same compounds and slots for each ranking, frozen before grading. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/INVERSE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-inverse-lab/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chemistry</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward · measured</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward · projected average</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Three neighbors</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Blank</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined unscaled</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined · measured</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined · projected average</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Opposite</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reverse · measured</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reverse · projected average</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Unscaled</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--reverse-drug-search--rna" class="level3">
+<h3>Alzheimer’s · reverse drug search · rna</h3>
+<p>A positive mean direct brain RNA score at both concentrations. Retrospective. Same compounds and slots for each ranking, frozen before grading. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/INVERSE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-inverse-rna/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blank</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward · measured</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Forward · projected average</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Three neighbors</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined · projected average</td>
+<td style="text-align: right;">3 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td style="text-align: right;">3 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reverse · measured</td>
+<td style="text-align: right;">3 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Reverse · projected average</td>
+<td style="text-align: right;">3 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Combined · measured</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Opposite</td>
+<td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>

@@ -149820,6 +149820,1714 @@
         "research/treatment/current_v17/COMPARATORS_PLAN.md": "e971fcd5f8db7bc28062c5885a89b585dffdbb71a3f579ca45a1e94ecdeb2d64",
         "research/rounds/2026-12-21-comparators-target/outcomes.csv": "8427c0501b089c6949deb145ce2b61b195c417243ddb306ab5d3486c705d979f"
       }
+    },
+    {
+      "id": "2026-12-21-inverse-daily",
+      "status": "Scored",
+      "design": "Retrospective. Same compounds and slots for each ranking, frozen before grading.",
+      "endpoint": "Nominal superiority in daily abilities. A test of ranking only. Larger effects, harms and replication are separate.",
+      "source": "research/treatment/current_v17/INVERSE_PLAN.md",
+      "title": "Alzheimer’s · reverse drug search · daily",
+      "results": [
+        {
+          "method": "Blank",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 1,
+          "yield_bounds": [
+            0.25,
+            0.5
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL3",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL744",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.25,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Combined unscaled",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 1,
+          "yield_bounds": [
+            0.25,
+            0.5
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined · measured",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.25,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1349",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined · projected average",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 1,
+          "yield_bounds": [
+            0.25,
+            0.5
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Enrollment",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.25,
+            0.25
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL3286580",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL3",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Forward",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.25,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL744",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Forward · measured",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.25,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL744",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Forward · projected average",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 1,
+          "yield_bounds": [
+            0.25,
+            0.5
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3286580",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reverse · measured",
+          "hits": 1,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.25,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL799",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL3",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL659",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Difference",
+          "hits": 0,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.0,
+            0.5
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL799",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL887",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL807",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1349",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite",
+          "hits": 0,
+          "budget": 4,
+          "unresolved": 2,
+          "yield_bounds": [
+            0.0,
+            0.5
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL744",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL81",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Reverse",
+          "hits": 0,
+          "budget": 4,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL799",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            }
+          ]
+        },
+        {
+          "method": "Reverse · projected average",
+          "hits": 0,
+          "budget": 4,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL799",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Unscaled",
+          "hits": 0,
+          "budget": 4,
+          "unresolved": 3,
+          "yield_bounds": [
+            0.0,
+            0.75
+          ],
+          "picks": [
+            {
+              "id": "CHEMBL799",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1140",
+              "hit": false
+            },
+            {
+              "id": "CHEMBL45",
+              "hit": null
+            },
+            {
+              "id": "CHEMBL1286",
+              "hit": null
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-21-inverse-daily/round.json": "be8fdc4b0a6faba38b09faed8c15571d2053649fef8539a14a60178fcacd13af",
+        "research/rounds/2026-12-21-inverse-daily/picks.json": "ad61d49e3c4880a1d36c0ba2c24f34927b8f17719b13d6a0f881a088f973b1d7",
+        "research/treatment/current_v17/INVERSE_PLAN.md": "0c14bdb5b0511af57e9cc399455aac6204bb8aa0953832adb381037191b3d79f",
+        "research/rounds/2026-12-21-inverse-daily/outcomes.csv": "e8c9492487d327b187a76033d5b72b3674ca59089be5fb89182c603a9e30b5e7"
+      }
+    },
+    {
+      "id": "2026-12-21-inverse-lab",
+      "status": "Scored",
+      "design": "Retrospective. Same compounds and slots for each ranking, frozen before grading.",
+      "endpoint": "Both tau checks with cell energy preserved at 5 µM",
+      "source": "research/treatment/current_v17/INVERSE_PLAN.md",
+      "title": "Alzheimer’s · reverse drug search · lab",
+      "results": [
+        {
+          "method": "Chemistry",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "CLOFAZIMINE (WDQPAMHFFCXSNU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PERPHENAZINE (RGCVKNLCSQQDEP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Forward",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "CPD000059133 (ZEWQUBUPAILYHI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thioproperazine dimesylate (VZYCZNZBPPHOFY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Forward · measured",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Vatalanib (YCOYDOIWSSHVCK-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CPD000059133 (ZEWQUBUPAILYHI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thioproperazine dimesylate (VZYCZNZBPPHOFY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Forward · projected average",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "PENFLURIDOL, antipsychotic (MDLAAYDRRZXJIF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Suloctidil (BFCDFTHTSVTWOG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Propidium iodide (ZDWVWKDAWBGPDN-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "HYDROXYCHLOROQUINE (XXSMGPRMXLTPCZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Thioproperazine dimesylate (VZYCZNZBPPHOFY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Three neighbors",
+          "hits": 1,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "Corynanthine (BLGXFZZNTVWLAY-SCYLSFHTSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FENBENDAZOLE (HDDSHPAODJUKPD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Vincamine (RXPRRQLKFXBCSJ-GIVPXCGWSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ATORVASTATIN (XUKUURHRXDUEBC-KAYWLYCHSA-N)",
+              "hit": true
+            },
+            {
+              "id": "Diphenidol hydrochloride (OGAKLTJNUQRZJU-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Blank",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "EXALAMIDE (CKSJXOVLXUMMFF-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Raclopride (WAOQONBSWFLFPE-VIFPVBQESA-N)",
+              "hit": false
+            },
+            {
+              "id": "Potent and selective serotonin reuptake inhibitor (FZSPJBYOKQPKCD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "METHAZOLAMIDE (FLOSMHQXBMRNHR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TOLAZOLINE HYDROCHLORIDE (JIVZKJJQOZQXQB-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ZAPRINAST (REZGGXNDEMKIQB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUCONAZOLE (RFHAOTPXVQNOHP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "SULINDAC (MLKXDPUZXIRXEP-MFOYZWKCSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHLOROQUINE DIPHOSPHATE (WHTVZRBIWZFKQO-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined unscaled",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SULINDAC (MLKXDPUZXIRXEP-MFOYZWKCSA-N)",
+              "hit": false
+            },
+            {
+              "id": "L-Glutamic acid, N-[4-[[(2,4-diamino-6-pteridinyl)methyl]methylamino]benzoyl]- [CAS] (FBOZXECLQNJBKD-ZDUSSCGKSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Dimethisoquin hydrochloride (XNMYNYSCEJBRPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Isradipine (HMJIYCCIJYRONP-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUCONAZOLE (RFHAOTPXVQNOHP-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined · measured",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SULINDAC (MLKXDPUZXIRXEP-MFOYZWKCSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Dimethisoquin hydrochloride (XNMYNYSCEJBRPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHLOROQUINE DIPHOSPHATE (WHTVZRBIWZFKQO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TELMISARTAN (RMMXLENWKUUMAY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined · projected average",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CPD000326936 (WSEQXVZVJXJVFP-FQEVSTJZSA-N)",
+              "hit": false
+            },
+            {
+              "id": "THIABENDAZOLE (WJCNZQLZVWNLKY-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ZAPRINAST (REZGGXNDEMKIQB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Benoxinate hydrochloride (CMHHMUWAYWTMGS-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "FLUCONAZOLE (RFHAOTPXVQNOHP-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Difference",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "AMRINONE (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "TIMONACIC (DZLNHFMRPBPULJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Salicylic acid (YGSDEFSMJLZEOE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BETHANECHOL CHLORIDE (NZUPCNDJBJXXRF-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "CHLORMEZANONE (WEQAYVWKMWHEJO-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CLOPIDOGREL SULFATE (GKTWGGQPFAXNFI-HNNXBMFYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Ritanserin, Potent 5-HT2 serotonin receptor antagonist which passes the blood-brain barrier (JUQLTPCYUFPYKE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Danazol (POZRVZJJTULAOH-LHZXLZLDSA-N)",
+              "hit": false
+            },
+            {
+              "id": "DIPYRIDAMOLE (IZEKFCXSFNUWAM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BROMHEXINE HYDROCHLORIDE (OJGDCBLYJGHCIH-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reverse",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "AMRINONE (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHLORMEZANONE (WEQAYVWKMWHEJO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Anticonvulsant; anti-epileptic (CXOFVDLJLONNDW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Cilostazol (RRGUKTPIGVIEKM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PYRIDOSTIGMINE BROMIDE (RVOLLAQWKVFTGE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reverse · measured",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "NIFEDIPINE (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "AMRINONE (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "MOXIFLOXACIN HYDROCHLORIDE, antibacterial (FABPRXSRWADJSP-MEDUHNTESA-N)",
+              "hit": false
+            },
+            {
+              "id": "BETHANECHOL CHLORIDE (NZUPCNDJBJXXRF-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "PYRIDOSTIGMINE BROMIDE (RVOLLAQWKVFTGE-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Reverse · projected average",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "AMRINONE (RNLQIBCLLYYYFJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Anticonvulsant; anti-epileptic (CXOFVDLJLONNDW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "CHLORMEZANONE (WEQAYVWKMWHEJO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PYRIDOSTIGMINE BROMIDE (RVOLLAQWKVFTGE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "NIFEDIPINE (HYIMSNHJOBLJNT-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Unscaled",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CHLORMEZANONE (WEQAYVWKMWHEJO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "PYRIDOSTIGMINE BROMIDE (RVOLLAQWKVFTGE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "BETHANECHOL CHLORIDE (NZUPCNDJBJXXRF-UHFFFAOYSA-O)",
+              "hit": false
+            },
+            {
+              "id": "Anticonvulsant; anti-epileptic (CXOFVDLJLONNDW-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "Buflomedil HCl (OWYLAEYXIQKAOL-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-21-inverse-lab/round.json": "dca98f0c1da9f31d27f2e3fd0fa96b60246db17e953dc2647f3579b6feb2ff4c",
+        "research/rounds/2026-12-21-inverse-lab/picks.json": "76f141f54a09abab33f7b668c6158150b8718cf0ed1a344494e988208d70cd30",
+        "research/treatment/current_v17/INVERSE_PLAN.md": "0c14bdb5b0511af57e9cc399455aac6204bb8aa0953832adb381037191b3d79f",
+        "research/rounds/2026-12-21-inverse-lab/outcomes.csv": "b7ec68f920c041692135b4276694f826e14501a70fbf683022a1d0f0cf081baa"
+      }
+    },
+    {
+      "id": "2026-12-21-inverse-rna",
+      "status": "Scored",
+      "design": "Retrospective. Same compounds and slots for each ranking, frozen before grading.",
+      "endpoint": "A positive mean direct brain RNA score at both concentrations.",
+      "source": "research/treatment/current_v17/INVERSE_PLAN.md",
+      "title": "Alzheimer’s · reverse drug search · rna",
+      "results": [
+        {
+          "method": "Blank",
+          "hits": 4,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "zm-447439 (OGNYUTNQZVRGMN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "r 59-022 (MFVJXLPANKSLLD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gsk1070916 (QTBWCSQGBMPECM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "tofacitinib (UJLAWZDWDVHWOW-YPMHNXCESA-N)",
+              "hit": false
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "azd-1480 (PDOQBOJDRPLBQU-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "lapatinib (BCFGMOOMADDAQU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Chemistry",
+          "hits": 4,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "r 59-022 (MFVJXLPANKSLLD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "brivanib (WCWUXEGQKLTGDX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "regorafenib (FNHKPVJBJVTLMP-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Forward",
+          "hits": 4,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "entinostat (INVTYAOGFAGBOE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "r 59-022 (MFVJXLPANKSLLD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Forward · measured",
+          "hits": 4,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "r 59-022 (MFVJXLPANKSLLD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "entinostat (INVTYAOGFAGBOE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Forward · projected average",
+          "hits": 4,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "entinostat (INVTYAOGFAGBOE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "r 59-022 (MFVJXLPANKSLLD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Three neighbors",
+          "hits": 4,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.4,
+            0.4
+          ],
+          "picks": [
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "brivanib (WCWUXEGQKLTGDX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "entinostat (INVTYAOGFAGBOE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "azd-1480 (PDOQBOJDRPLBQU-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Combined · projected average",
+          "hits": 3,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "tofacitinib (UJLAWZDWDVHWOW-YPMHNXCESA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gefitinib (XGALLCVXEZPNRQ-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Reverse",
+          "hits": 3,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gsk1070916 (QTBWCSQGBMPECM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "zm-447439 (OGNYUTNQZVRGMN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "brivanib (WCWUXEGQKLTGDX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "y-27632 (IYOZTVGMEWJPKR-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Reverse · measured",
+          "hits": 3,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pazopanib (CUIHSIWYWATEQL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "plx-4720 (YZDJQTHVDDOVHR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gsk1070916 (QTBWCSQGBMPECM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "y-27632 (IYOZTVGMEWJPKR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Reverse · projected average",
+          "hits": 3,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3,
+            0.3
+          ],
+          "picks": [
+            {
+              "id": "gsk1070916 (QTBWCSQGBMPECM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "tofacitinib (UJLAWZDWDVHWOW-YPMHNXCESA-N)",
+              "hit": false
+            },
+            {
+              "id": "pazopanib (CUIHSIWYWATEQL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "imatinib (KTUFNOKKBVMGRW-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "y-27632 (IYOZTVGMEWJPKR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined",
+          "hits": 2,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "brivanib (WCWUXEGQKLTGDX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "entinostat (INVTYAOGFAGBOE-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "vandetanib (UHTHHESEBZOYNR-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dasatinib (ZBNZXTGUTAYRHI-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Combined · measured",
+          "hits": 2,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ruxolitinib (HFNKQEVNSGCOJV-OAHLLOKOSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "plx-4720 (YZDJQTHVDDOVHR-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "erlotinib (AAKJLRGGTJKAMG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Difference",
+          "hits": 2,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.2,
+            0.2
+          ],
+          "picks": [
+            {
+              "id": "sb202190 (QHKYPYXTTXKZST-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "gsk1070916 (QTBWCSQGBMPECM-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "brivanib (WCWUXEGQKLTGDX-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pf04217903 (PDMUGYOXRHVNMO-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "torin1 (AKCRNFFTGXBONI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "rucaparib (HMABYWSNWIZPAG-UHFFFAOYSA-N)",
+              "hit": true
+            },
+            {
+              "id": "dabrafenib (BFSMGDJOXZAERB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "xmd16-144 (XGICKGXGLUYWDW-MDWZMJQESA-N)",
+              "hit": false
+            },
+            {
+              "id": "az-628 (ZGBGPEDJXCYQPH-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "ly2090314 (HRJWTAWVFDCTGO-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Opposite",
+          "hits": 1,
+          "budget": 10,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.1,
+            0.1
+          ],
+          "picks": [
+            {
+              "id": "zm-447439 (OGNYUTNQZVRGMN-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "tofacitinib (UJLAWZDWDVHWOW-YPMHNXCESA-N)",
+              "hit": false
+            },
+            {
+              "id": "bx-912 (DMMILYKXNCVKOJ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "r 59-022 (MFVJXLPANKSLLD-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "pazopanib (CUIHSIWYWATEQL-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "nilotinib (HHZIURLSWUIHRB-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "lapatinib (BCFGMOOMADDAQU-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "canertinib (OMZCMEYTWSXEPZ-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "dasatinib (ZBNZXTGUTAYRHI-UHFFFAOYSA-N)",
+              "hit": false
+            },
+            {
+              "id": "azd-1480 (PDOQBOJDRPLBQU-UHFFFAOYSA-N)",
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-21-inverse-rna/round.json": "a9649bc8cbafdb998a45000e8e1bf90f372ca2667f97f0ed15262375d21e3d3b",
+        "research/rounds/2026-12-21-inverse-rna/picks.json": "69426ee3f689b123b70d5aed454da899a3367a5ad9b2adcd08f001d3f7c7386c",
+        "research/treatment/current_v17/INVERSE_PLAN.md": "0c14bdb5b0511af57e9cc399455aac6204bb8aa0953832adb381037191b3d79f",
+        "research/rounds/2026-12-21-inverse-rna/outcomes.csv": "09089ea416ab6c4fbc41858fab3f3de83e0f63770d57cdcbd13176e02fb71f02"
+      }
     }
   ]
 }
