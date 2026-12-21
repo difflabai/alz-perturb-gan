@@ -39,6 +39,8 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 **Both lists found the same possible benefit with resveratrol.** On a separate five-drug test, both picked the same two misses. Two studies of rivastigmine patches found less decline with the higher strength. Our ingredient scores cannot tell strengths apart. [What changed with dose?](research/treatment/current_v17/COMPARATORS.md)
 
+**All 22 positive RNA results came from the same plate.** Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. [What we learned from the repeats](research/treatment/current_v17/CALIBRATION.md)
+
 After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. [What we fixed in ParticleGAN](research/treatment/current_v17/LABELS.md) · [Repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison)
 
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)

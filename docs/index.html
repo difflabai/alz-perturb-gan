@@ -156,7 +156,9 @@
         <details><summary>View as a table</summary><table><caption>Which drug changed gene activity more?</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High level</th><th scope="col">Lower levels</th></tr></thead><tbody><tr><th scope="row">Lab repeats</th><td data-label="High level">54.2%</td><td data-label="Lower levels">55.7%</td></tr><tr><th scope="row">Other cells</th><td data-label="High level">54.4%</td><td data-label="Lower levels">51.4%</td></tr><tr><th scope="row">Regression</th><td data-label="High level">51.1%</td><td data-label="Lower levels">52.6%</td></tr><tr><th scope="row">ParticleGAN 1</th><td data-label="High level">50.0%</td><td data-label="Lower levels">55.0%</td></tr><tr><th scope="row">ParticleGAN 2</th><td data-label="High level">51.5%</td><td data-label="Lower levels">52.2%</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/plate_order/orders.csv">Source data</a>
       </figcaption>
-    </figure><p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
+    </figure><p><strong>All 22 positive RNA results came from the same plate.</strong> Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CALIBRATION.md">What we learned from the repeats</a></p>
+<p><img src="calibration-plates.svg" alt="Plate two had 22 of 36 positive results. Using differences at 1 µM left two. Shifting the other way gave plate one nine positives in 21 instead of zero." /></p>
+<p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
 <p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
 <p><strong>Rosiglitazone didn’t show a consistent benefit.</strong> Both ParticleGAN runs picked it. We recovered 2,168 scores for everyday skills. A small benefit at the lower amount in one trial didn’t hold up in the other. <a href="#matched-trials">Compare the two trials</a></p>
@@ -13457,6 +13459,126 @@
 <td>Readable</td>
 <td style="text-align: right;">1 / 20</td>
 <td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alzheimers--learning-neural-rna" class="level3">
+<h3>Alzheimer’s · learning neural RNA</h3>
+<p>A positive mean direct brain RNA score at both concentrations. Retrospective. Pick five in each of two held-out blocks. Remove related drugs from training. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/CALIBRATION_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-calibration/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw Compressed</td>
+<td style="text-align: right;">5 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Compressed</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Measured</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + ParticleGAN</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Tissue</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Vehicle</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Projection</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Raw Measured</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Raw ParticleGAN</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Raw Tissue</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Raw Vehicle</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Shuffled training</td>
+<td style="text-align: right;">4 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fit Tissue</td>
+<td style="text-align: right;">3 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Three neighbors</td>
+<td style="text-align: right;">3 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fit Compressed</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fit Measured</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fit ParticleGAN</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fit Vehicle</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Training mean</td>
+<td style="text-align: right;">2 / 10</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
