@@ -52,7 +52,7 @@ We found 18 medicines that changed gene activity in an initial test. Eight also 
 
 After we fixed training, the model learned the difference between the neuron groups. A simple average still predicted that difference more accurately in people left out of training. [What we fixed in ParticleGAN](research/treatment/current_v17/LABELS.md) · [Repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison)
 
-**Switching to the model found no extra positive trial.** Both lists used CellGemma. We changed the tissue pattern it started with.
+**Both lists found the same possible benefit.** CellGemma ranked resveratrol third with ParticleGAN and fourth with measured tissue.
 
 **Neither ParticleGAN run found a repeat gene change in ten picks.** Models using other cells found one, belinostat. Cell growth was low and the change didn’t hold up at a lower level. We could compare 169 medicines at one high lab level. Only eight had repeat measurements at two levels within the blood estimates. None passed. Eight is too few to compare lists of ten. Each of 33 methods picked ten from the same 169 medicines. We compared the first lab plate with the remaining plates together. Just two medicines showed a repeat signal. Neither passed on every plate. In a separate check, we compared the same samples with all three patterns. Both earlier matches held up. Both had growth warnings.
 
@@ -67,6 +67,10 @@ After we fixed training, the model learned the difference between the neuron gro
 **How reliable were the earlier rankings?** We put two medicines side by side at the same level and asked which moved gene activity further in the desired direction. The first row shows how often the lab repeated the order. The others show how often each model matched the lab.
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
+
+**Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
+
+![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
 
 **We checked 68 pairs of concentrations in 11 drugs. None passed.** The other drugs lacked two repeated levels we could compare with free blood estimates. [See what’s still missing](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md)
 
@@ -2775,6 +2779,78 @@ Favorable estimate on one specified primary measure with a two-sided P below 0.0
 | Subtract reference · Measured | 0 / 4 | 1 |
 | Subtract reference · ParticleGAN | 0 / 4 | 1 |
 
+### Allowing negative weights in the search
+
+Thioflavin T inhibition and inactive optical control. A missing result earns no pass. Retrospective. Five choices per held group of chemical families. Earlier assay results were known. [Source](research/treatment/current_v17/SIGNED_PLAN.md) · [Registered lists](research/rounds/2026-12-20-signed/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Joint First forest | 12 / 20 | 7 |
+| Joint Full forest | 12 / 20 | 7 |
+| Positive Local | 12 / 20 | 8 |
+| Equal vote | 11 / 20 | 8 |
+| Example mean | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Fixed examples | 11 / 20 | 9 |
+| Fixed examples round 1 | 11 / 20 | 9 |
+| Fixed examples round 2 | 11 / 20 | 9 |
+| Fixed examples round 3 | 11 / 20 | 9 |
+| Joint Full logistic | 11 / 20 | 8 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN 251 | 11 / 20 | 9 |
+| Positive Covariance | 11 / 20 | 9 |
+| Positive Fixed examples | 11 / 20 | 9 |
+| Positive Fresh | 11 / 20 | 9 |
+| Positive feedback | 11 / 20 | 9 |
+| Positive first round | 11 / 20 | 9 |
+| Previous component search | 11 / 20 | 9 |
+| Product Full forest | 11 / 20 | 9 |
+| Round 1 | 11 / 20 | 9 |
+| Round 2 | 11 / 20 | 9 |
+| Round 3 | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Average Full logistic | 10 / 20 | 10 |
+| Covariance | 10 / 20 | 10 |
+| Forest | 10 / 20 | 9 |
+| Fresh | 10 / 20 | 10 |
+| Fresh round 1 | 10 / 20 | 9 |
+| Fresh round 2 | 10 / 20 | 10 |
+| Fresh round 3 | 10 / 20 | 10 |
+| Full logistic | 10 / 20 | 10 |
+| Full ridge | 10 / 20 | 10 |
+| Local round 1 | 10 / 20 | 9 |
+| Local round 2 | 10 / 20 | 10 |
+| Local round 3 | 10 / 20 | 10 |
+| Minimum Full logistic | 10 / 20 | 9 |
+| Product Full logistic | 10 / 20 | 10 |
+| Stack forest | 10 / 20 | 10 |
+| Stack logistic | 10 / 20 | 9 |
+| Covariance round 1 | 9 / 20 | 11 |
+| Covariance round 2 | 9 / 20 | 11 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Joint First boosting | 9 / 20 | 9 |
+| Local | 9 / 20 | 11 |
+| ParticleGAN | 9 / 20 | 11 |
+| ParticleGAN 22 | 9 / 20 | 11 |
+| Product consensus | 9 / 20 | 10 |
+| Stack ridge | 9 / 20 | 9 |
+| Average First boosting | 8 / 20 | 11 |
+| Average First forest | 8 / 20 | 10 |
+| Covariance round 3 | 8 / 20 | 12 |
+| Minimum First forest | 8 / 20 | 8 |
+| Product First boosting | 8 / 20 | 10 |
+| Product First forest | 8 / 20 | 9 |
+| Average Full forest | 7 / 20 | 13 |
+| Minimum First boosting | 7 / 20 | 11 |
+| Minimum First logistic | 7 / 20 | 12 |
+| Average First logistic | 4 / 20 | 13 |
+| Joint First logistic | 4 / 20 | 14 |
+| Positive Shuffled | 4 / 20 | 9 |
+| Product First logistic | 4 / 20 | 13 |
+| Shuffled | 4 / 20 | 8 |
+| Deposited score | 1 / 20 | 7 |
+| Readable | 1 / 20 | 11 |
+
 ### Alzheimer’s · low energy in neurons · three cell screens
 
 Alzheimer’s · low energy in neurons. One hit means a laboratory warning that needs a tissue check. Four chemical family groups. Five picks per group. Other tissues supplied where stated. [Source](research/treatment/current_v17/THREE_FIT_PLAN.md) · [Registered lists](research/rounds/2026-12-20-three/picks.json)
@@ -2887,6 +2963,95 @@ Alzheimer’s · low energy in neurons. One hit means a laboratory warning that 
 | CellGemma direct | 1 / 20 | 0 |
 | CellGemma generated | 1 / 20 | 0 |
 | Shuffled / Example mean | 1 / 20 | 0 |
+
+### Testing a fifth choice by agreement
+
+Thioflavin T inhibition and inactive optical control. A missing result earns no pass. Retrospective. Five choices per held group of chemical families. Earlier assay results were known. [Source](research/treatment/current_v17/AGREEMENT_PLAN.md) · [Registered lists](research/rounds/2026-12-21-agreement/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Joint First forest | 12 / 20 | 7 |
+| Joint Full forest | 12 / 20 | 7 |
+| Positive Local | 12 / 20 | 8 |
+| Covariance change | 11 / 20 | 8 |
+| Covariance points | 11 / 20 | 9 |
+| Covariance votes | 11 / 20 | 9 |
+| Equal vote | 11 / 20 | 8 |
+| Example mean | 11 / 20 | 9 |
+| First logistic | 11 / 20 | 6 |
+| Fixed examples | 11 / 20 | 9 |
+| Fixed examples round 1 | 11 / 20 | 9 |
+| Fixed examples round 2 | 11 / 20 | 9 |
+| Fixed examples round 3 | 11 / 20 | 9 |
+| Joint Full logistic | 11 / 20 | 8 |
+| Local votes | 11 / 20 | 9 |
+| Minimum Full forest | 11 / 20 | 7 |
+| ParticleGAN 251 | 11 / 20 | 9 |
+| ParticleGAN votes | 11 / 20 | 9 |
+| Positive Covariance | 11 / 20 | 9 |
+| Positive Fixed examples | 11 / 20 | 9 |
+| Positive Fresh | 11 / 20 | 9 |
+| Positive feedback | 11 / 20 | 9 |
+| Positive first round | 11 / 20 | 9 |
+| Previous component search | 11 / 20 | 9 |
+| Product Full forest | 11 / 20 | 9 |
+| Round 1 | 11 / 20 | 9 |
+| Round 2 | 11 / 20 | 9 |
+| Round 3 | 11 / 20 | 9 |
+| Starting winner | 11 / 20 | 8 |
+| Average Full logistic | 10 / 20 | 10 |
+| Covariance | 10 / 20 | 10 |
+| Fixed examples points | 10 / 20 | 10 |
+| Fixed examples votes | 10 / 20 | 9 |
+| Forest | 10 / 20 | 9 |
+| Fresh | 10 / 20 | 10 |
+| Fresh round 1 | 10 / 20 | 9 |
+| Fresh round 2 | 10 / 20 | 10 |
+| Fresh round 3 | 10 / 20 | 10 |
+| Full logistic | 10 / 20 | 10 |
+| Full ridge | 10 / 20 | 10 |
+| Initial agreement | 10 / 20 | 9 |
+| Local points | 10 / 20 | 10 |
+| Local round 1 | 10 / 20 | 9 |
+| Local round 2 | 10 / 20 | 10 |
+| Local round 3 | 10 / 20 | 10 |
+| Minimum Full logistic | 10 / 20 | 9 |
+| ParticleGAN points | 10 / 20 | 10 |
+| Product Full logistic | 10 / 20 | 10 |
+| Stack forest | 10 / 20 | 10 |
+| Stack logistic | 10 / 20 | 9 |
+| Covariance round 1 | 9 / 20 | 11 |
+| Covariance round 2 | 9 / 20 | 11 |
+| Earlier ParticleGAN | 9 / 20 | 9 |
+| Fresh change | 9 / 20 | 7 |
+| Joint First boosting | 9 / 20 | 9 |
+| Local | 9 / 20 | 11 |
+| ParticleGAN | 9 / 20 | 11 |
+| ParticleGAN 22 | 9 / 20 | 11 |
+| Product consensus | 9 / 20 | 10 |
+| Signed winner | 9 / 20 | 11 |
+| Stack ridge | 9 / 20 | 9 |
+| Average First boosting | 8 / 20 | 11 |
+| Average First forest | 8 / 20 | 10 |
+| Covariance round 3 | 8 / 20 | 12 |
+| Fixed examples change | 8 / 20 | 11 |
+| Local change | 8 / 20 | 11 |
+| Minimum First forest | 8 / 20 | 8 |
+| Product First boosting | 8 / 20 | 10 |
+| Product First forest | 8 / 20 | 9 |
+| Average Full forest | 7 / 20 | 13 |
+| Minimum First boosting | 7 / 20 | 11 |
+| Minimum First logistic | 7 / 20 | 12 |
+| Fresh points | 6 / 20 | 7 |
+| Fresh votes | 6 / 20 | 7 |
+| Average First logistic | 4 / 20 | 13 |
+| Joint First logistic | 4 / 20 | 14 |
+| Positive Shuffled | 4 / 20 | 9 |
+| Product First logistic | 4 / 20 | 13 |
+| Shuffled | 4 / 20 | 8 |
+| Shuffled change | 3 / 20 | 11 |
+| Deposited score | 1 / 20 | 7 |
+| Readable | 1 / 20 | 11 |
 
 <!-- end follow-ups -->
 
