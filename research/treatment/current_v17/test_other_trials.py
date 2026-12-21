@@ -79,3 +79,30 @@ class TreatmentComparisons(unittest.TestCase):
             )
             for key in e.index:
                 self.assertAlmostEqual(omissions.at[key, name], e.drop(key).mean())
+
+    def test_lines(self):
+        t = fit.read(fit.OUT / "predictions.csv")
+        result = fit.read(fit.OUT / "slopes.csv").set_index(
+            "scope", verify_integrity=True
+        )
+        self.assertEqual(set(result.index), set(t.scope))
+        for s, g in t.groupby("scope"):
+            row = result.loc[s]
+            for method, key in [
+                ("origin", "real"),
+                ("smooth_linear_3000", "generated"),
+            ]:
+                x = g.x.to_numpy()
+                y = g[method].to_numpy()
+                self.assertAlmostEqual(row[key + "_slope"], x @ y / (x @ x))
+                self.assertAlmostEqual(
+                    row[key + "_mae"],
+                    (g[method] - g.y).abs().groupby(g.key).mean().mean(),
+                )
+            self.assertAlmostEqual(row.generated_mae - row.real_mae, row.difference)
+            left = fit.read(fit.OUT / "leave_one_out.csv")
+            subset = left[left.scope == s]
+            delta = subset.smooth_linear_3000 - subset.origin
+            self.assertEqual(row.omissions_ahead, (delta < 0).sum())
+            self.assertAlmostEqual(row.min_omitted, delta.min())
+            self.assertAlmostEqual(row.max_omitted, delta.max())
