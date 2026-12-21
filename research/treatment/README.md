@@ -47,6 +47,8 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 **We ranked all 1,516 drugs and missed every tau signal in our first five.** Our first signal ranked 195th. Using the first lab reading for both tau and cell energy found four in five. Using tau alone gave us five drugs with low cell energy. [Which comparisons did we recover?](current_v17/EXPANDED.md)
 
+**We still can’t confirm any of our first five picks in two neuron cultures.** Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. [See every pick and the exposure gap](current_v17/SYNAPSE.md)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](current_v17/SIGNED.md)
 
 [Did feedback help?](current_v17/ITERATION.md) · [What happened in a second lab?](current_v17/SPIN.md) · [More model tests](current_v17/README.md) · [Earlier results](../../HISTORY.md)

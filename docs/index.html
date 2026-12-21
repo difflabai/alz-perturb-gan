@@ -60,7 +60,7 @@
   <div>
     <p>In a safety study of <strong>resveratrol</strong>, the daily activity score fell by <strong>6.3 points versus 9.2 on placebo</strong> over a year. This was a secondary finding. People on resveratrol also lost weight.</p>
 
-    <p>A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">Review the evidence and risks</a></p>
+    <p>A smaller trial used a different regimen and was inconclusive. We’d check daily activities, weight and serious harms with the same formulation in an independent trial. The evidence doesn’t justify taking a supplement. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EVERYDAY.md">Review the evidence and risks</a> <strong>Resveratrol passed in one neuron culture</strong> at about 6,300 times the average spinal fluid concentration of resveratrol in that trial. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SYNAPSE.md">Compare the two cell cultures</a></p>
 
   </div>
 </section>
@@ -162,6 +162,8 @@
 <p><img src="inverse.svg" alt="Only seven of 13 tau signals could be ranked. The first was second with the forward model and chemistry but 249th with both directions." /></p>
 <p><strong>We ranked all 1,516 drugs and missed every tau signal in our first five.</strong> Our first signal ranked 195th. Using the first lab reading for both tau and cell energy found four in five. Using tau alone gave us five drugs with low cell energy. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/EXPANDED.md">Which comparisons did we recover?</a></p>
 <p><img src="expanded.svg" alt="Of 13 signals among 1,516 drugs, the best came 195th after we combined scores." /></p>
+<p><strong>We still can’t confirm any of our first five picks in two neuron cultures.</strong> Resveratrol ranked third of 52. It passed in one culture at about 6,300 times the average spinal fluid level in a human study. The other result is missing. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SYNAPSE.md">See every pick and the exposure gap</a></p>
+<p><img src="synapse.svg" alt="Only resveratrol and C 646 passed one of the two culture tests. Eight of ten readings are missing at the chosen concentration." /></p>
 <p><strong>Nine of 20 passed the tau checks, down from 11.</strong> Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SIGNED.md">See the new choices</a></p>
 <p><img src="signed.svg" alt="The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear." /></p>
 <p><strong>We checked 68 pairs of concentrations in 11 drugs. None passed.</strong> The other drugs lacked two repeated levels we could compare with free blood estimates. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PLATES.md">See what’s still missing</a></p>
@@ -14282,6 +14284,206 @@
 <tr>
 <td>Opposite</td>
 <td style="text-align: right;">1 / 10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="structure-of-neurons-with-and-without-microglia" class="level3">
+<h3>Structure of neurons with and without microglia</h3>
+<p>Dendrites and synapses both protected at 12.5 µM with no adverse axon or available neuron signal, in both cultures. Retrospective, 52 compounds and five slots. All chemical training families related to the test compounds were removed. No patient outcomes here. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SYNAPSE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-synapse-bassil/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amyloid and survival neighbors</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Chemistry + Compressed · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Chemistry + Compressed · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Chemistry + Measured · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Chemistry + Measured · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Chemistry + ParticleGAN · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Chemistry + ParticleGAN · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Chemistry alone</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Compressed · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Compressed · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Lower molecular weight</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Measured · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Measured · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>ParticleGAN · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>ParticleGAN · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Tau and ATP neighbors</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Tau and ATP network</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="three-measures-in-a-separate-disease-model" class="level3">
+<h3>Three measures in a separate disease model</h3>
+<p>Day-30 cell markers and impedance in Sanfilippo syndrome type A. Each score must be at least 0.25 and positive in each half. Retrospective, 52 compounds and five slots. All chemical training families related to the test compounds were removed. No patient outcomes here. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SYNAPSE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-21-synapse-greenberg/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amyloid and survival neighbors</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Compressed · CellGemma</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Lower molecular weight</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · CellGemma</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Measured · Reference removed</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>ParticleGAN · CellGemma</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>ParticleGAN · Reference removed</td>
+<td style="text-align: right;">1 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Chemistry + Compressed · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Compressed · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Measured · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + Measured · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + ParticleGAN · CellGemma</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry + ParticleGAN · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Chemistry alone</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Compressed · Reference removed</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Tau and ATP neighbors</td>
+<td style="text-align: right;">0 / 5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Tau and ATP network</td>
+<td style="text-align: right;">0 / 5</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
