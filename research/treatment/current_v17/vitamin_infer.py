@@ -134,7 +134,7 @@ def run(model, device, wheel, cache, check, inspect):
                     state,
                     i,
                     k,
-                    round(torch.cuda.max_vitamin_allocated(device) / 2**30, 2),
+                    round(torch.cuda.max_memory_allocated(device) / 2**30, 2),
                     "GiB",
                     flush=True,
                 )
