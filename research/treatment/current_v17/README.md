@@ -6,6 +6,8 @@
 
 **All 22 positive RNA results came from the same plate.** Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. [What we learned from the repeats](CALIBRATION.md)
 
+**Adding reverse search cost us a lab signal.** Suloctidil fell from second to 340th out of 750. The first five missed every tau signal. In the separate test of daily activities, the new list found the same result with galantamine as the simpler searches. [Which drugs dropped out?](INVERSE.md)
+
 ## Could other drug levels reveal an Alzheimer’s lead?
 
 **No drug passed the gene test at two plausible levels.** We could check 68 pairs of concentrations, but those pairs came from only 11 drugs. Trying other levels added no new drugs. [See every comparison](PLATES.md)
