@@ -13,7 +13,7 @@ import decision
 import explorer
 import figures
 from treatment.plate_order import rank_figure
-from build import Anchors, clinical_chart, everyday_chart, second_gene_chart, study
+from build import Anchors, clinical_chart, comparators_chart, everyday_chart, second_gene_chart, study
 from charts import bars, read
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -429,9 +429,14 @@ class MedicineTests(unittest.TestCase):
         self.assertLess(site.index('src="second-gene.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
+        self.assertIn("research.css?v=patient-21", site)
+        for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
+            self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())
         self.assertEqual((ROOT / "docs/second-gene.svg").read_text(), second_gene_chart.render())
         self.assertIn("current_v17/SECOND_GENE.md", site)
+        self.assertIn("current_v17/COMPARATORS.md", site)
+        self.assertEqual((ROOT / "docs/comparators.svg").read_text(), comparators_chart.render())
         chart = clinical_chart()
         (_, _, _, _, _), rows, n, k = second_gene_chart.rows()
         self.assertEqual(len(chart.rows), len(rows))

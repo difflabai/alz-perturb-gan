@@ -1,6 +1,8 @@
 # Project status
 
-**Existing medicines · 20 December 2026**
+**Existing medicines · 21 December 2026**
+
+**21 December 2026** · **Neither pick improved daily function clearly.** Out of five drugs the model and measured data picked the same two. Nearly all participants in one trial lacked full follow-up. Two trials favored higher-strength rivastigmine patches on daily activities. The model can’t distinguish doses. [Additional trials](research/treatment/current_v17/COMPARATORS.md)
 
 **No drug passed both lab checks.** We could assess **10 of 193 medicines**. All ten fell short. **183** still lack data. A separate [neural experiment](research/treatment/neural/README.md) found no reliable lead. [What could we check next?](research/treatment/first_result/README.md)
 

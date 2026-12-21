@@ -156,18 +156,23 @@ footer a { color: inherit; }
 .lab .sources { margin-top: .7rem; }
 .lead figure { max-width: 30.5rem; justify-self: center; }
 .lead .context a { text-underline-offset: .2em; }
-.lead figcaption table { font-size: clamp(.6875rem, 1.3vw, .91rem); }
-.lead figcaption th, .lead figcaption td { padding: .55em .22em; overflow-wrap: anywhere; }
+.lead figcaption table { font-size: clamp(.81rem, 1.3vw, .91rem); }
+.lead figcaption th, .lead figcaption td { padding: .6em .25em; overflow-wrap: normal; }
 .lead figcaption th:first-child { text-align: left; }
 @media (max-width: 59rem) {
   .priority { display: block; }
   .priority h2 { margin-bottom: 1rem; }
 }
-@media (max-width: 28rem) {
-  .lead figcaption table { table-layout: fixed; width: 100%; }
-  .lead figcaption th:first-child { width: 37%; }
-  .lead figcaption th:nth-child(2) { width: 16%; }
-  .lead figcaption th:nth-child(3) { width: 23%; }
+/* A narrow screen should never turn a drug name into broken syllables. */
+@media (max-width: 32rem) {
+  .lead figcaption table, .lead figcaption tbody, .lead figcaption tr { display: block; width: 100%; }
+  .lead figcaption table { font-size: .94rem; }
+  .lead figcaption caption { display: block; }
+  .lead figcaption thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  .lead figcaption th[scope="row"] { display: block; width: auto; padding: .55rem .75rem; }
+  .lead figcaption td { display: flex; justify-content: space-between; gap: .75rem; padding: .25rem .75rem; border: 0; }
+  .lead figcaption td::before { content: attr(data-label); font-weight: 600; }
+  .lead figcaption tbody tr { padding-bottom: .55rem; }
 }
 
 @media (max-width: 59rem) {
