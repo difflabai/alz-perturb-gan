@@ -68,6 +68,10 @@ After we fixed training, the model learned the difference between the neuron gro
 
 ![Lab repeats agreed on the order 54% of the time at the high level and 56% at lower levels. The two ParticleGAN runs agreed 50.0% and 51.5% of the time at the high level.](docs/order.svg)
 
+**All 22 positive RNA results came from the same plate.** Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. [What we learned from the repeats](research/treatment/current_v17/CALIBRATION.md)
+
+![Plate two had 22 of 36 positive results. Using differences at 1 µM left two. Shifting the other way gave plate one nine positives in 21 instead of zero.](docs/calibration-plates.svg)
+
 **Nine of 20 passed the tau checks, down from 11.** Eleven remained unclear. ParticleGAN proposed 16 extra compounds, including five that passed. A vote changed two picks and left the total at nine. A random forest got 12 passes and seven unclear results. [See the new choices](research/treatment/current_v17/SIGNED.md)
 
 ![The earlier tau rule had 11 passes. The wider search and the vote had nine each, with 11 unclear. The forest had 12 with seven unclear.](docs/signed.svg)
@@ -3052,6 +3056,34 @@ Thioflavin T inhibition and inactive optical control. A missing result earns no 
 | Shuffled change | 3 / 20 | 11 |
 | Deposited score | 1 / 20 | 7 |
 | Readable | 1 / 20 | 11 |
+
+### Alzheimer’s · learning neural RNA
+
+A positive mean direct brain RNA score at both concentrations. Retrospective. Pick five in each of two held-out blocks. Remove related drugs from training. [Source](research/treatment/current_v17/CALIBRATION_PLAN.md) · [Registered lists](research/rounds/2026-12-21-calibration/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Raw Compressed | 5 / 10 | 0 |
+| Chemistry | 4 / 10 | 0 |
+| Chemistry + Compressed | 4 / 10 | 0 |
+| Chemistry + Measured | 4 / 10 | 0 |
+| Chemistry + ParticleGAN | 4 / 10 | 0 |
+| Chemistry + Tissue | 4 / 10 | 0 |
+| Chemistry + Vehicle | 4 / 10 | 0 |
+| Projection | 4 / 10 | 0 |
+| Raw Measured | 4 / 10 | 0 |
+| Raw ParticleGAN | 4 / 10 | 0 |
+| Raw Tissue | 4 / 10 | 0 |
+| Raw Vehicle | 4 / 10 | 0 |
+| Shuffled training | 4 / 10 | 0 |
+| Fit Tissue | 3 / 10 | 0 |
+| Three neighbors | 3 / 10 | 0 |
+| Amount | 2 / 10 | 0 |
+| Fit Compressed | 2 / 10 | 0 |
+| Fit Measured | 2 / 10 | 0 |
+| Fit ParticleGAN | 2 / 10 | 0 |
+| Fit Vehicle | 2 / 10 | 0 |
+| Training mean | 2 / 10 | 0 |
 
 ### Daily abilities · Additional controls · molecule
 
