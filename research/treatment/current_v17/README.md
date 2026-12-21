@@ -2,6 +2,8 @@
 
 **Neither pick improved daily function clearly.** Out of five drugs the model and measured data picked the same two. Nearly all participants in one trial lacked full follow-up. Two trials favored higher-strength rivastigmine patches on daily activities. The model can’t distinguish doses. [Compare the trials and harms](COMPARATORS.md)
 
+**ParticleGAN 0.19.1 reproduced all 18 current fits.** Measured cells still gave the more accurate prediction for new donors. [See the errors and run the comparison](RELEASE.md)
+
 ## Did real measurements help the model?
 
 **All 22 positive RNA results came from the same plate.** Five drugs ran on both plates. Using the repeats at 1 µM to estimate how much the plate mattered left only two positive results. Both our combined model and chemistry alone picked four of the original 22 in ten tries. Neither identified a treatment. [What we learned from the repeats](CALIBRATION.md)
@@ -140,7 +142,7 @@ The longer predictions ordered 7/12 favorable versus adverse pairs using the obs
 
 ## Replay
 
-Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements.txt), including ParticleGAN 0.19.0 and the [explicit ALZ v17 recipe](../formulation.json). The [archived recipe](../formulation.source.json) retains the original release. The current runner checks 0.19.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
+Run in this directory. Obtain the public data with `python -B census_slice.py /path/to/data` in the [separate Census environment](census-requirements.txt). Input and source hashes are checked on the selected data, so HDF5 container layout does not need to be identical. Keep the individual data locally. For the following use [the treatment environment](../requirements-0.19.0.txt), including ParticleGAN 0.19.0 and the [explicit ALZ v17 recipe](../formulation.json). The [archived recipe](../formulation.source.json) retains the original release. The current runner checks 0.19.0 on entry. The CellGemma comparison uses the pinned model and decoder in [generate.py](../generate.py).
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
