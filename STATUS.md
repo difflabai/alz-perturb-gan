@@ -14,6 +14,8 @@
 
 **20 December 2026** · **No drug passed twice.** Of 17 drugs with a second trial, 15 missed at least one test and two are still unclear. [Compare the 17 pairs](research/treatment/current_v17/RECOVERY.md)
 
+**21 December 2026** · **Resveratrol rose from 28th to 3rd of 39.** Reading a second gene brought it into the top four with or without ParticleGAN. It fell to 13th when we subtracted the response in reference tissue. [Compare both directions](research/treatment/current_v17/SECOND_GENE.md)
+
 **20 December 2026** · **Two of 121 compounds repeated a blood RNA change. Neither passed the full test.** One, SGC-CBP30, came close enough to help check how we measure the response. It’s a research tool. [Compare the 121 drugs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD_DRUGS.md)
 
 **20 December 2026** · **The blood model picked up differences between people with and without Alzheimer’s. It couldn’t reliably predict who progressed.** We tested that question in 52 people with mild impairment. Adding either model to age and sex made the ordering slightly worse. [Compare diagnosis with later progression](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/BLOOD.md)
