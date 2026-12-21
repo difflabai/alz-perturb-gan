@@ -14,13 +14,24 @@ import explorer
 import figures
 from treatment.current_v17 import calibration_chart, inverse_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
-from build import Anchors, clinical_chart, comparators_chart, everyday_chart, second_gene_chart, study
+from build import Anchors, clinical_chart, comparators_chart, everyday_chart, full_chart, second_gene_chart, study
 from charts import bars, read
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_long_decoder(self):
+        self.assertIn("current_v17/FULL_DECODER.md", (ROOT / "docs/index.html").read_text())
+        image = full_chart.render()
+        self.assertEqual((ROOT / "docs/decoder.svg").read_text(), image)
+        self.assertEqual(ET.fromstring(image).get("role"), "img")
+        n, k, rows = full_chart.rows()
+        self.assertEqual((n, k), (39, 4))
+        for col in range(5):
+            self.assertEqual(sorted(r[col] for _, r, _ in rows if r[col] <= k), list(range(1, k + 1)))
+        self.assertIn("8,192", image)
+
     def test_prior_chart(self):
         self.assertIn("current_v17/PRIOR_USE.md", (ROOT / "docs/index.html").read_text())
         image = prior_chart.render()
@@ -183,7 +194,7 @@ class ReportTests(unittest.TestCase):
         study = (ROOT / "RESEARCH.md").read_text()
         treatments = (ROOT / "research/treatment/README.md").read_text()
         site = (ROOT / "docs/index.html").read_text()
-        names = ("second-gene.svg", "decision.svg", "search.svg", "methods.svg", "order.svg")
+        names = ("daily-skills.svg", "decision.svg", "search.svg", "methods.svg", "order.svg")
         for name in names:
             self.assertEqual(site.count(f'src="{name}"'), 1)
             for doc in (root, study):
@@ -484,11 +495,11 @@ class MedicineTests(unittest.TestCase):
                 self.assertEqual(decision.outcome(r)[0], decision.MISS)
 
     def test_verdict_before_other_tests(self):
-        title = "We found no new use for these drugs."
+        title = "Two picks showed slower loss of daily skills."
         site = (ROOT / "docs/index.html").read_text()
         self.assertIn(f"<h1>{title}</h1>", site)
-        self.assertLess(site.index(title), site.index('src="second-gene.svg"'))
-        self.assertLess(site.index('src="second-gene.svg"'), site.index('id="trial-question"'))
+        self.assertLess(site.index(title), site.index('src="daily-skills.svg"'))
+        self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
         self.assertIn("research.css?v=patient-21", site)
@@ -500,11 +511,17 @@ class MedicineTests(unittest.TestCase):
         self.assertIn("current_v17/COMPARATORS.md", site)
         self.assertEqual((ROOT / "docs/comparators.svg").read_text(), comparators_chart.render())
         chart = clinical_chart()
-        (_, _, _, _, _), rows, n, k = second_gene_chart.rows()
-        self.assertEqual(len(chart.rows), len(rows))
-        for j in (1, 2, 3):
-            self.assertEqual(sum(row[j] <= k for row in chart.rows), k)
-            self.assertTrue(all(1 <= row[j] <= n for row in chart.rows))
+        self.assertIn("We found no new use for these drugs.", site)
+        self.assertEqual((ROOT / "docs/daily-skills.svg").read_text(), full_chart.headline())
+        self.assertEqual(ET.fromstring(full_chart.headline()).get("role"), "img")
+        n, k, rows = full_chart.rows()
+        self.assertEqual((n, k), (39, 4))
+        self.assertEqual([row[0] for row in chart.rows], [name for name, _, _ in rows[:k]])
+        self.assertEqual([row[1] for row in chart.rows], list(range(1,k+1)))
+        self.assertEqual([row[2] for row in chart.rows], [ranks[3] for _,ranks,_ in rows[:k]])
+        self.assertEqual([row[3] for row in chart.rows].count("Less decline"), 2)
+        self.assertEqual(chart.rows[1][3], "Harm at higher dose")
+        self.assertIn("current_v17/FULL_DECODER.md", site)
         self.assertIn('ParticleGAN 0.19.0', site)
         self.assertIn('ParticleGAN 0.19.1 reproduced all 18 current fits.', site)
         self.assertIn('CellGemma', site)
@@ -531,7 +548,7 @@ class MedicineTests(unittest.TestCase):
                 self.assertIn(title, doc[:220])
             if "repurpose/" not in path:
                 alt = next(l for l in doc.splitlines() if l.startswith("!["))
-                self.assertIn("second-gene.svg", alt)
+                self.assertIn("daily-skills.svg", alt)
                 self.assertIn("No drug passed both lab checks.", doc)
                 self.assertIn("ParticleGAN 0.19.0", doc)
                 self.assertIn("ParticleGAN 0.19.1 reproduced all 18 current fits.", doc)

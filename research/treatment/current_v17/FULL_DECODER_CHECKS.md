@@ -1,0 +1,15 @@
+# How much of the ranking comes from repeated genes or blanks?
+
+21 December 2026. This is an additional diagnostic on the [longer response study](FULL_DECODER_PLAN.md). We know the older trial results and have graded the new bone predictions. We have read partial lung and Alzheimer’s outputs to check the decoder and have not ranked the new predictions for either of those projects. This amendment cannot change any primary test, award another win or supply more independent observations.
+
+## A valid empty result
+
+One of the COPD outputs (tetomilast, ParticleGAN, seed 61) stopped after a single gene outside our reference. Our extra check rejected this case even though both our [archived decoder](../score.py) and the [Google example](https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md) leave all residuals at zero when no gene matches. Use their unchanged output exactly. Never reroll. Report zero coverage explicitly. A zero vector **before** subtraction can have a nonzero score after subtracting the two blanks. An angle between raw prefixes is missing if either length is zero. Still stop if a required **blank-subtracted** score itself is undefined. Preserve the other projects' original locks and data.
+
+## Additional checks
+
+Use all saved draws and the original token limits, signs, gene support, tissue differences, seed aggregation, ranking, outcomes and budgets. For each tissue state compare these rules with the primary decoded result. Recompute the entire short and long versions of each change. No change to the model inputs or selected trials.
+
+* Collapse each sign list to its first occurrence of each gene. Recompute ranks and list lengths for the decoder. When a gene occurs with both signs, first retain both as in the original (negative assignment last). Separately drop every conflicting gene from both lists. If either filter empties the list, use the decoder's zero residual. Report changes to the number of genes, score, ranks and selected drugs.
+* To isolate the blanks, compare the original result with the first blank alone, second alone, and no subtraction. Also assign zero credit to an empty drug response even after blank subtraction. A raw zero with no blank subtraction gets a zero **score** by convention. If a single-blank or filtered vector exactly cancels, record zero as a convention and report it. Report a comparison excluding compounds with any unrepresented drug draw in any state, only when enough compounds remain to exceed the budget. Show coverage of the two blanks.
+* As a no-drug control, use the negative mean blank itself. A constant cannot distinguish the drugs within a draw. Compare each actual drug score with the no-drug score and the gap between the two blanks. For every compound report how often the direction survives and how often the drug beats that control. Reverse signs are not expected to indicate human harms. Keep known passes, misses and unknowns distinct. Check rank agreement and selection overlap. Report all methods even when they disagree. These retrospective checks measure sensitivity only.
