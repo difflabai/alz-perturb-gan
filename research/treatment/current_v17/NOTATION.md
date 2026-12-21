@@ -4,6 +4,8 @@
 
 ![Ranks among 39 drugs. Resveratrol stayed in the top three and galantamine moved from 12th to fifth to third. Lornoxicam fell from second to 38th.](../../../docs/notation.svg)
 
+At higher precision, [each rewrite still changed three of four picks](PRECISION.md) when we used just the first positive gene.
+
 ## Which results deserve a closer look?
 
 * **Resveratrol** stayed visible in this test at a fixed concentration. In a [different test using the amount in spinal fluid](RESVERATROL.md), its rank ranged from 14th to 42nd of 52. The [daily skills finding](RECOVERY.md) still needs an independent check of the same formulation, benefits and harms.
