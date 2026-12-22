@@ -1,5 +1,7 @@
 # Did the diabetes drugs help memory or daily life?
 
+[See our later direct comparison of two kinds of diabetes medicine](DIABETES_CHOICE.md)
+
 **Neither dapagliflozin nor empagliflozin showed a clear advantage on a thinking test.** Our model put them third and ninth of nine. The measured tissue ranked them the same way. A short study for each drug leaves us unable to say whether either preserves independence. We would give these drugs **lower priority for Alzheimer’s treatment** than a candidate with evidence on everyday tasks. This comparison gives no reason to change diabetes care.
 
 ![Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.](../../../docs/metabolic.svg)

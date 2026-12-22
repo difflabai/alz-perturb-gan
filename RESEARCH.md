@@ -60,11 +60,11 @@
 
 ![On the daily activity scale, vitamin E preserved 3.15 points versus placebo, memantine 1.98 and the combination 1.76. Only the vitamin E interval excluded zero. All groups declined.](docs/vitamin.svg)
 
-### Did either diabetes drug help people think?
+### Did people taking diabetes drugs report fewer thinking problems?
 
-**Neither showed a clear benefit.** Dapagliflozin ranked third of nine and empagliflozin ranked last. We checked both against thinking tests in people, including results missing from the trial registry. The studies lasted four and twelve weeks. They can’t tell us who stays independent longer. [See what the tests measured](research/treatment/current_v17/METABOLIC.md)
+Our model chose **dapagliflozin** over sitagliptin. The trial gave no Alzheimer’s count. We saw no clear difference in new thinking problems among 467 people taking these types of drug. [Check the 11 trials and survey](research/treatment/current_v17/DIABETES_CHOICE.md) · [See the shorter thinking tests](research/treatment/current_v17/METABOLIC.md)
 
-![Dapagliflozin had a 1.5 point advantage on a thinking test at 12 weeks and empagliflozin 0.2 at four weeks. Both 95% intervals also allow worse performance than placebo.](docs/metabolic.svg)
+![One of 11 diabetes trials listed Alzheimer’s dementia. It reported zero in both groups. It compared empagliflozin with linagliptin.](docs/diabetes-choice.svg)
 
 ### Can the resveratrol result be repeated safely?
 
