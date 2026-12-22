@@ -12,6 +12,7 @@ from string import Template
 from xml.etree import ElementTree as ET
 
 from charts import Chart
+from treatment.current_v17 import matched_reports_chart
 from treatment.current_v17 import diabetes_choice_chart
 from treatment.current_v17 import formulation_chart
 from treatment.current_v17 import blood_pressure_recall_chart
@@ -251,12 +252,25 @@ def treatment_guide():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 42:
+        if len(blocks) != 45:
             raise ValueError("Missing responder comparison")
         primary_head, primary_text, primary_notes, primary_figure = blocks[:4]
         del blocks[:4]
         pressure_head, pressure_text, pressure_figure = blocks[:3]
         del blocks[:3]
+        reports_head, reports_text, reports_figure = blocks[:3]
+        del blocks[:3]
+        if not reports_head.startswith("### "):
+            raise ValueError("Check the thirty-trial comparison")
+        reports = Chart(
+            title=matched_reports_chart.TITLE,
+            subtitle=matched_reports_chart.SUBTITLE,
+            columns=matched_reports_chart.COLUMNS,
+            rows=matched_reports_chart.rows(),
+            marks=[],
+            height=matched_reports_chart.HEIGHT,
+            source=matched_reports_chart.SOURCE,
+        )
         if not pressure_head.startswith("### ") or not pressure_figure.endswith("](docs/blood-pressure.svg)"):
             raise ValueError("Check the blood pressure comparison")
         pressure = Chart(
@@ -387,7 +401,15 @@ def feature(name, body, path, chart, title, models):
 {chart_html(pressure_figure, "blood-pressure.svg", pressure)}
 </section>
 <details class="wrap more-results" id="clinical-comparisons">
-  <summary>What did the other memory trials find?</summary>
+  <summary>See more drug comparisons and model results</summary>
+<section class="wrap priority" id="matched-reports">
+  <div>
+    <p class="eyebrow">30 diabetes trials</p>
+    <h2>{escape(reports_head[4:])}</h2>
+    {render(reports_text)}
+  </div>
+{chart_html(reports_figure, "matched-reports.svg", reports)}
+</section>
 <section class="wrap priority" id="initial-search">
   <div>
     <p class="eyebrow">Our earlier drug search</p>
@@ -633,6 +655,7 @@ def build():
         ROOT / "docs/word-recall.svg": blood_pressure_recall_chart.render(),
         ROOT / "docs/formulation-check.svg": formulation_chart.render(),
         ROOT / "docs/diabetes-choice.svg": diabetes_choice_chart.render(),
+        ROOT / "docs/matched-reports.svg": matched_reports_chart.render(),
         ROOT / "docs/same-question.svg": matched_evidence_chart.render(),
         ROOT / "docs/rank-transfer.svg": rank_transfer_chart.render(),
         ROOT / "docs/response.svg": response_chart.render(),

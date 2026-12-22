@@ -16,6 +16,12 @@
 
 ![Ten of 15 comparisons had enough follow-up. Matching other medicines increased usable word test comparisons from five to eight. None passed every check.](docs/blood-pressure.svg)
 
+### Fewer dementia reports didn’t mean better thinking.
+
+**Our model picked linagliptin over glimepiride.** Fewer people on linagliptin had serious dementia reports. But when the same study tested thinking over about six years, roughly 28 in 100 in each group declined. We found no reason here to expect better memory. [Check the 30 trials](research/treatment/current_v17/MATCHED_REPORTS.md)
+
+![Of 18 drug pairs, only one had a difference in serious dementia reports we could score. Changing one case left its direction unchanged. Measured thinking showed no clear benefit.](docs/matched-reports.svg)
+
 ### Two picks showed slower loss of daily skills.
 
 **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
