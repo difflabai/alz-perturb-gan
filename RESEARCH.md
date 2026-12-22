@@ -10,6 +10,12 @@
 
 ![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](docs/same-question.svg)
 
+### Did one blood pressure drug stand out for memory?
+
+**No clear winner.** Our model picked losartan over lisinopril. We matched people on their other blood pressure medicines and expanded follow-up from 3,296 to 5,744 people. The small difference in new thinking difficulties changed direction. Hydrochlorothiazide users recalled more words than losartan users. Most of the gap was already there when they learned the words. [Compare the survey with a direct trial](research/treatment/current_v17/BLOOD_PRESSURE.md)
+
+![Ten of 15 comparisons had enough follow-up. Matching other medicines increased usable word test comparisons from five to eight. None passed every check.](docs/blood-pressure.svg)
+
 ### Two picks showed slower loss of daily skills.
 
 **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
@@ -38,7 +44,7 @@
 
 ### Can thinking tests predict everyday skills?
 
-**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](research/treatment/current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped.
+**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](research/treatment/current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped. **Did the cell model help?** For 20 other drugs we asked CellGemma and ParticleGAN to estimate the gap in daily skills. [The average miss was 1.65 points out of 100](research/treatment/current_v17/MOLECULE_FORECAST.md). Assuming no difference missed by 1.67.
 
 ![Daily activity prediction error was 3.99 for ParticleGAN versus 3.89 for no difference. With at least 20 people in each group, it was 1.86 versus 1.85.](docs/outside.svg)
 

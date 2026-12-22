@@ -2,6 +2,8 @@
 
 **We picked galantamine. The benefit looks small.** Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months. A broader review found a 2-point advantage on a 100-point daily skills scale. Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](MATCHED_EVIDENCE.md)
 
+[See the current candidates](https://difflabai.github.io/alz-perturb-gan/#treatment-guide) · [Compare predictions with patient outcomes](MOLECULE_FORECAST.md) · [Compare blood pressure drugs](BLOOD_PRESSURE.md) · [Compare the two settings](FORMULATION_CHECK.md) · [Check the latest release used](RELEASE.md)
+
 **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
 
 **Would we trust the other picks? No.** Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. [Check all four](FULL_DECODER.md) · [Earlier ranking](SECOND_GENE.md) · [Five other comparisons](COMPARATORS.md)

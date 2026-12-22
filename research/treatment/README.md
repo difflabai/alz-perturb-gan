@@ -8,6 +8,39 @@
 
 ![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](../../docs/same-question.svg)
 
+<!-- treatment guide -->
+
+## We found no new use for a medicine.
+
+### What we’d check next
+
+For people with high blood pressure and mild cognitive impairment, we’d compare **candesartan** with **lisinopril**. People on candesartan finished a timed task faster. We found no clear advantage in daily life. [See the memory and daily skills results](current_v17/MEMORY_PRESSURE.md)
+
+### What could change the decision?
+
+We found two overlooked trials of **donepezil**. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. [See how we found those comparisons](current_v17/DAD.md)
+
+### Did the model help?
+
+Our search picked galantamine. In a separate test on 20 other medicines, **ParticleGAN and Google’s CellGemma** missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. [See where the model missed](current_v17/MOLECULE_FORECAST.md)
+
+<!-- end treatment guide -->
+
+[Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](../../STUDY_GUIDE.md)
+
+<details>
+<summary>What did the other memory trials find?</summary>
+
+## Did one blood pressure drug stand out for memory?
+
+**No clear winner.** Our model picked losartan over lisinopril. We matched people on their other blood pressure medicines and expanded follow-up from 3,296 to 5,744 people. The small difference in new thinking difficulties changed direction. Hydrochlorothiazide users recalled more words than losartan users. Most of the gap was already there when they learned the words. [Compare the survey with a direct trial](current_v17/BLOOD_PRESSURE.md)
+
+![Ten of 15 comparisons had enough follow-up. Matching other medicines increased usable word test comparisons from five to eight. None passed every check.](../../docs/blood-pressure.svg)
+
+## Did the cell scores alone pick galantamine?
+
+The cell scores alone put galantamine 13th of 39. It took a separate search combining several kinds of evidence to pick it. Choosing by trial size also kept it. [See all five rankings](current_v17/FORMULATION_CHECK.md)
+
 ## What about the other drugs our search picked?
 
 **Two picks showed slower loss of daily skills.** **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
@@ -36,7 +69,7 @@
 
 ## Can thinking tests predict everyday skills?
 
-**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped.
+**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped. **Did the cell model help?** For 20 other drugs we asked CellGemma and ParticleGAN to estimate the gap in daily skills. [The average miss was 1.65 points out of 100](current_v17/MOLECULE_FORECAST.md). Assuming no difference missed by 1.67.
 
 ![Daily activity prediction error was 3.99 for ParticleGAN versus 3.89 for no difference. With at least 20 people in each group, it was 1.86 versus 1.85.](../../docs/outside.svg)
 
@@ -66,9 +99,14 @@ A smaller trial used a different regimen and was inconclusive. We’d check dail
 
 [Open the report](https://difflabai.github.io/alz-perturb-gan/) · [Look up 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Compare the three searches](https://difflabai.github.io/copd-perturb-gan/searches/)
 
+</details>
+
 ## Did the lab screen find a lead?
 
 **No drug passed both lab checks.** Of **193 medicines**, only 10 had enough data. All 10 fell short. We still need more information for 183.
+
+<details>
+<summary>How we checked the lab results</summary>
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
@@ -87,9 +125,14 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 </details>
 
+</details>
+
 ## What did ParticleGAN add?
 
 **ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](current_v17/LABELS.md) · [See the errors and repeat the training](current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly.
+
+<details>
+<summary>Compare the model tests and all earlier rankings</summary>
 
 **The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](current_v17/RIDGE.md)
 
@@ -134,7 +177,10 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 </details>
 
-## Check the evidence
+</details>
+
+<details>
+<summary>Check the evidence and earlier studies</summary>
 
 [Daily functioning on patch treatment](rivastigmine/README.md) · [Results for rosiglitazone](matched_trials/README.md)
 
@@ -143,3 +189,5 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 [Drug levels](levels/README.md) · [Growth tests](growth_transfer/README.md) · [Patient comparisons](trial_effects/TRIALS.md) · [Comparing models](transfer/README.md)
 
 [How to run the studies](../../STUDY_GUIDE.md) · [All comparisons](../../RESEARCH.md) · [Earlier pull requests](previous.csv)
+
+</details>
