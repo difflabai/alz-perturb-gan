@@ -61,7 +61,7 @@ from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
-from treatment.current_v17 import rank_transfer_chart, completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import matched_evidence_chart, rank_transfer_chart, completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -222,11 +222,47 @@ def clinical_chart():
     )
 
 
+def treatment_guide():
+    """Use the same three answers in the public report and both entry points."""
+    start, end = "<!-- treatment guide -->", "<!-- end treatment guide -->"
+    root = (ROOT / "README.md").read_text()
+    guide = root.split(start)[1].split(end)[0].strip()
+    other = (HERE / "treatment/README.md").read_text().split(start)[1].split(end)[0].strip()
+    if guide.replace("](research/treatment/", "](") != other:
+        raise ValueError("Inconsistent public treatment summaries")
+    heading, *answers = guide.split("\n\n### ")
+    if not heading.startswith("## ") or len(answers) != 3:
+        raise ValueError("Expected three short answers")
+    cards = []
+    for message in answers:
+        title, text = message.split("\n\n", 1)
+        if len(text.split()) > 75 or "](" not in text:
+            raise ValueError("Keep each answer concise with a link to the evidence")
+        cards.append(f"<section><h3>{escape(title)}</h3>{render(text)}</section>")
+    return (
+        '<section class="wrap answer-guide" id="treatment-guide">'
+        f'<h2>{escape(heading[3:])}</h2><div class="answers">{"".join(cards)}</div></section>'
+    )
+
+
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 35:
+        if len(blocks) != 39:
             raise ValueError("Missing responder comparison")
+        primary_head, primary_text, primary_notes, primary_figure = blocks[:4]
+        del blocks[:4]
+        if not primary_head.startswith("### ") or not primary_figure.endswith("](docs/same-question.svg)"):
+            raise ValueError("Check the matched trial summary")
+        clinical = Chart(
+            title=matched_evidence_chart.TITLE,
+            subtitle=matched_evidence_chart.SUBTITLE,
+            columns=matched_evidence_chart.COLUMNS,
+            rows=matched_evidence_chart.rows(),
+            marks=[],
+            height=matched_evidence_chart.HEIGHT,
+            source=matched_evidence_chart.SOURCE,
+        )
         exit_head, exit_text, exit_figure = blocks[4:7]
         del blocks[4:7]
         if not exit_head.startswith("### ") or not exit_figure.endswith("](docs/completion.svg)"):
@@ -316,14 +352,26 @@ def feature(name, body, path, chart, title, models):
   <div class="wrap comparison">
     <div class="finding">
       <p class="eyebrow">{escape(title)}</p>
-      <h1>{escape(verdict[4:])}</h1>
-      {render(finding)}
+      <h1>{escape(primary_head[4:])}</h1>
+      {render(primary_text)}
     </div>
-{chart_html(trial_figure, LEAD, clinical_chart())}
+{chart_html(primary_figure, "same-question.svg", clinical)}
     <div class="context">
-      {render(comparison)}
+      {render(primary_notes)}
     </div>
   </div>
+</section>
+{treatment_guide()}
+<details class="wrap more-results" id="clinical-comparisons">
+  <summary>What did the other memory trials find?</summary>
+<section class="wrap priority" id="initial-search">
+  <div>
+    <p class="eyebrow">Our earlier drug search</p>
+    <h2>{escape(verdict[4:])}</h2>
+    {render(finding)}
+    {render(comparison)}
+  </div>
+{chart_html(trial_figure, LEAD, clinical_chart())}
 </section>
 <section class="wrap priority" id="trial-exits">
   <div>
@@ -395,6 +443,7 @@ def feature(name, body, path, chart, title, models):
     {render(limits)}
   </div>
 </section>
+</details>
 <section class="wrap comparison lab" id="lab-result">
   <div class="finding">
     <p class="eyebrow">Separate lab screen</p>
@@ -551,6 +600,7 @@ def build():
     return {
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
         ROOT / "docs/completion.svg": completion_chart.render(),
+        ROOT / "docs/same-question.svg": matched_evidence_chart.render(),
         ROOT / "docs/rank-transfer.svg": rank_transfer_chart.render(),
         ROOT / "docs/response.svg": response_chart.render(),
         ROOT / "docs/outside.svg": outside_chart.render(),

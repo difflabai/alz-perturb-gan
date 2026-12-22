@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import rank_transfer_chart, completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import matched_evidence_chart, rank_transfer_chart, completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, full_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,42 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_molecule_forecast(self):
+        result = ROOT / "research/treatment/current_v17/molecule_forecast"
+        record = json.loads((result / "evaluation.json").read_text())
+        self.assertEqual(sha256((result / "predictions.json").read_bytes()).hexdigest(), record["frozen"])
+        for name, digest in record["checks"].items():
+            self.assertEqual(sha256((result / (name + ".csv")).read_bytes()).hexdigest(), digest)
+        with (result / "comparisons.csv").open(encoding="utf8", newline="") as stream:
+            tests = [r for r in csv.DictReader(stream) if r["required"] == "True"]
+        self.assertTrue(tests)
+        self.assertEqual(all(r["passes"] == "True" for r in tests), record["decision"]["qualified"])
+        for name in ("README.md", "RESEARCH.md", "research/treatment/README.md", "docs/index.html"):
+            self.assertIn("current_v17/MOLECULE_FORECAST.md", (ROOT / name).read_text())
+
+    def test_matched_evidence(self):
+        chart = matched_evidence_chart
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual((ROOT / "docs/same-question.svg").read_text(), chart.render())
+        self.assertIn("<h1>We picked galantamine. The benefit looks small.</h1>", site)
+        self.assertEqual(site.count("<h1>"), 1)
+        self.assertEqual(site.count('src="same-question.svg"'), 1)
+        self.assertLess(site.index('id="drug-search"'), site.index('src="same-question.svg"'))
+        self.assertLess(site.index('src="same-question.svg"'), site.index('id="initial-search"'))
+        self.assertLess(site.index('id="initial-search"'), site.index('id="trial-exits"'))
+        self.assertIn("current_v17/MATCHED_EVIDENCE.md", site)
+        self.assertIn(chart.SOURCE, site)
+        self.assertEqual(len(chart.rows()), 4 if chart.LUNG else 3)
+        self.assertEqual(ET.fromstring(chart.render()).findtext("{*}title"), chart.TITLE)
+        for item in chart.rows():
+            self.assertEqual(len(item), len(chart.COLUMNS))
+            self.assertIn(item[0], site)
+        for path in ("README.md", "research/treatment/README.md", "RESEARCH.md"):
+            overview = (ROOT / path).read_text()
+            self.assertIn("We picked galantamine. The benefit looks small.", overview)
+            self.assertEqual(overview.count("docs/same-question.svg"), 1)
+            self.assertIn("MATCHED_EVIDENCE.md", overview)
+
     def test_preference_search(self):
         chart = rank_transfer_chart
         self.assertEqual((ROOT / "docs/rank-transfer.svg").read_text(), chart.render())
@@ -29,6 +65,7 @@ class ReportTests(unittest.TestCase):
         self.assertLess(site.index('id="trial-exits"'), site.index('id="rank-transfer"'))
         self.assertLess(site.index('id="rank-transfer"'), site.index('id="improvement"'))
         self.assertIn("/RANK_TRANSFER.md", site)
+        self.assertIn("/PREFERENCES.md", site)
         self.assertIn("/rank_transfer/predictions.csv", site)
         self.assertTrue((ROOT / "research/treatment/current_v17/rank_transfer/predictions.csv").is_file())
         self.assertTrue(all(len(r) == 4 for r in chart.table()))
@@ -312,6 +349,31 @@ class ReportTests(unittest.TestCase):
             report.feed((ROOT / "docs/index.html").read_text())
             legacy.feed((ROOT / "docs" / study.LEGACY_REPORT).read_text())
             self.assertEqual(report.ids & legacy.ids, set())
+
+    def test_treatment_guide(self):
+        site = (ROOT / "docs/index.html").read_text()
+        index = site.index('id="treatment-guide"')
+        self.assertLess(site.index('id="drug-search"'), index)
+        self.assertLess(index, site.index('id="clinical-comparisons"'))
+        self.assertIn('href="#clinical-comparisons"', site)
+        self.assertIn('href="#treatment-guide"', site)
+        self.assertIn('id="initial-search"', site[index:])
+        guide = site[index:site.index('<details class="wrap more-results"')]
+        self.assertEqual(guide.count("<h3>"), 3)
+        self.assertIn("We found no new use for a medicine.", guide)
+        self.assertIn("MOLECULE_FORECAST.md", guide)
+        self.assertIn("ParticleGAN", guide)
+        self.assertIn("CellGemma", guide)
+        for file in ("README.md", "research/treatment/README.md"):
+            raw = (ROOT / file).read_text()
+            self.assertEqual(raw.count("<details>"), raw.count("</details>"))
+            self.assertEqual(raw.count("<!-- treatment guide -->"), 1)
+            visible = raw.split("<details>")[0]
+            self.assertIn("same-question.svg", visible)
+            self.assertIn("Look up a medicine", visible)
+            self.assertLess(len(visible.split()), 350)
+            self.assertIn("What we’d check next", visible)
+            self.assertIn("Did the model help?", visible)
 
     def test_lead_and_secondary_charts(self):
         root = (ROOT / "README.md").read_text()
@@ -621,12 +683,12 @@ class MedicineTests(unittest.TestCase):
     def test_verdict_before_other_tests(self):
         title = "Two picks showed slower loss of daily skills."
         site = (ROOT / "docs/index.html").read_text()
-        self.assertIn(f"<h1>{title}</h1>", site)
+        self.assertIn(f"<h2>{title}</h2>", site)
         self.assertLess(site.index(title), site.index('src="daily-skills.svg"'))
         self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
-        self.assertIn("research.css?v=rank-22", site)
+        self.assertIn("research.css?v=answers-22", site)
         for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
             self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())
@@ -669,9 +731,12 @@ class MedicineTests(unittest.TestCase):
             if "repurpose/" in path:
                 self.assertIn("No drug passed both lab checks.", doc[:220])
             else:
-                self.assertIn(title, doc[:220])
+                self.assertIn("We picked galantamine. The benefit looks small.", doc[:220])
+                self.assertIn(title, doc)
             if "repurpose/" not in path:
-                alt = next(l for l in doc.splitlines() if l.startswith("!["))
+                images = [line for line in doc.splitlines() if line.startswith("![")]
+                self.assertIn("same-question.svg", images[0])
+                alt = images[1]
                 self.assertIn("daily-skills.svg", alt)
                 self.assertIn("No drug passed both lab checks.", doc)
                 self.assertIn("ParticleGAN 0.19.0", doc)

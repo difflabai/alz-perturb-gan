@@ -1,4 +1,37 @@
-# Did we find a new use for a drug in Alzheimer’s?
+# Can an existing drug help people with Alzheimer’s keep daily skills?
+
+**We picked galantamine. The benefit looks small.**
+
+**Thinking scores improved relative to placebo in all three trials we matched.** For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.
+
+**A broader review found a 2-point advantage on a 100-point daily skills scale.** Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](research/treatment/current_v17/MATCHED_EVIDENCE.md)
+
+![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](docs/same-question.svg)
+
+<!-- treatment guide -->
+
+## We found no new use for a medicine.
+
+### What we’d check next
+
+For people with high blood pressure and mild cognitive impairment, we’d compare **candesartan** with **lisinopril**. People on candesartan finished a timed task faster. We found no clear advantage in daily life. [See the memory and daily skills results](research/treatment/current_v17/MEMORY_PRESSURE.md)
+
+### What could change the decision?
+
+We found two overlooked trials of **donepezil**. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. [See how we found those comparisons](research/treatment/current_v17/DAD.md)
+
+### Did the model help?
+
+Our search picked galantamine. In a separate test on 20 other medicines, **ParticleGAN and Google’s CellGemma** missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. [See where the model missed](research/treatment/current_v17/MOLECULE_FORECAST.md)
+
+<!-- end treatment guide -->
+
+[Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](STUDY_GUIDE.md)
+
+<details>
+<summary>What did the other memory trials find?</summary>
+
+## What about the other drugs our search picked?
 
 **Two picks showed slower loss of daily skills.** **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
 
@@ -14,7 +47,7 @@
 
 ## Did the new ranking find more drugs that preserved daily skills?
 
-**Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md).
+**Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md). [The wider search](research/treatment/current_v17/PREFERENCES.md) kept galantamine third. Voting across proposals traded it for resveratrol and kept three warnings.
 
 ![The proposed fix put galantamine first, followed by raloxifene, valproate and elenbecestat. Semagacestat stayed out. Resveratrol rose from 27th to 18th, still below the four available places.](docs/rank-transfer.svg)
 
@@ -26,7 +59,7 @@
 
 ## Can thinking tests predict everyday skills?
 
-**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](research/treatment/current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped.
+**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](research/treatment/current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped. **Did the cell model help?** For 20 other drugs we asked CellGemma and ParticleGAN to estimate the gap in daily skills. [The average miss was 1.65 points out of 100](research/treatment/current_v17/MOLECULE_FORECAST.md). Assuming no difference missed by 1.67.
 
 ![Daily activity prediction error was 3.99 for ParticleGAN versus 3.89 for no difference. With at least 20 people in each group, it was 1.86 versus 1.85.](docs/outside.svg)
 
@@ -68,9 +101,14 @@ A smaller trial used a different regimen and was inconclusive. We’d check dail
 
 [Open the report](https://difflabai.github.io/alz-perturb-gan/) · [Look up 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Compare the three searches](https://difflabai.github.io/copd-perturb-gan/searches/)
 
+</details>
+
 ## Did the lab screen find a lead?
 
 **No drug passed both lab checks.** Of **193 medicines**, only 10 had enough data. All 10 fell short. We still need more information for 183.
+
+<details>
+<summary>How we checked the lab results</summary>
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](docs/decision.svg)
 
@@ -89,9 +127,14 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 </details>
 
+</details>
+
 ## What did ParticleGAN add?
 
 **ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](research/treatment/current_v17/LABELS.md) · [See the errors and repeat the training](research/treatment/current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly.
+
+<details>
+<summary>Compare the model tests and all earlier rankings</summary>
 
 **The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](research/treatment/current_v17/RIDGE.md)
 
@@ -124,11 +167,16 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 </details>
 
-## Explore the evidence
+</details>
+
+<details>
+<summary>Explore the evidence and earlier studies</summary>
 
 [Daily functioning on patch treatment](research/treatment/rivastigmine/README.md) · [Results for rosiglitazone](research/treatment/matched_trials/README.md)
 
 [All comparisons](RESEARCH.md) · [Treatment studies](research/treatment/README.md) · [Study guide](STUDY_GUIDE.md) · [Clinical priorities](STATUS.md#treatment-research)
+
+</details>
 
 ## Repository map
 

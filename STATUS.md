@@ -2,9 +2,18 @@
 
 **Existing medicines · 22 December 2026**
 
+**22 December 2026** · **We picked galantamine. The benefit looks small.** Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months. A broader review found a 2-point advantage on a 100-point daily skills scale. Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](research/treatment/current_v17/MATCHED_EVIDENCE.md)
+
+Our search picked galantamine. In a separate test on 20 other medicines, **ParticleGAN and Google’s CellGemma** missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. [See where the model missed](research/treatment/current_v17/MOLECULE_FORECAST.md)
+
+[Current treatment questions](https://difflabai.github.io/alz-perturb-gan/#treatment-guide) · [Trial comparisons](RESEARCH.md) · [ParticleGAN release check](research/treatment/current_v17/RELEASE.md)
+
+<details>
+<summary>Earlier results and decisions</summary>
+
 **22 December 2026** · **Semagacestat was a bad pick even at the lower dose.** At 100 mg, 121 of 507 left for this reason, versus 51 of 501 on placebo. That’s about **14 more people per 100**. For galantamine and resveratrol, the differences were too uncertain to settle the question. [Check all four picks](research/treatment/current_v17/COMPLETION.md).
 
-**22 December 2026** · **Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md).
+**22 December 2026** · **Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md). [The wider search](research/treatment/current_v17/PREFERENCES.md) kept galantamine third. Voting across proposals traded it for resveratrol and kept three warnings.
 
 **21 December 2026** · **We found 11 more people stable or better, but only one more who improved.** In a small trial of sodium oligomannate, 42 of 83 improved versus 41 of 83 on placebo. Staying stable matters. Neither this trial nor a larger one showed a clear benefit for daily skills. We couldn’t verify current sales. [See how rivastigmine and galantamine did](research/treatment/current_v17/RESPONDERS.md).
 
@@ -145,6 +154,8 @@ Use the study's completion or result receipt for its outcome. If a
 summary here disagrees with that receipt, the receipt takes precedence.
 The [current default](#current-default) identifies the selected CLI
 configuration and the evidence for that choice.
+
+</details>
 
 ## Treatment research
 
