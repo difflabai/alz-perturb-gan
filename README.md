@@ -176,8 +176,9 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 [All comparisons](RESEARCH.md) · [Treatment studies](research/treatment/README.md) · [Study guide](STUDY_GUIDE.md) · [Clinical priorities](STATUS.md#treatment-research)
 
-<details>
-<summary>Repository map</summary>
+</details>
+
+## Repository map
 
 [How we tested ParticleGAN with Google’s CellGemma](research/treatment/feedback/within/README.md)
 
@@ -187,7 +188,3 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 - `runs/` and `artifacts/` hold local outputs. [Earlier project layout](docs/LEGACY_LAYOUT.md)
 
 [The original perturbation smoke test](docs/archive/early-perturbation-smoke.md) used simulated data.
-
-</details>
-
-</details>
