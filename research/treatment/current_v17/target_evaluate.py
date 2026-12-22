@@ -77,11 +77,21 @@ def predictions(tables, x):
         data[arm] = join(arm, p.FINAL)
     for seed in p.SEEDS:
         s = individual[individual.seed.eq(seed) & individual.step.eq(p.FINAL)]
-        table = s.pivot(index="trial", columns="arm", values="value").reindex(order)
+        table = s.pivot(index="trial", columns="arm", values="value").reindex(
+            index=order, columns=ARMS
+        )
         for arm in ARMS:
-            data[f"{arm}_{seed}"] = pd.to_numeric(
-                table.get(arm, np.nan), errors="coerce"
-            )
+            # Carry trial identity through the lookup. The output has a numeric index.
+            data[f"{arm}_{seed}"] = pd.to_numeric(data.trial.map(table[arm]))
+    for arm in ARMS:
+        pair = data[[f"{arm}_{seed}" for seed in p.SEEDS]]
+        np.testing.assert_allclose(
+            pair.mean(axis=1, skipna=False),
+            data[arm],
+            rtol=2e-14,
+            atol=1e-14,
+            equal_nan=True,
+        )
     data["new"] = data.covered & ~data.structure
     data["support"] = np.select(
         [data.external, data.new, data.covered & data.structure, data.structure],
@@ -219,6 +229,11 @@ def analysis(data, join, runs):
         "closest": top,
         "closer": int(per.closer.sum()),
         "overlap_closer": bool(previous[PRIMARY] < min(previous[k] for k in p.COMPARE)),
+        "primary_complete": bool(
+            runs.loc[runs.arm.eq(PRIMARY), "status"].eq("ok").all()
+            and not runs.loc[runs.arm.eq(PRIMARY), "fallback"].any()
+        ),
+        "fallback_runs": int(runs.fallback.sum()),
         "advance": bool(gates.passed.all()),
     }
     return [

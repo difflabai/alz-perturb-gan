@@ -191,6 +191,54 @@ class Design(unittest.TestCase):
             {"NCT00089674"} if D == "osteo" else set(),
         )
 
+    @unittest.skipUnless(p.LOCK.exists(), "Before forecast lock")
+    def test_seed_values_by_trial(self):
+        z = p.frozen()
+        z["individual"] = z["individual"].iloc[::-1].reset_index(drop=True)
+        z["baselines"] = (
+            z["baselines"].sample(frac=1, random_state=11).reset_index(drop=True)
+        )
+        wide, _ = e.predictions(z, self.df)
+        final = (
+            z["individual"]
+            .loc[z["individual"].step.eq(p.FINAL)]
+            .set_index(["trial", "arm", "seed"])
+            .value
+        )
+        for seed in p.SEEDS:
+            for arm in e.ARMS:
+                expected = [
+                    final.get((trial, arm, seed), np.nan) for trial in wide.trial
+                ]
+                np.testing.assert_array_equal(wide[f"{arm}_{seed}"], expected)
+        z["individual"].loc[z["individual"].step.eq(p.FINAL), "value"] += 1
+        with self.assertRaises(AssertionError):
+            e.predictions(z, self.df)
+
+    @unittest.skipUnless(p.LOCK.exists(), "Before forecast lock")
+    def test_summary_follows_individual_files(self):
+        z = p.frozen()
+        wide, join = e.predictions(z, self.df)
+        primary = wide[wide.covered & ~wide.external]
+        reports, summary = e.analysis(wide, join, z["runs"])
+        self.assertEqual(summary["fallback_runs"], int(z["runs"].fallback.sum()))
+        seeds = reports[e.REPORT.index("by_seed")].set_index("seed")
+        for seed in p.SEEDS:
+            for arm in set(e.ARMS) & set(e.ALL):
+                tab = z["individual"]
+                test = tab[tab.step.eq(p.FINAL) & tab.seed.eq(seed) & tab.arm.eq(arm)]
+                q = primary[["trial", "y", "key"]].merge(
+                    test[["trial", "value"]], on="trial", how="left", validate="1:1"
+                )
+                expected = (
+                    np.nan
+                    if q.value.isna().any()
+                    else (q.value - q.y).abs().groupby(q.key).mean().mean()
+                )
+                np.testing.assert_allclose(
+                    seeds.at[seed, arm], expected, equal_nan=True
+                )
+
     @unittest.skipUnless(e.LOCK.exists(), "Before evaluation")
     def test_records(self):
         z = p.frozen()

@@ -1,0 +1,10 @@
+# Does training on better matched groups change the forecast?
+
+22 December 2026 · Secondary check for the [target forecast](TARGET_FORECAST_PLAN.md)
+
+Keep the primary analysis unchanged. Our earlier trial review identified comparisons that could distort what the model learns. The osteoporosis results are already known and prompted the bone exclusion. The trial outcomes in all projects have been seen. These checks can explain a failure. They cannot turn a failed primary test into a success.
+
+* For COPD and Alzheimer’s use the [earlier size rule](LINKED_REVIEW.md). Require at least 30 people per group in each measurement table. In each treatment group the smaller reported denominator must be at least 80% of the larger. This does not prove that the same people gave both measurements. It excludes the COPD study with only eight versus five airflow measurements and the Alzheimer’s study with five versus three people. The cutoff predates these forecasts.
+* For bone use the [LOFT](https://pubmed.ncbi.nlm.nih.gov/31676222/) omission. This drug’s [development was discontinued](https://pubmed.ncbi.nlm.nih.gov/33200257/) and the model’s advantage over a clinical slope looked much smaller without it. This is an influence check. Some other medicines in this historical panel may also be unavailable.
+* Remove those trials before both training and testing. Keep the family assignments, 0.19.1 Unified v17 recipe, all checkpoints, both seeds, equal weights per drug and the original final readout. Refit the target, clinical and measured-tissue models. Retain the direct clinical slope, zero and other simple estimates. Use frozen splits to prevent any training benefit from a changed assignment. Keep the separate study in men outside the fitting and main scores.
+* Compare three numbers on the same retained, target-covered drugs. Score the original forecasts, the forecasts refitted after exclusion and the clinical-only control refitted on that subset. Repeat for drugs newly reached by the target method. Show exclusions, group sizes, each case, run status and the original full result. No model or cutoff selection.
