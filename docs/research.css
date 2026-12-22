@@ -164,7 +164,7 @@ footer a { color: inherit; }
   .priority h2 { margin-bottom: 1rem; }
 }
 /* Tables can be narrow even on a large screen when a figure sits beside the text. */
-:is(.lead, #initial-search, #trial-exits, #rank-transfer, #improvement) figure { container: figures / inline-size; }
+:is(.lead, #blood-pressure, #initial-search, #trial-exits, #rank-transfer, #improvement) figure { container: figures / inline-size; }
 @container figures (max-width: 29rem) {
   figcaption table, figcaption tbody, figcaption tr { display: block; width: 100%; }
   .lead figcaption table, figcaption table { font-size: .94rem; }
@@ -318,3 +318,28 @@ footer a { color: inherit; }
 .human-note { display: block; font-size: .93em; margin-top: .4rem; }
 .human-note a { display: inline-block; font-weight: 600; }
 #people p, #first-result p { max-width: 68ch; margin: .7rem 0; }
+
+/* Short, linked answers before the full chart series. */
+.answer-guide { padding-block: clamp(1.75rem, 3.2vw, 3rem); }
+.answer-guide h2 { font-size: clamp(1.5rem, 2.7vw, 2.15rem); margin-bottom: 1.65rem; }
+.answers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.35rem, 3vw, 3rem); }
+.answers h3 { font-size: 1.16rem; margin: 0 0 .6rem; letter-spacing: -.024em; line-height: 1.25; }
+.answers section { border-top: 2px solid var(--dl-border); padding-top: 1rem; min-width: 0; }
+.answers p { line-height: 1.55; }
+.answers p a { display: block; margin-top: .7rem; font-weight: 600; }
+.more-results { border-block: 1px solid var(--dl-border); }
+.more-results > summary { font-size: clamp(1.08rem, 2vw, 1.28rem); color: var(--link, #075fa9); padding-block: 1.2rem; font-weight: 650; }
+.more-results > summary:hover { text-decoration: underline; }
+.more-results > .wrap { width: 100%; }
+.more-results > section:last-child { border-bottom: none; }
+@media (max-width: 56rem) {
+  .answers { display: block; }
+  .answers section + section { margin-top: 1.5rem; }
+  .answers p { max-width: 65ch; }
+  .answer-guide h2 { margin-bottom: 1.15rem; }
+}
+@media print {
+  .more-results { display: block; }
+  .more-results > summary { display: none; }
+  .more-results::details-content { display: block; content-visibility: visible; }
+}
