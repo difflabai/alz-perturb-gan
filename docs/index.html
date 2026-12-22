@@ -54,8 +54,28 @@
 </section>
 <section class="wrap answer-guide" id="treatment-guide"><h2>We found no new use for a medicine.</h2><div class="answers"><section><h3>What we’d check next</h3><p>For people with high blood pressure and mild cognitive impairment, we’d compare <strong>candesartan</strong> with <strong>lisinopril</strong>. People on candesartan finished a timed task faster. We found no clear advantage in daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE.md">See the memory and daily skills results</a></p>
 </section><section><h3>What could change the decision?</h3><p>We found two overlooked trials of <strong>donepezil</strong>. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/DAD.md">See how we found those comparisons</a></p>
-</section><section><h3>Did the model help?</h3><p>Our search picked galantamine. In a separate test on 20 other medicines, <strong>ParticleGAN and Google’s CellGemma</strong> missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">See where the model missed</a></p>
+</section><section><h3>Did the model help?</h3><p>We picked galantamine. On 20 other medicines, <strong>ParticleGAN and Google’s CellGemma</strong> barely beat predicting no difference in daily skills. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">See our first forecasts</a></p>
 </section></div></section>
+<section class="wrap priority" id="target-forecast">
+  <div>
+    <p class="eyebrow">Our forecasts and the trial results</p>
+    <h2>Did we predict slower decline with donanemab?</h2>
+    <p><strong>Our first forecast got the direction wrong.</strong> Drug targets took us from 26 to 40 of 41 comparisons. In the larger trial both groups lost skills. People on donanemab lost less. Giving real trials more weight fixed our mistake. Brain swelling was a risk. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/TARGET_FORECAST.md">Check the benefit, risks and forecasts</a></p>
+
+  </div>
+
+    <figure>
+      <a class="enlarge" href="target-forecast.svg" aria-label="Open full-size chart. Daily skills at 76 weeks. Predicted −0.62 and −0.87 points, revised to +0.27 and +0.37. Observed +1.71 and +1.22. Smaller trial uncertain.">
+        <img src="target-forecast.svg" width="540" height="491" alt="Daily skills at 76 weeks. Predicted −0.62 and −0.87 points, revised to +0.27 and +0.37. Observed +1.71 and +1.22. Smaller trial uncertain.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Donanemab at 76 weeks</caption><thead><tr><th scope="col">Trial</th><th scope="col">First forecast</th><th scope="col">Revised forecast</th><th scope="col">Trial result</th></tr></thead><tbody><tr><th scope="row">Larger trial</th><td data-label="First forecast">−0.62</td><td data-label="Revised forecast">+0.27</td><td data-label="Trial result">+1.71</td></tr><tr><th scope="row">Smaller trial</th><td data-label="First forecast">−0.87</td><td data-label="Revised forecast">+0.37</td><td data-label="Trial result">+1.22</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/target_forecast/mix/comparisons.csv">Source data</a>
+      </figcaption>
+    </figure>
+</section>
+<details class="wrap more-results" id="clinical-comparisons">
+  <summary>See more drug comparisons and model results</summary>
 <section class="wrap priority" id="blood-pressure">
   <div>
     <p class="eyebrow">Checking other medicines</p>
@@ -74,8 +94,6 @@
       </figcaption>
     </figure>
 </section>
-<details class="wrap more-results" id="clinical-comparisons">
-  <summary>See more drug comparisons and model results</summary>
 <section class="wrap priority" id="matched-reports">
   <div>
     <p class="eyebrow">30 diabetes trials</p>

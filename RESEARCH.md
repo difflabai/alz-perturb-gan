@@ -10,6 +10,12 @@
 
 ![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](docs/same-question.svg)
 
+### Did we predict slower decline with donanemab?
+
+**Our first forecast got the direction wrong.** Drug targets took us from 26 to 40 of 41 comparisons. In the larger trial both groups lost skills. People on donanemab lost less. Giving real trials more weight fixed our mistake. Brain swelling was a risk. [Check the benefit, risks and forecasts](research/treatment/current_v17/TARGET_FORECAST.md)
+
+![Daily skills at 76 weeks. Predicted −0.62 and −0.87 points, revised to +0.27 and +0.37. Observed +1.71 and +1.22. Smaller trial uncertain.](docs/target-forecast.svg)
+
 ### Did one blood pressure drug stand out for memory?
 
 **No clear winner.** Our model picked losartan over lisinopril. We matched people on their other blood pressure medicines and expanded follow-up from 3,296 to 5,744 people. The small difference in new thinking difficulties changed direction. Hydrochlorothiazide users recalled more words than losartan users. Most of the gap was already there when they learned the words. [Compare the survey with a direct trial](research/treatment/current_v17/BLOOD_PRESSURE.md)

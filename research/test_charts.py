@@ -102,6 +102,36 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(chart.results([r for r in chart.data() if r["first"] != "canagliflozin"]))
 
+    def test_target_forecast_chart(self):
+        from treatment.current_v17 import target_forecast_chart as chart
+        figure = chart.render()
+        self.assertEqual((ROOT / "docs/target-forecast.svg").read_text(), figure)
+        self.assertEqual(ET.fromstring(figure).findtext("{*}title"), chart.TITLE)
+        self.assertIn("docs/target-forecast.svg", (ROOT / "research/treatment/current_v17/TARGET_FORECAST.md").read_text())
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual(site.count('src="target-forecast.svg"'), 1)
+        self.assertLess(site.index('id="treatment-guide"'), site.index('id="target-forecast"'))
+        self.assertLess(site.index('id="target-forecast"'), site.index('id="clinical-comparisons"'))
+        self.assertLess(site.index('id="clinical-comparisons"'), site.index('id="blood-pressure"'))
+        block = site.split('id="target-forecast"')[1].split('<details class="wrap more-results"')[0]
+        self.assertIn("current_v17/TARGET_FORECAST.md", block)
+        self.assertIn(chart.SOURCE, block)
+        self.assertEqual([list(row[1:]) for row in chart.rows()], [["−0.62","+0.27","+1.71"],["−0.87","+0.37","+1.22"]])
+        for row in chart.rows():
+            for value in row:
+                self.assertIn(value, block)
+                self.assertIn(value, figure)
+        for path in ("README.md", "research/treatment/README.md"):
+            public = (ROOT / path).read_text().split("<details>")[0]
+            self.assertIn("target-forecast.svg", public)
+            self.assertIn("TARGET_FORECAST.md", public)
+        raw = chart.data()
+        with self.assertRaises(ValueError):
+            list(chart.results(raw[:-1] + [raw[0]]))
+        self.assertEqual(len(list(chart.results(chart.data()))), 2)
+        with self.assertRaises(ValueError):
+            list(chart.results([r for r in chart.data() if r["trial"] != "NCT04437511"]))
+
     def test_matched_evidence(self):
         chart = matched_evidence_chart
         site = (ROOT / "docs/index.html").read_text()
@@ -806,9 +836,10 @@ class MedicineTests(unittest.TestCase):
             if "repurpose/" not in path:
                 images = [line for line in doc.splitlines() if line.startswith("![")]
                 self.assertIn("same-question.svg", images[0])
-                self.assertIn("blood-pressure.svg", images[1])
-                self.assertIn("matched-reports.svg", images[2])
-                alt = images[3]
+                self.assertIn("target-forecast.svg", images[1])
+                self.assertIn("blood-pressure.svg", images[2])
+                self.assertIn("matched-reports.svg", images[3])
+                alt = images[4]
                 self.assertIn("daily-skills.svg", alt)
                 self.assertIn("No drug passed both lab checks.", doc)
                 self.assertIn("ParticleGAN 0.19.0", doc)

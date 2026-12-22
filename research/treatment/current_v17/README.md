@@ -2,6 +2,8 @@
 
 **We picked galantamine. The benefit looks small.** Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months. A broader review found a 2-point advantage on a 100-point daily skills scale. Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](MATCHED_EVIDENCE.md)
 
+[What changed when we used drug targets?](TARGET_FORECAST.md) We first predicted faster decline on donanemab. The larger study found slower decline.
+
 [What changed when we compared 30 diabetes trials?](MATCHED_REPORTS.md) We found no clear benefit on thinking when we checked the model’s pick against direct testing.
 
 [See the current candidates](https://difflabai.github.io/alz-perturb-gan/#treatment-guide) · [Compare predictions with patient outcomes](MOLECULE_FORECAST.md) · [Compare blood pressure drugs](BLOOD_PRESSURE.md) · [Compare diabetes treatments](DIABETES_CHOICE.md) · [Compare the two settings](FORMULATION_CHECK.md) · [Check the latest release used](RELEASE.md)
