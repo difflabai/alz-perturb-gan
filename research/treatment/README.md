@@ -1,4 +1,14 @@
-# Did we find a new use for a drug in Alzheimer’s?
+# Can an existing drug help people with Alzheimer’s keep daily skills?
+
+**We picked galantamine. The benefit looks small.**
+
+**Thinking scores improved relative to placebo in all three trials we matched.** For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.
+
+**A broader review found a 2-point advantage on a 100-point daily skills scale.** Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](current_v17/MATCHED_EVIDENCE.md)
+
+![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](../../docs/same-question.svg)
+
+## What about the other drugs our search picked?
 
 **Two picks showed slower loss of daily skills.** **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
 
