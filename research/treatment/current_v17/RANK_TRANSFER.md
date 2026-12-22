@@ -6,6 +6,8 @@
 
 We used lung and fracture trials to combine 16 scores from drug targets, tissue samples and Google’s CellGemma. In one of the two runs **valproate came first**. In the combined list one drug had a favorable result, two fell short and one lacked a matching test. Across 39 drugs, two had signals, 25 missed and 12 were unclear. Our [earlier CellGemma ranking](FULL_DECODER.md) found both signals but also picked semagacestat.
 
+[The wider search](PREFERENCES.md) kept galantamine third. Voting across proposals traded it for resveratrol and kept three warnings.
+
 ## Why we would set three picks aside
 
 | After the search | What changed our decision |

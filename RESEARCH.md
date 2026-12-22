@@ -18,7 +18,7 @@
 
 ### Did the new ranking find more drugs that preserved daily skills?
 
-**Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md).
+**Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md). [The wider search](research/treatment/current_v17/PREFERENCES.md) kept galantamine third. Voting across proposals traded it for resveratrol and kept three warnings.
 
 ![The proposed fix put galantamine first, followed by raloxifene, valproate and elenbecestat. Semagacestat stayed out. Resveratrol rose from 27th to 18th, still below the four available places.](docs/rank-transfer.svg)
 
@@ -4049,6 +4049,40 @@ A reported favorable statistical comparison for daily skills in Alzheimer’s in
 | First position · generated tissue | 1 / 4 | 0 |
 | First position · measured tissue | 1 / 4 | 1 |
 | Precision change | 1 / 4 | 1 |
+| Random proposals | 1 / 4 | 0 |
+| Small changes to the best 24 | 1 / 4 | 0 |
+| Trial size | 1 / 4 | 0 |
+| Average difference | 0 / 4 | 2 |
+| Average of the top 24 | 0 / 4 | 1 |
+| First position minus reference on generated tissue | 0 / 4 | 0 |
+| Ridge regression | 0 / 4 | 2 |
+| Target · compressed tissue | 0 / 4 | 1 |
+| Target · generated tissue | 0 / 4 | 1 |
+| Target · measured tissue | 0 / 4 | 1 |
+
+### Can a wider search improve our picks for daily skills in Alzheimer’s?
+
+A favorable statistical comparison for daily skills in Alzheimer’s in the largest eligible study after the updated review. We check repeat results and harms separately. Retrospective. We gave ParticleGAN the same 24 examples under four settings. Only complete pairs at 1,200 updates on the published release appear here. The effect size and software checks are separate. At least one run stopped early for Alzheimer’s settings. [Source](research/treatment/current_v17/PREFERENCE_PLAN.md) · [Registered lists](research/rounds/2026-12-22-search-diversity/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| 8,192 tokens · generated tissue | 2 / 4 | 0 |
+| 1,024 tokens · compressed tissue | 1 / 4 | 0 |
+| 1,024 tokens · generated tissue | 1 / 4 | 0 |
+| 1,024 tokens · measured tissue | 1 / 4 | 1 |
+| 8,192 tokens · compressed tissue | 1 / 4 | 1 |
+| 8,192 tokens · measured tissue | 1 / 4 | 0 |
+| Alzheimer’s settings with bounded outputs | 1 / 4 | 1 |
+| Best starting rule | 1 / 4 | 0 |
+| Both directions · compressed tissue | 1 / 4 | 2 |
+| Both directions · generated tissue | 1 / 4 | 2 |
+| Both directions · measured tissue | 1 / 4 | 1 |
+| Controller | 1 / 4 | 0 |
+| Controller with linear outputs | 1 / 4 | 0 |
+| Equal weights | 1 / 4 | 0 |
+| First position · compressed tissue | 1 / 4 | 0 |
+| First position · generated tissue | 1 / 4 | 0 |
+| First position · measured tissue | 1 / 4 | 1 |
 | Random proposals | 1 / 4 | 0 |
 | Small changes to the best 24 | 1 / 4 | 0 |
 | Trial size | 1 / 4 | 0 |
