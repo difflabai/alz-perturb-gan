@@ -29,13 +29,19 @@ Our search picked galantamine. In a separate test on 20 other medicines, **Parti
 [Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](STUDY_GUIDE.md)
 
 <details>
-<summary>What did the other memory trials find?</summary>
+<summary>See more drug comparisons and model results</summary>
 
 ## Did one blood pressure drug stand out for memory?
 
 **No clear winner.** Our model picked losartan over lisinopril. We matched people on their other blood pressure medicines and expanded follow-up from 3,296 to 5,744 people. The small difference in new thinking difficulties changed direction. Hydrochlorothiazide users recalled more words than losartan users. Most of the gap was already there when they learned the words. [Compare the survey with a direct trial](research/treatment/current_v17/BLOOD_PRESSURE.md)
 
 ![Ten of 15 comparisons had enough follow-up. Matching other medicines increased usable word test comparisons from five to eight. None passed every check.](docs/blood-pressure.svg)
+
+## Fewer dementia reports didn’t mean better thinking.
+
+**Our model picked linagliptin over glimepiride.** Fewer people on linagliptin had serious dementia reports. But when the same study tested thinking over about six years, roughly 28 in 100 in each group declined. We found no reason here to expect better memory. [Check the 30 trials](research/treatment/current_v17/MATCHED_REPORTS.md)
+
+![Of 18 drug pairs, only one had a difference in serious dementia reports we could score. Changing one case left its direction unchanged. Measured thinking showed no clear benefit.](docs/matched-reports.svg)
 
 ## Did the cell scores alone pick galantamine?
 
