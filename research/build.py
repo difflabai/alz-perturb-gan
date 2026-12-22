@@ -222,6 +222,29 @@ def clinical_chart():
     )
 
 
+def treatment_guide():
+    """Use the same three answers in the public report and both entry points."""
+    start, end = "<!-- treatment guide -->", "<!-- end treatment guide -->"
+    root = (ROOT / "README.md").read_text()
+    guide = root.split(start)[1].split(end)[0].strip()
+    other = (HERE / "treatment/README.md").read_text().split(start)[1].split(end)[0].strip()
+    if guide.replace("](research/treatment/", "](") != other:
+        raise ValueError("Inconsistent public treatment summaries")
+    heading, *answers = guide.split("\n\n### ")
+    if not heading.startswith("## ") or len(answers) != 3:
+        raise ValueError("Expected three short answers")
+    cards = []
+    for message in answers:
+        title, text = message.split("\n\n", 1)
+        if len(text.split()) > 75 or "](" not in text:
+            raise ValueError("Keep each answer concise with a link to the evidence")
+        cards.append(f"<section><h3>{escape(title)}</h3>{render(text)}</section>")
+    return (
+        '<section class="wrap answer-guide" id="treatment-guide">'
+        f'<h2>{escape(heading[3:])}</h2><div class="answers">{"".join(cards)}</div></section>'
+    )
+
+
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
@@ -338,6 +361,9 @@ def feature(name, body, path, chart, title, models):
     </div>
   </div>
 </section>
+{treatment_guide()}
+<details class="wrap more-results" id="clinical-comparisons">
+  <summary>What did the other memory trials find?</summary>
 <section class="wrap priority" id="initial-search">
   <div>
     <p class="eyebrow">Our earlier drug search</p>
@@ -417,6 +443,7 @@ def feature(name, body, path, chart, title, models):
     {render(limits)}
   </div>
 </section>
+</details>
 <section class="wrap comparison lab" id="lab-result">
   <div class="finding">
     <p class="eyebrow">Separate lab screen</p>
