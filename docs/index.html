@@ -74,7 +74,7 @@
   <div>
     <p class="eyebrow">Learning from two other diseases</p>
     <h2>Did the new ranking find more drugs that preserved daily skills?</h2>
-    <p><strong>Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.</strong> One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RANK_TRANSFER.md">Check all four picks and the proposed fix</a>.</p>
+    <p><strong>Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.</strong> One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RANK_TRANSFER.md">Check all four picks and the proposed fix</a>. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREFERENCES.md">The wider search</a> kept galantamine third. Voting across proposals traded it for resveratrol and kept three warnings.</p>
 
   </div>
 
@@ -17693,6 +17693,156 @@
 </tr>
 <tr>
 <td>Precision change</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Random proposals</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Small changes to the best 24</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Trial size</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Average difference</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Average of the top 24</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>First position minus reference on generated tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge regression</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Target · compressed tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Target · generated tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Target · measured tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="can-a-wider-search-improve-our-picks-for-daily-skills-in-alzheimers" class="level3">
+<h3>Can a wider search improve our picks for daily skills in Alzheimer’s?</h3>
+<p>A favorable statistical comparison for daily skills in Alzheimer’s in the largest eligible study after the updated review. We check repeat results and harms separately. Retrospective. We gave ParticleGAN the same 24 examples under four settings. Only complete pairs at 1,200 updates on the published release appear here. The effect size and software checks are separate. At least one run stopped early for Alzheimer’s settings. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/PREFERENCE_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-22-search-diversity/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8,192 tokens · generated tissue</td>
+<td style="text-align: right;">2 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,024 tokens · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,024 tokens · generated tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,024 tokens · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>8,192 tokens · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>8,192 tokens · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Alzheimer’s settings with bounded outputs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Best starting rule</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Both directions · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Both directions · generated tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Both directions · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Controller with linear outputs</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Equal weights</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First position · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First position · generated tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First position · measured tissue</td>
 <td style="text-align: right;">1 / 4</td>
 <td style="text-align: right;">1</td>
 </tr>

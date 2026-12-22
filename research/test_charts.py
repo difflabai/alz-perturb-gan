@@ -29,6 +29,7 @@ class ReportTests(unittest.TestCase):
         self.assertLess(site.index('id="trial-exits"'), site.index('id="rank-transfer"'))
         self.assertLess(site.index('id="rank-transfer"'), site.index('id="improvement"'))
         self.assertIn("/RANK_TRANSFER.md", site)
+        self.assertIn("/PREFERENCES.md", site)
         self.assertIn("/rank_transfer/predictions.csv", site)
         self.assertTrue((ROOT / "research/treatment/current_v17/rank_transfer/predictions.csv").is_file())
         self.assertTrue(all(len(r) == 4 for r in chart.table()))

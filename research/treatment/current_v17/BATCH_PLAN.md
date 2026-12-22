@@ -1,0 +1,12 @@
+# Does a group of proposals beat one winner?
+
+22 December 2026. A follow-up to the [wider preference search](PREFERENCE_PLAN.md). We know the outcomes and have already seen that some proposed shortlists contain more favorable drugs than the training winner. **Retrospective diagnosis only.** No new labels, model fits or patient records. Save this plan before calculating the pooled rankings. Save those rankings before grading them.
+
+## Rules
+
+The main test is the controller trained for 1,200 updates using the original objective. Use all 24 proposals in each of two seeds. The training winner can still be the best rule. Include the earlier ALZ configuration, both output checks, the untrained point, soft magnitude, all earlier objectives and complete precision diagnostics separately. A stopped seed cannot supply the two-seed result.
+
+1. Take each normalized vector and reconstruct its full drug ranking with the existing held-disease inputs and 12-decimal comparison. Check **every stored shortlist**. Give equal scores their mean rank. Give ties at the boundary the previous fractional share.
+2. **Average rank** is primary. Take each drug's mean rank across proposals, smaller first. **Frequent picks** is secondary. Take the share of proposals selecting the drug, larger first. Break equal shares with mean rank. Give each seed equal weight before final tie breaks. Preserve exact ties in the boundary check, then use the same compound ID order and shortlist size as before.
+3. As a sensitivity check also use just the best six proposals per seed by training agreement, then training margin, then proposal order. Keep each seed separate as well. Compare with the same rules on random and nearby proposals, the untrained generator and the original 24 training examples (including the best six). Keep the earlier 24 controls including largest trial, starter and average vector. Do not choose a rule or a step by how well it grades.
+4. Reuse both trial readings, with the updated assessment primary. For a useful change require both seeds to improve on the starter, and the paired result to beat the single training winner, best generated choice, all earlier controls, and the corresponding pooled controls. Apply the previous advantage test with shared unknowns canceled, no extra unknowns or flags, and check fractional ties separately. For an unavailable control do not assert a win. Report favorable results in the largest studies separately from the repeated results and larger effects. Missing evidence stays missing.
