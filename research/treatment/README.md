@@ -37,6 +37,10 @@ Our search picked galantamine. In a separate test on 20 other medicines, **Parti
 
 ![Ten of 15 comparisons had enough follow-up. Matching other medicines increased usable word test comparisons from five to eight. None passed every check.](../../docs/blood-pressure.svg)
 
+## Did the cell scores alone pick galantamine?
+
+The cell scores alone put galantamine 13th of 39. It took a separate search combining several kinds of evidence to pick it. Choosing by trial size also kept it. [See all five rankings](current_v17/FORMULATION_CHECK.md)
+
 ## What about the other drugs our search picked?
 
 **Two picks showed slower loss of daily skills.** **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
