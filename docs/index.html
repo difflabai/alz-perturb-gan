@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alzheimer’s · Two picks showed slower loss of daily skills. · DiffLab</title>
-<meta name="description" content="We found no new use for these drugs. Of 39 medicines, our four picks included both with encouraging results for daily life. Resveratrol came first and galantamine fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.">
+<title>Alzheimer’s · We picked galantamine. The benefit looks small. · DiffLab</title>
+<meta name="description" content="Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.">
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=rank-22">
+<link rel="stylesheet" href="research.css?v=trials-22">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -31,11 +31,36 @@
 <section class="lead" id="drug-search">
   <div class="wrap comparison">
     <div class="finding">
-      <p class="eyebrow">Did we find a new use for a drug in Alzheimer’s?</p>
-      <h1>Two picks showed slower loss of daily skills.</h1>
-      <p><strong>We found no new use for these drugs.</strong> Of 39 medicines, our four picks included both with encouraging results for daily life. <strong>Resveratrol</strong> came first and <strong>galantamine</strong> fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.</p>
+      <p class="eyebrow">Can an existing drug help people with Alzheimer’s keep daily skills?</p>
+      <h1>We picked galantamine. The benefit looks small.</h1>
+      <p><strong>Thinking scores improved relative to placebo in all three trials we matched.</strong> For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.</p>
 
     </div>
+
+    <figure>
+      <a class="enlarge" href="same-question.svg" aria-label="Open full-size chart. Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.">
+        <img src="same-question.svg" width="540" height="440" alt="Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Were daily tasks easier?</caption><thead><tr><th scope="col">Study</th><th scope="col">Time</th><th scope="col">Difference</th><th scope="col">95% range</th></tr></thead><tbody><tr><th scope="row">US</th><td data-label="Time">6 months</td><td data-label="Difference">−0.5</td><td data-label="95% range">−3.9 to 2.9</td></tr><tr><th scope="row">International</th><td data-label="Time">6 months</td><td data-label="Difference">+2.5</td><td data-label="95% range">−0.8 to 5.8</td></tr><tr><th scope="row">Japan</th><td data-label="Time">24 weeks</td><td data-label="Difference">+0.5</td><td data-label="95% range">−1.5 to 2.4</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/same_question/observed.csv">Source data</a>
+      </figcaption>
+    </figure>
+    <div class="context">
+      <p><strong>A broader review found a 2-point advantage on a 100-point daily skills scale.</strong> Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MATCHED_EVIDENCE.md">Compare the trials, review and side effects</a></p>
+
+    </div>
+  </div>
+</section>
+<section class="wrap priority" id="initial-search">
+  <div>
+    <p class="eyebrow">Our earlier drug search</p>
+    <h2>Two picks showed slower loss of daily skills.</h2>
+    <p><strong>We found no new use for these drugs.</strong> Of 39 medicines, our four picks included both with encouraging results for daily life. <strong>Resveratrol</strong> came first and <strong>galantamine</strong> fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.</p>
+
+    <p><strong>Would we trust the other picks? No.</strong> Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/FULL_DECODER.md">Check all four</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Earlier ranking</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">Five other comparisons</a></p>
+
+  </div>
 
     <figure>
       <a class="enlarge" href="daily-skills.svg" aria-label="Open full-size chart. Daily activity trials for our four picks. Resveratrol and galantamine showed less decline. Semagacestat raised a harm concern. Lanabecestat showed no clear benefit. The measured tissue ranking put galantamine fifth.">
@@ -46,11 +71,6 @@
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/full_decoder/picks.csv">Source data</a>
       </figcaption>
     </figure>
-    <div class="context">
-      <p><strong>Would we trust the other picks? No.</strong> Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/FULL_DECODER.md">Check all four</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/SECOND_GENE.md">Earlier ranking</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/COMPARATORS.md">Five other comparisons</a></p>
-
-    </div>
-  </div>
 </section>
 <section class="wrap priority" id="trial-exits">
   <div>
