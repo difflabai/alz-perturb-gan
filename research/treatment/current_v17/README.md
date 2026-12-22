@@ -4,6 +4,8 @@
 
 **Would we trust the other picks? No.** Semagacestat ranked second. At the higher strength in its trial, people lost everyday skills faster. Our search paired ParticleGAN with Google’s CellGemma. With longer answers, ParticleGAN put galantamine fourth instead of fifth with measured tissue. Removing repeated genes changed all four picks. [Check all four](FULL_DECODER.md) · [Earlier ranking](SECOND_GENE.md) · [Five other comparisons](COMPARATORS.md)
 
+**Semagacestat was a bad pick even at the lower dose.** At 100 mg, 121 of 507 left for this reason, versus 51 of 501 on placebo. That’s about **14 more people per 100**. For galantamine and resveratrol, the differences were too uncertain to settle the question. [Check all four picks](COMPLETION.md).
+
 **We found 11 more people stable or better, but only one more who improved.** In a small trial of sodium oligomannate, 42 of 83 improved versus 41 of 83 on placebo. Staying stable matters. Neither this trial nor a larger one showed a clear benefit for daily skills. We couldn’t verify current sales. [See how rivastigmine and galantamine did](RESPONDERS.md).
 
 **We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped.

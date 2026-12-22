@@ -163,16 +163,25 @@ footer a { color: inherit; }
   .priority { display: block; }
   .priority h2 { margin-bottom: 1rem; }
 }
-/* A narrow screen should never turn a drug name into broken syllables. */
-@media (max-width: 32rem) {
-  .lead figcaption table, .lead figcaption tbody, .lead figcaption tr { display: block; width: 100%; }
-  .lead figcaption table { font-size: .94rem; }
-  .lead figcaption caption { display: block; }
-  .lead figcaption thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
-  .lead figcaption th[scope="row"] { display: block; width: auto; padding: .55rem .75rem; }
-  .lead figcaption td { display: flex; justify-content: space-between; gap: .75rem; padding: .25rem .75rem; border: 0; }
-  .lead figcaption td::before { content: attr(data-label); font-weight: 600; }
-  .lead figcaption tbody tr { padding-bottom: .55rem; }
+/* Tables can be narrow even on a large screen when a figure sits beside the text. */
+:is(.lead, #trial-exits, #improvement) figure { container: figures / inline-size; }
+@container figures (max-width: 29rem) {
+  figcaption table, figcaption tbody, figcaption tr { display: block; width: 100%; }
+  .lead figcaption table, figcaption table { font-size: .94rem; }
+  figcaption caption { display: block; }
+  figcaption thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  figcaption th[scope="row"] { display: block; width: auto; padding: .55rem .75rem; }
+  figcaption td { display: flex; justify-content: space-between; gap: .75rem; padding: .25rem .75rem; border: 0; }
+  figcaption td::before { content: attr(data-label); font-weight: 600; }
+  figcaption tbody tr { padding-bottom: .55rem; }
+}
+#trial-exits figcaption td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#trial-exits figcaption table { font-size: .86rem; }
+#trial-exits figcaption td::before { white-space: normal; }
+@container figures (max-width: 29rem) {
+  #trial-exits figcaption table { font-size: .94rem; }
+  #trial-exits figcaption td:last-child { flex-wrap: wrap; gap: .25rem .75rem; }
+  #trial-exits figcaption td:last-child::before { flex: 1 0 100%; }
 }
 
 @media (max-width: 59rem) {

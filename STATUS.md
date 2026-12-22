@@ -1,6 +1,8 @@
 # Project status
 
-**Existing medicines · 21 December 2026**
+**Existing medicines · 22 December 2026**
+
+**22 December 2026** · **Semagacestat was a bad pick even at the lower dose.** At 100 mg, 121 of 507 left for this reason, versus 51 of 501 on placebo. That’s about **14 more people per 100**. For galantamine and resveratrol, the differences were too uncertain to settle the question. [Check all four picks](research/treatment/current_v17/COMPLETION.md).
 
 **21 December 2026** · **We found 11 more people stable or better, but only one more who improved.** In a small trial of sodium oligomannate, 42 of 83 improved versus 41 of 83 on placebo. Staying stable matters. Neither this trial nor a larger one showed a clear benefit for daily skills. We couldn’t verify current sales. [See how rivastigmine and galantamine did](research/treatment/current_v17/RESPONDERS.md).
 

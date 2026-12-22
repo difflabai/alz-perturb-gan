@@ -2,6 +2,8 @@
 
 **Two of our four picks showed slower decline in daily life. They were the only two of 39 drugs with that signal in our trial set.** Reading more of Google’s CellGemma output put resveratrol first and brought galantamine back into fourth place. Both results came from secondary measures. Fourteen drugs still lack a clear answer. This was a retrospective test on published trials.
 
+**Why the second pick matters.** Even at 100 mg, about 14 more people per 100 left after an adverse event on semagacestat than on placebo. [Check all four picks](COMPLETION.md).
+
 **The ranking is unsafe to use for treatment decisions.** Semagacestat ranked second. Its trial found worse function at the higher dose. Removing repeated genes from the model’s output also replaced all four choices. We found no new use for these drugs.
 
 ![Two signals. Resveratrol ranked first with either tissue input. ParticleGAN moved galantamine from fifth to fourth. Semagacestat and lanabecestat ranked second and third.](../../../docs/daily-skills.svg)
