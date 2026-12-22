@@ -36,7 +36,7 @@
 
 ## Can thinking tests predict everyday skills?
 
-**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](research/treatment/current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped.
+**We couldn’t predict the benefit reliably.** In 25 more trials, ParticleGAN got the direction right 13 times. Predicting no difference was just as useful. [Plasma exchange with albumin](research/treatment/current_v17/OUTSIDE.md) stood out in the patient results, but more people left the groups that also received immune globulin. We can’t tell which part helped. **Did the cell model help?** For 20 other drugs we asked CellGemma and ParticleGAN to estimate the gap in daily skills. [The average miss was 1.65 points out of 100](research/treatment/current_v17/MOLECULE_FORECAST.md). Assuming no difference missed by 1.67.
 
 ![Daily activity prediction error was 3.99 for ParticleGAN versus 3.89 for no difference. With at least 20 people in each group, it was 1.86 versus 1.85.](docs/outside.svg)
 

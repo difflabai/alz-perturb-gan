@@ -21,6 +21,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_molecule_forecast(self):
+        result = ROOT / "research/treatment/current_v17/molecule_forecast"
+        record = json.loads((result / "evaluation.json").read_text())
+        self.assertEqual(sha256((result / "predictions.json").read_bytes()).hexdigest(), record["frozen"])
+        for name, digest in record["checks"].items():
+            self.assertEqual(sha256((result / (name + ".csv")).read_bytes()).hexdigest(), digest)
+        with (result / "comparisons.csv").open(encoding="utf8", newline="") as stream:
+            tests = [r for r in csv.DictReader(stream) if r["required"] == "True"]
+        self.assertTrue(tests)
+        self.assertEqual(all(r["passes"] == "True" for r in tests), record["decision"]["qualified"])
+        for name in ("README.md", "RESEARCH.md", "research/treatment/README.md", "docs/index.html"):
+            self.assertIn("current_v17/MOLECULE_FORECAST.md", (ROOT / name).read_text())
+
     def test_matched_evidence(self):
         chart = matched_evidence_chart
         site = (ROOT / "docs/index.html").read_text()
