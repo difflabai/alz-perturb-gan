@@ -66,6 +66,16 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(chart.results([r for r in chart.data() if r["task"] != "delay"]))
 
+    def test_formulation_chart(self):
+        from treatment.current_v17 import formulation_chart as chart
+        figure = chart.render()
+        self.assertEqual((ROOT / "docs/formulation-check.svg").read_text(), figure)
+        self.assertEqual(ET.fromstring(figure).findtext("{*}title"), chart.TITLE)
+        self.assertIn("docs/formulation-check.svg", (ROOT / "research/treatment/current_v17/FORMULATION_CHECK.md").read_text())
+        self.assertEqual(len(list(chart.results(chart.data()))), 5)
+        with self.assertRaises(ValueError):
+            list(chart.results([r for r in chart.data() if r["arm"] != "new"]))
+
     def test_matched_evidence(self):
         chart = matched_evidence_chart
         site = (ROOT / "docs/index.html").read_text()
