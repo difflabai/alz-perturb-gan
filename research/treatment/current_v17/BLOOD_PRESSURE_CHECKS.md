@@ -1,0 +1,25 @@
+# Check the choices against exams and trial reports
+
+22 December 2026 · Exploratory supplement to the [blood pressure plan](BLOOD_PRESSURE_PLAN.md)
+
+The main question is unchanged. After specifying the study, we found a way to compare the same medicines in public health exams and to check for direct comparisons in larger trials. We have seen earlier surveys and trial publications, labels, drugs and study sizes. The earlier bone project also calculated the hip fracture comparison for ACCOMPLISH. Write the rules now, before computing new outcomes. Complete and save the [model calls](blood_pressure_rank.py) before processing the new outcome tables. Leave every drug in the original order. Do not choose the most promising measurement or switch the main analysis.
+
+## People examined at one visit
+
+Use [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), [source files](../survey_exams/sources.csv) and [the previous method](../survey_exams/PLAN.md). Select the same six exposures as for the household follow-up. Require reported high blood pressure, one named single-ingredient medicine with 180–36,500 days of use, and no other identified medicine in the classes excluded in that follow-up. Report missing exams. Retain other medication flags only for classes outside the exclusion set. Keep the same 15 pairs including **losartan versus lisinopril**.
+
+Use delayed recall out of ten words. Check the average number recalled in the three learning rounds. Include people aged 60 and older (2011–14). Report how many had limitations related to confusion or memory. This subset has no documented Alzheimer’s diagnosis requirement.
+
+Use the previous exam validity checks, covariates, survey and overlap weights, cluster uncertainty and [missing-exam stress test](../survey_exams/exams.py). Require 50 users and 40 complete exams per group, 12 clusters per group, 12 survey degrees of freedom, effective size 30 per group and largest adjusted standardized difference at most 0.10. For split periods use the previous relaxed checks. Do not infer effects from small counts. Mask counts below ten. Publish aggregates only.
+
+Report the direction for each comparable pair, higher being preferable. Apply Holm correction across the 15 exam pairs, inserting p = 1 for missing estimates for the correction only. For a signal to follow up require adjusted p below 0.05, a 95% interval excluding zero and agreement on direction in both time periods separately, with one year of use, on the second exam measure and at both extremes of the missing-exam check. A favorable cross-sectional reading cannot establish improvement or rescue a failed follow-up. Compare with the model calls and with follow-up direction for the same drugs. These two surveys measure different things in different people. Keep counts of overlapping pairs descriptive.
+
+## Which trials changed one drug?
+
+Scan the existing [40,836 trial records](../trial_events/pages.csv) with posted results from ClinicalTrials.gov on 17 December. Use names of the twelve inputs in the intervention and event group fields. Keep studies with at least two event groups. Collapse the longer candesartan name onto that specific input when both match. This narrow search misses some brand names and studies without result tables. Review trials with at least 3,000 enrolled and studies naming both drugs in our main comparison. The size rule targets uncommon events. Record why a trial cannot answer the question even when two names match.
+
+For large trials keep a direct comparison of two of the six survey medicines, allowing common background treatment. Also keep placebo comparisons of a single screened medicine with matching background as additional evidence. Allow a factorial trial only within the same background groups. Do not combine overlapping groups, two doses, two different combinations, a broader treatment strategy or a different population with the main question. Save the chosen arms before downloading the event counts for this supplement. Keep the original and updated snapshot dates. Require matching study ID, event group labels and unchanged posting dates before using a later release.
+
+The exact serious event term is `Dementia`. Also look for Alzheimer’s disease, other dementia terms, cognitive problems, memory problems and amnesia. An adverse event label cannot establish a new diagnosis, disease prevention or daily function.
+
+Keep serious and other reports apart. Record affected people and people at risk in each group. Do not add terms, assume a missing row means no events, or interpret counts of reports as counts of patients. For each exact match calculate the observed difference per 1,000, with a pointwise 95% Newcombe interval based on Wilson scores. Keep any serious event and reported deaths for context. Separately check the trial’s main result and population. Many labels were available for inspection. No significance claim, balancing of benefits against harms, pooling with the surveys or promotion of a treatment from these events.
