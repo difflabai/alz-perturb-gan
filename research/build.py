@@ -12,6 +12,7 @@ from string import Template
 from xml.etree import ElementTree as ET
 
 from charts import Chart
+from treatment.current_v17 import target_forecast_chart
 from treatment.current_v17 import matched_reports_chart
 from treatment.current_v17 import diabetes_choice_chart
 from treatment.current_v17 import formulation_chart
@@ -252,10 +253,23 @@ def treatment_guide():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 45:
+        if len(blocks) != 48:
             raise ValueError("Missing responder comparison")
         primary_head, primary_text, primary_notes, primary_figure = blocks[:4]
         del blocks[:4]
+        forecast_head, forecast_text, forecast_figure = blocks[:3]
+        del blocks[:3]
+        if not forecast_head.startswith("### "):
+            raise ValueError("Missing target comparison")
+        forecast = Chart(
+            title=target_forecast_chart.TITLE,
+            subtitle=target_forecast_chart.SUBTITLE,
+            columns=target_forecast_chart.COLUMNS,
+            rows=target_forecast_chart.rows(),
+            marks=[],
+            height=target_forecast_chart.HEIGHT,
+            source=target_forecast_chart.SOURCE,
+        )
         pressure_head, pressure_text, pressure_figure = blocks[:3]
         del blocks[:3]
         reports_head, reports_text, reports_figure = blocks[:3]
@@ -392,6 +406,16 @@ def feature(name, body, path, chart, title, models):
   </div>
 </section>
 {treatment_guide()}
+<section class="wrap priority" id="target-forecast">
+  <div>
+    <p class="eyebrow">Our forecasts and the trial results</p>
+    <h2>{escape(forecast_head[4:])}</h2>
+    {render(forecast_text)}
+  </div>
+{chart_html(forecast_figure, "target-forecast.svg", forecast)}
+</section>
+<details class="wrap more-results" id="clinical-comparisons">
+  <summary>See more drug comparisons and model results</summary>
 <section class="wrap priority" id="blood-pressure">
   <div>
     <p class="eyebrow">Checking other medicines</p>
@@ -400,8 +424,6 @@ def feature(name, body, path, chart, title, models):
   </div>
 {chart_html(pressure_figure, "blood-pressure.svg", pressure)}
 </section>
-<details class="wrap more-results" id="clinical-comparisons">
-  <summary>See more drug comparisons and model results</summary>
 <section class="wrap priority" id="matched-reports">
   <div>
     <p class="eyebrow">30 diabetes trials</p>
@@ -656,6 +678,7 @@ def build():
         ROOT / "docs/formulation-check.svg": formulation_chart.render(),
         ROOT / "docs/diabetes-choice.svg": diabetes_choice_chart.render(),
         ROOT / "docs/matched-reports.svg": matched_reports_chart.render(),
+        ROOT / "docs/target-forecast.svg": target_forecast_chart.render(),
         ROOT / "docs/same-question.svg": matched_evidence_chart.render(),
         ROOT / "docs/rank-transfer.svg": rank_transfer_chart.render(),
         ROOT / "docs/response.svg": response_chart.render(),

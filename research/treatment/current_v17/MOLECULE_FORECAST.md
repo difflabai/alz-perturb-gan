@@ -2,6 +2,8 @@
 
 **We would still need a direct check on daily life.** On 20 drugs our model missed the difference in everyday skills by 1.65 points out of 100 on average. Simply expecting the two groups to do equally well missed by 1.67. The model even predicted a small advantage for valacyclovir when the reported score went the other way.
 
+[What changed when we used drug targets?](TARGET_FORECAST.md) We first predicted faster decline on donanemab. The larger study found slower decline.
+
 **This test gives us no reason to change the shortlist.** It used drugs other than [galantamine](MATCHED_EVIDENCE.md). We checked whether a model trained on some families of drugs could recognize help or harm in others. It had a thinking score and Google CellGemma’s estimate of how cells respond to each drug.
 
 ## Where would we have been misled?

@@ -22,11 +22,17 @@ We found two overlooked trials of **donepezil**. After 24 weeks, daily skills sc
 
 ### Did the model help?
 
-Our search picked galantamine. In a separate test on 20 other medicines, **ParticleGAN and Google’s CellGemma** missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. [See where the model missed](research/treatment/current_v17/MOLECULE_FORECAST.md)
+We picked galantamine. On 20 other medicines, **ParticleGAN and Google’s CellGemma** barely beat predicting no difference in daily skills. [See our first forecasts](research/treatment/current_v17/MOLECULE_FORECAST.md)
 
 <!-- end treatment guide -->
 
 [Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](STUDY_GUIDE.md)
+
+## Did we predict slower decline with donanemab?
+
+**Our first forecast got the direction wrong.** Drug targets took us from 26 to 40 of 41 comparisons. In the larger trial both groups lost skills. People on donanemab lost less. Giving real trials more weight fixed our mistake. Brain swelling was a risk. [Check the benefit, risks and forecasts](research/treatment/current_v17/TARGET_FORECAST.md)
+
+![Daily skills at 76 weeks. Predicted −0.62 and −0.87 points, revised to +0.27 and +0.37. Observed +1.71 and +1.22. Smaller trial uncertain.](docs/target-forecast.svg)
 
 <details>
 <summary>See more drug comparisons and model results</summary>
