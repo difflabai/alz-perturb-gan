@@ -8,6 +8,8 @@ For **galantamine** in mild to moderate Alzheimer’s dementia, check the same d
 
 For the first three comparisons use the matching ADAS-Cog improvement on the 70-point scale converted to percent of range. For the longer study use MMSE (30 points). Use 100-point DAD differences to evaluate predictions. Lower thinking scores are better for ADAS-Cog and higher is better for MMSE. Use the older ADCS training panel, which contains no galantamine or rivastigmine. Check identity (copy the rescaled thinking effect) as another baseline and reproduce the previously reported [forecasts](dad/forecasts.csv) for overlapping comparisons where possible. No inference about an individual person's independence from a mean effect.
 
+**Correction before fitting.** Checking the old extraction showed that the previous Japan comparison used adjusted differences whenever reported. Preserve those contrasts (2.59 thinking, 0.5 daily function for 24 mg), alongside a sensitivity check from the displayed arm means (2.56 and 0.6). Both contrasts are across arms at week 24. The older sentence above described the displayed means as the original analysis incorrectly.
+
 ## Try to predict the size of the effect
 
 * Use the [earlier training set](linked/pairs.csv) and [same estimation procedure](OUTSIDE_PLAN.md). The primary analysis excludes the treatment and its related drugs as listed above. Keep whole medicines out of training, including other doses. For a learning curve include the first half of training drugs in the previous hash order, rounded up. Use only training drugs to center, scale and fit. Give each drug equal weight and each trial of that drug an equal share. Reflect contrasts by swapping both treatment signs together. This adds no people or trials.
