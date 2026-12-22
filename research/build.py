@@ -61,7 +61,7 @@ from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
-from treatment.current_v17 import completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import rank_transfer_chart, completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -225,7 +225,7 @@ def clinical_chart():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 32:
+        if len(blocks) != 35:
             raise ValueError("Missing responder comparison")
         exit_head, exit_text, exit_figure = blocks[4:7]
         del blocks[4:7]
@@ -239,6 +239,19 @@ def feature(name, body, path, chart, title, models):
             marks=[],
             height=completion_chart.HEIGHT,
             source="current_v17/completion/chart.csv",
+        )
+        ranking_head, ranking_text, ranking_figure = blocks[4:7]
+        del blocks[4:7]
+        if not ranking_head.startswith("### ") or not ranking_figure.endswith("](docs/rank-transfer.svg)"):
+            raise ValueError("Check the drug ranking chart")
+        rankings = Chart(
+            title=rank_transfer_chart.TITLE,
+            subtitle=rank_transfer_chart.SUBTITLE + ". Start is the best initial rule. Search includes ParticleGAN proposals. Rank 1 comes first.",
+            columns=rank_transfer_chart.COLUMNS,
+            rows=rank_transfer_chart.table(),
+            marks=[],
+            height=rank_transfer_chart.HEIGHT,
+            source="current_v17/rank_transfer/predictions.csv",
         )
         response_head, response_text, response_figure = blocks[4:7]
         del blocks[4:7]
@@ -319,6 +332,14 @@ def feature(name, body, path, chart, title, models):
     {render(exit_text)}
   </div>
 {chart_html(exit_figure, "completion.svg", departures)}
+</section>
+<section class="wrap priority" id="rank-transfer">
+  <div>
+    <p class="eyebrow">Learning from two other diseases</p>
+    <h2>{escape(ranking_head[4:])}</h2>
+    {render(ranking_text)}
+  </div>
+{chart_html(ranking_figure, "rank-transfer.svg", rankings)}
 </section>
 <section class="wrap priority" id="improvement">
   <div>
@@ -530,6 +551,7 @@ def build():
     return {
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
         ROOT / "docs/completion.svg": completion_chart.render(),
+        ROOT / "docs/rank-transfer.svg": rank_transfer_chart.render(),
         ROOT / "docs/response.svg": response_chart.render(),
         ROOT / "docs/outside.svg": outside_chart.render(),
         ROOT / "docs/people.svg": previous_figures.people().svg(),

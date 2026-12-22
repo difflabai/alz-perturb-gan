@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import rank_transfer_chart, completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, full_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_preference_search(self):
+        chart = rank_transfer_chart
+        self.assertEqual((ROOT / "docs/rank-transfer.svg").read_text(), chart.render())
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual(site.count('src="rank-transfer.svg"'), 1)
+        self.assertLess(site.index('id="trial-exits"'), site.index('id="rank-transfer"'))
+        self.assertLess(site.index('id="rank-transfer"'), site.index('id="improvement"'))
+        self.assertIn("/RANK_TRANSFER.md", site)
+        self.assertIn("/rank_transfer/predictions.csv", site)
+        self.assertTrue((ROOT / "research/treatment/current_v17/rank_transfer/predictions.csv").is_file())
+        self.assertTrue(all(len(r) == 4 for r in chart.table()))
+        self.assertEqual(len(chart.table()), 4 if chart.DISEASE == "osteo" else 6)
+        for _, a, b, _ in chart.extract():
+            self.assertTrue(all(1 <= int(rank) <= chart.SIZE[0] for rank in (a, b)))
+
     def test_departures(self):
         self.assertEqual((ROOT / "docs/completion.svg").read_text(), completion_chart.render())
         site = (ROOT / "docs/index.html").read_text()
@@ -611,7 +626,7 @@ class MedicineTests(unittest.TestCase):
         self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
-        self.assertIn("research.css?v=exit-22", site)
+        self.assertIn("research.css?v=rank-22", site)
         for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
             self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())

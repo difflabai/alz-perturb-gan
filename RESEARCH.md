@@ -16,6 +16,12 @@
 
 ![People leaving after an adverse event per 100. We estimated 13.7 more on semagacestat, 1.0 more on galantamine, 0.4 more on lanabecestat and 2.1 fewer on resveratrol. Only semagacestat’s interval excluded zero.](docs/completion.svg)
 
+### Did the new ranking find more drugs that preserved daily skills?
+
+**Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](research/treatment/current_v17/RANK_TRANSFER.md).
+
+![The proposed fix put galantamine first, followed by raloxifene, valproate and elenbecestat. Semagacestat stayed out. Resveratrol rose from 27th to 18th, still below the four available places.](docs/rank-transfer.svg)
+
 ### Did people improve or stay the same?
 
 **We found 11 more people stable or better, but only one more who improved.** In a small trial of sodium oligomannate, 42 of 83 improved versus 41 of 83 on placebo. Staying stable matters. Neither this trial nor a larger one showed a clear benefit for daily skills. We couldn’t verify current sales. [See how rivastigmine and galantamine did](research/treatment/current_v17/RESPONDERS.md).
@@ -4020,6 +4026,39 @@ At least two points less loss than placebo in daily activities, a 95% interval a
 | ParticleGAN · First gene replay | 0 / 1 | 0 |
 | ParticleGAN · Positive only | 0 / 1 | 0 |
 | ParticleGAN · Subtract reference | 0 / 1 | 0 |
+
+### Can other diseases help us rank drugs for daily skills in Alzheimer’s?
+
+A reported favorable statistical comparison for daily skills in Alzheimer’s in the first eligible study. Larger benefits, repeat evidence and harms are separate checks. Retrospective. We chose 16 weights on the other two diseases. ParticleGAN tried to improve on 64 starting rules in 1,200 updates. The distance and precision changes are separate software checks. Incomplete at 1,200 updates with two seeds — ParticleGAN 0.19.1, Initial distance change. [Source](research/treatment/current_v17/RANK_TRANSFER_PLAN.md) · [Registered lists](research/rounds/2026-12-22-ranking-transfer/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| 8,192 tokens · generated tissue | 2 / 4 | 0 |
+| 1,024 tokens · compressed tissue | 1 / 4 | 0 |
+| 1,024 tokens · generated tissue | 1 / 4 | 0 |
+| 1,024 tokens · measured tissue | 1 / 4 | 1 |
+| 8,192 tokens · compressed tissue | 1 / 4 | 1 |
+| 8,192 tokens · measured tissue | 1 / 4 | 1 |
+| Best starting rule | 1 / 4 | 0 |
+| Both changes | 1 / 4 | 1 |
+| Both directions · compressed tissue | 1 / 4 | 2 |
+| Both directions · generated tissue | 1 / 4 | 2 |
+| Both directions · measured tissue | 1 / 4 | 1 |
+| Equal weights | 1 / 4 | 0 |
+| First position · compressed tissue | 1 / 4 | 0 |
+| First position · generated tissue | 1 / 4 | 0 |
+| First position · measured tissue | 1 / 4 | 1 |
+| Precision change | 1 / 4 | 1 |
+| Random proposals | 1 / 4 | 0 |
+| Small changes to the best 24 | 1 / 4 | 0 |
+| Trial size | 1 / 4 | 0 |
+| Average difference | 0 / 4 | 2 |
+| Average of the top 24 | 0 / 4 | 1 |
+| First position minus reference on generated tissue | 0 / 4 | 0 |
+| Ridge regression | 0 / 4 | 2 |
+| Target · compressed tissue | 0 / 4 | 1 |
+| Target · generated tissue | 0 / 4 | 1 |
+| Target · measured tissue | 0 / 4 | 1 |
 
 <!-- end follow-ups -->
 
