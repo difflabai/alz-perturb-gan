@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 import decision
 import explorer
 import figures
-from treatment.current_v17 import outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from build import Anchors, clinical_chart, comparators_chart, everyday_chart, full_chart, second_gene_chart, study
 from charts import bars, read
@@ -21,6 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_responder_chart(self):
+        self.assertEqual((ROOT / "docs/response.svg").read_text(), response_chart.render())
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual(site.count('src="response.svg"'), 1)
+        self.assertLess(site.index('id="drug-search"'), site.index('id="improvement"'))
+        self.assertLess(site.index('id="improvement"'), site.index('id="extra-trials"'))
+        self.assertIn("/RESPONDERS.md", site)
+        self.assertTrue(all(len(r) == 3 for r in response_chart.table()))
+
     def test_extra_trials_chart(self):
         self.assertEqual((ROOT / "docs/outside.svg").read_text(), outside_chart.render())
         site = (ROOT / "docs/index.html").read_text()
