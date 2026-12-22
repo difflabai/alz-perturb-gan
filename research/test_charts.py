@@ -86,6 +86,22 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(chart.results([r for r in chart.data() if r["trial"] != "NCT01177813"]))
 
+    def test_matched_reports_chart(self):
+        from treatment.current_v17 import matched_reports_chart as chart
+        figure = chart.render()
+        self.assertEqual((ROOT / "docs/matched-reports.svg").read_text(), figure)
+        self.assertEqual(ET.fromstring(figure).findtext("{*}title"), chart.TITLE)
+        self.assertIn("docs/matched-reports.svg", (ROOT / "research/treatment/current_v17/MATCHED_REPORTS.md").read_text())
+        site = (ROOT / "docs/index.html").read_text()
+        self.assertEqual(site.count('src="matched-reports.svg"'), 1)
+        self.assertIn("current_v17/MATCHED_REPORTS.md", site)
+        self.assertLess(site.index('id="clinical-comparisons"'), site.index('id="matched-reports"'))
+        self.assertLess(site.index('id="matched-reports"'), site.index('id="initial-search"'))
+        self.assertEqual([n for _, n in chart.rows()], ["18","1","1"])
+        self.assertEqual(len(list(chart.results(chart.data()))), 18)
+        with self.assertRaises(ValueError):
+            list(chart.results([r for r in chart.data() if r["first"] != "canagliflozin"]))
+
     def test_matched_evidence(self):
         chart = matched_evidence_chart
         site = (ROOT / "docs/index.html").read_text()
@@ -791,7 +807,8 @@ class MedicineTests(unittest.TestCase):
                 images = [line for line in doc.splitlines() if line.startswith("![")]
                 self.assertIn("same-question.svg", images[0])
                 self.assertIn("blood-pressure.svg", images[1])
-                alt = images[2]
+                self.assertIn("matched-reports.svg", images[2])
+                alt = images[3]
                 self.assertIn("daily-skills.svg", alt)
                 self.assertIn("No drug passed both lab checks.", doc)
                 self.assertIn("ParticleGAN 0.19.0", doc)

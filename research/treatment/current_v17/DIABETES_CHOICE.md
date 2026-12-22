@@ -2,6 +2,8 @@
 
 **We couldn’t tell.** The model picked dapagliflozin over sitagliptin. Their [direct trial](https://clinicaltrials.gov/study/NCT02532855?tab=results) gave no count for Alzheimer’s dementia. We could compare broader reports of new thinking problems in **467 older adults** taking one of these two types of medicine. The difference was small and uncertain.
 
+[What changed when we compared 30 diabetes trials?](MATCHED_REPORTS.md) We found no clear benefit on thinking when we checked the model’s pick against direct testing.
+
 ![One of 11 diabetes trials listed Alzheimer’s dementia. It reported zero in both groups. It compared empagliflozin with linagliptin.](../../../docs/diabetes-choice.svg)
 
 **What the trials tell us.** The [one trial that listed the exact event](https://clinicaltrials.gov/study/NCT01422876?tab=results) reported zero among 551 people on empagliflozin and zero among 267 on linagliptin. The ten other studies gave us no count. Two zeros cannot tell us which drug works better.
