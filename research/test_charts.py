@@ -350,6 +350,31 @@ class ReportTests(unittest.TestCase):
             legacy.feed((ROOT / "docs" / study.LEGACY_REPORT).read_text())
             self.assertEqual(report.ids & legacy.ids, set())
 
+    def test_treatment_guide(self):
+        site = (ROOT / "docs/index.html").read_text()
+        index = site.index('id="treatment-guide"')
+        self.assertLess(site.index('id="drug-search"'), index)
+        self.assertLess(index, site.index('id="clinical-comparisons"'))
+        self.assertIn('href="#clinical-comparisons"', site)
+        self.assertIn('href="#treatment-guide"', site)
+        self.assertIn('id="initial-search"', site[index:])
+        guide = site[index:site.index('<details class="wrap more-results"')]
+        self.assertEqual(guide.count("<h3>"), 3)
+        self.assertIn("We found no new use for a medicine.", guide)
+        self.assertIn("MOLECULE_FORECAST.md", guide)
+        self.assertIn("ParticleGAN", guide)
+        self.assertIn("CellGemma", guide)
+        for file in ("README.md", "research/treatment/README.md"):
+            raw = (ROOT / file).read_text()
+            self.assertEqual(raw.count("<details>"), raw.count("</details>"))
+            self.assertEqual(raw.count("<!-- treatment guide -->"), 1)
+            visible = raw.split("<details>")[0]
+            self.assertIn("same-question.svg", visible)
+            self.assertIn("Look up a medicine", visible)
+            self.assertLess(len(visible.split()), 350)
+            self.assertIn("What we’d check next", visible)
+            self.assertIn("Did the model help?", visible)
+
     def test_lead_and_secondary_charts(self):
         root = (ROOT / "README.md").read_text()
         study = (ROOT / "RESEARCH.md").read_text()
@@ -663,7 +688,7 @@ class MedicineTests(unittest.TestCase):
         self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
-        self.assertIn("research.css?v=trials-22", site)
+        self.assertIn("research.css?v=answers-22", site)
         for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
             self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())

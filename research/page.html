@@ -8,7 +8,7 @@
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=trials-22">
+<link rel="stylesheet" href="research.css?v=answers-22">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -21,8 +21,8 @@
 <main id="report-start">
   <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
     <a href="#drug-search">Result</a>
-    <a href="#trial-question">Next test</a>
-    <a href="#lab-result">Lab</a>
+    <a href="#treatment-guide">Candidates</a>
+    <a href="#clinical-comparisons">Trials</a>
     <a href="#model-test">Models</a>
     <a href="#medicines">Find a drug</a>
     <a href="#archive">Archive</a>
@@ -48,11 +48,16 @@ $medicines
 // Open the right section for existing study bookmarks. The disclosures also work offline without JS.
 function revealRecord() {
   const target = document.getElementById(location.hash.slice(1));
-  const section = target && target.closest('details');
-  if (section && !section.open) {
-    section.open = true;
-    target.scrollIntoView();
+  let section = target && target.closest('details');
+  let changed = false;
+  while (section) {
+    if (!section.open) {
+      section.open = true;
+      changed = true;
+    }
+    section = section.parentElement.closest('details');
   }
+  if (changed) target.scrollIntoView();
 }
 addEventListener('hashchange', revealRecord);
 // A second visit to the same anchor has no hashchange event.

@@ -8,6 +8,29 @@
 
 ![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](../../docs/same-question.svg)
 
+<!-- treatment guide -->
+
+## We found no new use for a medicine.
+
+### What we’d check next
+
+For people with high blood pressure and mild cognitive impairment, we’d compare **candesartan** with **lisinopril**. People on candesartan finished a timed task faster. We found no clear advantage in daily life. [See the memory and daily skills results](current_v17/MEMORY_PRESSURE.md)
+
+### What could change the decision?
+
+We found two overlooked trials of **donepezil**. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. [See how we found those comparisons](current_v17/DAD.md)
+
+### Did the model help?
+
+Our search picked galantamine. In a separate test on 20 other medicines, **ParticleGAN and Google’s CellGemma** missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. [See where the model missed](current_v17/MOLECULE_FORECAST.md)
+
+<!-- end treatment guide -->
+
+[Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](../../STUDY_GUIDE.md)
+
+<details>
+<summary>What did the other memory trials find?</summary>
+
 ## What about the other drugs our search picked?
 
 **Two picks showed slower loss of daily skills.** **We found no new use for these drugs.** Of 39 medicines, our four picks included both with encouraging results for daily life. **Resveratrol** came first and **galantamine** fourth. Both results came from secondary trial measures. Fourteen drugs still lack a clear comparison.
@@ -66,9 +89,14 @@ A smaller trial used a different regimen and was inconclusive. We’d check dail
 
 [Open the report](https://difflabai.github.io/alz-perturb-gan/) · [Look up 193 medicines](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Compare the three searches](https://difflabai.github.io/copd-perturb-gan/searches/)
 
+</details>
+
 ## Did the lab screen find a lead?
 
 **No drug passed both lab checks.** Of **193 medicines**, only 10 had enough data. All 10 fell short. We still need more information for 183.
+
+<details>
+<summary>How we checked the lab results</summary>
 
 ![Alzheimer’s. Of 193 medicines, 0 passed both checks, 10 fell short and 183 had too little data.](../../docs/decision.svg)
 
@@ -87,9 +115,14 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 </details>
 
+</details>
+
 ## What did ParticleGAN add?
 
 **ParticleGAN 0.19.1 reproduced all 18 current fits.** For donors left out of training, the default model had 11.1% more error than a simple average when predicting the difference between brain cell groups. [What we fixed](current_v17/LABELS.md) · [See the errors and repeat the training](current_v17/RELEASE.md#run-the-current-training-comparison) The tissue profiles from ParticleGAN 0.19.0 matched exactly.
+
+<details>
+<summary>Compare the model tests and all earlier rankings</summary>
 
 **The latest release fixed the crash and kept all 20 picks.** With every training family available, 11 passed both tau lab checks. A simpler rule found 12. [Check the ParticleGAN 0.19.1 replay](current_v17/RIDGE.md)
 
@@ -134,7 +167,10 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 
 </details>
 
-## Check the evidence
+</details>
+
+<details>
+<summary>Check the evidence and earlier studies</summary>
 
 [Daily functioning on patch treatment](rivastigmine/README.md) · [Results for rosiglitazone](matched_trials/README.md)
 
@@ -143,3 +179,5 @@ We checked medicines listed in the US or Canada. We needed two reliable lab read
 [Drug levels](levels/README.md) · [Growth tests](growth_transfer/README.md) · [Patient comparisons](trial_effects/TRIALS.md) · [Comparing models](transfer/README.md)
 
 [How to run the studies](../../STUDY_GUIDE.md) · [All comparisons](../../RESEARCH.md) · [Earlier pull requests](previous.csv)
+
+</details>

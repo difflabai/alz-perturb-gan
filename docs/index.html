@@ -8,7 +8,7 @@
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=trials-22">
+<link rel="stylesheet" href="research.css?v=answers-22">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -21,8 +21,8 @@
 <main id="report-start">
   <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
     <a href="#drug-search">Result</a>
-    <a href="#trial-question">Next test</a>
-    <a href="#lab-result">Lab</a>
+    <a href="#treatment-guide">Candidates</a>
+    <a href="#clinical-comparisons">Trials</a>
     <a href="#model-test">Models</a>
     <a href="#medicines">Find a drug</a>
     <a href="#archive">Archive</a>
@@ -52,6 +52,12 @@
     </div>
   </div>
 </section>
+<section class="wrap answer-guide" id="treatment-guide"><h2>We found no new use for a medicine.</h2><div class="answers"><section><h3>What we’d check next</h3><p>For people with high blood pressure and mild cognitive impairment, we’d compare <strong>candesartan</strong> with <strong>lisinopril</strong>. People on candesartan finished a timed task faster. We found no clear advantage in daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE.md">See the memory and daily skills results</a></p>
+</section><section><h3>What could change the decision?</h3><p>We found two overlooked trials of <strong>donepezil</strong>. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/DAD.md">See how we found those comparisons</a></p>
+</section><section><h3>Did the model help?</h3><p>Our search picked galantamine. In a separate test on 20 other medicines, <strong>ParticleGAN and Google’s CellGemma</strong> missed the daily skills result by 1.65 points on average. Predicting no difference missed by 1.67. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">See where the model missed</a></p>
+</section></div></section>
+<details class="wrap more-results" id="clinical-comparisons">
+  <summary>What did the other memory trials find?</summary>
 <section class="wrap priority" id="initial-search">
   <div>
     <p class="eyebrow">Our earlier drug search</p>
@@ -205,6 +211,7 @@
 
   </div>
 </section>
+</details>
 <section class="wrap comparison lab" id="lab-result">
   <div class="finding">
     <p class="eyebrow">Separate lab screen</p>
@@ -17937,11 +17944,16 @@
 // Open the right section for existing study bookmarks. The disclosures also work offline without JS.
 function revealRecord() {
   const target = document.getElementById(location.hash.slice(1));
-  const section = target && target.closest('details');
-  if (section && !section.open) {
-    section.open = true;
-    target.scrollIntoView();
+  let section = target && target.closest('details');
+  let changed = false;
+  while (section) {
+    if (!section.open) {
+      section.open = true;
+      changed = true;
+    }
+    section = section.parentElement.closest('details');
   }
+  if (changed) target.scrollIntoView();
 }
 addEventListener('hashchange', revealRecord);
 // A second visit to the same anchor has no hashchange event.
