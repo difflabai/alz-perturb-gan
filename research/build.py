@@ -61,7 +61,7 @@ from treatment.image_counts import display as image_counts
 from treatment.specificity import display as three_patterns
 from treatment.matched_trials import display as matched_trials
 from treatment.reported_peaks import display as peaks
-from treatment.current_v17 import response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
+from treatment.current_v17 import completion_chart, response_chart, outside_chart, calibration_chart, inverse_chart, dad_chart, vitamin_chart, other_trials_chart, linked_chart, notation_chart, metabolic_chart, memory_chart, resveratrol_chart, prior_chart, attainable_chart, synapse_chart, expanded_chart
 from treatment.plate_order import rank_figure
 from score import read_outcomes, score
 
@@ -225,8 +225,21 @@ def clinical_chart():
 def feature(name, body, path, chart, title, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
-        if len(blocks) != 29:
+        if len(blocks) != 32:
             raise ValueError("Missing responder comparison")
+        exit_head, exit_text, exit_figure = blocks[4:7]
+        del blocks[4:7]
+        if not exit_head.startswith("### ") or not exit_figure.endswith("](docs/completion.svg)"):
+            raise ValueError("Check the trial withdrawal chart")
+        departures = Chart(
+            title=completion_chart.TITLE,
+            subtitle=completion_chart.SUBTITLE + ". Exits per 100 people. The range is a 95% interval.",
+            columns=completion_chart.COLUMNS,
+            rows=completion_chart.table(),
+            marks=[],
+            height=completion_chart.HEIGHT,
+            source="current_v17/completion/chart.csv",
+        )
         response_head, response_text, response_figure = blocks[4:7]
         del blocks[4:7]
         if not response_head.startswith("### ") or not response_figure.endswith("](docs/response.svg)"):
@@ -298,6 +311,14 @@ def feature(name, body, path, chart, title, models):
       {render(comparison)}
     </div>
   </div>
+</section>
+<section class="wrap priority" id="trial-exits">
+  <div>
+    <p class="eyebrow">Why people left</p>
+    <h2>{escape(exit_head[4:])}</h2>
+    {render(exit_text)}
+  </div>
+{chart_html(exit_figure, "completion.svg", departures)}
 </section>
 <section class="wrap priority" id="improvement">
   <div>
@@ -508,6 +529,7 @@ def build():
     html = report(md, charts, medicines)
     return {
         **{ROOT / "docs" / path: chart.svg() for path, chart in charts.values()},
+        ROOT / "docs/completion.svg": completion_chart.render(),
         ROOT / "docs/response.svg": response_chart.render(),
         ROOT / "docs/outside.svg": outside_chart.render(),
         ROOT / "docs/people.svg": previous_figures.people().svg(),

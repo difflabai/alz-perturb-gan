@@ -2,6 +2,8 @@
 
 **Both new picks fell short.** ParticleGAN and CellGemma picked MK-7622 and lanabecestat. Measured and compressed tissue picked the same two drugs. Three other comparisons remain unresolved. The most useful results were about the strength of an existing patch, a difference our model cannot see.
 
+[We also checked why people left](COMPLETION.md). Twelve comparisons with at least two extra exits for adverse events per 100 had no flag from our earlier review.
+
 ![Five-drug comparison. MK-7622 and lanabecestat ranked first and second. Neither trial found a clear benefit. Three comparisons were unresolved.](../../../docs/comparators.svg)
 
 [All trial results](comparators/results.csv) · [Serious events and deaths](comparators/harms.csv) · [Who was studied](comparators/population.csv)
