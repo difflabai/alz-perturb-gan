@@ -12,6 +12,12 @@
 
 ![People leaving after an adverse event per 100. We estimated 13.7 more on semagacestat, 1.0 more on galantamine, 0.4 more on lanabecestat and 2.1 fewer on resveratrol. Only semagacestat’s interval excluded zero.](../../docs/completion.svg)
 
+## Did the new ranking find more drugs that preserved daily skills?
+
+**Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.** One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. [Check all four picks and the proposed fix](current_v17/RANK_TRANSFER.md).
+
+![The proposed fix put galantamine first, followed by raloxifene, valproate and elenbecestat. Semagacestat stayed out. Resveratrol rose from 27th to 18th, still below the four available places.](../../docs/rank-transfer.svg)
+
 ## Did people improve or stay the same?
 
 **We found 11 more people stable or better, but only one more who improved.** In a small trial of sodium oligomannate, 42 of 83 improved versus 41 of 83 on placebo. Staying stable matters. Neither this trial nor a larger one showed a clear benefit for daily skills. We couldn’t verify current sales. [See how rivastigmine and galantamine did](current_v17/RESPONDERS.md).

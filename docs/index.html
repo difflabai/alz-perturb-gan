@@ -8,7 +8,7 @@
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=exit-22">
+<link rel="stylesheet" href="research.css?v=rank-22">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -67,6 +67,24 @@
       <figcaption>
         <details><summary>View as a table</summary><table><caption>Who left after an adverse event?</caption><thead><tr><th scope="col">Drug</th><th scope="col">Drug group</th><th scope="col">Placebo</th><th scope="col">Difference (95% interval)</th></tr></thead><tbody><tr><th scope="row">Resveratrol · 52 weeks</th><td data-label="Drug group">1/64</td><td data-label="Placebo">2/55</td><td data-label="Difference (95% interval)">−2.07 (−10.86 to +5.19)</td></tr><tr><th scope="row">Semagacestat · 100 mg</th><td data-label="Drug group">121/507</td><td data-label="Placebo">51/501</td><td data-label="Difference (95% interval)">+13.69 (+9.10 to +18.24)</td></tr><tr><th scope="row">Lanabecestat · 20 mg</th><td data-label="Drug group">26/739</td><td data-label="Placebo">23/740</td><td data-label="Difference (95% interval)">+0.41 (−1.46 to +2.30)</td></tr><tr><th scope="row">Galantamine · up to 2 years</th><td data-label="Drug group">53/1,024</td><td data-label="Placebo">43/1,021</td><td data-label="Difference (95% interval)">+0.96 (−0.89 to +2.83)</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/completion/chart.csv">Source data</a>
+      </figcaption>
+    </figure>
+</section>
+<section class="wrap priority" id="rank-transfer">
+  <div>
+    <p class="eyebrow">Learning from two other diseases</p>
+    <h2>Did the new ranking find more drugs that preserved daily skills?</h2>
+    <p><strong>Galantamine rose from third to first, but the search still found only one of two encouraging results in this test.</strong> One run stopped early. With a proposed fix, ParticleGAN also moved valproate from 23rd to third. We’d set it aside. It showed no overall benefit, and about nine more people per 100 stopped because of adverse events. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RANK_TRANSFER.md">Check all four picks and the proposed fix</a>.</p>
+
+  </div>
+
+    <figure>
+      <a class="enlarge" href="rank-transfer.svg" aria-label="Open full-size chart. The proposed fix put galantamine first, followed by raloxifene, valproate and elenbecestat. Semagacestat stayed out. Resveratrol rose from 27th to 18th, still below the four available places.">
+        <img src="rank-transfer.svg" width="540" height="679" alt="The proposed fix put galantamine first, followed by raloxifene, valproate and elenbecestat. Semagacestat stayed out. Resveratrol rose from 27th to 18th, still below the four available places.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Which drugs made the cut?</caption><thead><tr><th scope="col">Drug</th><th scope="col">Start</th><th scope="col">Search</th><th scope="col">Trial</th></tr></thead><tbody><tr><th scope="row">Galantamine</th><td data-label="Start">3 · picked</td><td data-label="Search">1 · picked</td><td data-label="Trial">Signal</td></tr><tr><th scope="row">Raloxifene</th><td data-label="Start">13 · out</td><td data-label="Search">2 · picked</td><td data-label="Trial">Miss · more serious events</td></tr><tr><th scope="row">Valproate</th><td data-label="Start">23 · out</td><td data-label="Search">3 · picked</td><td data-label="Trial">Unclear · more discontinuations after adverse events</td></tr><tr><th scope="row">Elenbecestat</th><td data-label="Start">1 · picked</td><td data-label="Search">4 · picked</td><td data-label="Trial">Miss · more trial exits after adverse events</td></tr><tr><th scope="row">Semagacestat</th><td data-label="Start">8 · out</td><td data-label="Search">9 · out</td><td data-label="Trial">Miss · more trial exits after adverse events</td></tr><tr><th scope="row">Resveratrol</th><td data-label="Start">27 · out</td><td data-label="Search">18 · out</td><td data-label="Trial">Signal · more serious events</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/rank_transfer/predictions.csv">Source data</a>
       </figcaption>
     </figure>
 </section>
@@ -17585,6 +17603,151 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="can-other-diseases-help-us-rank-drugs-for-daily-skills-in-alzheimers" class="level3">
+<h3>Can other diseases help us rank drugs for daily skills in Alzheimer’s?</h3>
+<p>A reported favorable statistical comparison for daily skills in Alzheimer’s in the first eligible study. Larger benefits, repeat evidence and harms are separate checks. Retrospective. We chose 16 weights on the other two diseases. ParticleGAN tried to improve on 64 starting rules in 1,200 updates. The distance and precision changes are separate software checks. Incomplete at 1,200 updates with two seeds — ParticleGAN 0.19.1, Initial distance change. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/RANK_TRANSFER_PLAN.md">Source</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/rounds/2026-12-22-ranking-transfer/picks.json">Registered lists</a></p>
+<table>
+<thead>
+<tr>
+<th>Ranking method</th>
+<th style="text-align: right;">Passed / picks</th>
+<th style="text-align: right;">Unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8,192 tokens · generated tissue</td>
+<td style="text-align: right;">2 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,024 tokens · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,024 tokens · generated tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,024 tokens · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>8,192 tokens · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>8,192 tokens · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Best starting rule</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Both changes</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Both directions · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Both directions · generated tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Both directions · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Equal weights</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First position · compressed tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First position · generated tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>First position · measured tissue</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Precision change</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Random proposals</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Small changes to the best 24</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Trial size</td>
+<td style="text-align: right;">1 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Average difference</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Average of the top 24</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>First position minus reference on generated tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Ridge regression</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Target · compressed tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Target · generated tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Target · measured tissue</td>
+<td style="text-align: right;">0 / 4</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
 <!-- end follow-ups -->
 
 </section>
@@ -17595,7 +17758,7 @@
   </section>
 </main>
 <footer><div class="wrap">
-  <span>Report updated · 21 December 2026</span>
+  <span>Report updated · 22 December 2026</span>
   <a href="https://github.com/difflabai/alz-perturb-gan">Project repository ↗</a>
   <a href="#report-start">Back to top ↑</a>
 </div></footer>
