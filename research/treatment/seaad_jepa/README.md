@@ -10,6 +10,8 @@ We completed 70 new fits, sampled 225 checkpoints and independently checked the 
 
 [Full benchmark and decision](BENCHMARK.md) · [Why a second encoder matters](GEOMETRY.md) · [Reproduce or audit the scores](REPLAY.md)
 
+[Follow-up review of available medicines](../available_medicines/README.md) covers measured outcomes and harms in Alzheimer’s disease, COPD and osteoporosis.
+
 ## Does the encoder retain information about individual cells?
 
 [We split each nucleus’s recorded molecules into two sets](ENCODER.md). JEPA matched the two halves correctly 84.13% of the time. It beat the neural controls but trailed PCA at 87.68%. PCA also led without the scaling used by the critic.
