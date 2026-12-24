@@ -1,0 +1,9 @@
+# Check for selective visibility of results
+
+This step was added after reviewing the [275 other matches](map.csv) and seeing that several named trials had no posted results or a blank outcome. It tests how much the first search's posted-results condition can hide. It cannot establish the direction or size of publication bias.
+
+Use the original four condition queries at the same snapshot. Require randomized allocation and an interventional study. Omit the restriction on whether results are posted. Keep a common observation window. For the main denominator use completed drug, biologic or dietary supplement trials with **actual primary completion by November 2024**. This allows over two years for posting. It is a descriptive window with no implication about legal requirements or compliance.
+
+For both posted and unposted records use the primary and secondary outcome titles in the current protocol record. Include the same outcome words and product type checks as in the [first screen](../screen.py). Apply the original name list plus a separate set of names for examples from the expanded search. Record trial status, intervention and endpoint hits, overlapping queries and the presence of results. Preserve all original records and flag terminated studies separately. Verify the posted subset exactly matches the registry IDs already collected.
+
+Compare posted and unposted coverage among all completed products within the window, then among those with a relevant title. Search the unposted list for interventions with an actual choice of available drugs, daily function or prevention, plausible exposure or a particularly large sample. Check original sources before concluding that investigators never reported an endpoint. A trial can have a journal article but no posted registry results, or it can post only some results. The protocol text can be amended after completion. The classifications describe the snapshot and cannot reconstruct original intentions.
