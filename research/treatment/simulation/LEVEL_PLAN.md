@@ -1,0 +1,31 @@
+# Do lower concentrations tell the same story in Alzheimer’s?
+
+24 December 2026 · Follow-up after the [response check](comparison/response.csv)
+
+We want to choose three existing medicines for a test of whether mature human neurons preserve their structure, activity and survival. Predicting RNA from chemical structure failed our controls. In our first panel most medicines lacked a free blood peak estimate that reached the screening concentration. This follow-up replaces the chemical prediction with a measured RNA response in one cell line and asks whether our tissue model can choose medicines whose direction repeats at another level and in a separate human reference.
+
+This is a new retrospective calculation. Earlier work covered these materials and some of the same RNA records. We know the earlier high-concentration results and the first tissue checks. We will publish the exact lists from the **higher** concentration before processing the lower RNA profiles in this test. We will not use previous drug rankings, gene scores or treatment outcomes as inputs. This follow-up cannot rescue the original predictions.
+
+## Two levels from the listed medicines
+
+* Use the 193 original and additional [listed parents](../extended/PROTOCOL.md). Require a single parent per key. Match the 24-hour signature IDs for NPC neural progenitors. Drop materials in [the identity corrections](../available_peaks/adjustments.csv). Use the **lower** reviewed free plasma peak estimate in [parent levels](../parent_levels/current.csv), without using old results. Other concentration estimates are not replacements. Keep active-form cautions visible.
+* Choose the highest tested level at or below that estimate, then the highest one no greater than half the first. Exclude all other drugs from ranking. This leaves **10** parents. The original inventory remains visible. The nominal concentration in a dish is an imperfect proxy for free drug exposure. Neither the peak nor the tested levels establish sustained exposure or a safe dose.
+* From the [SigCom chemical perturbation archive](https://lincs-dcic.s3.amazonaws.com/LINCS-sigs-2021/gctx/cd-coefficient/cp_coeff_mat.gctx), use the 978 LINCS landmark coefficients. Normalize each response to unit length, average replicates at each selected level and renormalize on genes shared with the tissue. Give each parent one vote. Keep missing or invalid RNA unresolved. Retain high and low signatures separately and reject any overlapping IDs. The data are measured effects in a cell line transformed into gene response directions. Progenitors are a poor substitute for mature brain cells. No drug level in brain or effect on memory was measured.
+
+## Run and lock before the lower reading
+
+Use the same six PsychAD neuron generators and age- and sex-balanced controls as the first simulation. The target is the profile of older controls relative to older people with Alzheimer’s.
+
+Use [the original calculation](PLAN.md) with the full set of 64 generated points per label, three folds and both seeds, no new training. Use Unified v17 on ParticleGAN 0.20.0 and verify every forward pass against the final stored population. Each drug moves every starting profile by 10% of the observed training mean gap along its own unit response. This is a shared mathematical step size, even across concentrations. Concentration changes the **direction** supplied to the simulation. We cannot estimate the size of a clinical response.
+
+Order by the percentage decrease in mean distance across all start and target pairs, averaged over the fits. Select three with ParticleGAN and three with the observed training means. Include projected observations without a generator and the reverse direction as controls. Use the same drugs, budget, training reference and step for every method. Round to nine decimal places and break ties by full parent InChIKey. Keep negative scores if the budget requires them. Record the zero step, half and twice the step and the separate fits.
+
+## What counts as repeatable?
+
+Use SEA-AD consensus controls minus cases, as in the [first comparison](PLAN.md). The older subgroup is a sensitivity. Compare each drug direction with the difference of the external group means. Normalize both vectors on shared genes before taking their dot product. None of those tissue samples was treated as part of this analysis.
+
+The primary endpoint is **RNA agreement**. Require cosine above 0.05 at both levels in each primary external reference and positive cosine between the two drug responses. A cosine is a direction score. Zero means perpendicular. The cutoff is a screening convention without a clinical interpretation. Use the same real endpoint for each list, including the one ranked backwards. Count hits out of three, with bounds for missing outcomes. Count overlap and compare to uniform sampling without replacement. Show all scores, including the rest of the library and each drug’s lower-level simulation.
+
+For uncertainty draw 5,000 bootstrap replicates at seed 20261224 within each external group. Report intervals on each cosine and how often the same set of three scores more hits than the mean list under paired resampling of those same references. The dose signatures are fixed. A repeated direction need not distinguish this medicine from nonspecific responses to culture stress. Compare correct higher–lower pairings to mismatched parents as a check. Keep the number of observations separate from the number of donors.
+
+Only consider changing how we choose experiments with at least two hits, a gain of at least one over the simple and reverse lists, greater yield than the mean in at least 95% of the donor resamples, and a hit with positive simulated movement at both levels across all three step sizes, positive lower donor bounds, no identity hold and two covered growth checks. Use the [original growth warnings](../repurpose/review.py) for each selected level, with either warning a stop and missing checks unresolved. Retain the [drug form review](../active_forms/medicines.csv). Check material, tissue exposure, toxicity and replicated human cell function separately before advancing any molecule. No RNA result changes clinical care.
