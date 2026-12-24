@@ -36,8 +36,9 @@ def intervals(folder):
     )
 
 
-def prices(source, folder):
-    forms = pd.read_csv(HERE / "forms.csv", dtype=str)
+def prices(source, folder, *, extension=False):
+    location = HERE / "extension" if extension else HERE
+    forms = pd.read_csv(location / "forms.csv", dtype=str)
     us = pd.read_csv(folder / "us.csv", dtype={"ndc11": str})
     eng = pd.read_csv(folder / "england.csv", dtype={"bnf_code": str})
     rates = pd.read_csv(source / "nadac.csv", encoding="latin1", dtype={"NDC": str})
@@ -102,9 +103,11 @@ def prices(source, folder):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--tables", type=Path, default=HERE / "tables")
+    p.add_argument("--tables", type=Path)
+    p.add_argument("--extension", action="store_true", help="Check the second search")
     p.add_argument("--source", type=Path)
     a = p.parse_args()
-    intervals(a.tables)
+    folder = a.tables or HERE / ("extension" if a.extension else "tables")
+    intervals(folder)
     if a.source:
-        prices(a.source, a.tables)
+        prices(a.source, folder, extension=a.extension)

@@ -232,10 +232,18 @@ def england(root, forms):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, required=True)
-    p.add_argument("--tables", type=Path, default=HERE / "tables")
+    p.add_argument("--tables", type=Path)
+    p.add_argument(
+        "--extension", action="store_true", help="Use the supplementary presentations"
+    )
     p.add_argument("--download", action="store_true")
     a = p.parse_args()
     prepare(a.source, a.download)
-    forms = read_csv(HERE / "forms.csv")
-    save_csv(a.tables / "us.csv", us(a.source, forms))
-    save_csv(a.tables / "england.csv", england(a.source, forms))
+    forms = read_csv(HERE / ("extension/forms.csv" if a.extension else "forms.csv"))
+    out = (
+        a.tables
+        if a.tables is not None
+        else HERE / ("extension" if a.extension else "tables")
+    )
+    save_csv(out / "us.csv", us(a.source, forms))
+    save_csv(out / "england.csv", england(a.source, forms))

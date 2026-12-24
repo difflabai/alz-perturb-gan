@@ -23,10 +23,17 @@ def article_id(doc):
     return ids[0].removeprefix("PMC")
 
 
-def fetch(cache, rows):
+def fetch(cache, rows, *, extension=False):
     s = session()
     cache.mkdir(parents=True, exist_ok=True)
-    required = {x["trial"] for x in tsv("cells.tsv")}
+    required = (
+        {x["study"] for x in tsv("extension/sources.tsv")}
+        if extension
+        else {x["trial"] for x in tsv("cells.tsv")}
+    )
+    if extension:
+        required.add("qgst_corr")
+        rows = [*rows, {"study": "qgst_corr", "pmc": "PMC9288847"}]
     for ref in rows:
         if ref["study"] not in required:
             continue
@@ -57,6 +64,14 @@ def fetch(cache, rows):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cache", type=Path, required=True)
-    p.add_argument("--tables", type=Path, default=HERE / "tables")
+    p.add_argument("--tables", type=Path)
+    p.add_argument(
+        "--extension", action="store_true", help="Supplementary trial checks"
+    )
     args = p.parse_args()
-    fetch(args.cache, read_csv(args.tables / "papers.csv"))
+    folder = (
+        args.tables
+        if args.tables is not None
+        else HERE / ("extension" if args.extension else "tables")
+    )
+    fetch(args.cache, read_csv(folder / "papers.csv"), extension=args.extension)
