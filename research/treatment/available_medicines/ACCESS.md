@@ -51,7 +51,7 @@ For the first 28 tablets in the [roflumilast study](https://clinicaltrials.gov/s
 
 Four 70 mg alendronate tablets at the US rate come to **USD 1.03**. A 100 mL bottle of the 5 mg zoledronic acid infusion comes to **USD 40.33** before administration, testing and staff time. A 2 mL pen of the selected dupilumab product costs **USD 2017.37** at the corresponding rate. These examples show how to read the price files. The products treat different conditions.
 
-We found English dispensing of **oral** acetylcysteine. The [UK product information](https://www.medicines.org.uk/emc/product/8576/smpc) for one 600 mg effervescent preparation describes adult mucolytic use. Trials using twice its daily amount need separate interpretation. US inhalation solutions and injectable products did not qualify as matches. The vitamin E item does not establish the stereoisomer or exact trial preparation. The vitamin D products establish a formulation and strength, leaving actual trial lots unknown.
+We found English dispensing of **oral** acetylcysteine. The [UK product information](https://www.medicines.org.uk/emc/product/8576/smpc) for one 600 mg effervescent preparation describes adult mucolytic use. Trials using twice its daily amount need separate interpretation. US inhalation solutions and injectable products did not qualify as matches. The English vitamin E item leaves the isomer uncertain. A separate [US label check](AD.md) identifies a related product outside the price table. The vitamin D products establish a formulation and strength, leaving actual trial lots unknown.
 
 ## How we checked the match
 
