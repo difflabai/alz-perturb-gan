@@ -2,6 +2,12 @@
 
 **The first check is whether a frozen cell encoder improves predictions for people left out of training.** The paired GAN experiment is running. There is no drug-response prediction in this experiment. Our clinical aim remains preserving memory and everyday independence at a tolerable cost in harms.
 
+## Does the encoder retain information about individual cells?
+
+[We split each nucleus’s recorded molecules into two sets](ENCODER.md). JEPA matched the two halves correctly 84.13% of the time. It beat the neural controls but trailed PCA at 87.68%. PCA also led without the scaling used by the critic.
+
+![JEPA trails PCA by 3.55 percentage points and beats both shuffled targets and reconstruction on the within-cell matching check.](results/pairing.svg)
+
 ## A signal we can check now
 
 [We counted CLEC5A in a second human dataset](MARKER.md). In 325 Alzheimer donors, the average share of microglial nuclei with a detection was 12.76%. It was 7.50% in 260 control donors. The difference held up after matching on sex and sequencing depth. Positive readings were about the same size in both groups. The SEA-AD stage averages peaked in the Low group.

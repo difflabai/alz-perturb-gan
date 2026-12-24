@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from html import escape
 from pathlib import Path
 
@@ -115,8 +116,69 @@ def marker_chart():
     return g.finish()
 
 
+def pairing_chart():
+    x = json.loads((FOLDER / "pairing.json").read_text())
+    title = "Can the model identify the same nucleus?"
+    labels = {
+        "pca": "PCA",
+        "jepa": "JEPA",
+        "shuffled": "Shuffled teacher",
+        "recon": "Reconstruction",
+    }
+    lines = [
+        f"{label} {100 * x['summary'][k]['accuracy']:.2f}%"
+        for k, label in labels.items()
+    ]
+    desc = (
+        "Accuracy for matching two halves of the recorded counts. "
+        + ", ".join(lines)
+        + "."
+    )
+    g = Chart(535, title, desc)
+    g.text(23, 40, title, 26, weight=700)
+    g.text(23, 74, "Two choices within donor and subtype   /   37 donors", 19, MUTED)
+    g.text(23, 111, "Correct matches", 20, TEAL, 700)
+    for i, (k, label) in enumerate(labels.items()):
+        value = x["summary"][k]["accuracy"]
+        y = 144 + i * 32
+        start = 204
+        pos = start + (value - 0.5) * 695
+        g.text(23, y + 6, label, 18, NAVY)
+        g.line(start, y, start + 278, y, RULE, 4)
+        g.line(start, y, pos, y, TEAL if k == "jepa" else NAVY, 4)
+        g.dot(pos, y, TEAL if k == "jepa" else NAVY)
+        g.text(594, y + 6, f"{100 * value:.2f}%", 18, NAVY, 700, "end")
+    for tick in (50, 60, 70, 80, 90):
+        g.text(start + (tick - 50) * 6.95, 273, f"{tick}%", 15, MUTED, align="middle")
+    g.line(23, 292, 596, 292)
+    g.text(23, 324, "JEPA minus each alternative", 20, TEAL, 700)
+    g.text(23, 349, "Percentage points with 95% donor bootstrap intervals", 18, MUTED)
+    for t in (-4, -2, 0, 2, 4):
+        xx = 351 + 34 * t
+        g.line(xx, 368, xx, 468, MUTED if t == 0 else RULE, 1)
+        g.text(xx, 491, str(t).replace("-", "−"), 16, MUTED, align="middle")
+    for i, key in enumerate(("pca", "shuffled", "recon")):
+        y = 384 + i * 34
+        v = x["paired_minus_reference"][key]
+        color = TEAL if v["gain_pp"] > 0 else GOLD
+        g.text(23, y + 6, labels[key], 18)
+        g.line(351 + 34 * v["lo"], y, 351 + 34 * v["hi"], y, color, 4)
+        g.dot(351 + 34 * v["gain_pp"], y, color)
+        g.text(
+            594, y + 6, f"{v['gain_pp']:+.2f}".replace("-", "−"), 18, color, 700, "end"
+        )
+    g.text(
+        23,
+        518,
+        "Matching molecules tests cell information. No drug was given.",
+        16,
+        MUTED,
+    )
+    return g.finish()
+
+
 def render(check=False):
-    plots = {"marker.svg": marker_chart()}
+    plots = {"marker.svg": marker_chart(), "pairing.svg": pairing_chart()}
     for name, s in plots.items():
         path = FOLDER / name
         if check:

@@ -69,8 +69,8 @@ def score_pair(a, b, people, n):
     return group_average(values, people, n)
 
 
-def learners(train, enc, control, digest, fold):
-    w = torch.from_numpy(train["W"] / train["pc_sd"])
+def learners(train, enc, control, digest, fold, unwhitened=False):
+    w = torch.from_numpy(train["W"] if unwhitened else train["W"] / train["pc_sd"])
     yield ("pca", None), lambda z: z @ w
     for role in ROLES[1:]:
         for s in SEEDS:
@@ -83,7 +83,10 @@ def learners(train, enc, control, digest, fold):
                     and q["diagnostics"]["changed"] == (e.STEPS - e.WARMUP) * e.BATCH,
                     "Control identity",
                 )
-            yield (role, s), net
+            if unwhitened:
+                yield (role, s), lambda z, net=net: net.net(z) - net.center
+            else:
+                yield (role, s), net
     replay = e.restore(e.name(control, fold, "replay", 0), digest, fold, "replay", 0)
     original = e.restore(e.name(enc, fold, "jepa", 0), digest, fold, "jepa", 0)
     check(
@@ -92,9 +95,9 @@ def learners(train, enc, control, digest, fold):
 
 
 @torch.no_grad()
-def score_fold(inputs, enc, control, fold):
+def score_fold(inputs, enc, control, fold, unwhitened=False):
     train, test, digest = read_split(inputs, fold)
-    nets = dict(learners(train, enc, control, digest, fold))
+    nets = dict(learners(train, enc, control, digest, fold, unwhitened))
     rng = np.random.default_rng(SEED + int(fold))
     records = {key: [] for key in nets}
     depths = test["counts"].sum(1)
@@ -177,14 +180,14 @@ def summary(values, stage):
     }
 
 
-def run(inputs, enc, control, out):
+def run(inputs, enc, control, out, unwhitened=False):
     torch.set_num_threads(1)
     rows = []
     measurements = {k: [] for k in ROLES}
     people = []
     labels = []
     for fold in GROUPS["cv"]:
-        part, values, test = score_fold(inputs, enc, control, fold)
+        part, values, test = score_fold(inputs, enc, control, fold, unwhitened)
         people.extend(test["ids"])
         labels.extend(test["stage"])
         rows.extend(part)
@@ -195,10 +198,14 @@ def run(inputs, enc, control, out):
     table = summary(
         {k: np.concatenate(v) for k, v in measurements.items()}, np.asarray(labels)
     )
+    name = "unwhitened" if unwhitened else "pairing"
+    if unwhitened:
+        table.pop("passes_pairing_check")
+        table["exploratory"] = True
     text = json.dumps(table, indent=2, allow_nan=False)
     out.mkdir(parents=True, exist_ok=True)
-    write_csv(out / "pairing.csv", rows)
-    (out / "pairing.json").write_text(text + "\n")
+    write_csv(out / (name + ".csv"), rows)
+    (out / (name + ".json")).write_text(text + "\n")
     print(text)
 
 
@@ -206,4 +213,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("inputs", "enc", "control", "out"):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--unwhitened", action="store_true")
     run(**vars(p.parse_args()))

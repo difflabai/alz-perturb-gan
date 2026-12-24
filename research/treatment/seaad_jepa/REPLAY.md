@@ -146,6 +146,8 @@ python3 tissue_check.py --cache "$WORK/tissue" --out "$WORK/tissue.json"
 "$PY" permuted_teacher.py --inputs "$WORK/input" --enc "$WORK/enc" --out "$WORK/teacher"
 "$PY" pairing.py --inputs "$WORK/input" --enc "$WORK/enc" \
   --control "$WORK/teacher" --out "$WORK/pairing"
+"$PY" pairing.py --inputs "$WORK/input" --enc "$WORK/enc" --control "$WORK/teacher" \
+  --out "$WORK/pairing" --unwhitened
 ```
 
 ## Prepare aggregate tables for review

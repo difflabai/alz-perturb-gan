@@ -206,6 +206,94 @@ def components(root):
     return base
 
 
+def encoder_controls(root):
+    source = report(root, "tissue")
+    scores = source["pooled_macro_f1_pct"]
+    b, s, c = [mean(scores[f"{j}{arm}"] for j in (17, 42, 73)) for arm in "BSC"]
+    close(c - b, source["paired_minus_supervised_pp"], "Reported tissue gain")
+    close(c - s, source["paired_minus_shuffled_pp"], "Tissue pairing control")
+    close((s - b) / (c - b), source["shuffled_share_of_gain"], "Tissue denominator")
+    shape = None
+    for label in ("pairing", "unwhitened"):
+        out = report(root, label)
+        trials = read(root, label)
+        wanted = [
+            (f, k, x)
+            for f in FOLDS["cv"]
+            for k in ("pca", "recon", "jepa", "shuffled")
+            for x in ([""] if k == "pca" else map(str, range(5)))
+        ]
+        require(
+            Counter((r["fold"], r["arm"], r["seed"]) for r in trials)
+            == Counter(wanted),
+            "Incomplete half-count scores",
+        )
+        counts = Counter(
+            (
+                r["fold"],
+                r["donors"],
+                r["nuclei"],
+                r["opportunities"],
+                r["matched"],
+                r["empty_views"],
+            )
+            for r in trials
+        )
+        require(
+            len(counts) == 3
+            and set(counts.values()) == {16}
+            and sum(int(k[1]) for k in counts) == 37
+            and sum(int(k[2]) for k in counts) == 17032,
+            "Inconsistent matching",
+        )
+        if shape is not None:
+            require(shape == counts, "Scale comparison changed cells")
+        shape = counts
+        for r in trials:
+            require(
+                int(r["opportunities"]) == 4 * int(r["nuclei"])
+                and 0
+                < int(r["matched"])
+                <= int(r["opportunities"]) - int(r["empty_views"]),
+                "Pair count",
+            )
+            require(
+                0 <= float(r["accuracy"]) <= 1
+                and abs(float(r["gap"]) - float(r["own"]) + float(r["other"])) < 1e-6,
+                "Cell matching score",
+            )
+        stats = out["summary"]
+        for arm in ("pca", "recon", "shuffled", "jepa"):
+            part = [r for r in trials if r["arm"] == arm]
+            for k, pub in [("accuracy", "accuracy"), ("gap", "mean_gap")]:
+                value = sum(float(r[k]) * int(r["donors"]) for r in part) / sum(
+                    int(r["donors"]) for r in part
+                )
+                close(value, stats[arm][pub], "Equal-donor score")
+        gains = out["paired_minus_reference"]
+        for key in ("pca", "shuffled", "recon"):
+            close(
+                100 * (stats["jepa"]["accuracy"] - stats[key]["accuracy"]),
+                gains[key]["gain_pp"],
+                "Pair gain",
+            )
+            require(gains[key]["lo"] <= gains[key]["hi"], "Pairing interval")
+        if label == "pairing":
+            passed = all(
+                gains[k]["gain_pp"] >= 1 and gains[k]["lo"] > 0
+                for k in ("recon", "shuffled")
+            )
+            require(passed == out["passes_pairing_check"], "Pairing decision mismatch")
+        else:
+            require(
+                out["exploratory"] and "passes_pairing_check" not in out,
+                "Exploratory status",
+            )
+        print(
+            f"{label} accuracy, JEPA {100 * stats['jepa']['accuracy']:.2f}% and PCA {100 * stats['pca']['accuracy']:.2f}%."
+        )
+
+
 def benchmark(root):
     training(root)
     metrics = read(root, "results")
@@ -334,6 +422,8 @@ if __name__ == "__main__":
     choice.add_argument("--controls-only", action="store_true")
     args = p.parse_args()
     marker(args.results)
+    if not args.marker_only:
+        encoder_controls(args.results)
     if args.controls_only:
         components(args.results)
         print("Stage controls match the public summaries.")

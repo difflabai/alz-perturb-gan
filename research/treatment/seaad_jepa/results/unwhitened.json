@@ -1,0 +1,51 @@
+{
+  "donors": 37,
+  "not_ad_low_intermediate_high": [
+    4,
+    5,
+    9,
+    19
+  ],
+  "summary": {
+    "pca": {
+      "accuracy": 0.9125857074125645,
+      "mean_gap": 0.2361201331266936
+    },
+    "recon": {
+      "accuracy": 0.8844448696945885,
+      "mean_gap": 0.23706584014334037
+    },
+    "shuffled": {
+      "accuracy": 0.8755022804066286,
+      "mean_gap": 0.24007330486655004
+    },
+    "jepa": {
+      "accuracy": 0.8864061035071029,
+      "mean_gap": 0.2446302627105788
+    }
+  },
+  "paired_minus_reference": {
+    "pca": {
+      "gain_pp": -2.6179603905461644,
+      "lo": -2.9511524609458037,
+      "hi": -2.2997857431364013,
+      "improved_people": 0,
+      "mean_gap_difference": 0.008510129583885065
+    },
+    "recon": {
+      "gain_pp": 0.19612338125144962,
+      "lo": 0.04160782994675486,
+      "hi": 0.34986559782149973,
+      "improved_people": 25,
+      "mean_gap_difference": 0.007564422567238391
+    },
+    "shuffled": {
+      "gain_pp": 1.0903823100474246,
+      "lo": 0.8121286826715,
+      "hi": 1.3918198011295189,
+      "improved_people": 33,
+      "mean_gap_difference": 0.004556957844028706
+    }
+  },
+  "exploratory": true
+}
