@@ -411,11 +411,15 @@ footer a { color: inherit; }
 }
 
 @media (max-width: 32rem) {
-  .mast { justify-content: center; }
+  .mast { justify-content: center; padding-block: .12rem .3rem; }
+  .section-bar .contents { padding-block: .28rem; }
   .programs { width: 100%; justify-content: space-between; column-gap: .25rem; }
   .programs a { font-size: clamp(.75rem, 3.63vw, .89rem); }
-  .overview .wrap { padding-block: 1rem 1.3rem; }
+  .overview .wrap { padding-block: .58rem 1.2rem; }
   .overview h1 { font-size: clamp(1.8rem, 7.8vw, 2.15rem); }
-  .overview .eyebrow, .overview h1 { margin-bottom: .75rem; }
+  .overview .eyebrow, .overview h1 { margin-bottom: .58rem; }
   .overview p { line-height: 1.45; }
+  .comparison-data, .interpretation { margin-top: .8rem; }
+  .comparison-data th, .comparison-data td { padding-block: .5rem; line-height: 1.4; }
+  .forward { margin-top: .85rem; padding-top: .72rem; }
 }

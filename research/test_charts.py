@@ -96,7 +96,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(page.count("<h1>"), 1)
         self.assertNotIn("<script", page)
         for html in (site, page):
-            self.assertIn("research.css?v=overview-24", html)
+            self.assertIn("research.css?v=overview-24b", html)
             self.assertIn(update.DATE, html)
             self.assertEqual(html.count(f'src="{slug}.svg"'), 1)
             self.assertEqual(html.count(chart.table()), 1)
@@ -901,7 +901,7 @@ class MedicineTests(unittest.TestCase):
         self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
-        self.assertIn("research.css?v=overview-24", site)
+        self.assertIn("research.css?v=overview-24b", site)
         for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
             self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())
