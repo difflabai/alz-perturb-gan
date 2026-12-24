@@ -42,3 +42,21 @@
 See the [blood-pressure source audit](PRESSURE.md) for a further example where choosing the right denominator changes the magnitude of a prevention estimate.
 
 [Clinical review](README.md) · [Absolute risks](tables/supplement.csv) · [Trial extracts](tables/records.csv) · [Market information](ACCESS.md)
+
+## What happens when a study drops a site?
+
+The FREEDOM [paper](https://pubmed.ncbi.nlm.nih.gov/19671655/) says 7,868 enrolled. The [trial record](https://clinicaltrials.gov/study/NCT00089791?tab=results) lists 7,808. The [FDA statistical review, PDF pages 181–183](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2010/125320s000statr.pdf#page=181) explains the 60. It records informed-consent irregularities and noncompliance at site 803. The sponsor excluded the site before unblinding. The clinical reviewer agreed with the exclusion, and the review reports similar results when including everyone. We do not have those individual observations.
+
+| Population | Denosumab | Placebo | How to reconcile |
+|---|---:|---:|---|
+| Randomized, FDA Table 3.2 | 3,933 | 3,935 | Start here |
+| Registry flow and secondary fracture counts | 3,902 | 3,906 | Remove 31 and 29 for the site |
+| FDA Tables 3.5 and 3.6 | 3,879 | 3,883 | Also remove 23 undosed in each arm |
+| Adverse events in the registry | 3,886 | 3,876 | Seven assigned placebo received treatment. Count by exposure. |
+| Primary spine films, Table 3.3 | 3,702 | 3,691 | Baseline and at least one later observation. Last observation carried forward. |
+
+The secondary counts agree. On registry denominators **238 vs 293** with nonvertebral fractures gives −1.40 per 100. The FDA denominator gives −1.41. With **26 vs 43** hip fractures the corresponding crude differences are −0.43 and −0.44. The FDA notes that the 36-month absolute hip reduction interval includes zero (Table 3.6), even though the hazard ratio is 0.60 (0.37–0.97). The printed survival estimates, adjusted absolute effect and arithmetic on case counts answer different questions. A crude interval cannot resolve this.
+
+**Stress test.** Give the excluded site any combination of outcomes, holding all registry outcomes fixed. The raw nonvertebral difference stays negative from −2.13 to −0.61 per 100. It can miss our one-per-100 margin. The hip difference ranges from −1.17 to +0.36. To erase its direction with no additional placebo cases would require at least 17 hip fractures among 31 excluded denosumab recipients. This is an extreme mathematical scenario. The observed trial gives no reason to assume it happened. Counting all exclusions from the FDA dosed set also leaves the nonvertebral point difference negative, by as little as 0.02 per 100. These bounds cover exclusions alone. They do not cover censoring, event misclassification or statistical uncertainty. [Recalculation](freedom.py) · [Six comparisons](tables/freedom.csv)
+
+The primary radiographic analysis has further exclusions. Forcing every possible outcome for those without qualifying films in the registry alone gives −10.06 to +0.57 per 100. Including the dropped site too gives −10.72 to +1.35. Neither reconstruction identifies how many people with a final film missing after an earlier observation actually fractured.
