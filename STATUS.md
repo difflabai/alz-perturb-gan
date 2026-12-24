@@ -1,6 +1,8 @@
 # Project status
 
-**Existing medicines · 22 December 2026**
+**Existing medicines · 24 December 2026**
+
+**24 December 2026** · **The frozen JEPA critic increased error by 10.49% compared with PCA.** We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best. [See all 70 fits and the treatment decision](https://difflabai.github.io/alz-perturb-gan/jepa.html)
 
 **22 December 2026** · **We picked galantamine. The benefit looks small.** Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months. A broader review found a 2-point advantage on a 100-point daily skills scale. Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](research/treatment/current_v17/MATCHED_EVIDENCE.md)
 

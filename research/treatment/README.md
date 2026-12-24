@@ -18,11 +18,11 @@ For people with high blood pressure and mild cognitive impairment, we’d compar
 
 ### What could change the decision?
 
-We found two overlooked trials of **donepezil**. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. [See how we found those comparisons](current_v17/DAD.md)
+Over one year, **galantamine and donepezil** differed by 0.21 points on a 60-point daily skills scale. The trial left room for either to do better. [Check costs and missing visits](available_medicines/extension/direct/README.md)
 
 ### Did the model help?
 
-We picked galantamine. On 20 other medicines, **ParticleGAN and Google’s CellGemma** barely beat predicting no difference in daily skills. [See our first forecasts](current_v17/MOLECULE_FORECAST.md)
+**ParticleGAN and Google’s CellGemma** barely beat predicting no difference in daily skills for 20 other drugs. A separate JEPA test increased gene prediction error. [See the forecasts](current_v17/MOLECULE_FORECAST.md) · [Explore 70 training runs](https://difflabai.github.io/alz-perturb-gan/jepa.html)
 
 <!-- end treatment guide -->
 

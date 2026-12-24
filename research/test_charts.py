@@ -21,6 +21,62 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_dated_update(self):
+        from treatment.evidence_update import chart as update
+
+        chart = update.chart()
+        slug = update.SLUG
+        site = (ROOT / "docs/index.html").read_text()
+        page = (ROOT / f"docs/{slug}.html").read_text()
+        chart_file = ROOT / f"docs/{slug}.svg"
+        self.assertEqual(chart_file.read_text(), chart.svg())
+        self.assertEqual(ET.fromstring(chart.svg()).findtext("{*}title"), chart.title)
+        self.assertLess(site.index('id="treatment-guide"'), site.index(f'id="{slug}"'))
+        self.assertLess(site.index(f'id="{slug}"'), site.index('id="target-forecast"'))
+        self.assertIn(f'href="{slug}.html"', site)
+        self.assertIn(f'href="./#{slug}"', page)
+        self.assertIn('id="medicines"', site)
+        self.assertIn('id="evidence"', page)
+        self.assertEqual(page.count("<h1>"), 1)
+        self.assertNotIn("<script", page)
+        for html in (site, page):
+            self.assertIn("research.css?v=study-24", html)
+            self.assertIn(update.DATE, html)
+            self.assertEqual(html.count(f'src="{slug}.svg"'), 1)
+            self.assertEqual(html.count(chart.table()), 1)
+            self.assertIn("research/treatment/" + chart.source, html)
+        for path in ("README.md", "research/treatment/README.md", "RESEARCH.md"):
+            self.assertIn(f"/{slug}.html", (ROOT / path).read_text())
+
+    def test_particle_training_summary(self):
+        from treatment.evidence_update import chart as update
+
+        records = read(update.RESULTS + "training.csv")
+        update.check_fits(records)
+        self.assertEqual(len(records), 70)
+        self.assertEqual(sum(row["arm"] == "jepa" for row in records), 20)
+        self.assertEqual(sum(int(row["steps"]) for row in records), 380000)
+        for change in ({"checkpoint_sha256": records[1]["checkpoint_sha256"]},
+                       {"checkpoint_sha256": "short"}, {"steps": "2999"},
+                       {"encoder_sha256": "a" * 64}, {"seed": "5"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                update.check_fits([dict(records[0], **change), *records[1:]])
+        with self.assertRaises(ValueError):
+            update.check_fits(records[:-1])
+
+    def test_final_donor_errors(self):
+        from treatment.evidence_update import chart as update
+
+        data = read(update.RESULTS + "results.csv")
+        score = update.scores(data)
+        self.assertEqual(min(score, key=score.get), "pooled")
+        for other, increase in (("pca", 10.49), ("raw", 45.55), ("recon", -6.69)):
+            self.assertAlmostEqual(100 * (score["jepa"] / score[other] - 1), increase, places=2)
+        with self.assertRaises(ValueError):
+            update.scores([row for row in data if row["arm"] != "raw"])
+        with self.assertRaises(ValueError):
+            update.scores(data + data)
+
     def test_molecule_forecast(self):
         result = ROOT / "research/treatment/current_v17/molecule_forecast"
         record = json.loads((result / "evaluation.json").read_text())
@@ -788,7 +844,7 @@ class MedicineTests(unittest.TestCase):
         self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
-        self.assertIn("research.css?v=answers-22", site)
+        self.assertIn("research.css?v=study-24", site)
         for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
             self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())

@@ -343,3 +343,24 @@ footer a { color: inherit; }
   .more-results > summary { display: none; }
   .more-results::details-content { display: block; content-visibility: visible; }
 }
+
+/* The dated follow-up shares its chart and summary with the main report. */
+.study-update { border-top: 1px solid var(--dl-border); align-items: center; }
+.study-links a:first-child { display: inline; }
+.study-update figure { container: figures / inline-size; }
+.study-update a[href$=".html"] { font-weight: 640; }
+.study-body { max-width: 44rem; padding-block: 1rem 3.2rem; }
+.study-body section { padding-block: 2.1rem .5rem; }
+.study-body section + section { margin-top: 1.5rem; border-top: 1px solid var(--dl-border); }
+.study-body h2 { font-size: clamp(1.55rem, 3.5vw, 2rem); line-height: 1.15; }
+.study-body p, .study-body li { max-width: 100%; overflow-wrap: anywhere; }
+.study-body table { font-variant-numeric: tabular-nums; }
+.study-body th, .study-body td { text-align: right; }
+.study-body :is(td, th):first-child { text-align: left; }
+.study-body .question { margin: 2rem 0 0; }
+@media (max-width: 38rem) {
+  .study-body section { padding-top: 1.4rem; }
+  .study-body section + section { margin-top: 1rem; }
+  .study-body table { font-size: .83rem; }
+  .study-body th, .study-body td { padding: .75rem .22rem; }
+}

@@ -4124,6 +4124,12 @@ A favorable statistical comparison for daily skills in Alzheimer’s in the larg
 
 ## Evidence and reproduction
 
+### Did JEPA improve ParticleGAN?
+
+**The frozen JEPA critic increased error by 10.49% compared with PCA.** We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.
+
+[See all 70 fits and the treatment decision](https://difflabai.github.io/alz-perturb-gan/jepa.html) · [View the chart](docs/jepa.svg) · [Sources and limitations](research/treatment/evidence_update/README.md)
+
 Run `python3 -B research/build.py --check` from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. [Machine-readable leaderboard](docs/leaderboard.json) · [Round adapter](research/round.py) · [How to score the next round](research/PROTOCOL.md#replay-or-open-a-round)
 
 [Evidence and open decisions](STATUS.md#treatment-research) · [SEA-AD gene explorer](docs/microglia.html) · [NeuroKO benchmark](docs/neuroko-40k/index.html)

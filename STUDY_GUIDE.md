@@ -4,6 +4,8 @@
 
 [Repository map](#repository-map) · [Rebuild the report](#rebuild-the-report) · [Run the tests](tests/README.md)
 
+[24 December 2026 · ParticleGAN with a frozen JEPA critic](research/treatment/evidence_update/README.md) · [Illustrated update](https://difflabai.github.io/alz-perturb-gan/jepa.html)
+
 ## Setup
 
 Install [the current environment](requirements.txt) with Python 3.11 and `python -m pip install -r requirements.txt`. The [treatment comparison](research/treatment/current_v17/README.md) uses [ParticleGAN 0.19.1](https://pypi.org/project/particlegan/0.19.1/) with [the same ALZ settings](research/treatment/formulation.active.json) as the other two projects. The donor comparison defaults to Unified v21. Use `--recipe unified_v17` for the original ALZ recipe. The [archived ALZ specification](research/treatment/formulation.source.json) preserves the original release metadata. The active file differs only in release and wheel hash. [The current donor and tissue refits](research/treatment/current_v17/RELEASE.md) matched the previous release exactly. For earlier experiments tied to 0.19.0 use the [archived environment](research/treatment/requirements-0.19.0.txt). Separate [historical environments](envs/README.md) preserve the original checkpoint and smoke-test versions.

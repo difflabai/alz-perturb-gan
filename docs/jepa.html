@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did JEPA improve ParticleGAN? · Alzheimer’s · DiffLab</title>
+<meta name="description" content="The frozen JEPA critic increased error by 10.49% compared with PCA. We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="brand/fonts.css">
+<link rel="stylesheet" href="research.css?v=study-24">
+</head>
+<body>
+<a class="skip" href="#report-start">Skip to findings</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://difflab.ai/" aria-label="DiffLab home"><img src="brand/lockup-dark.png" alt="difflab.ai"></a>
+    <nav class="programs" aria-label="Research programs"><a href="./" aria-current="page">Alzheimer’s</a><a href="https://difflabai.github.io/osteoporosis-perturb-gan/">Osteoporosis</a><a href="https://difflabai.github.io/copd-perturb-gan/">COPD</a></nav>
+  </div>
+  <div class="section-bar"><nav class="wrap contents study-links" aria-label="Study navigation">
+    <a href="./#jepa">← Full report</a>
+    <a href="#evidence">Evidence</a>
+    <a href="./#medicines">Find a drug</a>
+  </nav></div>
+</header>
+<main id="report-start">
+  <article>
+    <div class="lead">
+      <div class="wrap comparison">
+        <div class="finding">
+          <p class="eyebrow">Alzheimer’s · ParticleGAN benchmark · 24 December 2026</p>
+          <h1>Did JEPA improve ParticleGAN?</h1>
+          <p><strong>The frozen JEPA critic increased error by 10.49% compared with PCA.</strong> We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.</p>
+
+        </div>
+
+    <figure>
+      <a class="enlarge" href="jepa.svg" aria-label="Open full-size chart. Error was 0.17892 for the overall average, 0.19264 with raw counts, 0.19701 for stage averages, 0.25378 with PCA, 0.28039 with JEPA and 0.30049 with reconstruction.">
+        <img src="jepa.svg" width="540" height="450" alt="Error was 0.17892 for the overall average, 0.19264 with raw counts, 0.19701 for stage averages, 0.25378 with PCA, 0.28039 with JEPA and 0.30049 with reconstruction.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Error on 37 held-out donors</caption><thead><tr><th scope="col">Prediction method</th><th scope="col">Profile RMSE</th></tr></thead><tbody><tr><th scope="row">Donor average</th><td data-label="Profile RMSE">0.17892</td></tr><tr><th scope="row">Raw counts</th><td data-label="Profile RMSE">0.19264</td></tr><tr><th scope="row">Stage averages</th><td data-label="Profile RMSE">0.19701</td></tr><tr><th scope="row">PCA</th><td data-label="Profile RMSE">0.25378</td></tr><tr><th scope="row">Frozen JEPA</th><td data-label="Profile RMSE">0.28039</td></tr><tr><th scope="row">Reconstruction</th><td data-label="Profile RMSE">0.30049</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/results/results.csv">Source data</a>
+      </figcaption>
+    </figure>
+        <div class="context"><p>This test asks how well a model reproduces gene activity in people it did not train on. The data contain no response to an experimental gene edit or drug. The model passed only one of ten checks, so we stopped before simulating a change to CLEC5A.</p>
+</div>
+      </div>
+    </div>
+    <div class="wrap study-body" id="evidence">
+      <section id="what-did-we-actually-train" class="level2">
+<h2>What did we actually train?</h2>
+<p>The <a href="https://difflab.ai/news/alz-particlegan/">original Alzheimer’s study</a> generated populations of cells. A second network, called a critic, learned to tell generated populations from real ones. We changed which measurements the critic saw. We kept the generator working in gene counts.</p>
+<p>We borrowed an idea from <a href="https://github.com/WeiminWu2000/VC-JEPA">VC-JEPA</a> and trained a smaller encoder from scratch on SEA-AD brain data. We masked 40% of each cell’s inputs. The network learned both to reconstruct the missing values and to predict a representation of the full observed cell. We froze that encoder while training ParticleGAN. We used none of the pretrained blood weights.</p>
+<table>
+<thead>
+<tr>
+<th>Critic input</th>
+<th style="text-align: right;">Original design</th>
+<th style="text-align: right;">Three folds</th>
+<th style="text-align: right;">New fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frozen JEPA</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"><strong>20</strong></td>
+</tr>
+<tr>
+<td>Principal components (PCA)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Raw counts</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Masked reconstruction</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;"><strong>60</strong></td>
+<td style="text-align: right;"><strong>70</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The original training panel contained 14,762 cells from 33 donors and 2,000 genes. The historical comparison used ParticleGAN 0.9.7 for 20,000 updates per fit. The wider comparison used 0.20.0 with the unified_v17 model for 3,000 per fit. Across <strong>380,000 training updates</strong>, we used five random seeds for each method and split. We also evaluated five archived models, separately from the 70 new fits.</p>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/results/training.csv">Training records and checkpoint hashes</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/ARCHITECTURE.md">Architecture and compute</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/REPLAY.md">Reproduction instructions</a></p>
+</section>
+<section id="what-went-wrong" class="level2">
+<h2>What went wrong?</h2>
+<p>In the wider comparison we split 37 development donors into three groups. Each group took a turn as the test set while the other two supplied training data. We measured errors in gene expression outside the encoder and weighted the four pathology stages equally. The original critic already used principal component analysis (PCA). We included a raw-count critic in the wider test too.</p>
+<ul>
+<li><strong>JEPA lost to PCA for all 37 people</strong> after averaging seeds. The 95% interval for the relative increase in error was 9.36% to 11.72%, with the trained models held fixed. Error was 45.55% higher than with raw counts. The raw critic had a wider input layer.</li>
+<li><strong>Variation increased.</strong> Estimates of the difference between high pathology and no Alzheimer’s varied 2.66 times as much across seeds as with PCA. The historical rerun also favored PCA. The four historical evaluation donors were part of the wider study. The separate sealed cohort stayed closed.</li>
+<li><strong>The choice of evaluator mattered.</strong> When the encoder that guided training judged its own generator, the populations looked close to real training cells. With the very same generated cells, a separately trained JEPA encoder preferred the PCA generator. That helps explain why a good training score can be misleading.</li>
+</ul>
+<p>JEPA did beat a network trained only to reconstruct hidden values, reducing its error by 6.69%. That gain fell short of the benchmark requirements.</p>
+<p>The overall average cannot tell us how disease stages differ. Its success on whole profiles tells us how much the more complex models still have to improve. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/BENCHMARK.md">Full benchmark</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/GEOMETRY.md">Independent encoder check</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/PROTOCOL.md">Predefined criteria</a></p>
+</section>
+<section id="what-survives-for-clec5a" class="level2">
+<h2>What survives for CLEC5A?</h2>
+<p>Four of five fresh JEPA runs and four of five fresh PCA runs reproduced higher CLEC5A with high pathology in the original design. All five archived models had agreed. In <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/MARKER.md">another human cohort</a>, the average share of microglial nuclei with detectable CLEC5A was 12.76% in the Alzheimer’s group and 7.50% among controls. We do not know whether reducing it would preserve memory.</p>
+</section>
+<section id="what-could-change-the-treatment-decision" class="level2">
+<h2>What could change the treatment decision?</h2>
+<p>Our <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MATCHED_EVIDENCE.md">earlier drug search</a> picked galantamine. In a separate <a href="https://pubmed.ncbi.nlm.nih.gov/12875613/">52-week UK trial</a>, both groups lost daily skills. Galantamine averaged <strong>0.21 points less loss than donepezil</strong> on the 60-point Bristol scale. Our approximate 95% interval, −1.80 to +2.22, spans no difference. Only 149 of 188 people in the sponsor’s breakdown completed the trial. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/UK.md">Check the four different denominators</a>.</p>
+<p>Keep standard oral donepezil as a low-cost research reference. The useful follow-up is whether people can keep taking either medicine and retain more daily skills when patient costs are comparable. The trial did not establish that one is better. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/README.md">Direct comparisons and prices</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/PRESSURE.md">Prevention</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/tolerability/RESVERATROL.md">Resveratrol safety</a></p>
+<p>Before giving a model a role in choosing medicines, we would require it to predict measured function at tolerable exposure for drugs held out of training and beat a simple evidence-based comparison. That question remains open.</p>
+<p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/HANDOFF.md">Read the three-disease handoff</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/README.md">Review of available medicines</a></p>
+</section>
+
+      <p class="question"><strong>Research use.</strong> These results help choose studies. Discuss any change in treatment with a qualified clinician.</p>
+    </div>
+  </article>
+</main>
+<footer><div class="wrap">
+  <span>Alzheimer’s research · 24 December 2026</span>
+  <a href="./#jepa">Full report</a>
+  <a href="https://github.com/difflabai/alz-perturb-gan/tree/main/research/treatment/evidence_update">Study files ↗</a>
+  <a href="#report-start">Back to top ↑</a>
+</div></footer>
+</body></html>

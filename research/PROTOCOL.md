@@ -40,6 +40,10 @@ Answer the reader’s question first. Did we find a medicine worth trying? Say w
 
 Run `python3 -B research/build.py` to refresh the report and charts, then `python3 -B research/build.py --check` and `python3 -B research/test_charts.py`. Review changes to the source data separately from presentation edits.
 
+## Dated follow-up
+
+The [24 December update](treatment/evidence_update/README.md) sits between the treatment guide and the earlier forecasts. It has its own chart, accessible table and study page. The [page builder](evidence_page.py) reads the same Markdown for both views. Keep the study-specific input checks in [the chart module](treatment/evidence_update/chart.py). This follow-up leaves the scored round, original picks and clinical forecasts unchanged. Rebuild and verify it with the commands below.
+
 ## Replay or open a round
 
 From the repository root, run `python3 -B research/build.py` with Pandoc 3.8 installed to replay the archived selections, refresh the table in `RESEARCH.md`, write the individual results and input hash to `docs/leaderboard.json`, and build the branded landing page. Run `python3 -B research/build.py --check` to detect stale outputs. The shared source comprises this protocol, the scorer, builder, chart renderer and tests, medicine lookup, page template, link filter and stylesheet. Keep these files in sync across the three projects when changing the format. Each project keeps its own round in `research/round.py` and chart inputs in `research/figures.py`.

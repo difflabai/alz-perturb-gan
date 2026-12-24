@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · $name · DiffLab</title>
+<meta name="description" content="$description">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="brand/fonts.css">
+<link rel="stylesheet" href="research.css?v=study-24">
+</head>
+<body>
+<a class="skip" href="#report-start">Skip to findings</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://difflab.ai/" aria-label="DiffLab home"><img src="brand/lockup-dark.png" alt="difflab.ai"></a>
+    <nav class="programs" aria-label="Research programs">$nav</nav>
+  </div>
+  <div class="section-bar"><nav class="wrap contents study-links" aria-label="Study navigation">
+    <a href="./#$slug">← Full report</a>
+    <a href="#evidence">Evidence</a>
+    <a href="./#medicines">Find a drug</a>
+  </nav></div>
+</header>
+<main id="report-start">
+  <article>
+    <div class="lead">
+      <div class="wrap comparison">
+        <div class="finding">
+          <p class="eyebrow">$topic · $date</p>
+          <h1>$title</h1>
+          $lede
+        </div>
+$figure
+        <div class="context">$summary</div>
+      </div>
+    </div>
+    <div class="wrap study-body" id="evidence">
+      $body
+      <p class="question"><strong>Research use.</strong> These results help choose studies. Discuss any change in treatment with a qualified clinician.</p>
+    </div>
+  </article>
+</main>
+<footer><div class="wrap">
+  <span>$name research · $date</span>
+  <a href="./#$slug">Full report</a>
+  <a href="$repo/tree/main/research/treatment/evidence_update">Study files ↗</a>
+  <a href="#report-start">Back to top ↑</a>
+</div></footer>
+</body></html>

@@ -8,7 +8,7 @@
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=answers-22">
+<link rel="stylesheet" href="research.css?v=study-24">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -53,9 +53,29 @@
   </div>
 </section>
 <section class="wrap answer-guide" id="treatment-guide"><h2>We found no new use for a medicine.</h2><div class="answers"><section><h3>What we’d check next</h3><p>For people with high blood pressure and mild cognitive impairment, we’d compare <strong>candesartan</strong> with <strong>lisinopril</strong>. People on candesartan finished a timed task faster. We found no clear advantage in daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE.md">See the memory and daily skills results</a></p>
-</section><section><h3>What could change the decision?</h3><p>We found two overlooked trials of <strong>donepezil</strong>. After 24 weeks, daily skills scores were about 3½ points higher than with placebo on a 100-point scale. Both trials left room for no difference. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/DAD.md">See how we found those comparisons</a></p>
-</section><section><h3>Did the model help?</h3><p>We picked galantamine. On 20 other medicines, <strong>ParticleGAN and Google’s CellGemma</strong> barely beat predicting no difference in daily skills. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">See our first forecasts</a></p>
+</section><section><h3>What could change the decision?</h3><p>Over one year, <strong>galantamine and donepezil</strong> differed by 0.21 points on a 60-point daily skills scale. The trial left room for either to do better. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/README.md">Check costs and missing visits</a></p>
+</section><section><h3>Did the model help?</h3><p><strong>ParticleGAN and Google’s CellGemma</strong> barely beat predicting no difference in daily skills for 20 other drugs. A separate JEPA test increased gene prediction error. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">See the forecasts</a> · <a href="https://difflabai.github.io/alz-perturb-gan/jepa.html">Explore 70 training runs</a></p>
 </section></div></section>
+
+<section class="wrap priority study-update" id="jepa">
+  <div>
+    <p class="eyebrow">Alzheimer’s · ParticleGAN benchmark · 24 December 2026</p>
+    <h2>Did JEPA improve ParticleGAN?</h2>
+    <p><strong>The frozen JEPA critic increased error by 10.49% compared with PCA.</strong> We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.</p>
+
+    <p><a href="jepa.html">See what we trained and what failed →</a></p>
+  </div>
+
+    <figure>
+      <a class="enlarge" href="jepa.svg" aria-label="Open full-size chart. Error was 0.17892 for the overall average, 0.19264 with raw counts, 0.19701 for stage averages, 0.25378 with PCA, 0.28039 with JEPA and 0.30049 with reconstruction.">
+        <img src="jepa.svg" width="540" height="450" alt="Error was 0.17892 for the overall average, 0.19264 with raw counts, 0.19701 for stage averages, 0.25378 with PCA, 0.28039 with JEPA and 0.30049 with reconstruction.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Error on 37 held-out donors</caption><thead><tr><th scope="col">Prediction method</th><th scope="col">Profile RMSE</th></tr></thead><tbody><tr><th scope="row">Donor average</th><td data-label="Profile RMSE">0.17892</td></tr><tr><th scope="row">Raw counts</th><td data-label="Profile RMSE">0.19264</td></tr><tr><th scope="row">Stage averages</th><td data-label="Profile RMSE">0.19701</td></tr><tr><th scope="row">PCA</th><td data-label="Profile RMSE">0.25378</td></tr><tr><th scope="row">Frozen JEPA</th><td data-label="Profile RMSE">0.28039</td></tr><tr><th scope="row">Reconstruction</th><td data-label="Profile RMSE">0.30049</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/results/results.csv">Source data</a>
+      </figcaption>
+    </figure>
+</section>
 <section class="wrap priority" id="target-forecast">
   <div>
     <p class="eyebrow">Our forecasts and the trial results</p>
@@ -17983,13 +18003,18 @@
 
 </section>
 </div></details>
-<details id="evidence-and-reproduction"><summary>Sources and reproduction</summary><div class="record"><p>Run <code>python3 -B research/build.py --check</code> from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. <a href="leaderboard.json">Machine-readable leaderboard</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/round.py">Round adapter</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/PROTOCOL.md#replay-or-open-a-round">How to score the next round</a></p>
+<details id="evidence-and-reproduction"><summary>Sources and reproduction</summary><div class="record"><section id="did-jepa-improve-particlegan" class="level3">
+<h3>Did JEPA improve ParticleGAN?</h3>
+<p><strong>The frozen JEPA critic increased error by 10.49% compared with PCA.</strong> We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.</p>
+<p><a href="https://difflabai.github.io/alz-perturb-gan/jepa.html">See all 70 fits and the treatment decision</a> · <a href="jepa.svg">View the chart</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/evidence_update/README.md">Sources and limitations</a></p>
+<p>Run <code>python3 -B research/build.py --check</code> from the repository root to verify the scored round and report. The JSON includes each selected identity, outcome and input hash. <a href="leaderboard.json">Machine-readable leaderboard</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/round.py">Round adapter</a> · <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/PROTOCOL.md#replay-or-open-a-round">How to score the next round</a></p>
 <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/main/STATUS.md#treatment-research">Evidence and open decisions</a> · <a href="microglia.html">SEA-AD gene explorer</a> · <a href="neuroko-40k/index.html">NeuroKO benchmark</a></p>
+</section>
 </div></details>
   </section>
 </main>
 <footer><div class="wrap">
-  <span>Report updated · 22 December 2026</span>
+  <span>Report updated · 24 December 2026</span>
   <a href="https://github.com/difflabai/alz-perturb-gan">Project repository ↗</a>
   <a href="#report-start">Back to top ↑</a>
 </div></footer>
