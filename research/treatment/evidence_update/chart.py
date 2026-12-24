@@ -8,7 +8,7 @@ from charts import bars, read
 DATE = "24 December 2026"
 SLUG = "jepa"
 TOPIC = "Alzheimer’s · ParticleGAN benchmark"
-LINK = "See what we trained and what failed"
+LINK = "What did the 70 training runs show?"
 RESULTS = "seaad_jepa/results/"
 LABELS = {
     "pooled": "Donor average",

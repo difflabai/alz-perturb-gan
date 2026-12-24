@@ -1,12 +1,19 @@
-# Can an existing drug help people with Alzheimer’s keep daily skills?
+# Alzheimer’s · Galantamine or donepezil?
 
-**We picked galantamine. The benefit looks small.**
+**No clear winner for daily skills.** Daily tasks got harder in both groups over a year. The difference in decline was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
 
-**Thinking scores improved relative to placebo in all three trials we matched.** For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.
+| Medicine | Increase in difficulty |
+|:--|--:|
+| Galantamine | 2.46 points |
+| Donepezil | 2.67 points |
 
-**A broader review found a 2-point advantage on a 100-point daily skills scale.** Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](current_v17/MATCHED_EVIDENCE.md)
+**Did AI help?** A simple average gave the best prediction of gene activity in brain cells. Using JEPA increased prediction error by 10.49% compared with our earlier method. [How we tested 70 ParticleGAN models](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-tested-the-models)
 
-![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](../../docs/same-question.svg)
+**What’s next?** Check why people stopped treatment. Compare daily skills and side effects when both medicines cost patients the same.
+
+<!-- end overview -->
+
+24 December 2026 · [All three studies](https://difflabai.github.io/copd-perturb-gan/findings.html) · [Full report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](../../STUDY_GUIDE.md)
 
 <!-- treatment guide -->
 
@@ -14,28 +21,34 @@
 
 ### What we’d check next
 
-For people with high blood pressure and mild cognitive impairment, we’d compare **candesartan** with **lisinopril**. People on candesartan finished a timed task faster. We found no clear advantage in daily life. [See the memory and daily skills results](current_v17/MEMORY_PRESSURE.md)
+Only **149 of 188** people finished the UK study, according to the sponsor. Recovering missing scores could change which medicine looks better. [Follow the missing visits](available_medicines/extension/direct/UK.md)
 
-### What could change the decision?
+### Why compare cost?
 
-Over one year, **galantamine and donepezil** differed by 0.21 points on a 60-point daily skills scale. The trial left room for either to do better. [Check costs and missing visits](available_medicines/extension/direct/README.md)
+In a separate US study, nine people assigned galantamine cited cost as a barrier, compared with none assigned donepezil. We’d keep **donepezil** as the low-cost comparison. [Check the prices and assumptions](available_medicines/extension/direct/README.md)
 
 ### Did the model help?
 
-**ParticleGAN and Google’s CellGemma** barely beat predicting no difference in daily skills for 20 other drugs. A separate JEPA test increased gene prediction error. [See the forecasts](current_v17/MOLECULE_FORECAST.md) · [Explore 70 training runs](https://difflabai.github.io/alz-perturb-gan/jepa.html)
+The drug comparison came from patients. On 20 other medicines, **ParticleGAN and Google’s CellGemma** barely beat predicting no difference in daily skills. [Check our predictions](current_v17/MOLECULE_FORECAST.md)
 
 <!-- end treatment guide -->
 
-[Open the illustrated report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](../../STUDY_GUIDE.md)
+<details>
+<summary>Earlier drug comparisons and model results</summary>
+
+## We picked galantamine. The benefit looks small.
+
+**Thinking scores improved relative to placebo in all three trials we matched.** For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.
+
+**A broader review found a 2-point advantage on a 100-point daily skills scale.** Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](current_v17/MATCHED_EVIDENCE.md)
+
+![Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.](../../docs/same-question.svg)
 
 ## Did we predict slower decline with donanemab?
 
 **Our first forecast got the direction wrong.** Drug targets took us from 26 to 40 of 41 comparisons. In the larger trial both groups lost skills. People on donanemab lost less. Giving real trials more weight fixed our mistake. Brain swelling was a risk. [Check the benefit, risks and forecasts](current_v17/TARGET_FORECAST.md)
 
 ![Daily skills at 76 weeks. Predicted −0.62 and −0.87 points, revised to +0.27 and +0.37. Observed +1.71 and +1.22. Smaller trial uncertain.](../../docs/target-forecast.svg)
-
-<details>
-<summary>See more drug comparisons and model results</summary>
 
 ## Did one blood pressure drug stand out for memory?
 

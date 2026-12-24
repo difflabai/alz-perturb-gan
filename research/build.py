@@ -75,8 +75,8 @@ ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "research"
 PROJECTS = {
     "alz-perturb-gan": "Alzheimer’s",
-    "osteoporosis-perturb-gan": "Osteoporosis",
     "copd-perturb-gan": "COPD",
+    "osteoporosis-perturb-gan": "Osteoporosis",
 }
 URL = "https://github.com/difflabai/" + study.PROJECT
 START = "<!-- begin scored round -->"
@@ -251,7 +251,7 @@ def treatment_guide():
     )
 
 
-def feature(name, body, path, chart, title, models):
+def feature(name, body, path, chart, models):
     blocks = body.split("\n\n")
     if name == "Drug search":
         if len(blocks) != 48:
@@ -393,21 +393,17 @@ def feature(name, body, path, chart, title, models):
         )
         metabolic_alt = escape(metabolic_figure[2:metabolic_figure.rindex("](")])
         return f"""
-<section class="lead" id="drug-search">
-  <div class="wrap comparison">
-    <div class="finding">
-      <p class="eyebrow">{escape(title)}</p>
-      <h1>{escape(primary_head[4:])}</h1>
-      {render(primary_text)}
-    </div>
-{chart_html(primary_figure, "same-question.svg", clinical)}
-    <div class="context">
-      {render(primary_notes)}
-    </div>
-  </div>
-</section>
-{treatment_guide()}
 {evidence_page.feature(render, chart_html)}
+{treatment_guide()}
+<section class="wrap priority" id="drug-search">
+  <div>
+    <p class="eyebrow">Earlier drug search</p>
+    <h2>{escape(primary_head[4:])}</h2>
+    {render(primary_text)}
+    {render(primary_notes)}
+  </div>
+{chart_html(primary_figure, "same-question.svg", clinical)}
+</section>
 <section class="wrap priority" id="target-forecast">
   <div>
     <p class="eyebrow">Our forecasts and the trial results</p>
@@ -564,17 +560,20 @@ def feature(name, body, path, chart, title, models):
 </section>"""
 
 
-def program_links():
-    programs = []
+def program_links(*, all_studies=False):
+    findings = "https://difflabai.github.io/copd-perturb-gan/findings.html"
+    active = ' aria-current="page"'
+    programs = [f'<a href="{findings}"{active if all_studies else ""}>All studies</a>']
     for slug, name in PROJECTS.items():
-        current = ' aria-current="page"' if slug == study.PROJECT else ""
-        url = "./" if current else f"https://difflabai.github.io/{slug}/"
+        local = slug == study.PROJECT
+        current = active if local and not all_studies else ""
+        url = "./" if local else f"https://difflabai.github.io/{slug}/"
         programs.append(f'<a href="{url}"{current}>{name}</a>')
     return "".join(programs)
 
 
 def report(md, charts, medicines):
-    title, *parts = md.strip().split("\n## ")
+    intro, *parts = md.strip().split("\n## ")
     sections = [part.split("\n", 1) for part in parts]
     names = [name for name, _ in sections]
     history = {
@@ -585,15 +584,13 @@ def report(md, charts, medicines):
         "Evidence and reproduction": "Sources and reproduction",
     }
     if (
-        not title.startswith("# ")
+        not intro.startswith("# ")
         or names[:3] != list(charts)
         or names[3:] != ["What did the models add?", *history]
     ):
         raise ValueError("Use the common report title and section order")
     panels = [
-        feature(
-            name, body.strip(), *charts[name], title.strip()[2:], sections[3][1].strip()
-        )
+        feature(name, body.strip(), *charts[name], sections[3][1].strip())
         for name, body in sections[:3]
     ]
     archive = []
@@ -603,16 +600,17 @@ def report(md, charts, medicines):
             f'<details id="{anchor}"><summary>{escape(history[name])}</summary>'
             f'<div class="record">{render(body.strip())}</div></details>'
         )
-    verdict, opening, *_ = sections[0][1].strip().split("\n\n")
+    verdict, opening, lead = evidence_page.overview(intro, render, study.PROJECT)
     return Template((HERE / "page.html").read_text()).substitute(
-        title=escape(f"{study.NAME} · {verdict[4:]}"),
+        title=escape(f"{study.NAME} · {verdict}"),
+        slug=evidence_page.study.SLUG,
         repo=URL,
         nav=program_links(),
         snapshot=study.AS_OF,
         medicines=explorer.panel(medicines, URL),
-        lead=panels[0],
+        lead=lead + panels[0],
         followup="".join(panels[1:]),
-        description=escape(opening.split(" [", 1)[0].replace("**", "")),
+        description=escape(opening),
         archive="\n".join(archive),
         legacy=legacy_bookmarks(),
     )
@@ -702,6 +700,7 @@ def build():
         )
         + "\n",
         ROOT / "docs/index.html": html,
+        **evidence_page.readmes(md),
         **evidence_page.pages(render, chart_html, study.NAME, URL, program_links()),
         ROOT / "docs/follow.html": explorer.follow.page(URL),
         ROOT / "docs/follow.csv": (HERE / "treatment/daily_function/results.csv").read_text(),

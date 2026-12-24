@@ -26,18 +26,63 @@ def read_article():
     return title[2:], lede, figure.replace("](../../../docs/", "](docs/"), detail, body
 
 
+def overview(md, render, project):
+    """The first five Markdown blocks also open both GitHub READMEs."""
+    question, result, numbers, context, plan = md.split("\n\n")
+    if not (
+        question.startswith("# ")
+        and result.startswith("**")
+        and numbers.startswith("| ")
+        and plan.startswith("**What’s next?** ")
+    ):
+        raise ValueError("Expected a question, finding, table, context and next test")
+    headline, finding = result[2:].split("** ", 1)
+    url = f"https://difflabai.github.io/{project}/{study.SLUG}.html"
+    if url + "#" not in result or url + "#" not in context:
+        raise ValueError("Point readers to the method and limitations in the study")
+
+    def local(text):
+        return render(text.replace(url, f"docs/{study.SLUG}.html")).strip()
+
+    introduction = Template((HERE / "overview.html").read_text()).substitute(
+        question=escape(question[2:]),
+        headline=escape(headline),
+        slug=study.SLUG,
+        finding=local(finding),
+        numbers=render(numbers).strip(),
+        context=local(context),
+        next_step=local(plan),
+    )
+    return headline, finding.split(" [", 1)[0], introduction
+
+
+def readmes(report):
+    """Refresh only the public summary, keeping each file's local links intact."""
+    start = report.split("\n## Drug search\n", 1)[0].strip()
+    marker = "<!-- end overview -->"
+    outputs = {}
+    for path in (HERE.parent / "README.md", HERE / "treatment/README.md"):
+        _, rest = path.read_text().split(marker)
+        outputs[path] = f"{start}\n\n{marker}{rest}"
+    return outputs
+
+
 def feature(render, chart_html):
+    """Keep the full plot, table and evidence links together below the short answer."""
     title, lede, figure, _, _ = read_article()
     return f"""
-<section class="wrap priority study-update" id="{study.SLUG}">
-  <div>
-    <p class="eyebrow">{escape(study.TOPIC)} · {escape(study.DATE)}</p>
-    <h2>{escape(title)}</h2>
-    {render(lede)}
-    <p><a href="{study.SLUG}.html">{escape(study.LINK)} →</a></p>
-  </div>
+<details class="wrap more-results study-update" id="study-data">
+  <summary>{escape(study.LINK)}</summary>
+  <div class="priority">
+    <div>
+      <p class="eyebrow">{escape(study.TOPIC)} · {escape(study.DATE)}</p>
+      <h2>{escape(title)}</h2>
+      {render(lede)}
+      <p><a href="{study.SLUG}.html">Full study and sources →</a></p>
+    </div>
 {chart_html(figure, study.SLUG + ".svg", study.chart())}
-</section>"""
+  </div>
+</details>"""
 
 
 def pages(render, chart_html, name, repo, nav):

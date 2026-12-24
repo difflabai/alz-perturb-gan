@@ -3,68 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alzheimer’s · We picked galantamine. The benefit looks small. · DiffLab</title>
-<meta name="description" content="Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.">
+<title>Alzheimer’s · No clear winner for daily skills. · DiffLab</title>
+<meta name="description" content="Daily tasks got harder in both groups over a year. The difference in decline was 0.21 points on a 60-point scale.">
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
-<link rel="stylesheet" href="research.css?v=study-24">
+<link rel="stylesheet" href="research.css?v=overview-24">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
 <header>
   <div class="wrap mast">
     <a class="brand" href="https://difflab.ai/" aria-label="DiffLab home"><img src="brand/lockup-dark.png" alt="difflab.ai"></a>
-    <nav class="programs" aria-label="Research programs"><a href="./" aria-current="page">Alzheimer’s</a><a href="https://difflabai.github.io/osteoporosis-perturb-gan/">Osteoporosis</a><a href="https://difflabai.github.io/copd-perturb-gan/">COPD</a></nav>
+    <nav class="programs" aria-label="Research programs"><a href="https://difflabai.github.io/copd-perturb-gan/findings.html">All studies</a><a href="./" aria-current="page">Alzheimer’s</a><a href="https://difflabai.github.io/copd-perturb-gan/">COPD</a><a href="https://difflabai.github.io/osteoporosis-perturb-gan/">Osteoporosis</a></nav>
   </div>
 </header>
 <main id="report-start">
   <div class="section-bar"><nav class="wrap contents" aria-label="Report sections">
-    <a href="#drug-search">Result</a>
-    <a href="#treatment-guide">Candidates</a>
+    <a href="#jepa">Latest</a>
+    <a href="#treatment-guide">Plan</a>
     <a href="#clinical-comparisons">Trials</a>
     <a href="#model-test">Models</a>
     <a href="#medicines">Find a drug</a>
     <a href="#archive">Archive</a>
   </nav></div>
-
-<section class="lead" id="drug-search">
-  <div class="wrap comparison">
-    <div class="finding">
-      <p class="eyebrow">Can an existing drug help people with Alzheimer’s keep daily skills?</p>
-      <h1>We picked galantamine. The benefit looks small.</h1>
-      <p><strong>Thinking scores improved relative to placebo in all three trials we matched.</strong> For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.</p>
-
+<section class="lead overview" id="jepa">
+  <div class="wrap">
+    <p class="eyebrow">Alzheimer’s · Galantamine or donepezil?</p>
+    <div class="overview-grid">
+      <div class="finding">
+        <h1>No clear winner for daily skills.</h1>
+        <p>Daily tasks got harder in both groups over a year. The difference in decline was 0.21 points on a 60-point scale. <a href="jepa.html#how-we-checked-the-trial">How we checked the trial</a></p>
+      </div>
+      <div class="comparison-data">
+        <table>
+<thead>
+<tr>
+<th style="text-align: left;">Medicine</th>
+<th style="text-align: right;">Increase in difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Galantamine</td>
+<td style="text-align: right;">2.46 points</td>
+</tr>
+<tr>
+<td style="text-align: left;">Donepezil</td>
+<td style="text-align: right;">2.67 points</td>
+</tr>
+</tbody>
+</table>
+      </div>
+      <div class="interpretation"><p><strong>Did AI help?</strong> A simple average gave the best prediction of gene activity in brain cells. Using JEPA increased prediction error by 10.49% compared with our earlier method. <a href="jepa.html#how-we-tested-the-models">How we tested 70 ParticleGAN models</a></p></div>
     </div>
-
-    <figure>
-      <a class="enlarge" href="same-question.svg" aria-label="Open full-size chart. Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.">
-        <img src="same-question.svg" width="540" height="440" alt="Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.">
-      </a>
-      <figcaption>
-        <details><summary>View as a table</summary><table><caption>Were daily tasks easier?</caption><thead><tr><th scope="col">Study</th><th scope="col">Time</th><th scope="col">Difference</th><th scope="col">95% range</th></tr></thead><tbody><tr><th scope="row">US</th><td data-label="Time">6 months</td><td data-label="Difference">−0.5</td><td data-label="95% range">−3.9 to 2.9</td></tr><tr><th scope="row">International</th><td data-label="Time">6 months</td><td data-label="Difference">+2.5</td><td data-label="95% range">−0.8 to 5.8</td></tr><tr><th scope="row">Japan</th><td data-label="Time">24 weeks</td><td data-label="Difference">+0.5</td><td data-label="95% range">−1.5 to 2.4</td></tr></tbody></table></details>
-        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/same_question/observed.csv">Source data</a>
-      </figcaption>
-    </figure>
-    <div class="context">
-      <p><strong>A broader review found a 2-point advantage on a 100-point daily skills scale.</strong> Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MATCHED_EVIDENCE.md">Compare the trials, review and side effects</a></p>
-
-    </div>
+    <div class="forward"><p><strong>What’s next?</strong> Check why people stopped treatment. Compare daily skills and side effects when both medicines cost patients the same.</p></div>
   </div>
 </section>
-<section class="wrap answer-guide" id="treatment-guide"><h2>We found no new use for a medicine.</h2><div class="answers"><section><h3>What we’d check next</h3><p>For people with high blood pressure and mild cognitive impairment, we’d compare <strong>candesartan</strong> with <strong>lisinopril</strong>. People on candesartan finished a timed task faster. We found no clear advantage in daily life. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MEMORY_PRESSURE.md">See the memory and daily skills results</a></p>
-</section><section><h3>What could change the decision?</h3><p>Over one year, <strong>galantamine and donepezil</strong> differed by 0.21 points on a 60-point daily skills scale. The trial left room for either to do better. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/README.md">Check costs and missing visits</a></p>
-</section><section><h3>Did the model help?</h3><p><strong>ParticleGAN and Google’s CellGemma</strong> barely beat predicting no difference in daily skills for 20 other drugs. A separate JEPA test increased gene prediction error. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">See the forecasts</a> · <a href="https://difflabai.github.io/alz-perturb-gan/jepa.html">Explore 70 training runs</a></p>
-</section></div></section>
 
-<section class="wrap priority study-update" id="jepa">
-  <div>
-    <p class="eyebrow">Alzheimer’s · ParticleGAN benchmark · 24 December 2026</p>
-    <h2>Did JEPA improve ParticleGAN?</h2>
-    <p><strong>The frozen JEPA critic increased error by 10.49% compared with PCA.</strong> We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.</p>
 
-    <p><a href="jepa.html">See what we trained and what failed →</a></p>
-  </div>
+<details class="wrap more-results study-update" id="study-data">
+  <summary>What did the 70 training runs show?</summary>
+  <div class="priority">
+    <div>
+      <p class="eyebrow">Alzheimer’s · ParticleGAN benchmark · 24 December 2026</p>
+      <h2>Did JEPA improve ParticleGAN?</h2>
+      <p><strong>A simple average predicted gene activity best.</strong> We trained 70 ParticleGAN models on brain cell data. The 20 that used JEPA tested a new way of judging simulated cells. In the comparison across 37 people, JEPA increased error by 10.49% relative to our usual method, PCA.</p>
+
+      <p><a href="jepa.html">Full study and sources →</a></p>
+    </div>
 
     <figure>
       <a class="enlarge" href="jepa.svg" aria-label="Open full-size chart. Error was 0.17892 for the overall average, 0.19264 with raw counts, 0.19701 for stage averages, 0.25378 with PCA, 0.28039 with JEPA and 0.30049 with reconstruction.">
@@ -73,6 +80,31 @@
       <figcaption>
         <details><summary>View as a table</summary><table><caption>Error on 37 held-out donors</caption><thead><tr><th scope="col">Prediction method</th><th scope="col">Profile RMSE</th></tr></thead><tbody><tr><th scope="row">Donor average</th><td data-label="Profile RMSE">0.17892</td></tr><tr><th scope="row">Raw counts</th><td data-label="Profile RMSE">0.19264</td></tr><tr><th scope="row">Stage averages</th><td data-label="Profile RMSE">0.19701</td></tr><tr><th scope="row">PCA</th><td data-label="Profile RMSE">0.25378</td></tr><tr><th scope="row">Frozen JEPA</th><td data-label="Profile RMSE">0.28039</td></tr><tr><th scope="row">Reconstruction</th><td data-label="Profile RMSE">0.30049</td></tr></tbody></table></details>
         <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/seaad_jepa/results/results.csv">Source data</a>
+      </figcaption>
+    </figure>
+  </div>
+</details>
+<section class="wrap answer-guide" id="treatment-guide"><h2>We found no new use for a medicine.</h2><div class="answers"><section><h3>What we’d check next</h3><p>Only <strong>149 of 188</strong> people finished the UK study, according to the sponsor. Recovering missing scores could change which medicine looks better. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/UK.md">Follow the missing visits</a></p>
+</section><section><h3>Why compare cost?</h3><p>In a separate US study, nine people assigned galantamine cited cost as a barrier, compared with none assigned donepezil. We’d keep <strong>donepezil</strong> as the low-cost comparison. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/README.md">Check the prices and assumptions</a></p>
+</section><section><h3>Did the model help?</h3><p>The drug comparison came from patients. On 20 other medicines, <strong>ParticleGAN and Google’s CellGemma</strong> barely beat predicting no difference in daily skills. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MOLECULE_FORECAST.md">Check our predictions</a></p>
+</section></div></section>
+<section class="wrap priority" id="drug-search">
+  <div>
+    <p class="eyebrow">Earlier drug search</p>
+    <h2>We picked galantamine. The benefit looks small.</h2>
+    <p><strong>Thinking scores improved relative to placebo in all three trials we matched.</strong> For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months.</p>
+
+    <p><strong>A broader review found a 2-point advantage on a 100-point daily skills scale.</strong> Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MATCHED_EVIDENCE.md">Compare the trials, review and side effects</a></p>
+
+  </div>
+
+    <figure>
+      <a class="enlarge" href="same-question.svg" aria-label="Open full-size chart. Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.">
+        <img src="same-question.svg" width="540" height="440" alt="Differences from placebo on a 100-point daily skills scale were minus 0.5, plus 2.5 and plus 0.5. Each 95% interval includes no difference. A broader review estimated a small benefit.">
+      </a>
+      <figcaption>
+        <details><summary>View as a table</summary><table><caption>Were daily tasks easier?</caption><thead><tr><th scope="col">Study</th><th scope="col">Time</th><th scope="col">Difference</th><th scope="col">95% range</th></tr></thead><tbody><tr><th scope="row">US</th><td data-label="Time">6 months</td><td data-label="Difference">−0.5</td><td data-label="95% range">−3.9 to 2.9</td></tr><tr><th scope="row">International</th><td data-label="Time">6 months</td><td data-label="Difference">+2.5</td><td data-label="95% range">−0.8 to 5.8</td></tr><tr><th scope="row">Japan</th><td data-label="Time">24 weeks</td><td data-label="Difference">+0.5</td><td data-label="95% range">−1.5 to 2.4</td></tr></tbody></table></details>
+        <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/same_question/observed.csv">Source data</a>
       </figcaption>
     </figure>
 </section>

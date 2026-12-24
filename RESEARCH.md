@@ -1,4 +1,15 @@
-# Can an existing drug help people with Alzheimer’s keep daily skills?
+# Alzheimer’s · Galantamine or donepezil?
+
+**No clear winner for daily skills.** Daily tasks got harder in both groups over a year. The difference in decline was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
+
+| Medicine | Increase in difficulty |
+|:--|--:|
+| Galantamine | 2.46 points |
+| Donepezil | 2.67 points |
+
+**Did AI help?** A simple average gave the best prediction of gene activity in brain cells. Using JEPA increased prediction error by 10.49% compared with our earlier method. [How we tested 70 ParticleGAN models](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-tested-the-models)
+
+**What’s next?** Check why people stopped treatment. Compare daily skills and side effects when both medicines cost patients the same.
 
 ## Drug search
 

@@ -4,7 +4,7 @@
 
 [Repository map](#repository-map) · [Rebuild the report](#rebuild-the-report) · [Run the tests](tests/README.md)
 
-[24 December 2026 · ParticleGAN with a frozen JEPA critic](research/treatment/evidence_update/README.md) · [Illustrated update](https://difflabai.github.io/alz-perturb-gan/jepa.html)
+[24 December 2026 · Daily skills and the test of 70 ParticleGAN models](research/treatment/evidence_update/README.md) · [What we learned about daily skills and the AI test](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
 
 ## Setup
 

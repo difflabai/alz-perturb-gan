@@ -1,14 +1,32 @@
 # Did JEPA improve ParticleGAN?
 
-**The frozen JEPA critic increased error by 10.49% compared with PCA.** We trained 70 ParticleGAN models on human brain cells, including 20 with JEPA. A simple average of the training donors predicted gene activity in held-out donors best.
+**A simple average predicted gene activity best.** We trained 70 ParticleGAN models on brain cell data. The 20 that used JEPA tested a new way of judging simulated cells. In the comparison across 37 people, JEPA increased error by 10.49% relative to our usual method, PCA.
 
 ![Error was 0.17892 for the overall average, 0.19264 with raw counts, 0.19701 for stage averages, 0.25378 with PCA, 0.28039 with JEPA and 0.30049 with reconstruction.](../../../docs/jepa.svg)
 
-This test asks how well a model reproduces gene activity in people it did not train on. The data contain no response to an experimental gene edit or drug. The model passed only one of ten checks, so we stopped before simulating a change to CLEC5A.
+The model passed only one of ten checks. We stopped before simulating a change to the gene CLEC5A. To compare medicines, we looked at [daily skills measured in a clinical trial](#how-we-checked-the-trial).
+
+## How we checked the trial
+
+We wanted to know which medicine helped people stay independent longer. Our earlier search picked galantamine from studies against placebo. We then looked for a trial that compared it directly with donepezil, a low-cost alternative.
+
+1. **Look for a direct comparison.** In a [one-year UK trial](https://pubmed.ncbi.nlm.nih.gov/12875613/) people were assigned to one of the two medicines at random. Both groups received active treatment. This comparison cannot say how either group would have done without treatment.
+2. **Check the arithmetic.** On the [Bristol scale](https://www.ncbi.nlm.nih.gov/books/NBK556560/table/appg.tab3/?report=objectonly), a higher score means more difficulty. The average increase was 2.67 points with donepezil and 2.46 with galantamine. Subtracting gives 0.21 points in favor of galantamine. Our approximate 95% interval runs from a 1.80-point advantage for donepezil to a 2.22-point advantage for galantamine. Either could be better.
+3. **Find out who was missing.** The sponsor counted 149 people who finished out of 188 assigned. The abstract and other reports use different totals. We [traced all four counts](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/UK.md) and checked how much extra decline among people who left could change the answer.
+
+[See the numbers](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/function.tsv) · [Repeat the calculation](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/METHODS.md)
+
+## How we tested the models
+
+We wanted to know whether computer-generated brain cells could help us choose medicines to study. First we asked an easier question. Could a model predict gene activity in cells from someone it had never seen?
+
+**ParticleGAN** creates groups of simulated cells. **JEPA** learns a short description of a cell by predicting what its activity looks like when some measurements are hidden. We tried using that description to judge how realistic the simulated cells looked. Twenty of our 70 training runs used it.
+
+We set aside different people for testing. In the comparison across 37 people, a single average of the training group gave the best prediction. With JEPA, the average error was **10.49% higher** than with the older method of summarizing gene activity, called PCA. We dropped the planned gene simulation. The patient results above came from the trial.
 
 ## What did we actually train?
 
-The [original Alzheimer’s study](https://difflab.ai/news/alz-particlegan/) generated populations of cells. A second network, called a critic, learned to tell generated populations from real ones. We changed which measurements the critic saw. We kept the generator working in gene counts.
+In the [original Alzheimer’s study](https://difflab.ai/news/alz-particlegan/), a second network called a critic learned to tell generated cells from real ones. We changed which measurements the critic saw. The generator still produced gene counts.
 
 We borrowed an idea from [VC-JEPA](https://github.com/WeiminWu2000/VC-JEPA) and trained a smaller encoder from scratch on SEA-AD brain data. We masked 40% of each cell’s inputs. The network learned both to reconstruct the missing values and to predict a representation of the full observed cell. We froze that encoder while training ParticleGAN. We used none of the pretrained blood weights.
 
@@ -42,9 +60,11 @@ Four of five fresh JEPA runs and four of five fresh PCA runs reproduced higher C
 
 ## What could change the treatment decision?
 
-Our [earlier drug search](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/current_v17/MATCHED_EVIDENCE.md) picked galantamine. In a separate [52-week UK trial](https://pubmed.ncbi.nlm.nih.gov/12875613/), both groups lost daily skills. Galantamine averaged **0.21 points less loss than donepezil** on the 60-point Bristol scale. Our approximate 95% interval, −1.80 to +2.22, spans no difference. Only 149 of 188 people in the sponsor’s breakdown completed the trial. [Check the four different denominators](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/UK.md).
+**Keep oral donepezil as the low-cost research comparison.** The [other direct trials](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/TRIALS.md) do not give a consistent advantage to galantamine. A separate US study recorded cost as one reason people stopped treatment. We need better follow-up before deciding whether price explains the difference.
 
-Keep standard oral donepezil as a low-cost research reference. The useful follow-up is whether people can keep taking either medicine and retain more daily skills when patient costs are comparable. The trial did not establish that one is better. [Direct comparisons and prices](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/README.md) · [Prevention](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/PRESSURE.md) · [Resveratrol safety](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/tolerability/RESVERATROL.md)
+First seek the missing daily skills measurements and reconcile the withdrawal counts. Then compare both medicines at the same cost to patients for a year. Track daily skills, side effects and who keeps taking treatment. A repeatable advantage in daily skills with tolerable harms could change the research choice.
+
+[Direct comparisons and costs](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/direct/README.md) · [Prevention](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/PRESSURE.md) · [Resveratrol safety](https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/available_medicines/extension/tolerability/RESVERATROL.md)
 
 Before giving a model a role in choosing medicines, we would require it to predict measured function at tolerable exposure for drugs held out of training and beat a simple evidence-based comparison. That question remains open.
 
