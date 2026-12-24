@@ -294,7 +294,21 @@ class ModelTests(unittest.TestCase):
             if learner is not None:
                 self.assertEqual(before, encoder.fingerprint(learner))
             record = f.state()
-            f.prior.load_state_dict(record["prior"])
+            restored, prior = predict.reconstruct_models(
+                record["g"], record["prior"], dev
+            )
+            self.assertEqual(encoder.fingerprint(restored), encoder.fingerprint(f.g))
+            self.assertEqual(encoder.fingerprint(prior), encoder.fingerprint(f.prior))
+            src, dest = [
+                z.sample(12, generator=torch.Generator().manual_seed(307))
+                for z in (f.prior.eval(), prior)
+            ]
+            for orig, replay in zip(src, dest):
+                torch.testing.assert_close(orig, replay, atol=0, rtol=0)
+            corrupt = record["prior"].copy()
+            del corrupt[next(iter(corrupt))]
+            with self.assertRaises(RuntimeError):
+                predict.reconstruct_models(record["g"], corrupt, dev)
             self.assertTrue(all(torch.isfinite(x).all() for x in record["g"].values()))
         self.assertEqual(len({s["g"] for s in states}), 1)
         self.assertEqual(len({s["prior"] for s in states}), 1)

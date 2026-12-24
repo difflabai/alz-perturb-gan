@@ -77,11 +77,13 @@ def read_weights(archive, models, fold, arm, seed, step, train_hash):
 
 def reconstruct_models(weights, prior_state, device):
     r, opts = m.make_recipe(m.RELEASE)
-    g = m.CountGenerator(torch.ones(2000), torch.ones(2000), zd=r.z_dim, zc=8)
+    width = weights["log_theta"].numel()
+    g = m.CountGenerator(torch.ones(width), torch.ones(width), zd=r.z_dim, zc=8)
     g.load_state_dict(weights, strict=True)
     prior = r.make_prior(**opts)
-    if m.RELEASE == m.ORIGINAL:
-        r.apply_prior_policy(prior)
+    # Both recipes register persistent reference moments before saving.
+    # Recreate those slots and require the checkpoint to supply each value.
+    r.apply_prior_policy(prior)
     prior.load_state_dict(prior_state, strict=True)
     return g.eval().requires_grad_(False).to(device), prior.eval().requires_grad_(False)
 
