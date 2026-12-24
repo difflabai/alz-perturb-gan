@@ -107,3 +107,20 @@ accomplish	low_bp	serious	1039			people	Hypotension
 dcp	primary	out	6	0		people	Composite cardiovascular outcome
 dcp	potassium	other	1			people	Hypokalemia
 dcp	kidney	other	6			people	Hospitalization for acute kidney injury
+monitor	mmse	out	0	0		score	Year 1 change in MMSE
+monitor	range	out	2	0		people	Year 1 serum level within reference range
+monitor	adherent	out	3	0		people	Year 1 adherent
+monitor	dad	out	6	0		score	Year 1 daily function change as posted
+hz6	spine	out	9	0		percent	Incident morphometric spine fracture during three extension years
+hz6	fracture	out	10	0		people	Clinical fracture during three extension years
+hz6	hip	out	10	3		people	Hip fracture during three extension years
+hz_head	fracture	out	3	0		people	Clinical fracture through month 12
+hz_men	spine	out	0	0		percent	Incident morphometric spine fracture at two years
+hz_men	fracture	out	8	0		people	First clinical fracture over two years
+zest2	fracture_rate	out	0	0	0	rate	Imaging-inclusive fracture rate per person-year
+exercise	flare	out	56	0		people	Exacerbation during double-blind phase
+invigorate	flare	out	1	0		rate	Per-protocol exacerbations per patient-year
+glow2	flare	out	14	0		rate	Moderate or severe exacerbations per treatment year
+glow2	any_flare	out	15	0		percent	Participants with at least one moderate or severe exacerbation
+twins	flare	out	8	0		rate	Exacerbations per patient-year pooled with NCT01663987
+lungvital	flare	out	0	0		rate	Questionnaire-based exacerbations per person-year

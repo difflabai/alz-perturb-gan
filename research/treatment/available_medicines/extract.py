@@ -66,8 +66,15 @@ def outcome(d, groups, r):
     z = d["outcomeMeasuresModule"]["outcomeMeasures"][int(r["index"])]
     g = pair(z["groups"], groups["outcome"])
     block = z["classes"][int(r["stratum"])]
-    check(len(block["categories"]) == 1, "Specify a category")
-    cat = block["categories"][0]
+    category = {
+        ("monitor", "range"): "Within TRR",
+        ("monitor", "adherent"): "Completely regular",
+    }.get((r["comparison"], r["endpoint"]))
+    cats = [
+        c for c in block["categories"] if category is None or c.get("title") == category
+    ]
+    check(len(cats) == 1, "Specify a category")
+    cat = cats[0]
     cells = by_id(cat["measurements"], g)
     (n, m), loc = denominators(z, block, cat, g)
     x, y = [v["value"] for v in cells]
@@ -114,6 +121,14 @@ def outcome(d, groups, r):
 
 
 def safety_data(d, info):
+    # Pooled and ancillary endpoints need their own risk sets. Do not attach
+    # safety numbers for only one half of a pair or for an entire parent trial.
+    if not info["events"]:
+        check(
+            not info["flow"] and info["id"] in {"twins", "lungvital"},
+            "Missing safety mapping",
+        )
+        return
     module = d["adverseEventsModule"]
     ev = pair(module["eventGroups"], info["events"])
     if info["flow"]:
