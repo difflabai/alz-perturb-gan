@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import json
 from html import escape
 from pathlib import Path
@@ -177,8 +178,86 @@ def pairing_chart():
     return g.finish()
 
 
+def benchmark_chart():
+    values = {
+        (r["arm"], int(r["step"])): float(r["profile_rmse"])
+        for r in read("results.csv")
+        if r["study"] == "cv"
+    }
+    names = {
+        "pooled": "Average, all stages",
+        "raw": "Raw counts",
+        "observed": "Stage averages",
+        "pca": "PCA",
+        "jepa": "Frozen JEPA",
+        "recon": "Reconstruction",
+    }
+    colors = {"jepa": GOLD, "raw": TEAL, "pca": NAVY, "pooled": TEAL}
+    final = {a: values[a, 0 if a in {"observed", "pooled"} else 3000] for a in names}
+    g = Chart(
+        594,
+        "Held-out errors across 37 people",
+        "Lower is better. "
+        + ", ".join(f"{label} {final[k]:.4f}" for k, label in names.items())
+        + ". The early ordering of JEPA and PCA reversed before the last checkpoint.",
+    )
+    g.text(23, 35, "Predicting profiles for 37 people", 25, NAVY, 700)
+    g.text(
+        23, 64, "Stage-balanced error across 2,000 genes. Lower is better.", 17, MUTED
+    )
+
+    def x(value):
+        return 202 + 300 * (value - 0.16) / 0.16
+
+    for t in (0.16, 0.20, 0.24, 0.28, 0.32):
+        a = x(t)
+        g.line(a, 103, a, 298)
+        g.text(a, 94, f"{t:.2f}", 15, MUTED, 400, "middle")
+    for i, (arm, label) in enumerate(names.items()):
+        y = 119 + i * 33
+        v = final[arm]
+        color = colors.get(arm, MUTED)
+        g.text(23, y + 6, label, 17, color, 700 if arm in ("pooled", "jepa") else 400)
+        g.line(202, y, 502, y, RULE, 1)
+        g.dot(x(v), y, color)
+        g.text(594, y + 6, f"{v:.4f}", 18, color, 700, "end")
+    g.line(23, 316, 597, 316)
+    g.text(23, 349, "How error changed during training", 21, NAVY, 700)
+
+    def yval(v):
+        return 524 - (v - 0.18) * 1260
+
+    for t in (0.18, 0.21, 0.24, 0.27, 0.30):
+        g.line(85, yval(t), 476, yval(t))
+        g.text(65, yval(t) + 5, f"{t:.2f}", 15, MUTED, 400, "end")
+    steps = [750, 1500, 3000]
+    xs = [85, 215, 475]
+    for step, xpos in zip(steps, xs):
+        g.text(xpos, 548, f"{step:,}", 16, MUTED, 400, "middle")
+    g.text(593, 548, "updates", 16, MUTED, 400, "end")
+    for a, label in [("pca", "PCA"), ("jepa", "JEPA"), ("raw", "Raw")]:
+        points = [(u, yval(values[a, step])) for step, u in zip(steps, xs)]
+        for prev, cur in itertools.pairwise(points):
+            g.line(*prev, *cur, colors[a], 3)
+        for u, v in points:
+            g.dot(u, v, colors[a], 5)
+        g.text(499, points[-1][1] + 6, label, 18, colors[a], 700)
+    g.text(
+        23,
+        579,
+        "Three held-out folds and five seeds. Final scores use 3,000 updates.",
+        16,
+        MUTED,
+    )
+    return g.finish()
+
+
 def render(check=False):
-    plots = {"marker.svg": marker_chart(), "pairing.svg": pairing_chart()}
+    plots = {
+        "benchmark.svg": benchmark_chart(),
+        "marker.svg": marker_chart(),
+        "pairing.svg": pairing_chart(),
+    }
     for name, s in plots.items():
         path = FOLDER / name
         if check:

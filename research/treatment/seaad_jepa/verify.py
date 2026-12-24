@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 from collections import Counter
+from itertools import combinations
 from math import isclose, isfinite, sqrt
 from pathlib import Path
 from statistics import mean
@@ -416,6 +417,25 @@ def supplement(root):
     # No individual targets or model states are required for this audit.
     scores = {(r["study"], r["arm"], r["step"]): r for r in read(root, "results")}
     require(len(scores) == 25, "Score coverage")
+    pairs = read(root, "pairs")
+    require(
+        Counter(frozenset([r["model"], r["reference"]]) for r in pairs)
+        == Counter(map(frozenset, combinations(ARMS["cv"] + MEANS, 2))),
+        "Missing contrasts",
+    )
+    for row in pairs:
+        a, b = row["model"], row["reference"]
+        x, y = [
+            float(scores["cv", name, "0" if name in MEANS else "3000"]["profile_rmse"])
+            for name in (a, b)
+        ]
+        require(
+            abs(100 * (1 - x / y) - float(row["gain_pct"])) < 1e-5
+            and float(row["lo"]) <= float(row["hi"])
+            and 0 <= int(row["people_improved"]) <= 37
+            and int(row["donors"]) == 37,
+            "Recomputed pairwise errors",
+        )
     runs = [k for k in scores if k[2] != "0"]
     spaces = ["pca", "jepa", "jepa_other", "recon", "recon_other"]
     for name in ("projection", "coordinates"):

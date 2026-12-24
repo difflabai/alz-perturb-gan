@@ -25,4 +25,15 @@ These are checks on a noisy predictor. The reference group contains only four do
 
 We separate its error into variation among people at the same stage and fold, error in the overall mean, and error in the stage differences around that mean. Squared components add to the squared profile error. If better predictions come entirely from getting the overall mean right, a generator can look more accurate while conveying little about stage. Any comparison based on a simulated difference needs evidence that the stage information itself transfers.
 
+In the [final comparison](BENCHMARK.md), keeping the stage differences increased error for **every** generator relative to its own average.
+
+| Generator | Error using stage | Error replacing all four predictions with their common mean | Other assignments doing as well, out of 23 |
+|---|---:|---:|---:|
+| Raw counts | 0.19264 | 0.19143 | 8 |
+| PCA | 0.25378 | 0.23639 | 20 |
+| JEPA | 0.28039 | 0.25639 | 22 |
+| Reconstruction | 0.30049 | 0.27432 | 22 |
+
+The raw-count critic's differences between stages were small (root mean square 0.0235 compared with 0.1042 measured). JEPA's were closer in size (0.1103), but their direction had a cosine of −0.0315 with the measured differences. Even large simulated contrasts gave little guidance on how profiles differed in held-out people.
+
 [Plan](STAGES.md) · [Decomposition table](results/components.csv) · [Computation](stages.py) · [Reproduction](REPLAY.md)

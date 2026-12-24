@@ -2,6 +2,17 @@
 
 Start from this directory in a clean clone of the research branch. Keep private inputs, model weights, donor-level statistics and generated populations outside the checkout. The tables in this directory contain aggregate statistics. The scripts use existing study archives. There is a separate path for testing the marker directly from public data.
 
+## Audit the published tables
+
+Run these two commands from this directory with Python 3.11 or newer. Both work offline using only the standard library.
+
+```bash
+python3 verify.py
+python3 figures.py --check
+```
+
+These check arithmetic, design coverage, matches between files, the decision and reproducibility of the figures. They cannot authenticate the private inputs. The analysis tests below ran on CPU with both ParticleGAN releases.
+
 ## Check the public counts without a GPU or access to the study archives
 
 The [PsychAD MSSM collection](https://cellxgene.cziscience.com/collections/84ce6837-548d-4a1f-919f-0bc0d9a3952f) is from CELLxGENE Census 2025-11-17. We used dataset `37a17b78-4864-4a42-b67b-31c00962795a`, version `83bb53d2-7eb5-44e1-997e-4875050e104a`. See the [selection and fetch instructions](../../../paper_watch/notes/psychad_cross_disorder.md) and [dataset source](https://psych-ad.org/data/). Use the pinned Census version. An extract from a different release may represent a different population.
@@ -150,6 +161,17 @@ python3 tissue_check.py --cache "$WORK/tissue" --out "$WORK/tissue.json"
   --out "$WORK/pairing" --unwhitened
 ```
 
+## Check where the error arose
+
+These exploratory checks use the completed fits, frozen encoders, real inputs and simulated profiles. The independent audit reads training counts in float64 and averages the saved simulation blocks again. It recomputes the 37-donor errors and bootstrap draws without importing the original scoring code. The projection analysis also records the number of detected genes and how the choice of encoder influences error. [Design](GEOMETRY_PLAN.md) · [Results](GEOMETRY.md)
+
+```bash
+"$PY" geometry.py --inputs "$WORK/input" --enc "$WORK/enc" --pred "$WORK/pred" \
+  --scored "$WORK/scored" --out "$WORK/geometric"
+"$PY" audit.py --inputs "$WORK/input" --pred "$WORK/pred" --scored "$WORK/scored" \
+  --out "$WORK/geometric"
+```
+
 ## Prepare aggregate tables for review
 
-After completing scoring and checks, `python3 public_tables.py --work "$WORK" --out "$WORK/aggregate-review"` selects approved columns from the scored, diagnostics, stages and external folders and runs the independent arithmetic audit. Use a new output folder. Per-seed and per-fold files omit stage-level scores. The separate PsychAD, pairing and storage checks have their own aggregate outputs. Review their contents before sharing. There is no Git operation in these scripts.
+After completing scoring and checks, `python3 public_tables.py --work "$WORK" --out "$WORK/aggregate-review"` selects approved columns from the scored, diagnostics, stages and external folders and runs the independent arithmetic audit. Use a new output folder. Per-seed and per-fold files omit stage-level scores. The separate PsychAD, pairing, storage, geometry and paired audit checks have their own aggregate outputs. Review their contents before sharing. There is no Git operation in these scripts.

@@ -12,6 +12,7 @@ import h5py
 import numpy as np
 import torch
 
+import audit
 import detection
 import diagnostics as d
 import encoder
@@ -350,6 +351,18 @@ class ProjectionTests(unittest.TestCase):
                 atol=1e-10,
                 rtol=1e-10,
             )
+
+    def test_paired_recalculation(self):
+        errors = {"a": [1] * 12, "b": [4] * 12, "c": [16] * 12}
+        stage = np.array([0] * 2 + [1] * 4 + [2] * 3 + [3] * 3)
+        means, rows = audit.compare(errors, stage)
+        self.assertEqual(means, {"a": 1, "b": 2, "c": 4})
+        self.assertEqual([r["gain_pct"] for r in rows], [50, 75, 50])
+        self.assertTrue(
+            all(r["people_improved"] == 12 and r["hi"] == r["lo"] for r in rows)
+        )
+        with self.assertRaises(ValueError):
+            audit.compare(errors, stage * 0)
 
     def test_sample_moments(self):
         x = np.array([[1.0], [2.0], [3.0], [6.0]])
