@@ -18,6 +18,7 @@ from unittest.mock import patch
 import numpy as np
 
 import metrics as mt
+import public_tables as export
 import score
 import stages
 import verify
@@ -87,6 +88,8 @@ def prediction(_, fold, arm, s, step, digest, *args):
         "zero": (x == 0).mean(1),
         "mixture": np.full((4, 6), 1 / 6),
         "probe": x,
+        "clec_sums": np.zeros((4, 6)),
+        "cells_per_stage": 7,
         "arm": arm,
         "seed": s,
         "step": step,
@@ -102,6 +105,25 @@ def loader(path):
 
 
 class AuditTests(unittest.TestCase):
+    def test_aggregate_filter(self):
+        row = {
+            "donor_id": "private",
+            "status": "irrelevant",
+            "fold": "0",
+            "arm": "raw",
+            "profile_rmse": ".35",
+        }
+        fields = "fold arm profile_rmse"
+        public = export.project([row], fields)[0]
+        self.assertEqual(set(public), set(fields.split()))
+        for k, v in [("fold", "person7"), ("arm", "private"), ("profile_rmse", "nan")]:
+            with self.assertRaises(ValueError):
+                export.project([{**row, k: v}], fields)
+        for name in ("seeds", "folds"):
+            self.assertFalse(
+                set(export.TABLES["scored"][name].split()) & set(verify.STAGES)
+            )
+
     def test_pipeline_and_corruption(self):
         people = fake_split()
         with (
@@ -144,6 +166,13 @@ class AuditTests(unittest.TestCase):
                 for s in ([None] if arm == "pca" else range(5))
             ]
             score.write_csv(root / "masking.csv", rows)
+            verify.benchmark(root)
+            for subdir in ("scored", "stages"):
+                for name, spec in export.TABLES[subdir].items():
+                    if name == "training":
+                        continue
+                    table = export.project(verify.read(root, name), spec)
+                    score.write_csv(root / (name + ".csv"), table)
             verify.benchmark(root)
             gate = root / "decision.json"
             correct = gate.read_text()
