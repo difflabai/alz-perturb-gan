@@ -1,0 +1,50 @@
+{
+  "study": "alz",
+  "recipe": "unified_v17",
+  "trained_on": "0.19.1",
+  "inference_stack": {
+    "particlegan": "0.20.0",
+    "numpy": "1.26.4",
+    "pandas": "1.5.3",
+    "torch": "2.14.1+cu130",
+    "rdkit": "2025.9.6",
+    "scipy": "1.16.0",
+    "scikit-learn": "1.4.2"
+  },
+  "model_archive": "current_v17/formulation_check",
+  "inputs": {
+    "simulation/screen.py": "b3e1237fded9638ade272b1da90292561472d0f6b936bdc0fb28ca9155ce8949",
+    "simulation/populations.py": "7db269a5a9641ec2ca326a735b1b678bb4dc3b3717bd4251fc9fb7e416669965",
+    "simulation/simulate.py": "0db97489aaa8d622f0f750470d0fd4e6ab8ed1ace65d38c9d0bf0dff5b622187",
+    "simulation/PLAN.md": "ab25032617ff1918170aca1051aa1063b8c10090f5fea579be33990c7c09ba1d",
+    "wider_tests/compounds.csv": "4f85bcd3bd459e2f57884255e895e5398b8b19fe7e3960423b61c5f001cd88ab",
+    "wider_tests/amounts.csv": "313ad1736dcf907d1c179f6bbbf16663e650d9b92d8b269ca159b8fdb19a48ed",
+    "wider_tests/vectors.csv.gz": "ec2516b89b062f52587a372578ed340b48bb2eed216ce1fdb984aec9feda6a31",
+    "extended/enrolled.csv": "1a530fa4b8765669ccf64c9ceb9e28e5c983d0003459bc3d12071c8786a13c5c",
+    "extended/products.csv": "171ad07fab3c46df52225508066f33bdcf15641ee2f762878f70bff7d8650b4d",
+    "repurpose/products.csv": "089ecf2bc0773dc96629203dc8e50e4aac14d581425746014f74c2422c88a664",
+    "repurpose/freeze.json": "6bdd3061dd92d7ae02ba33321bce9894479b7e6f42be1c757be1f94b37e8f881",
+    "current_v17/v17.py": "c130786641cfc059fc6c84eb9dd3f19ed2bb4c9b18d09320eb1684e91a17194b",
+    "current_v17/context_data.py": "8f994ecf268abf8da3da425e6fb1f75d27cd37ba938ddb1e3a5c6c1552b9de92",
+    "current_v17/reconstruct.py": "1340fc75ef817dcdfa9621904e2e5d7321a397d6a3a4de6abb4dd08c315c3526",
+    "current_v17/formulation_check/profiles.json": "1ee157edd5939d3da3ff31b77405434dc4a9c26be3030d493352aaf253e8776f",
+    "wider_tests/identity.csv": "f37c24db6f2457a4dc736a054c5c4edfd8b99013727f32ec226642e2ad932cab",
+    "current_v17/shared_data.py": "1c3cd4a57ae256bf1c8411400ff0c03c8283a74bee5b60290d7bdc629765a34a",
+    "current_v17/age_fit.py": "d96a87bf2a72603cd5a17fec4a2440377533225501d26c7eba9306cdf0515778",
+    "current_v17/shared/inputs.json": "3547a7085519d3ea040947be2cc26481b60fd7a2781f9ca0f54685597cc9dd2d"
+  },
+  "profiles": {
+    "ridge": "1abb165a1efd67200b1117a1f7bfb2e80e9072299f3fd60bcb0489050dd563ff",
+    "nearest": "6b49d7f7fe46473e148512063532bdc1450eaf0541cbf2f6e69c12548712c22d",
+    "constant": "52e64669a7cdd17bc71cab8a7be5931666e1ccb2ea0ee2cbb66dfddcba7cf312"
+  },
+  "outputs": {
+    "models.csv": "4a62bedf51f34d9e5ab6d656440bb39b7a0c214da4065d6fef2cf73fc0151c4d",
+    "genes.csv": "47a3c63116db7f44cd572a77beddf49169c63bcbfdb05a967262d856fb18b023",
+    "runs.csv.gz": "cede46cad8723d08078241186e191a27aac178fc49992d8c5271a703527d6b89",
+    "ranks.csv": "c6ac80623f0d44999133554b4014878ac730a360d609343168b89e233d8972e1",
+    "screen_picks.json": "fef36519d482ca890843396d59ccbdbb0a00338d0da87c90c05742d996fd97af",
+    "peak_picks.json": "1b39be3bafbbb8de407a78efd418282d37b02f35b431921fc1863ff64eb61425",
+    "split.csv": "b6d9896a5f771d80ec9d97e99f8de2cd969ba9bd57fda4e85ca6eada095cae41"
+  }
+}
