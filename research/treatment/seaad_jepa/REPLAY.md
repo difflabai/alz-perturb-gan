@@ -43,11 +43,11 @@ After checking the two digests run the tests in separate processes.
 ```bash
 for v in 0.9.7 0.20.0; do
   "$PY" -m pip install --no-deps --target "$WORK/env/$v" "$WORK"/wheels/particlegan-"$v"-*.whl
-  PYTHONPATH="$WORK/env/$v" CUDA_VISIBLE_DEVICES="" "$PY" -m unittest -v test_study test_checks
+  PYTHONPATH="$WORK/env/$v" CUDA_VISIBLE_DEVICES="" "$PY" -m unittest -v test_study test_checks test_pipeline
 done
 ```
 
-The tests exercise real GAN updates with small synthetic counts, gradients to the generator, fixed encoder parameters, warm-up pairing, same-donor controls, donor weighting, withheld stages, the decision rule, exact sampling probabilities and strict checkpoint restoration. The two releases register different prior state. Restoring each recipe's policy before loading the checkpoint preserves its stored initial reference moments. A missing key must stop inference.
+The end-to-end test creates artificial donor profiles and predictions. It verifies the published arithmetic and rejects missing seeds, altered errors and a reversed decision. The other tests exercise real GAN updates with small synthetic counts, gradients to the generator, fixed encoder parameters, warm-up pairing, same-donor controls, donor weighting, withheld stages, the decision rule, exact sampling probabilities and strict checkpoint restoration. The two releases register different prior state. Restoring each recipe's policy before loading the checkpoint preserves its stored initial reference moments. A missing key must stop inference.
 
 ## Recover the original inputs with authorized local data
 
