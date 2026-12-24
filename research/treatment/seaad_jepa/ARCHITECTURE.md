@@ -35,7 +35,9 @@ We ran a [storage check](scale.py) using historical training data and JEPA seed 
 
 [Exact measurements](results/scale.json) come from one encoder. This measures rounding and batch-size effects before training. The paired benchmark uses full precision. We have no measurement of training accuracy at reduced precision.
 
-For a **hypothetical 150 million cells**, 50 float16 values per real cell occupy 15 GB per encoder, compared with 1.2 TB for 2,000 dense float32 counts. Both are decimal payload sizes. The original counts are sparse. The factor of 80 applies to these two dense arrays alone. It says little about total cost. Separate seeds, splits, labels, indices and raw data need additional storage.
+[Prima Mente](https://www.primamente.com/challenge/) describes a 150-million-cell atlas, a spring 2027 start and laboratory testing for finalists. These are plans as of 24 December 2026. The challenge calls for a single therapeutic hypothesis with molecular and functional predictions. This work is independent.
+
+At **150 million cells**, 50 float16 values per real cell occupy 15 GB per encoder, compared with 1.2 TB for 2,000 dense float32 counts. Both are decimal payload sizes. The original counts are sparse. The factor of 80 applies to these two dense arrays alone. It says little about total cost. Separate seeds, splits, labels, indices and raw data need additional storage.
 
 For a larger study, split by donor and study first. Read sparse blocks from disk, make local batches by sampled donor and use the [block writer](scale.py) once per frozen encoder. Keep library sizes alongside the real-cell lookup. Generate fresh counts through the differentiable encoder on every update. Keep raw held-out observations for the independent checks. The small-study loader and encoder fitter still materialize their input arrays. They require streamed batch sampling, streaming normalization and a sharded training pipeline before a full atlas run. This study did not train on an atlas of that size.
 
@@ -51,6 +53,14 @@ To repeat the storage test after the encoder fit in the [replay instructions](RE
 Keep the disease-specific experiment in this Alzheimer's repository beside its comparator, split definitions and checks. A portable interface would return one frozen vector per cell and expose the normalization metadata. Consider moving it into [ParticleGAN](https://github.com/HyperGAN/ParticleGAN) after a second disease validates that interface. The training split, clinical endpoint and evidence decision belong in each disease project.
 
 An encoder owner can maintain masked learning, the training-only transforms, frozen gradients, cache, collapse checks and evaluation outside the critic. A GAN owner can maintain the count sampler, stage conditioning, paired fitting and checkpoint restoration. Jointly agree on the experimental gate before either changes an arm. This is a suggested division of work.
+
+## How much evidence transfers from the other JEPA projects?
+
+We checked the tasks in the source repositories. [Genome-JEPA](https://github.com/WeiminWu2000/Genome_JEPA) tests a sequence design setting. [RNA-JEPA](https://github.com/WeiminWu2000/RNA-JEPA) estimates RNA base pairing. [ProtMotion-JEPA](https://github.com/WeiminWu2000/ProtMotion-JEPA) forecasts future protein coordinates. [VC-JEPA](https://github.com/WeiminWu2000/VC-JEPA) tests cell representations on blood data. [Tissue-JEPA](https://github.com/WeiminWu2000/Tissue-JEPA/tree/b268442da6329ea046732f1ae0cbd462bcaf6861) uses histology and neighboring RNA measurements to identify the cortical layer or white matter when the center measurement is hidden. None of those tasks establishes a common score for how a medicine will affect a person.
+
+**The strongest caution came from a negative control.** We recomputed the seven class F1 scores from the Tissue-JEPA confusion matrices and verified that the counts in the four sections sum to the pooled counts. These are 3,110 masked centers from one test donor. Averaging over three seeds, correct target pairing improved macro-F1 by 1.638 percentage points over supervised training. Shuffled targets recovered 1.561 of those points. Correct pairing beat shuffling by 0.078 points on average and lost on one seed. This checks the [published counts](https://github.com/WeiminWu2000/Tissue-JEPA/blob/b268442da6329ea046732f1ae0cbd462bcaf6861/evidence/scores.json) and the [arithmetic](results/tissue.json). Assessing a new tissue or reproducing the original fits would require additional work.
+
+We therefore specified a [within-cell pairing check](PAIRING_PLAN.md) on independent held-out people in each fold, using two disjoint halves of the observed counts. It evaluates a property of the encoder separately from the downstream GAN gate.
 
 ## What remains untested?
 

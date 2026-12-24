@@ -136,3 +136,18 @@ The sampled profiles include private cell probes for distribution checks. Keep t
 The first command checks the measured controls alone. The second includes the GAN comparisons and checks the decomposed error against the independently scored results. The script permutes donors consistently across their appearances in the training and held partitions. See the [control design](STAGES.md).
 
 Use `python3 verify.py --marker-only` to check the public count and storage arithmetic using only the Python standard library. Check the stage arithmetic with `python3 verify.py --controls-only`. This verifies calculations from the published summaries. Confirming the bootstrap intervals requires the underlying measurements.
+
+## Check the teacher objective
+
+The first command below downloads two small [Tissue-JEPA aggregate files](https://github.com/WeiminWu2000/Tissue-JEPA/tree/b268442da6329ea046732f1ae0cbd462bcaf6861/evidence) on the first run and verifies their digests. It requires only Python's standard library. The remaining commands use the original CPU training environment and prepared splits. They do not change the GAN benchmark.
+
+```bash
+python3 tissue_check.py --cache "$WORK/tissue" --out "$WORK/tissue.json"
+"$PY" permuted_teacher.py --inputs "$WORK/input" --enc "$WORK/enc" --out "$WORK/teacher"
+"$PY" pairing.py --inputs "$WORK/input" --enc "$WORK/enc" \
+  --control "$WORK/teacher" --out "$WORK/pairing"
+```
+
+## Prepare aggregate tables for review
+
+After completing scoring and checks, `python3 public_tables.py --work "$WORK" --out "$WORK/aggregate-review"` selects approved columns from the scored, diagnostics, stages and external folders and runs the independent arithmetic audit. Use a new output folder. Per-seed and per-fold files omit stage-level scores. The separate PsychAD, pairing and storage checks have their own aggregate outputs. Review their contents before sharing. There is no Git operation in these scripts.

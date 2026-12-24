@@ -14,11 +14,15 @@ import torch
 
 import detection
 import diagnostics as d
+import encoder
 import external as ex
 import marker_checks as mc
+import pairing
+import permuted_teacher as teacher
 import psychad_source as source
 import scale
 import stages
+import tissue_check
 
 
 class ExternalTests(unittest.TestCase):
@@ -253,6 +257,73 @@ class StageTests(unittest.TestCase):
         self.assertEqual(w, 0.0)
         with self.assertRaises(ValueError):
             stages.shrink(signal[:4], labels[:4])
+
+
+class PairingTests(unittest.TestCase):
+    def test_replay(self):
+        with patch.object(encoder, "WARMUP", 2), patch.object(encoder, "BATCH", 48):
+            x = torch.randn(99, 60, generator=torch.Generator().manual_seed(24))
+            donor = np.arange(99) % 5
+            main = encoder.fit(x, donor, seed=601, arm="jepa", steps=5)
+            ref = teacher.replay(x, donor, seed=601, shuffle=False, steps=5)
+            q = teacher.replay(x, donor, seed=601, shuffle=True, steps=5)
+            self.assertEqual(q["diagnostics"]["changed"], 144)
+            for k in ("init_hash", "warm_hash", "final_hash"):
+                self.assertEqual(main["diagnostics"][k], ref["diagnostics"][k])
+            a, b = main["diagnostics"], q["diagnostics"]
+            self.assertEqual(a["warm_hash"], b["warm_hash"])
+            self.assertNotEqual(a["final_hash"], b["final_hash"])
+            torch.testing.assert_close(
+                main["transform"], ref["transform"], rtol=0, atol=0
+            )
+
+    def test_unique_cells(self):
+        rng = np.random.default_rng(20)
+        ids = np.repeat(np.arange(60), 3)
+        ix = teacher.unrelated(ids, rng)
+        self.assertEqual(sorted(ix), list(range(len(ids))))
+        self.assertTrue(np.all(ids[ix] != ids))
+        with self.assertRaises(ValueError):
+            teacher.unrelated(np.array([1, 1, 1, 2]), rng)
+
+    def test_halves(self):
+        rng = np.random.default_rng(12)
+        raw = rng.poisson(1.5, (27, 30)).astype(np.float32)
+        a, b = pairing.halve(raw, rng)
+        np.testing.assert_array_equal(a + b, raw)
+        self.assertTrue(np.all((a >= 0) & (b >= 0)))
+        ok = np.arange(27) > 0
+        donor, cell_type = np.arange(27) % 2, np.arange(27) % 3
+        idx = pairing.match(raw.sum(1), donor, cell_type, ok, rng)
+        self.assertTrue(0 < len(idx) == len(set(idx)) and 0 not in idx)
+        for k in (donor, cell_type):
+            np.testing.assert_array_equal(k[idx[::2]], k[idx[1::2]])
+
+    def test_accuracy(self):
+        x = torch.eye(8)
+        people = np.repeat([0, 1], [2, 6])
+        correct = pairing.score_pair(x, x, people, 2)
+        np.testing.assert_array_equal(correct[:, :2], np.ones((2, 2)))
+        same = pairing.score_pair(x, torch.ones_like(x), people, 2)
+        self.assertTrue((same[:, 0] == 0.5).all())
+        mixed = pairing.score_pair(x, x[torch.arange(len(x)) ^ 1], people, 2)
+        self.assertTrue((mixed[:, 0] == 0).all())
+        scores = {k: np.tile(same, (4, 1)) for k in pairing.ROLES}
+        labels = np.repeat(np.arange(4), 2)
+        with patch.object(pairing, "N_BOOT", 100):
+            self.assertFalse(pairing.summary(scores, labels)["passes_pairing_check"])
+            scores["jepa"] = np.tile(correct, (4, 1))
+            self.assertTrue(pairing.summary(scores, labels)["passes_pairing_check"])
+
+    def test_counts(self):
+        cm = np.eye(7, dtype=int)
+        cm[2, 5] = 1
+        x = tissue_check.f1(cm.tolist())
+        self.assertEqual(x[0], 1)
+        self.assertAlmostEqual(x[2], 2 / 3)
+        self.assertAlmostEqual(x[5], 2 / 3)
+        with self.assertRaises(ValueError):
+            tissue_check.f1(cm[:-1].tolist())
 
 
 if __name__ == "__main__":
