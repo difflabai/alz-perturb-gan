@@ -37,7 +37,7 @@ MANIFEST = {
 def write_csv(out, rows):
     fields = list(dict.fromkeys(key for r in rows for key in r))
     with out.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
