@@ -228,19 +228,7 @@ def risks(groups):
     )
 
 
-def price_check():
-    forms = unique(read_csv(HERE / "forms.csv"), "id")
-    us, uk, labels = (
-        unique(read_csv(DATA / f"{k}.csv"), "id") for k in ("us", "england", "labels")
-    )
-    check(
-        len(us) == 30
-        and len(uk) == 29
-        and len(forms) == 34
-        and forms.keys() == us.keys() | uk.keys()
-        and us.keys() == labels.keys(),
-        "Product coverage",
-    )
+def check_prices(forms, us, uk, labels):
     for k, r in us.items():
         check(
             r["ndc11"] == market.normalize(r["package"]) and not r["package_alert"],
@@ -270,6 +258,22 @@ def price_check():
             == r["gbp_per_unit"],
             "Net ingredient cost",
         )
+
+
+def price_check():
+    forms = unique(read_csv(HERE / "forms.csv"), "id")
+    us, uk, labels = (
+        unique(read_csv(DATA / f"{k}.csv"), "id") for k in ("us", "england", "labels")
+    )
+    check(
+        len(us) == 30
+        and len(uk) == 29
+        and len(forms) == 34
+        and forms.keys() == us.keys() | uk.keys()
+        and us.keys() == labels.keys(),
+        "Product coverage",
+    )
+    check_prices(forms, us, uk, labels)
     check(
         (HERE / "ACCESS.md").read_text() == access.render(), "Access table out of date"
     )

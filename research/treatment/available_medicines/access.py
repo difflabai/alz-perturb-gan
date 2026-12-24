@@ -21,9 +21,7 @@ def price(x, places):
     return str(Decimal(x).quantize(Decimal(places), rounding=ROUND_HALF_UP))
 
 
-def render():
-    forms = read("forms.csv")
-    us, uk, labs = [read(f"tables/{name}.csv") for name in ("us", "england", "labels")]
+def price_rows(forms, us, uk, labs):
     if set(us) != set(labs) or set(forms) != (set(us) | set(uk)):
         raise ValueError("Incomplete market data")
     rows = []
@@ -40,6 +38,13 @@ def render():
             b = "£" + price(r["gbp_per_unit"], "0.0001") + " / " + r["unit"]
             c = f"{int(r['items']):,}"
         rows.append(f"| {name} | {f['form']} | {a} | {b} | {c} |")
+    return rows
+
+
+def render():
+    forms = read("forms.csv")
+    us, uk, labs = [read(f"tables/{name}.csv") for name in ("us", "england", "labels")]
+    rows = price_rows(forms, us, uk, labs)
     us_count = sum(int(r["priced_ndcs"]) for r in us.values())
     linked = sum(int(r["linked_ndcs"]) for r in us.values())
 

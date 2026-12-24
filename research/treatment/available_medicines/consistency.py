@@ -102,7 +102,49 @@ def changes(n, start, end, rho):
     }
 
 
+def crude_continuous(label, first, second):
+    """Unadjusted description, independent group means and a normal approximation."""
+    a, sa, n = first
+    b, sb, m = second
+    check(n > 1 and m > 1 and min(sa, sb) >= 0, "Invalid groups")
+    se = sqrt(sa**2 / n + sb**2 / m)
+    return {
+        "comparison": label,
+        "active_mean": a,
+        "active_sd": sa,
+        "n_active": n,
+        "placebo_mean": b,
+        "placebo_sd": sb,
+        "n_placebo": m,
+        "gap": a - b,
+        "se": se,
+        "lower": a - b - Z * se,
+        "upper": a - b + Z * se,
+    }
+
+
+def resveratrol(folder):
+    r = index(read_csv(folder / "records.csv"))["resveratrol", "adl"]
+    check(
+        r["dispersion"] == "Standard Deviation" and r["statistic"] == "MEAN",
+        "Verify spreads",
+    )
+
+    def decline(key):
+        # Positive entries in this registry correspond to decline in the source manuscript.
+        return -float(r[key]), float(r[key + "_spread"]), int(r["n_" + key])
+
+    yield crude_continuous(
+        "US change at 52 weeks", decline("treated"), decline("control")
+    )
+    # PMC8571425 reports 15 assigned per arm. This check assumes all 30 provided end scores.
+    yield crude_continuous(
+        "Trans-resveratrol final score at 52 weeks", (56.1, 11.3, 15), (50.2, 12.2, 15)
+    )
+
+
 def calc(cells, folder):
+    save_csv(folder / "resveratrol.csv", list(resveratrol(folder)))
     results = []
     for ep in ("cognition", "daily", "frontal"):
         a, b, stat, p = cells["roti", ep]

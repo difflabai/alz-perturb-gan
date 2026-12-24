@@ -67,11 +67,56 @@ def triage():
         }
 
 
+def check_arms(groups, indices, key):
+    """Independently check active and comparator names for each module and endpoint."""
+    active, control = extract.pair(groups, indices)
+    terms = {
+        "vpa": "valproate",
+        "fish": "fish oil",
+        "pilot": r"fish oil (?:and|plus) lip",
+        "ecko": "phyloquinone",
+        "mk4": "menatetrenone",
+        "rsg2_add": "rsg xr 2mg",
+        "rsg8_add": "rsg xr 8mg",
+        "ralox": "raloxifene",
+        "rsg2": "rsg xr 2 mg",
+        "rsg8": "rsg xr 8 mg",
+        "don_rsg": "donepezil 10",
+        "dha": "docosahexaenoic",
+        "amox": "amox[yi]cillin",
+        "memory": "nutriceutical",
+        "melatonin": "circadin",
+        "combo": "lipoic acid and",
+        "cilo": "cilostazol",
+        "resveratrol": "resveratrol",
+        "riluzole": "riluzole",
+        "insulin": "insulin",
+        "piog": "high risk piogli",
+        "benfo": "benfotiamine",
+        "rasag": "rasagiline",
+        "elder": "elderberry",
+        "glulisine": "insulin glulisine",
+        "leep": "losartan",
+        "mind": "nicotine",
+        "nad": "nicotinamide",
+        "agb": "agb101",
+    }
+    a, b = (g["title"].strip().lower() for g in (active, control))
+    expected = {"mk4": "alfacalcidol", "piog": "high risk placebo"}.get(key, "placebo")
+    check(
+        re.match(terms[key], a) and b.startswith(expected) and "placebo" not in a,
+        "Arm names do not match",
+    )
+    if key == "fish":
+        check(a == "fish oil", "Combination assigned as oil alone")
+
+
 def read_metric(trial, g, r):
     # Outcome positions can change between measures in the same study.
     selection = {**g, "outcome": r["outcome"] or g["outcome"]}
     v = extract.outcome(trial, selection, r)
     metric = trial["outcomeMeasuresModule"]["outcomeMeasures"][int(r["index"])]
+    check_arms(metric["groups"], selection["outcome"], g["id"])
     block = metric["classes"][int(r["stratum"])]
     if g["nct_id"] == "NCT00428090" and r["endpoint"] == "dad":
         # The per-visit denominators appear only in a text heading.
@@ -103,6 +148,8 @@ def extraction(cache):
             "Registration changed",
         )
         results = study["resultsSection"]
+        check_arms(results["participantFlowModule"]["groups"], g["flow"], k)
+        check_arms(results["adverseEventsModule"]["eventGroups"], g["events"], k)
         for r in specs:
             if r["comparison"] != k:
                 continue
