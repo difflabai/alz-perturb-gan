@@ -18,6 +18,7 @@ import external as ex
 import marker_checks as mc
 import psychad_source as source
 import scale
+import stages
 
 
 class ExternalTests(unittest.TestCase):
@@ -182,6 +183,76 @@ class CacheTests(unittest.TestCase):
                     f["obs/diagnosis"][0] = b"other"
                 with self.assertRaises(ValueError):
                     source.verify(b)
+
+
+class StageTests(unittest.TestCase):
+    def test_assignment_diagnostic(self):
+        y = np.arange(4)[:, None].astype(float)
+        labels = np.repeat(np.arange(4), [2, 3, 4, 5])
+        groups = np.bincount(labels)
+        example = y[labels]
+        values, losses = stages.parts(y, example, labels, groups)
+        stats = stages.aggregate("perfect", values, losses)
+        self.assertAlmostEqual(stats["profile_rmse"], 0.0)
+        self.assertAlmostEqual(stats["gain_using_stage_pct"], 100.0)
+        self.assertAlmostEqual(stats["stage_cosine"], 1.0)
+        self.assertEqual(stats["permutations_as_good"], 0)
+        blind = stages.aggregate("blind", *stages.parts(y * 0, example, labels, groups))
+        self.assertAlmostEqual(blind["gain_using_stage_pct"], 0.0)
+        self.assertIsNone(blind["stage_cosine"])
+        self.assertEqual(blind["permutations_as_good"], 23)
+        reverse = stages.aggregate(
+            "inverse", *stages.parts(y[::-1], example, labels, groups)
+        )
+        self.assertLess(reverse["gain_using_stage_pct"], 0.0)
+        self.assertAlmostEqual(reverse["stage_cosine"], -1.0)
+
+    def test_gram_permutations(self):
+        rng = np.random.default_rng(121)
+        x, y = rng.normal(size=(2, 12, 80))
+        tr = np.stack([rng.permutation(np.arange(12) % 4) for _ in range(9)])
+        te = np.stack([rng.permutation(np.arange(12) % 4) for _ in range(9)])
+        n = np.array([4, 5, 9, 19])
+        errors = stages.permuted_error(x, y, tr, te, n)
+        for i, (a, b) in enumerate(zip(tr, te)):
+            pred = stages.group_average(x, a)
+            mean = x.mean(0)
+            for tag, z in enumerate((pred[b], mean)):
+                truth = ((z - y) ** 2).mean(1) / (4 * n[b])
+                self.assertAlmostEqual(errors[tag, i], truth.sum())
+
+    def test_permutation_linkage(self):
+        labels = np.arange(12) % 4
+        ids = np.arange(12)
+        chunks = []
+        for i in range(3):
+            t = ids // 4 == i
+            chunks.append(
+                {
+                    "tr_id": ids[~t],
+                    "te_id": ids[t],
+                    "tr_stage": labels[~t],
+                    "te_stage": labels[t],
+                }
+            )
+        parts = list(stages.split_labels(chunks, 100))
+        for j, (tr, te) in enumerate(parts):
+            np.testing.assert_equal(np.sort(te, 1), np.tile(np.arange(4), (101, 1)))
+            np.testing.assert_equal(
+                tr, np.column_stack([v[1] for i, v in enumerate(parts) if i != j])
+            )
+        self.assertTrue((parts[0][1][1:] != parts[0][1][0]).any())
+
+    def test_donor_shrinkage(self):
+        labels = np.arange(16) % 4
+        signal = np.eye(4)[labels]
+        w, x = stages.shrink(signal, labels)
+        self.assertAlmostEqual(w, 1.0)
+        np.testing.assert_allclose(x, np.eye(4))
+        w, _ = stages.shrink(np.zeros_like(signal), labels)
+        self.assertEqual(w, 0.0)
+        with self.assertRaises(ValueError):
+            stages.shrink(signal[:4], labels[:4])
 
 
 if __name__ == "__main__":

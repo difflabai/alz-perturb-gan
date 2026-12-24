@@ -125,3 +125,14 @@ done
 ```
 
 The sampled profiles include private cell probes for distribution checks. Keep those files, the pooled gene vectors, model states, diagnostics logs and input archives out of version control. The charts use aggregate CSVs. Verify them from the checkout with `python3 figures.py --check`.
+
+## Check the stage controls
+
+```bash
+"$PY" stages.py --inputs "$WORK/input" --out "$WORK/stages-only"
+"$PY" stages.py --inputs "$WORK/input" --pred "$WORK/pred" --scored "$WORK/scored" --out "$WORK/stages"
+```
+
+The first command checks the measured controls alone. The second includes the GAN comparisons and checks the decomposed error against the independently scored results. The script permutes donors consistently across their appearances in the training and held partitions. See the [control design](STAGES.md).
+
+Use `python3 verify.py --marker-only` to check the public count and storage arithmetic using only the Python standard library. Check the stage arithmetic with `python3 verify.py --controls-only`. This verifies calculations from the published summaries. Confirming the bootstrap intervals requires the underlying measurements.

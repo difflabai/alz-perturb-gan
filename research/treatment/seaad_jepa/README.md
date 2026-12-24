@@ -10,6 +10,10 @@
 
 The measurement can help test a population model. It gives us no reason to assume that reducing CLEC5A protects memory. [See the drug studies with patient outcomes](../README.md).
 
+## Can a stage label help on its own?
+
+Across the 37 held-out development donors, a single average beat four stage-specific averages. Splitting by stage increased the profile error by 10.1%. All three training folds chose to ignore stage when allowed to mix the two. [Check the 20,000 label shuffles and the simple predictors](CONTROLS.md).
+
 ## How we will decide
 
 * The historical critic already used PCA. Compare a fresh PCA fit and a frozen JEPA fit in the original count generator, with five seeds and 20,000 updates. Replay the archived model separately.

@@ -1,0 +1,341 @@
+"""Check the published aggregate arithmetic using only the Python standard library.
+
+This intentionally does not import trainer, scorer or any numeric package.
+A consistent aggregate cannot authenticate its biological source. Reproduction
+of the count extraction and study inputs is described in REPLAY.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections import Counter
+from math import isclose, isfinite, sqrt
+from pathlib import Path
+from statistics import mean
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def close(a, b, label):
+    require(isclose(float(a), float(b), rel_tol=1e-9, abs_tol=1e-10), label)
+
+
+def rms(vals):
+    return sqrt(mean(float(x) ** 2 for x in vals))
+
+
+def read(root, key):
+    with (root / (key + ".csv")).open() as f:
+        return list(csv.DictReader(f))
+
+
+def report(root, key):
+    return json.loads((root / (key + ".json")).read_text())
+
+
+def marker(root):
+    rows = read(root, "marker")
+    src = report(root, "marker")
+    checks = report(root, "marker_checks")
+    stages = read(root, "seaad_stages")
+    require(
+        (src["feature"], src["primary_rows"], src["matched_pairs"])
+        == ("ENSG00000258227", 64816, 223),
+        "Unexpected input",
+    )
+    require(
+        [int(x["donors"]) for x in stages] == [4, 5, 9, 19]
+        and sum(int(x["cells"]) for x in stages) == 17032,
+        "SEA-AD development panel",
+    )
+    depth = read(root, "depth")
+    for row in rows + depth:
+        close(
+            float(row["a"]) - float(row["b"]), row["difference"], "Contrast arithmetic"
+        )
+        require(
+            0 <= int(row["positive_pairs"]) <= int(row["total_pairs"]), "Pair counts"
+        )
+        require(float(row["lo"]) <= float(row["hi"]), "Interval order")
+    primary = {
+        r["measure"]: r for r in rows if r["comparison"] == "Alzheimer vs control"
+    }
+    for r in primary.values():
+        require([int(r[k]) for k in ("n_a", "n_b")] == [325, 260], "Donor count")
+    check = checks["psychad_detection"]
+    for suffix, key in (("case", "a"), ("control", "b")):
+        close(
+            check["detected_" + suffix],
+            primary["detected"][key],
+            "Positive distribution",
+        )
+        close(
+            check["detected_" + suffix] * check["intensity_" + suffix],
+            primary["log"][key],
+            "Mean intensity",
+        )
+    close(checks["psychad_max_error"], 0, "HDF5 comparison")
+    for key in ("psychad_detection", "seaad_subtypes"):
+        r = checks[key]
+        close(
+            sum(r[k] for k in ("frequency", "intensity", "unassigned")),
+            r["difference"],
+            "Accounting",
+        )
+    close(
+        float(stages[-1]["log_mean"]) - float(stages[0]["log_mean"]),
+        checks["seaad_subtypes"]["difference"],
+        "Stage difference",
+    )
+    close(depth[0]["difference"], primary["detected"]["difference"], "Threshold")
+    panel = read(root, "reference_panel")
+    require(
+        len({r["reference_symbol"] for r in panel}) == len(panel) == 100,
+        "Repeated reference gene",
+    )
+    require(
+        not any(r["reference_symbol"] == "CLEC5A" for r in panel),
+        "Marker in reference panel",
+    )
+    for k in ("detected", "log"):
+        x = checks["matched_panel"][k]
+        close(x["marker"] - x["reference_panel"], x["residual"], "Matched change")
+    cache = report(root, "scale")
+    for n, payload, latent in [
+        (cache["rows"], "dense_float32_bytes", "cache_payload_bytes"),
+        (cache["atlas_cells_assumed"], "atlas_panel_bytes", "atlas_cache_bytes"),
+    ]:
+        close(cache[payload], n * cache["input_gene_count"] * 4, "Panel bytes")
+        close(cache[latent], n * cache["width"] * 2, "Cache bytes")
+    print(
+        f"PsychAD detection difference {100 * float(primary['detected']['difference']):+.2f} percentage points."
+    )
+
+
+STEPS = {"original": [5000, 10000, 20000], "cv": [750, 1500, 3000]}
+FOLDS = {"original": ["original"], "cv": ["0", "1", "2"]}
+ARMS = {"original": ["archived", "pca", "jepa"], "cv": ["pca", "jepa", "recon", "raw"]}
+MEANS = ["pooled", "observed"]
+STAGES = ["not_ad", "low", "intermediate", "high"]
+
+
+def training(root):
+    fits = read(root, "training")
+    unique = {(r["fold"], r["arm"], r["seed"]) for r in fits}
+    expected = {
+        (f, a, str(s))
+        for k in FOLDS
+        for f in FOLDS[k]
+        for a in ARMS[k]
+        if a != "archived"
+        for s in range(5)
+    }
+    require(
+        len(fits) == len(unique) == 70 and unique == expected,
+        "Missing training receipt",
+    )
+    masked = read(root, "masking")
+    lookup = {(r["fold"], r["arm"], r["seed"]): r for r in masked}
+    require(len(masked) == len(lookup) == 44, "Mask checks")
+    for r in fits:
+        fold, arm, s = r["fold"], r["arm"], r["seed"]
+        study = "original" if fold == "original" else "cv"
+        require(int(r["steps"]) == STEPS[study][-1], "Partial fit")
+        require(
+            r["release"] == ("0.9.7" if study == "original" else "0.20.0"),
+            "Wrong version",
+        )
+        require(
+            all(
+                isfinite(float(r[x])) and float(r[x]) > 0
+                for x in ("grad_g", "grad_theta")
+            ),
+            "Generator gradient",
+        )
+        if arm in ("recon", "jepa"):
+            z = lookup[fold, arm, s]
+            require(
+                z["checkpoint_sha256"] == r["encoder_sha256"]
+                and float(z["whitening_max_abs_error"]) < 0.001,
+                "Encoder provenance",
+            )
+        pair = [p for p in fits if p["fold"] == fold and p["seed"] == s]
+        for key in ("initial_g", "initial_prior", "device", "initial_d"):
+            vals = {p[key] for p in pair if key != "initial_d" or p["arm"] != "raw"}
+            require(len(vals) == 1 and "" not in vals, "Unpaired starting point")
+
+
+def components(root):
+    rows = read(root, "components")
+    p = report(root, "permutation")
+    base = {r["arm"]: r for r in rows}
+    require(
+        len(base) == len(rows) and set(MEANS + ["shrinkage"]) <= set(base),
+        "Component coverage",
+    )
+    for r in rows:
+        close(
+            sum(float(r[k]) for k in ("within_mse", "centroid_mse", "stage_mse")),
+            float(r["profile_rmse"]) ** 2,
+            "Squared error accounting",
+        )
+        close(
+            100 * (1 - float(r["profile_rmse"]) / float(r["own_centroid_rmse"])),
+            r["gain_using_stage_pct"],
+            "Centroid comparison",
+        )
+        require(0 <= int(r["permutations_as_good"]) <= 23, "Stage relabeling")
+    for k, l in [("observed", "measured"), ("pooled", "pooled")]:
+        close(base[k]["profile_rmse"], p[l + "_rmse"], "Observed error")
+    close(
+        100 * (1 - p["measured_rmse"] / p["pooled_rmse"]),
+        p["gain_pct"],
+        "Stage mean gain",
+    )
+    require(p["draws"] == 20000, "Incomplete shuffles")
+    close(
+        p["tail_fraction_plus_one"],
+        (1 + p["at_least_as_good"]) / (p["draws"] + 1),
+        "Tail fraction",
+    )
+    return base
+
+
+def benchmark(root):
+    training(root)
+    metrics = read(root, "results")
+    byfold = read(root, "folds")
+    seeds = read(root, "seeds")
+    contrasts = read(root, "comparisons")
+    decomposition = components(root)
+    fkeys = Counter((r["fold"], r["arm"], int(r["step"])) for r in byfold)
+    skeys = Counter((r["fold"], r["arm"], int(r["step"]), r["seed"]) for r in seeds)
+    studykeys = Counter((r["study"], r["arm"], int(r["step"])) for r in metrics)
+    wanted = [
+        (k, a, t)
+        for k in FOLDS
+        for a in ARMS[k] + MEANS
+        for t in ([0] if a in MEANS else STEPS[k])
+    ]
+    require(studykeys == Counter(wanted), "Incomplete study results")
+    require(
+        fkeys == Counter((f, a, t) for k, a, t in wanted for f in FOLDS[k]),
+        "Incomplete folds",
+    )
+    require(
+        skeys
+        == Counter(
+            (f, a, t, s)
+            for k, a, t in wanted
+            for f in FOLDS[k]
+            for s in ([""] if a in MEANS else map(str, range(5)))
+        ),
+        "Incomplete seed results",
+    )
+    require(
+        Counter((r["study"], r["reference"]) for r in contrasts)
+        == Counter((k, a) for k in FOLDS for a in MEANS + ARMS[k] if a != "jepa"),
+        "Comparisons",
+    )
+    for r in byfold:
+        parts = [v for v in seeds if all(v[k] == r[k] for k in ("fold", "arm", "step"))]
+        for key in ("profile_rmse", "log_rmse", "spread_rmse"):
+            close(rms(x[key] for x in parts), r[key], "Per-seed pooling")
+        for key in ("zero_mae", "subtype_tv"):
+            close(mean(float(x[key]) for x in parts), r[key], "Per-seed average")
+        close(
+            mean(float(x["clec5a"]) for x in parts), r["clec5a_mean"], "Per-seed marker"
+        )
+        require(
+            sum(float(x["clec5a"]) > 0 for x in parts) == int(r["positive"]),
+            "Marker signs",
+        )
+    for r in metrics:
+        k = r["study"]
+        rows = [
+            x
+            for x in byfold
+            if x["fold"] in FOLDS[k] and x["arm"] == r["arm"] and x["step"] == r["step"]
+        ]
+        close(rms(r[field] for field in STAGES), r["profile_rmse"], "Stage weighting")
+        close(
+            mean(float(x["clec5a_mean"]) for x in rows),
+            r["clec5a_mean"],
+            "Fold average",
+        )
+        require(
+            sum(int(x["positive"]) for x in rows) == int(r["positive"]), "Fold signs"
+        )
+        if r["arm"] not in MEANS:
+            close(
+                sqrt(mean(float(x["contrast_seed_mse"]) for x in rows)),
+                r["contrast_seed_rms"],
+                "Seed stability",
+            )
+    criteria = {}
+    for k in FOLDS:
+        final = {
+            r["arm"]: r
+            for r in metrics
+            if r["study"] == k and int(r["step"]) in (0, STEPS[k][-1])
+        }
+        ref = {r["reference"]: r for r in contrasts if r["study"] == k}
+        j, p = final["jepa"], final["pca"]
+        for a, r in final.items():
+            if k == "cv":
+                close(
+                    decomposition[a]["profile_rmse"],
+                    r["profile_rmse"],
+                    "Decomposition versus primary",
+                )
+            if a == "jepa":
+                continue
+            close(
+                100 * (1 - float(j["profile_rmse"]) / float(r["profile_rmse"])),
+                ref[a]["gain_pct"],
+                "Recomputed percent gain",
+            )
+            ratio = max(float(j[t]) / float(r[t]) for t in STAGES)
+            close(ratio, ref[a]["worst_stage_ratio"], "Worst stage")
+        criteria[k + "_5pct_gain"] = float(ref["pca"]["gain_pct"]) >= 5
+        criteria[k + "_stages"] = float(ref["pca"]["worst_stage_ratio"]) <= 1.05
+        criteria[k + "_stability"] = float(j["contrast_seed_rms"]) <= 1.05 * float(
+            p["contrast_seed_rms"]
+        )
+        if k == "cv":
+            criteria["cv_paired_interval"] = float(ref["pca"]["lo"]) > 0
+            for a in ("recon", "observed"):
+                criteria["cv_beats_" + a] = float(ref[a]["gain_pct"]) > 0
+        else:
+            criteria["original_CLEC5A_positive"] = (
+                int(j["positive"]) == int(j["seeds"]) == 5
+            )
+        print(f"{k} gain versus PCA {float(ref['pca']['gain_pct']):+.3f}%.")
+    actual = report(root, "decision")
+    require(
+        actual == {"criteria": criteria, "advance": all(criteria.values())},
+        "Decision disagrees with public inputs",
+    )
+    print("Decision matches aggregate evidence. Advance =", actual["advance"])
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--results", type=Path, default=Path(__file__).resolve().parent / "results"
+    )
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--marker-only", action="store_true")
+    choice.add_argument("--controls-only", action="store_true")
+    args = p.parse_args()
+    marker(args.results)
+    if args.controls_only:
+        components(args.results)
+        print("Stage controls match the public summaries.")
+    elif not args.marker_only:
+        benchmark(args.results)
