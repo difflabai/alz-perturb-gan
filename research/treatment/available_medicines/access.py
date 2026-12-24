@@ -46,6 +46,16 @@ def render():
     def dollars(key, m):
         return "USD " + price(m * Decimal(us[key]["usd"]), "0.01")
 
+    def delta(data, field):
+        return 28 * (
+            Decimal(data["roflumilast_250"][field])
+            - Decimal(data["roflumilast"][field])
+        )
+
+    us_change = delta(us, "usd")
+    gb_change = delta(uk, "gbp_per_unit")
+    if not gb_change < 0 < us_change:
+        raise ValueError("Review direction of strength comparisons")
     return (
         f"""# Where are these medicines available?
 
@@ -60,6 +70,10 @@ We found **{len(forms)} formulations** in US pharmacy data or English community 
 """
         + "\n".join(rows)
         + f"""
+
+## The starting strength can cost more
+
+For the first 28 tablets in the [roflumilast study](https://clinicaltrials.gov/study/NCT02165826?tab=results), using the 250 instead of the 500 microgram presentation works out to **USD {price(us_change, "0.01")} more** at US pharmacy acquisition rates. It works out to **GBP {price(-gb_change, "0.01")} less** using English net ingredient costs. The cost direction differs even before any patient charges. These are calculations for the published trial comparison, with one tablet per day. They assume complete use during the first four weeks, ignore pack sizes and wastage, and cannot estimate the cost per person continuing treatment. See the [12-week result](COPD.md).
 
 ## What the units change
 
