@@ -16,6 +16,7 @@ import detection
 import diagnostics as d
 import encoder
 import external as ex
+import geometry
 import marker_checks as mc
 import pairing
 import permuted_teacher as teacher
@@ -324,6 +325,39 @@ class PairingTests(unittest.TestCase):
         self.assertAlmostEqual(x[5], 2 / 3)
         with self.assertRaises(ValueError):
             tissue_check.f1(cm[:-1].tolist())
+
+
+class ProjectionTests(unittest.TestCase):
+    def test_known_orthogonal_components(self):
+        basis = geometry.basis([[1, 3], [1, 3], [0, 5]])
+        parts = geometry.split_error([[2, 0, 1], [3, -3, 0]], basis)
+        np.testing.assert_allclose(parts, [[5 / 3, 1, 2 / 3], [6, 0, 6]], atol=1e-12)
+        with self.assertRaises(ValueError):
+            geometry.basis([[1, 1], [2, 2], [3, 3]])
+
+    def test_null_space_preserves_frozen_map(self):
+        rng = np.random.default_rng(67)
+        net = encoder.make_net(150).double().eval()
+        w = net[0].weight.detach().numpy()
+        q = geometry.basis(w.T)
+        x, delta = rng.standard_normal((2, 10, 150))
+        orthogonal = delta - (delta @ q) @ q.T
+        self.assertGreater(np.linalg.norm(orthogonal), 1)
+        with torch.no_grad():
+            torch.testing.assert_close(
+                net(torch.from_numpy(x)),
+                net(torch.from_numpy(x + orthogonal)),
+                atol=1e-10,
+                rtol=1e-10,
+            )
+
+    def test_ties_and_unequal_donor_sizes(self):
+        stats = geometry.detection(np.tri(5, 5, k=0), (2, 4))
+        z = {"ref": np.zeros(7)}
+        geometry.add_counts(
+            z, "ref", stats, np.array([0.5, 0.125, 0.125, 0.125, 0.125])
+        )
+        np.testing.assert_allclose(z["ref"], [5, 1, 1, 1, 2.25, 0.5, 0.125])
 
 
 if __name__ == "__main__":

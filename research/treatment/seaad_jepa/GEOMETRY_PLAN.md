@@ -13,3 +13,9 @@ For each of the three checkpoints, use the full simulation mean. Project each di
 For each training split compute the 1st and 99th percentiles of the number of detected panel genes per real cell, using the nearest observed value. Compare the number and fraction outside those limits for held-out cells and for the 512 saved simulated cells per stage, fit and checkpoint. Compare the number of detected genes too. Use equal weight per person within stage, then equal stage weights. This describes diversity of measurements in the selected panel. A technical depth shift can also move these counts.
 
 A smaller error in a model's own coordinates alongside a larger error elsewhere would be consistent with a critic blind spot. Neither these projections nor this probe evaluate the actual discriminator's loss or isolate the cause of failure.
+
+## Follow the nonlinear transformation
+
+Added after seeing the two error components and detection counts. JEPA's held-out error exceeded PCA both inside and outside the space spanned by JEPA's first layer. But this projection omits the normalization, nonlinearity and final compression that the critic actually sees.
+
+Compare the same 512 simulation probes to measured cells using the *output* of the complete PCA or frozen encoder. Compare centroid and standard deviation errors within each coordinate system. Obtain training references from the mean of the donor-specific moments for that stage. For held-out cells compare with each person's moments, using the original weights. Use population standard deviations within each group. Retain the matched and adjacent encoder seeds, all three checkpoints and the full gene-space probe as a control for the smaller sample. The sample size per stage is fixed, but early probes include more cells sharing a bag. This is a marginal check of two kinds of inputs to the critic. It leaves out bag correlations, Fourier features and discriminator weights.
