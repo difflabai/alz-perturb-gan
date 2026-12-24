@@ -20,6 +20,10 @@ The questions here concern preserving memory and the ability to do everyday task
 
 At month 24 the registry gives 60.1% vs 55.3% living with a friend or relative, versus 62.8% vs 62.1% at baseline. This category does not tell us whether others lived independently or went into care. Only 6 vs 5 were recorded as institutionalized. Caregiving was reported on 6.20 vs 6.13 days of the previous week. These figures do not establish a reduction in caregiver burden.
 
+### Did either medicine preserve daily skills better in a direct trial?
+
+In the [year-long UK comparison](extension/direct/UK.md), Bristol impairment rose by 2.46 points on galantamine and 2.67 on donepezil. The 0.21-point gap falls short of our research margin. About one in five left the study and earlier scores were carried forward. A [smaller study in Japan](extension/direct/TRIALS.md) favored donepezil on function at a year, with incomplete paired observations. Neither superiority nor equivalence has been established. [See the decision, missing-assessment analysis and product-level price check](extension/direct/README.md).
+
 ### Could the choice between two cheap medicines change adherence?
 
 The previous project [picked galantamine](../README.md). That result did not establish superiority over donepezil. We found a direct, open-label, three-arm [pragmatic trial](https://clinicaltrials.gov/study/NCT01362686?tab=results). Here is the randomized comparison of two arms at 18 weeks.

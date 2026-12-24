@@ -2,9 +2,13 @@
 
 **No new use met all the criteria in this review.** We found several low-cost treatments with useful results in specific groups. For Alzheimer’s disease, the strongest next test is whether people maintain daily function on affordable symptomatic treatment when cost and follow-up are comparable. For prevention, the clearest signal came from managing uncontrolled hypertension. Neither result shows reversal of established damage.
 
-[Alzheimer’s](AD.md) · [Prevention](PRESSURE.md) · [COPD](COPD.md) · [Osteoporosis](BONE.md) · [Prices and formulations](ACCESS.md) · [Integrity checks](INTEGRITY.md)
+[Research handoff](../seaad_jepa/HANDOFF.md) · [Alzheimer’s](AD.md) · [Prevention](PRESSURE.md) · [COPD](COPD.md) · [Osteoporosis](BONE.md) · [Prices and formulations](ACCESS.md) · [Integrity checks](INTEGRITY.md)
 
 Research review, 24 December 2026. These findings help choose experiments. They cannot guide an individual change in medication. Clinical decisions require a clinician who knows the person’s diagnoses, medicines and risks.
+
+## Which Alzheimer’s medicine should serve as the low-cost reference?
+
+**[The direct trials favor keeping donepezil as the inexpensive reference](extension/direct/README.md).** Neither drug clearly preserved everyday skills better. In the strongest year-long comparison, galantamine averaged **0.21 points less decline on a 60-point scale**. The approximate 95% interval was −1.80 to +2.22. The [sponsor’s withdrawal counts](extension/direct/UK.md) show 149 of 188 people completed the trial. In a different US study, the gap in unconfirmed use fell from 14.22 to 0.59 per 100 if we assumed that everyone who cited cost had stayed on therapy. This scenario leaves the effect of equal access an open question.
 
 ## What did the wider search add?
 

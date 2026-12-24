@@ -8,7 +8,7 @@ We completed 70 new fits, sampled 225 checkpoints and independently checked the 
 
 **We stopped the proposed CLEC5A simulation.** We have no measured response to an edit or a medicine in these cells. To help decide which medicines deserve further work, a new method would need to predict a measured functional effect at a plausible exposure and beat simpler evidence on held-out compounds. Memory, everyday independence and harms are the outcomes that ultimately matter.
 
-[Full benchmark and decision](BENCHMARK.md) · [Why a second encoder matters](GEOMETRY.md) · [Reproduce or audit the scores](REPLAY.md)
+[Research handoff](HANDOFF.md) · [Full benchmark and decision](BENCHMARK.md) · [Why a second encoder matters](GEOMETRY.md) · [Reproduce or audit the scores](REPLAY.md)
 
 [Follow-up review of available medicines](../available_medicines/README.md) covers measured outcomes and harms in Alzheimer’s disease, COPD and osteoporosis.
 

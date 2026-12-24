@@ -2,7 +2,7 @@
 
 **No new use met the [research criteria](../PLAN.md).** The strongest reason to do more work is a daily-function signal with resveratrol. The most informative missing data are a handful of diagnostic ratings in a prevention trial. Two other apparent benefits depend heavily on what gets counted. None of these results establishes a reason to change medication.
 
-[Safety across the trials](tolerability/README.md) · [First review and established treatments](../README.md) · [Function and memory](FUNCTION.md) · [Prevention](PREVENTION.md) · [COPD](FLARES.md) · [Bone](FRACTURES.md) · [Access](PRODUCTS.md)
+[Galantamine versus donepezil](direct/README.md) · [Safety across the trials](tolerability/README.md) · [First review and established treatments](../README.md) · [Function and memory](FUNCTION.md) · [Prevention](PREVENTION.md) · [COPD](FLARES.md) · [Bone](FRACTURES.md) · [Access](PRODUCTS.md)
 
 ## What would change the decision?
 
