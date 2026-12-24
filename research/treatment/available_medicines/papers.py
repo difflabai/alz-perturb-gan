@@ -94,8 +94,8 @@ def download(s, cache, ids):
         time.sleep(0.5)
 
 
-def run(cache, folder, fetch=False):
-    entries = tsv("sources.tsv")
+def run(cache, folder, fetch=False, *, extension=False):
+    entries = tsv("extension/sources.tsv" if extension else "sources.tsv")
     ids = [r["pmid"] for r in entries]
     check(
         len(ids) == len(set(ids))
@@ -145,7 +145,17 @@ def run(cache, folder, fetch=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
-    parser.add_argument("--tables", type=Path, default=HERE / "tables")
+    parser.add_argument("--tables", type=Path)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument(
+        "--extension",
+        action="store_true",
+        help="Read extension/sources.tsv and use the extension output folder unless overridden",
+    )
     args = parser.parse_args()
-    run(args.cache, args.tables, args.download)
+    folder = (
+        args.tables
+        if args.tables is not None
+        else HERE / ("extension" if args.extension else "tables")
+    )
+    run(args.cache, folder, args.download, extension=args.extension)
