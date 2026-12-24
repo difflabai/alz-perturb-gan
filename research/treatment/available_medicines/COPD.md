@@ -2,7 +2,7 @@
 
 **The most persuasive inexpensive add-on signal was azithromycin in people with repeated treated flare-ups.** Hearing effects, heart rhythm and antibiotic resistance are material limitations. Among people still smoking, varenicline had a clear effect on sustained quitting. Those trials address different decisions. Neither establishes a new indication from cell biology.
 
-[All three conditions](README.md) · [Medicines, strengths and prices](ACCESS.md) · [Registry outcomes](tables/records.csv) · [Rates from reports](tables/rates.csv)
+[All three conditions](README.md) · [Medicines, strengths and prices](ACCESS.md) · [Registry outcomes](tables/records.csv) · [Rates from reports](tables/rates.csv) · [Symptoms and weight loss](extension/tolerability/README.md)
 
 A person can have several exacerbations. Count **people with at least one flare**, the **number of events per person-year**, and **time to the first flare** separately. An episode treated at home does not carry the same consequences as a hospital admission. The exposures below describe the trials. Care decisions require a clinical assessment.
 

@@ -8,7 +8,7 @@ Scores from different scales cannot be compared directly. A slowing of loss can 
 
 ## Resveratrol had a consistent direction across three different comparisons
 
-A molecule must reach people before it can help them. The largest of these three studies actually measured the compound and metabolites in cerebrospinal fluid. The next questions are whether people maintained daily function and whether the exposure was tolerable.
+The largest study measured the compound and metabolites in cerebrospinal fluid. Our [follow-up check](tolerability/RESVERATROL.md) found diarrhea in 26/64 vs 7/55 and weight decrease in 11/64 vs 0/55. A small difference in the unobserved outcomes could put the estimated benefit below our research threshold. Check symptoms and daily function in the original records before considering a replication.
 
 | Product and experiment | What the measurements say |
 |---|---|

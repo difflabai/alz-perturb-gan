@@ -2,7 +2,7 @@
 
 **For established dementia, the clearest inexpensive comparison was continuing donepezil in people already taking it.** There was no convincing daily-function gain from increasing it to 23 mg. For prevention, the better-supported question is how to control hypertension safely. A trial of candesartan against another indicated treatment could clarify which pill to choose. None of the new uses here cleared all the [research criteria](PLAN.md).
 
-[All three conditions](README.md) · [Pressure analysis](PRESSURE.md) · [Outcome records](tables/records.csv) · [Products and labels](ACCESS.md) · [Reporting checks](INTEGRITY.md)
+[All three conditions](README.md) · [Pressure analysis](PRESSURE.md) · [Outcome records](tables/records.csv) · [Products and labels](ACCESS.md) · [Reporting checks](INTEGRITY.md) · [Individual symptoms](extension/tolerability/README.md) · [Resveratrol](extension/tolerability/RESVERATROL.md)
 
 The questions here concern preserving memory and the ability to do everyday tasks. Both arms can decline while one does better. We found no convincing recovery of established losses. The doses below describe research exposures. They are not prescribing instructions.
 

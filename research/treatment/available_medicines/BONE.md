@@ -2,7 +2,7 @@
 
 **The most actionable question is whether people at high risk can complete a suitable course of treatment.** Two inexpensive bisphosphonates have randomized evidence of fewer clinical fractures in specific high-risk groups. After a hip fracture, the evidence for an infusion includes a real endpoint, a repaired hip, a defined window and concurrent controls. Keeping someone mobile or living at home would require directly measuring those outcomes. No new use clears the [research rule](PLAN.md).
 
-[All decisions](README.md) · [Registry outcomes](tables/records.csv) · [Additional counts](tables/supplement.csv) · [Availability](ACCESS.md) · [Methods](METHODS.md)
+[All decisions](README.md) · [Registry outcomes](tables/records.csv) · [Additional counts](tables/supplement.csv) · [Availability](ACCESS.md) · [Methods](METHODS.md) · [Infusion reactions and other symptoms](extension/tolerability/README.md)
 
 All differences below use treatment minus control. Negative means fewer people with the event. Limits on raw counts are unadjusted 95% intervals. Regimens describe the experiments. Treatment choice, dosing, duration, monitoring and stopping require clinical supervision.
 

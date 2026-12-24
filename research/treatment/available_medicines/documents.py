@@ -23,7 +23,7 @@ def article_id(doc):
     return ids[0].removeprefix("PMC")
 
 
-def fetch(cache, rows, *, extension=False):
+def fetch(cache, rows, *, extension=False, selected=None):
     s = session()
     cache.mkdir(parents=True, exist_ok=True)
     required = (
@@ -42,6 +42,8 @@ def fetch(cache, rows, *, extension=False):
                 if r["study"] == "calibrex"
             ),
         ]
+    if selected is not None:
+        required = set(selected)
     for ref in rows:
         if ref["study"] not in required:
             continue
