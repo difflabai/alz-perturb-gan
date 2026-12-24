@@ -1,0 +1,109 @@
+comparison	endpoint	source	index	stratum	analysis	measure	label
+calibrex	tmt	out	0	0	0	score	Executive task time
+calibrex	examiner	out	1	0		score	Second executive measure
+calibrex	memory	out	2	0		score	Retention percentage
+calibrex	cough	other	0			people	Cough
+cedar	bp	out	0	0		people	Low BP reading
+cedar	bp_symptoms	out	1	0		people	Hypotensive symptoms
+cedar	bp_both	out	2	0		people	Low BP with symptoms
+cedar	cdr	out	17	1		score	12-month dementia rating
+cedar	recall	out	19	2		score	12-month delayed recall
+cedar	tmt	out	20	2		score	12-month Trails B
+sprint	dementia	out	4	0	0	people	Adjudicated dementia
+lattice	cvlt_1	out	0	0		score	Year 1 verbal recall
+lattice	cvlt_2	out	0	1	0	score	Year 2 verbal recall
+lattice	visual	out	1	1	0	score	Year 2 visual memory
+lattice	pacc	out	2	1	0	score	Year 2 cognitive composite
+lattice	bdnf	out	4	1	0	biomarker	Year 2 neurotrophin
+lattice	cortex	out	5	1	0	biomarker	Year 2 gray matter
+lattice	hippo	out	6	1	0	biomarker	Year 2 hippocampus
+met_mci	recall	out	0	0	0	score	12-month change in total recall
+met_mci	adas	out	1	0	0	score	12-month change in cognition
+valad	adas_base	out	0	0		score	Baseline cognition
+valad	adas	out	0	1	0	score	78-week cognition
+valad	adl_base	out	1	0		score	Baseline daily function
+valad	adl	out	1	1		score	78-week daily function
+valad	kidney	serious	3			people	Kidney failure
+val_mci	pacc	out	1	0		score	52-week change in cognition
+val_mci	adl	out	2	0		score	52-week change in daily function
+val_mci	cdr	out	3	0		score	52-week change in dementia rating
+team_e	adl	out	0	8	0	score	Average change in daily function
+team_e	mmse	out	2	8	0	score	Average change in MMSE
+team_e	dependent	out	1	0		people	At least one-level increase in dependence
+team_e	adas	out	3	8	0	score	Average change in ADAS-cog
+team_e	care	out	5	8	0	hours	Average change in daily caregiver hours
+team_e	mortality	out	6	0	0	people	All-cause deaths
+team_both	adl	out	0	8	2	score	Average change in daily function
+gem	dementia	out	0	0	0	people	Incident dementia
+gal_long	mmse	out	0	0	0	score	24-month MMSE change
+gal_long	mortality	out	1	0	0	people	Reported deaths up to two years
+gal_long	home_base	out	4	0		percent	At home with friend or relative at baseline
+gal_long	home	out	4	2		percent	At home with friend or relative at month 24
+gal_long	care_base	out	5	0		days	Caregiving days in previous week at baseline
+gal_long	care	out	5	2		days	Caregiving days in previous week at month 24
+gal_long	institution_base	out	6	0	0	people	Recorded as institutionalized at baseline
+gal_long	institution	out	6	1	1	people	Recorded as institutionalized at month 24
+gal_long	dad	out	3	0	0	score	24-month disability score change
+gal_long	nausea_serious	serious	40			people	Nausea
+gal_long	nausea	other	1			people	Nausea
+gal_16	dad	out	2	0	0	score	24-week disability score change
+gal_16	nausea_serious	serious	1			people	Nausea
+gal_16	nausea	other	4			people	Nausea
+gal_24	dad	out	2	0	1	score	24-week disability score change
+gal_24	nausea_serious	serious	1			people	Nausea
+gal_24	nausea	other	4			people	Nausea
+gal_stop	nonadherent	out	0	0		people	Not confirmed taking assigned medicine at week 18
+don_sr	adl	out	1	0		score	24-week daily function change
+don_sr	nausea_serious	serious	30			people	Nausea
+don_sr	nausea	other	1			people	Nausea
+don_sam	dad	out	1	1	3	score	24-week disability score
+don_sb	adl	out	14	1	5	score	24-week daily function change
+macro	time	out	0	0		days	Median time to first flare
+macro	flare	out	1	0		rate	Exacerbations per patient-year
+macro	admit	out	3	0		events	Hospital admissions
+macro	hearing	out	4	0		dB	Age-adjusted hearing threshold change
+macro	resist_base	out	5	0		people	Resistance among tested cultures at baseline
+macro	resistance	out	6	0		people	Resistance in tested new colonizations
+statcope	flare	out	0	0	0	rate	Exacerbations per person-year
+statcope	time	out	1	0		days	Median time to first flare
+statcope	admit	out	3	0		rate	Exacerbation admissions per person-year
+block	time	out	0	0		days	Time to first flare
+block	flare	out	1	0		rate	Exacerbations per person-year
+block	admit	out	3	0		rate	Exacerbation admissions per person-year
+block	serious_copd	serious	6			people	Serious COPD exacerbation
+poet	flare	out	2	0	0	people	At least one exacerbation
+poet	admit	out	5	0	0	people	At least one exacerbation admission
+poet	admit_rate	out	1	0	0	rate	Exacerbation admissions per patient-year
+quit	quit12	out	0	0	0	people	Abstinent weeks 9 to 12
+quit	quit52	out	1	2	1	people	Abstinent weeks 9 to 52
+quit	nausea	other	8			people	Nausea
+rofl_a	flare	out	1	0	0	rate	Moderate or severe exacerbations per patient-year
+rofl_a	diarrhea	other	2			people	Diarrhoea
+rofl_a	weight	other	4			people	Weight decreased
+rofl_b	flare	out	1	0	0	rate	Moderate or severe exacerbations per patient-year
+rofl_b	diarrhea	other	0			people	Diarrhoea
+rofl_b	weight	other	1			people	Weight decreased
+react	flare	out	0	0	0	rate	Moderate or severe exacerbations per patient-year
+react	severe	out	2	0	0	rate	Severe exacerbations per patient-year
+react	diarrhea	other	0			people	Diarrhoea
+react	weight	other	3			people	Weight decreased
+respond	flare	out	0	0	0	rate	Moderate or severe exacerbations per patient-year
+respond	severe	out	1	0	0	rate	Severe exacerbations per patient-year
+respond	diarrhea	other	2			people	Diarrhoea
+respond	weight	other	0			people	Weight decreased
+tascs	flare	out	0	0		rate	Total exacerbations per patient-year
+tascs_both	flare	out	0	0		rate	Total exacerbations per patient-year
+boreas	flare	out	0	0	0	rate	Moderate or severe exacerbations per patient-year
+notus	flare	out	0	0	0	rate	Moderate or severe exacerbations per patient-year
+freedom	spine	out	0	0	0	people	New radiographic vertebral fracture
+freedom	nonvertebral	out	1	0	0	people	Nonvertebral fracture
+freedom	hip	out	2	0	0	people	Hip fracture
+freedom	cellulitis	serious	285			people	Cellulitis
+traverse	fracture	out	7	0		people	First adjudicated clinical fracture
+traverse	embolism	serious	608			people	Pulmonary embolism
+accomplish	hip	serious	448			people	Hip fracture
+accomplish	potassium	serious	571			people	Hypokalaemia
+accomplish	low_bp	serious	1039			people	Hypotension
+dcp	primary	out	6	0		people	Composite cardiovascular outcome
+dcp	potassium	other	1			people	Hypokalemia
+dcp	kidney	other	6			people	Hospitalization for acute kidney injury
