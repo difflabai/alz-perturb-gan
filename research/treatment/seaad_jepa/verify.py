@@ -412,6 +412,118 @@ def benchmark(root):
     print("Decision matches aggregate evidence. Advance =", actual["advance"])
 
 
+def supplement(root):
+    # No individual targets or model states are required for this audit.
+    scores = {(r["study"], r["arm"], r["step"]): r for r in read(root, "results")}
+    require(len(scores) == 25, "Score coverage")
+    runs = [k for k in scores if k[2] != "0"]
+    spaces = ["pca", "jepa", "jepa_other", "recon", "recon_other"]
+    for name in ("projection", "coordinates"):
+        rows = read(root, name)
+        expected = Counter(
+            (*k, t, s)
+            for k in runs
+            for t in ("train", "held")
+            for s in spaces + (["genes"] if name == "coordinates" else [])
+        )
+        observed = Counter(
+            tuple(r[k] for k in ("study", "arm", "step", "target", "space"))
+            for r in rows
+        )
+        require(observed == expected, "Missing coordinate check")
+        for r in rows:
+            if name == "coordinates":
+                require(
+                    all(0 < float(r[k]) < 1e6 for k in ("mean_rmse", "spread_rmse")),
+                    "Coordinate range",
+                )
+                continue
+            inside, outside = map(float, [r["inside_mse"], r["outside_mse"]])
+            require(inside >= 0 and outside >= 0, "Component sign")
+            close(inside + outside, r["full_mse"], "Projection identity")
+            if r["target"] == "held":
+                ref = scores[r["study"], r["arm"], r["step"]]
+                close(inside + outside, float(ref["profile_rmse"]) ** 2, "Gene score")
+    coverage = read(root, "coverage")
+    keys = Counter((r["study"], r["arm"], r["step"]) for r in coverage)
+    require(
+        keys == Counter(runs + [(k, "held", "0") for k in FOLDS]),
+        "Cell sample coverage",
+    )
+    for r in coverage:
+        kind = r["study"]
+        n = (
+            {"cv": 17032, "original": 2270}[kind]
+            if r["arm"] == "held"
+            else 512 * 4 * 5 * len(FOLDS[kind])
+        )
+        require(
+            int(r["cells"]) == n
+            and int(r["below"]) + int(r["above"]) <= n
+            and 0 < float(r["mean_genes"]) <= 2000
+            and 0 <= float(r["frac_below"]) + float(r["frac_above"]) <= 1,
+            "Cell sample totals",
+        )
+    measured = read(root, "detection")
+    expected = [
+        (k, a, s)
+        for k in FOLDS
+        for a in ARMS[k] + MEANS
+        for s in ([""] if a in MEANS else map(str, range(5)))
+    ]
+    require(
+        Counter((r["study"], r["arm"], r["seed"]) for r in measured)
+        == Counter(expected + [("cv", "held", "")]),
+        "Detection rows",
+    )
+    for r in measured:
+        for t in STAGES:
+            f = float(r[t + "_detection"])
+            require(0 <= f <= 1, "Detection fraction")
+            close(
+                f * float(r[t + "_if_positive"] or 0),
+                r[t + "_mean_log"],
+                "Detection product",
+            )
+        close(
+            float(r["high_mean_log"]) - float(r["not_ad_mean_log"]),
+            r["delta_log"],
+            "Log gap",
+        )
+        close(
+            float(r["high_detection"]) - float(r["not_ad_detection"]),
+            r["delta_detection"],
+            "Detection gap",
+        )
+        close(
+            sum(float(r[k]) for k in ("frequency", "intensity", "unassigned")),
+            r["delta_log"],
+            "Frequency accounting",
+        )
+    transfer = read(root, "transfer")
+    require(
+        Counter((r["arm"], r["seed"]) for r in transfer)
+        == Counter(
+            (a, s)
+            for a in [*ARMS["original"], "observed"]
+            for s in (
+                ["0", "mean"] if a == "observed" else ["mean", *map(str, range(5))]
+            )
+        ),
+        "Transfer coverage",
+    )
+    require(
+        all(
+            int(r["genes"]) == 1340
+            and -1 <= float(r["spearman"]) <= 1
+            and 0 <= float(r["sign_agreement_top100"]) <= 1
+            for r in transfer
+        ),
+        "Transfer range",
+    )
+    print("Projections, feature samples, detection and transfer tables checked.")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -429,3 +541,4 @@ if __name__ == "__main__":
         print("Stage controls match the public summaries.")
     elif not args.marker_only:
         benchmark(args.results)
+        supplement(args.results)

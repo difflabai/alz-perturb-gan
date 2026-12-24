@@ -13,7 +13,7 @@ import torch
 import encoder
 import metrics as mt
 import score
-from prepare import array_file, check, sha
+from prepare import array_file, check, log_counts, sha
 
 
 def basis(columns):
@@ -54,16 +54,37 @@ def layers(root, fold, seed, digest, records):
         if (fold, a, seed) in records:
             check(sha(file) == records[fold, a, seed], "Wrong encoder")
         net = encoder.restore(file, digest, fold, a, seed)
-        result[a] = basis(net.net[0].weight.detach().cpu().numpy().T)
+        result[a] = basis(net.net[0].weight.detach().cpu().numpy().T), net
     return result
 
 
+def moments(x):
+    """Mean and population SD on the cell axis."""
+    return np.stack(
+        [x.mean(-2, dtype=np.float64), x.std(-2, dtype=np.float64)], axis=-2
+    )
+
+
+def donor_moments(x, donor):
+    return np.stack([moments(x[donor == i]) for i in range(len(set(donor)))])
+
+
+def features(x, net):
+    if net is None:
+        return x
+    if isinstance(net, np.ndarray):
+        return x @ net
+    return net(torch.as_tensor(x, dtype=torch.float32)).numpy()
+
+
+@torch.inference_mode()
 def study(args, kind, records):
     folds = score.GROUPS[kind]
     steps = score.STEPS[kind]
     arms = score.MANIFEST[kind]
     errors = defaultdict(lambda: np.zeros(4))
     counts = defaultdict(lambda: np.zeros(7))
+    feature_errors = defaultdict(lambda: np.zeros(3))
     all_stages = np.concatenate(
         [score.read_split(args.inputs, f)[1]["stage"] for f in folds]
     )
@@ -83,14 +104,23 @@ def study(args, kind, records):
         cells = b["donor"]
         cell_wt = wt[cells] / np.bincount(cells)[cells]
         add_counts(counts, ("held", 0), detection(b["counts"], bounds), cell_wt)
+        x = (log_counts(a["counts"]) - a["mean"]) / a["sd"]
+        z = (log_counts(b["counts"]) - a["mean"]) / a["sd"]
         for s in score.SEEDS:
-            maps = dict(pca=pca, **spaces[s])
+            maps = dict(pca=(pca, a["W"] / a["pc_sd"]), **spaces[s])
             maps.update(
                 {
                     name + "_other": q
                     for name, q in spaces[(s + 1) % len(spaces)].items()
                 }
             )
+            observers = {key: net for key, (_, net) in maps.items()}
+            observers["genes"] = None
+            refs = {}
+            for key, net in observers.items():
+                train_m = donor_moments(features(x, net), a["donor"])
+                refs["train", key] = mt.group_average(train_m, a["stage"])
+                refs["held", key] = donor_moments(features(z, net), b["donor"])
             for arm in arms:
                 for step in steps:
                     t = array_file(args.pred / fold / f"{arm}-{s}-{step}.npz")
@@ -112,6 +142,11 @@ def study(args, kind, records):
                         info,
                         np.repeat(group_wt / (nseed * 512), 512),
                     )
+                    probes = (t["probe"] - a["mean"]) / a["sd"]
+                    sim = {
+                        key: moments(features(probes, net))
+                        for key, net in observers.items()
+                    }
                     for goal, delta, weights in [
                         ("held", (y[stage] - held) / a["sd"], wt / nseed),
                         (
@@ -120,7 +155,13 @@ def study(args, kind, records):
                             np.ones(4) / (4 * len(folds) * nseed),
                         ),
                     ]:
-                        for name, q in maps.items():
+                        for name, value in sim.items():
+                            pred = value[stage] if goal == "held" else value
+                            sq = (pred - refs[goal, name]) ** 2
+                            feature_errors[arm, step, goal, name] += np.r_[
+                                weights.sum(), weights @ sq.mean(-1)
+                            ]
+                        for name, (q, _) in maps.items():
                             errors[arm, step, goal, name] += np.r_[
                                 weights.sum(), weights @ split_error(delta, q)
                             ]
@@ -158,7 +199,23 @@ def study(args, kind, records):
                 "frac_above": high,
             }
         )
-    return rows, qc
+    scores = []
+    for (arm, step, target, space), (weight, m, v) in feature_errors.items():
+        check(
+            abs(weight - 1) < 1e-10 and np.isfinite([m, v]).all(), "Moments weighting"
+        )
+        scores.append(
+            {
+                "study": kind,
+                "arm": arm,
+                "step": step,
+                "target": target,
+                "space": space,
+                "mean_rmse": m**0.5,
+                "spread_rmse": v**0.5,
+            }
+        )
+    return rows, qc, scores
 
 
 def run(args):
@@ -173,9 +230,10 @@ def run(args):
             (r["study"], r["arm"], int(r["step"])): float(r["profile_rmse"])
             for r in csv.DictReader(src)
         }
-    rows, qc = [], []
+    rows, qc, features_table = [], [], []
     for kind in score.GROUPS:
-        x, z = study(args, kind, records)
+        x, z, table = study(args, kind, records)
+        features_table.extend(table)
         rows.extend(x)
         qc.extend(z)
     for r in rows:
@@ -185,6 +243,7 @@ def run(args):
     args.out.mkdir(exist_ok=True, parents=True)
     score.write_csv(args.out / "projection.csv", rows)
     score.write_csv(args.out / "coverage.csv", qc)
+    score.write_csv(args.out / "coordinates.csv", features_table)
 
 
 if __name__ == "__main__":

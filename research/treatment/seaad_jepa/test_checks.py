@@ -351,6 +351,15 @@ class ProjectionTests(unittest.TestCase):
                 rtol=1e-10,
             )
 
+    def test_sample_moments(self):
+        x = np.array([[1.0], [2.0], [3.0], [6.0]])
+        people = geometry.donor_moments(x, np.array([1, 0, 1, 0]))
+        np.testing.assert_allclose(people[:, :, 0], [[4, 2], [2, 1]])
+        batched = geometry.features(x.reshape(2, 2, 1), np.ones((1, 2)))
+        np.testing.assert_allclose(
+            geometry.moments(batched)[:, :, 0], [[1.5, 0.5], [4.5, 1.5]]
+        )
+
     def test_ties_and_unequal_donor_sizes(self):
         stats = geometry.detection(np.tri(5, 5, k=0), (2, 4))
         z = {"ref": np.zeros(7)}
