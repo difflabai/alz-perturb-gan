@@ -1,12 +1,16 @@
 # Project status
 
+**Alzheimer’s · Which existing medicines might preserve memory and independence?**
+
+To guide our search, we use machine learning models to simulate gene activity in brain cells.
+
 **Existing medicines · 24 December 2026**
 
-**Galantamine or donepezil?** No clear winner for daily skills. Daily tasks got harder in both groups over a year. The difference in decline was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
+**Galantamine or donepezil?** No clear winner for daily skills. In a one-year trial, daily tasks got harder in both groups. The gap was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
 
-**Did AI help?** A simple average gave the best prediction of gene activity in brain cells. Using JEPA increased prediction error by 10.49% compared with our earlier method. [How we tested 70 ParticleGAN models](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-tested-the-models)
+**Did AI help?** A simple average predicted gene activity best. JEPA raised prediction error by 10.49% compared with our earlier model. [How we tested 70 ParticleGAN models](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-tested-the-models)
 
-**What’s next?** Check why people stopped treatment. Compare daily skills and side effects when both medicines cost patients the same.
+**What’s next?** Check why people stopped treatment. Compare daily skills and side effects at equal cost to patients.
 
 **22 December 2026** · **We picked galantamine. The benefit looks small.** Thinking scores improved relative to placebo in all three trials we matched. For people with mild to moderate Alzheimer’s dementia, each trial left open whether daily tasks got easier after about six months. A broader review found a 2-point advantage on a 100-point daily skills scale. Nausea was more common with galantamine. Averaging similar trials beat ParticleGAN. [Compare the trials, review and side effects](research/treatment/current_v17/MATCHED_EVIDENCE.md)
 

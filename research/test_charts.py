@@ -21,13 +21,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReportTests(unittest.TestCase):
+    def test_project_goal_opens_the_guides(self):
+        title, method, _ = (ROOT / "RESEARCH.md").read_text().split("\n\n", 2)
+        goal = title.split(" · ", 1)[1]
+        for file in ("STUDY_GUIDE.md", "STATUS.md"):
+            opening = "\n\n".join((ROOT / file).read_text().split("\n\n")[:3])
+            self.assertIn(goal, opening)
+            self.assertIn(method, opening)
+
     def test_patient_overview(self):
         from treatment.evidence_update import chart as update
 
         report = (ROOT / "RESEARCH.md").read_text()
         opening = report.split("\n## Drug search\n", 1)[0].strip()
-        title, result, table, note, plan = opening.split("\n\n")
+        title, method, result, table, note, plan = opening.split("\n\n")
         self.assertTrue(title.startswith("# " + study.NAME + " · "))
+        self.assertIn("existing medicines", title)
+        self.assertIn("preserve memory and independence", title)
+        self.assertIn("machine learning models", method)
+        self.assertIn("simulate gene activity in brain cells", method)
         self.assertTrue(plan.startswith("**What’s next?** "))
         self.assertLess(len(opening.split()), 130)
         headline = result.split("**")[1]
@@ -40,8 +52,10 @@ class ReportTests(unittest.TestCase):
         page = (ROOT / f"docs/{slug}.html").read_text()
         site = (ROOT / "docs/index.html").read_text()
         lead = site.split(f'id="{slug}">', 1)[1].split("</section>", 1)[0]
-        self.assertIn(f"<h1>{headline}</h1>", lead)
-        self.assertIn(f"<title>{study.NAME} · {headline}", site)
+        self.assertIn(f"<title>{title[2:]} · DiffLab</title>", site)
+        self.assertIn(f'<meta name="description" content="{method}">', site)
+        self.assertLess(lead.index(f"<h1>{title[2:]}</h1>"), lead.index(method))
+        self.assertLess(lead.index(method), lead.index(f"<strong>{headline}</strong>"))
         self.assertIn("What’s next?", lead)
         self.assertIn(f'href="#{slug}"', site)
         findings = "https://difflabai.github.io/copd-perturb-gan/findings.html"
@@ -96,7 +110,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(page.count("<h1>"), 1)
         self.assertNotIn("<script", page)
         for html in (site, page):
-            self.assertIn("research.css?v=overview-24b", html)
+            self.assertIn("research.css?v=purpose-24", html)
             self.assertIn(update.DATE, html)
             self.assertEqual(html.count(f'src="{slug}.svg"'), 1)
             self.assertEqual(html.count(chart.table()), 1)
@@ -901,7 +915,7 @@ class MedicineTests(unittest.TestCase):
         self.assertLess(site.index('src="daily-skills.svg"'), site.index('id="trial-question"'))
         self.assertLess(site.index('id="trial-question"'), site.index('src="decision.svg"'))
         self.assertIn(clinical_chart().table(), site)
-        self.assertIn("research.css?v=overview-24b", site)
+        self.assertIn("research.css?v=purpose-24", site)
         for row in ET.fromstring(clinical_chart().table()).findall("./tbody/tr"):
             self.assertEqual(tuple(el.attrib["data-label"] for el in row.findall("td")), clinical_chart().columns[1:])
         self.assertEqual((ROOT / "docs/everyday.svg").read_text(), everyday_chart.render())
@@ -945,7 +959,7 @@ class MedicineTests(unittest.TestCase):
                 self.assertIn("No drug passed both lab checks.", doc[:220])
             else:
                 self.assertIn("We picked galantamine. The benefit looks small.", doc)
-                self.assertIn("No clear winner for daily skills.", doc[:220])
+                self.assertTrue(doc.split("\n\n", 3)[2].startswith("**No clear winner for daily skills.**"))
                 self.assertIn(title, doc)
             if "repurpose/" not in path:
                 images = [line for line in doc.splitlines() if line.startswith("![")]

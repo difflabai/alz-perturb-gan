@@ -600,9 +600,9 @@ def report(md, charts, medicines):
             f'<details id="{anchor}"><summary>{escape(history[name])}</summary>'
             f'<div class="record">{render(body.strip())}</div></details>'
         )
-    verdict, opening, lead = evidence_page.overview(intro, render, study.PROJECT)
+    title, method, lead = evidence_page.overview(intro, render, study.PROJECT)
     return Template((HERE / "page.html").read_text()).substitute(
-        title=escape(f"{study.NAME} · {verdict}"),
+        title=escape(title),
         slug=evidence_page.study.SLUG,
         repo=URL,
         nav=program_links(),
@@ -610,7 +610,7 @@ def report(md, charts, medicines):
         medicines=explorer.panel(medicines, URL),
         lead=lead + panels[0],
         followup="".join(panels[1:]),
-        description=escape(opening),
+        description=escape(method),
         archive="\n".join(archive),
         legacy=legacy_bookmarks(),
     )

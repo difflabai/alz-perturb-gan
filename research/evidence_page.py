@@ -27,16 +27,18 @@ def read_article():
 
 
 def overview(md, render, project):
-    """The first five Markdown blocks also open both GitHub READMEs."""
-    question, result, numbers, context, plan = md.split("\n\n")
+    """Use the project goal and search method from the READMEs to open the report."""
+    question, method, result, numbers, context, plan = md.split("\n\n")
     if not (
         question.startswith("# ")
+        and method.strip()
         and result.startswith("**")
         and numbers.startswith("| ")
         and plan.startswith("**What’s next?** ")
     ):
-        raise ValueError("Expected a question, finding, table, context and next test")
-    headline, finding = result[2:].split("** ", 1)
+        raise ValueError(
+            "Expected a goal, method, finding, table, context and next test"
+        )
     url = f"https://difflabai.github.io/{project}/{study.SLUG}.html"
     if url + "#" not in result or url + "#" not in context:
         raise ValueError("Point readers to the method and limitations in the study")
@@ -46,14 +48,14 @@ def overview(md, render, project):
 
     introduction = Template((HERE / "overview.html").read_text()).substitute(
         question=escape(question[2:]),
-        headline=escape(headline),
+        method=escape(method),
         slug=study.SLUG,
-        finding=local(finding),
+        finding=local(result),
         numbers=render(numbers).strip(),
         context=local(context),
         next_step=local(plan),
     )
-    return headline, finding.split(" [", 1)[0], introduction
+    return question[2:], method, introduction
 
 
 def readmes(report):
