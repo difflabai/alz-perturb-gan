@@ -27,13 +27,21 @@ def fetch(cache, rows, *, extension=False):
     s = session()
     cache.mkdir(parents=True, exist_ok=True)
     required = (
-        {x["study"] for x in tsv("extension/sources.tsv")}
+        {x["study"] for x in tsv("extension/numeric.tsv")}
         if extension
         else {x["trial"] for x in tsv("cells.tsv")}
     )
     if extension:
-        required.add("qgst_corr")
-        rows = [*rows, {"study": "qgst_corr", "pmc": "PMC9288847"}]
+        required.add("calibrex")
+        rows = [
+            *rows,
+            {"study": "qgst_corr", "pmc": "PMC9288847"},
+            *(
+                r
+                for r in read_csv(HERE / "tables/papers.csv")
+                if r["study"] == "calibrex"
+            ),
+        ]
     for ref in rows:
         if ref["study"] not in required:
             continue

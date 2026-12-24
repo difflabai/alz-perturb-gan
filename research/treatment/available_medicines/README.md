@@ -6,6 +6,12 @@
 
 Research review, 24 December 2026. These findings help choose experiments. They cannot guide an individual change in medication. Clinical decisions require a clinician who knows the person’s diagnoses, medicines and risks.
 
+## What did the wider search add?
+
+We [checked the remaining 275 registry matches](extension/README.md) and [looked for results outside the registry](extension/VISIBILITY.md). Across both reviews we extracted 75 comparisons from 68 registrations, independently reproduced 331 differences in risk and checked [52 marketed formulations](extension/PRODUCTS.md). We also checked 10 supplement labels. The dates and counts below refer to the first review.
+
+**[Resveratrol](extension/FUNCTION.md) warrants checking the original data.** Three studies suggested slower loss of daily skills. The products differed and the clearest study used daily function as a secondary outcome. We also found reasons for caution about [two prevention leads](extension/PREVENTION.md), [losartan for COPD admissions](extension/FLARES.md) and [vitamin K1 for fracture prevention](extension/FRACTURES.md). On [earlier versions of trial records](extension/history/README.md), some promising memory tests were absent from the original primary outcomes.
+
 ## Which decisions could change?
 
 | Question | What held up | What to do with the result |
@@ -21,7 +27,7 @@ Research review, 24 December 2026. These findings help choose experiments. They 
 * **[Oral acetylcysteine for COPD](COPD.md).** The inexpensive English formulation exists. Its usual labeled daily amount differs from the exposure in pivotal trials. Exacerbation findings varied with population and outcome definition. A correction notice also remains unresolved.
 * **[Calcium plus vitamin D in residential care](BONE.md).** A [three-year follow-up](https://www.bmj.com/content/308/6936/1081) found 2.50 fewer hip fractures per 100 very old women. The same claim cannot be made for vitamin D alone in unselected adults. A [large annual dose](https://jamanetwork.com/journals/jama/fullarticle/186060) increased falls.
 
-The [availability review](ACCESS.md) verified 34 forms in US pharmacy or English dispensing data, including 25 in both. Any jurisdiction was eligible. This is a two-market check. A low acquisition price does not establish patient access, target exposure or benefit.
+The [first availability review](ACCESS.md) verified 34 forms in US pharmacy or English dispensing data, including 25 in both. Any jurisdiction was eligible. This is a two-market check. A low acquisition price does not establish patient access, target exposure or benefit.
 
 ## Read the balance within each trial
 
@@ -29,7 +35,7 @@ The [availability review](ACCESS.md) verified 34 forms in US pharmacy or English
 
 These comparisons use observed counts. The chart omits scores, rates of repeated events and cluster trials. The disease reviews give the adjusted time analyses and limitations. Differences across rows cannot identify a best drug. [Plot code](plot.py) · [Counts](tables/records.csv) · [Supplementary counts](tables/supplement.csv)
 
-## How hard did we try to disprove a signal?
+## How did we check the first set of results?
 
 1. [Set the research margins](PLAN.md) before the new outcome extraction. Check whether the right formulation reached people at a tolerated exposure. Look for a functional effect, independent replication and harms. We did not give a biological mechanism credit for missing outcome data.
 2. [Screen the registry](SCOPE.md). Across 1,661 randomized registrations with posted results, 354 product trials had possible outcome matches. We documented all 79 matching the initial name list and an outcome. We also examined selected trials beyond that list. The detailed extraction covers 46 comparisons in 43 registrations. This is a selected review.

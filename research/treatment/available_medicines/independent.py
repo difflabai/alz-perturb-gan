@@ -101,6 +101,93 @@ def prices(source, folder, *, extension=False):
     )
 
 
+def continuous(folder):
+    """Independent library checks of contrasts, scales and threshold scenarios."""
+    from scipy import stats
+    from statsmodels.stats.oneway import anova_generic
+
+    for r in read_csv(folder / "resveratrol.csv"):
+        mean, sd, n = [float(r["active_" + key]) for key in ("mean", "sd")] + [
+            int(r["n_active"])
+        ]
+        other, t, m = [float(r["placebo_" + key]) for key in ("mean", "sd")] + [
+            int(r["n_placebo"])
+        ]
+        welch = stats.ttest_ind_from_stats(mean, sd, n, other, t, m, equal_var=False)
+        delta = mean - other
+        se = delta / welch.statistic
+        lo, hi = stats.norm.interval(0.95, loc=delta, scale=se)
+        np.testing.assert_allclose(
+            [delta, se, lo, hi],
+            [float(r[k]) for k in ("gap", "se", "lower", "upper")],
+            rtol=0,
+            atol=1e-10,
+        )
+    bmd = {
+        r["endpoint"]: r
+        for r in read_csv(folder / "records.csv")
+        if r["comparison"] == "ecko"
+    }
+    for r in read_csv(folder / "density.csv"):
+        entry = bmd[r["endpoint"]]
+        z = stats.ttest_ind_from_stats(
+            float(entry["treated"]),
+            float(entry["treated_spread"]),
+            int(entry["n_treated"]),
+            float(entry["control"]),
+            float(entry["control_spread"]),
+            int(entry["n_control"]),
+            equal_var=False,
+        )
+        np.testing.assert_allclose(
+            stats.norm.sf(abs(z.statistic)) * 2,
+            float(r["approx_p"]),
+            rtol=0,
+            atol=1e-12,
+        )
+        check(z.pvalue > 0.5, "Welch test")
+    cells = {
+        r["endpoint"]: [np.fromstring(c, sep="|") for c in r["values"].split(" / ")]
+        for r in read_csv(folder / "numeric.csv")
+        if r["study"] == "biotic"
+    }
+    sizes = np.ravel(cells["participants"])
+    for r in read_csv(folder / "four_groups.csv"):
+        means, sd = np.array(cells[r["endpoint"]][:-1]).T
+        f = anova_generic(means, sd**2, sizes, use_var="equal")
+        np.testing.assert_allclose(
+            f.statistic, float(r["recalculated_f"]), rtol=0, atol=1e-11
+        )
+        check(
+            f.df == (int(r["df_between"]), int(r["df_within"])),
+            "Analysis degrees of freedom",
+        )
+    print(
+        "Two function contrasts, two bone density tests and two four-group tests verified"
+    )
+    rows = read_csv(folder / "diagnoses.csv")
+    for r in rows:
+        y, m = int(r["placebo"]), int(r["n_placebo"])
+        for agent in ("qgst", "ginkgo"):
+            x, n = int(r[agent]), int(r["n_" + agent])
+            p = stats.fisher_exact(
+                [[x, n - x], [y, m - y]], alternative="two-sided"
+            ).pvalue
+            np.testing.assert_allclose(
+                p, float(r[agent + "_fisher"]), rtol=0, atol=1e-11
+            )
+            lo, hi = confint_proportions_2indep(
+                x, n, y, m, compare="diff", method="newcomb", alpha=0.05
+            )
+            np.testing.assert_allclose(
+                100 * np.array([x / n - y / m, lo, hi]),
+                [float(r[agent + k]) for k in ("_pp", "_low", "_high")],
+                rtol=0,
+                atol=1e-10,
+            )
+    print(len(rows), "joint diagnostic thresholds verified")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tables", type=Path)
@@ -109,5 +196,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     folder = a.tables or HERE / ("extension" if a.extension else "tables")
     intervals(folder)
+    if a.extension:
+        continuous(folder)
     if a.source:
         prices(a.source, folder, extension=a.extension)

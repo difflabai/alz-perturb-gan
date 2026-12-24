@@ -13,10 +13,12 @@ from io import StringIO
 from pathlib import Path
 
 import appraise
+import archive_check
 import availability
 import citations
 import consistency
 import coverage_check
+import diagnoses
 import expanded
 import labels
 import linkage
@@ -25,6 +27,7 @@ import notices
 import papers
 import products
 import sensitivity
+import trails
 import verify
 from expanded import FOLDER
 from extract import tsv
@@ -192,12 +195,12 @@ def extractions():
     )
     records = appraise.index(data("records"))
     check(
-        len(records) == 143 and {k[0] for k in records} == groups.keys(),
+        len(records) == 144 and {k[0] for k in records} == groups.keys(),
         "Missing group",
     )
     check(
         {k for k, r in records.items() if r["role"]} == specs.keys()
-        and len(specs) == 56,
+        and len(specs) == 57,
         "Endpoint coverage",
     )
     for key, r in records.items():
@@ -339,6 +342,7 @@ def same_file(path):
         "supplement.csv": {"low_pp", "high_pp"},
         "sensitivity.csv": {"low_pp", "high_pp"},
         "density.csv": {"approx_p", "se", "max_abs_t_rounded"},
+        "diagnoses.csv": {"qgst_low", "qgst_high", "ginkgo_low", "ginkgo_high"},
         "mycelium.csv": {"lower", "upper", "standard_error"},
         "rotigotine.csv": {"min_f"},
         "resveratrol.csv": {"lower", "upper", "se"},
@@ -380,6 +384,7 @@ def recalc(tmp, cache):
         labels.fetch(cache / "labels", tmp, download=False)
     expanded.run(tmp, cache / "trials" if cache else None)
     sensitivity.run(tmp)
+    diagnoses.run(tmp)
     consistency.run(tmp, cache / "papers" if cache else None)
     expected = {p.name for p in FOLDER.glob("*.csv")} - {"forms.csv", "map.csv"}
     if cache is None:
@@ -417,6 +422,8 @@ def run(cache=None):
     extractions()
     sources()
     access()
+    archive_check.validate(cache)
+    trails.validate(cache)
     with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(StringIO()):
         recalc(Path(tmp), cache)
     print(

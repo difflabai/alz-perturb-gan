@@ -4,21 +4,43 @@ import contextlib
 import io
 import itertools
 import math
+import statistics
 import unittest
 from unittest.mock import patch
 
+import archive_check
 import citations
 import consistency
 import counts
 import coverage_check
+import diagnoses
 import expanded
 import linkage
 import products
 import sensitivity
+import trails
 import verify_extension
 
 
 class Overlap(unittest.TestCase):
+    def test_conditional_probability(self):
+        self.assertEqual(diagnoses.exact(0, 4, 0, 5), 1)
+        self.assertEqual(diagnoses.exact(0, 3, 3, 3), 2 / 20)
+        self.assertAlmostEqual(diagnoses.exact(0, 4, 3, 7), diagnoses.exact(3, 7, 0, 4))
+        with self.assertRaises(ValueError):
+            diagnoses.exact(-1, 3, 3, 4)
+
+    def test_common_threshold(self):
+        scenarios = list(diagnoses.results(expanded.FOLDER))
+        self.assertEqual(len(scenarios), 48)
+        need = {(a, b): n for a, b, n in diagnoses.thresholds(scenarios)}
+        self.assertEqual(need["ci", "both"], 4)
+        self.assertEqual(need["fisher", "both"], 3)
+        for r in scenarios:
+            self.assertEqual(
+                r["reclassified"] + r["qgst"] + r["ginkgo"] + r["placebo"], 10
+            )
+
     def test_union_bounds_are_sharp(self):
         for n in range(1, 6):
             unions = {}
@@ -117,6 +139,62 @@ class Quantities(unittest.TestCase):
         self.assertAlmostEqual(x["lower"], -y["upper"])
         with self.assertRaises(ValueError):
             consistency.crude_continuous("invalid", a, (1, -2, 4))
+
+
+class History(unittest.TestCase):
+    def test_split_sample_sd(self):
+        a = [74, 29, 23, 93]
+        b = [300] * 3
+        n, m, s = trails.combine(
+            [(len(a), statistics.mean(a), statistics.stdev(a)), (len(b), 300, 0)]
+        )
+        self.assertEqual(n, len(a + b))
+        self.assertAlmostEqual(m, statistics.mean(a + b))
+        self.assertAlmostEqual(s, statistics.stdev(a + b))
+        with self.assertRaises(ValueError):
+            trails.combine([(2, 10, 4), (1, 2, 7)])
+
+    def test_archived_identity_and_timestamp(self):
+        url = "https://web.archive.org/web/20210321125030/https://clinicaltrials.gov/ct2/show/record/NCT03282916"
+        self.assertEqual(archive_check.capture_date("NCT03282916", url), "2021-03-21")
+        for bad in (
+            url.replace("2916", "2917"),
+            url.replace("0321", "0231"),
+            url.replace("trials.gov", "trials.example"),
+            url + "?x=0",
+        ):
+            with self.assertRaises(ValueError):
+                archive_check.capture_date("NCT03282916", bad)
+
+    def test_no_capture_and_missing_wording_are_distinct(self):
+        self.assertEqual(archive_check.relation("Same as current", "B"), "marked_same")
+        self.assertEqual(archive_check.relation("A", "B"), "separate_text")
+        self.assertEqual(archive_check.relation("B", "B"), "same_text")
+        self.assertEqual(archive_check.relation("Not Provided", "B"), "missing")
+        self.assertEqual(
+            archive_check.relation("Not Provided", "Not Provided"), "missing"
+        )
+
+    def test_enrollment_is_not_imputed_when_not_specified(self):
+        d = {k: ("", "") for k in archive_check.HEADINGS}
+        d["Current Primary"] = ("Primary (submitted: June 1, 2019)", "Test")
+        d["Original Primary"] = ("Original", "Same as current")
+        d.update(planned=("", "Not Provided"), enrollment=("", "27"))
+        info = archive_check.summary(d)
+        self.assertEqual(info["planned"], "")
+        self.assertEqual(info["primary_original_date"], "")
+        self.assertEqual(info["primary_capture_submit_date"], "2019-06-01")
+        d["planned"] = ("", "Same as current")
+        self.assertEqual(archive_check.summary(d)["planned"], "27")
+
+    def test_pdf_application(self):
+        r = {"file": "Prot_SAP_002.pdf", "nct_id": "NCT02646982"}
+        self.assertEqual(
+            archive_check.document_url(r),
+            "https://cdn.clinicaltrials.gov/large-docs/82/NCT02646982/Prot_SAP_002.pdf",
+        )
+        with self.assertRaises(ValueError):
+            archive_check.document_url({**r, "file": "../Prot_SAP_002.pdf"})
 
 
 class Records(unittest.TestCase):
