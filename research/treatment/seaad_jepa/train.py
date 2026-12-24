@@ -11,6 +11,7 @@ from pathlib import Path
 import torch
 
 import encoder
+import hybrid
 import model as m
 from prepare import HISTORICAL, check, sha
 
@@ -37,6 +38,7 @@ def run(args):
                 "training_sha256": digest,
                 "steps": n,
                 "device": str(device),
+                "split_compute": args.split_compute,
                 "cells_per_bag": m.CELLS[expected],
                 "bags": m.BAGS[expected],
                 "torch_version": str(torch.__version__),
@@ -59,9 +61,12 @@ def run(args):
                 )
                 continue
             source = {
-                Path(p).name: sha(p) for p in (__file__, m.__file__, encoder.__file__)
+                Path(p).name: sha(p)
+                for p in (__file__, m.__file__, encoder.__file__, hybrid.__file__)
             }
-            obs = m.Observations(data, arm, device, net)
+            obs = (hybrid.SplitObservations if args.split_compute else m.Observations)(
+                data, arm, device, net
+            )
             net_hash = encoder.fingerprint(net) if net is not None else None
             f = m.Fit(obs, args.fold, s)
             print(json.dumps(dict(event="started", **tag)), flush=True)
@@ -151,5 +156,6 @@ if __name__ == "__main__":
         "--seeds", type=int, nargs="+", choices=m.SEEDS, default=list(m.SEEDS)
     )
     p.add_argument("--device", default="cpu")
+    p.add_argument("--split-compute", action="store_true")
     p.add_argument("--timing", type=int)
     run(p.parse_args())

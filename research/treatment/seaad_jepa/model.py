@@ -61,6 +61,20 @@ def streams(fold, seed):
     }
 
 
+class StageCritic(nn.Module):
+    """Give v17 one integer label per draw, keeping the same scalar inside D."""
+
+    def __init__(self, base):
+        super().__init__()
+        self.base = base
+        code = torch.zeros(4, 7)
+        code[:, 3] = torch.arange(4) / 3
+        self.register_buffer("code", code)
+
+    def forward(self, x, labels):
+        return self.base(x, self.code[labels])
+
+
 class FullCritic(nn.Module):
     """All 2,000 raw-count means and SDs. Wider input, same depth and width."""
 
@@ -212,12 +226,20 @@ class Fit:
         self.d = (FullCritic(len(obs.mu)) if obs.arm == "raw" else VectorCritic()).to(
             self.device
         )
+        if RELEASE == CURRENT:
+            self.d = StageCritic(self.d).to(self.device)
         torch.manual_seed(keys["prior_init"])
         self.prior = self.rec.make_prior(
             generator=torch.Generator().manual_seed(keys["prior_init"]), **options
         ).to(self.device)
         self.gen = {
-            k: torch.Generator(device=self.device).manual_seed(keys[k])
+            k: torch.Generator(
+                device=(
+                    getattr(obs, "accelerator", self.device)
+                    if k in ("cell", "count")
+                    else self.device
+                )
+            ).manual_seed(keys[k])
             for k in (
                 "cell",
                 "count",
@@ -333,14 +355,19 @@ class Fit:
                 dtype=fake.dtype,
                 device=fake.device,
             )
-        score = self.loss.d_loss(self.critic(real, c), self.critic(fake.detach(), c))
-        score = score + self.penalty(self.critic, real, fake.detach(), c)
+        labels = (3 * c[:, 3]).round().long()
+        score = self.loss.d_loss(
+            self.critic(real, labels), self.critic(fake.detach(), labels)
+        )
+        score = score + self.penalty(self.critic, real, fake.detach(), labels)
         self.critic_opt.zero_grad(set_to_none=True)
         score.backward()
         self.critic_opt.step()
         with critic_g_step_mode(self.d):
             self.opt.zero_grad(set_to_none=True)
-            adv = self.loss.g_loss(self.critic(fake, c), self.critic(real, c).detach())
+            adv = self.loss.g_loss(
+                self.critic(fake, labels), self.critic(real, labels).detach()
+            )
             reg = self.spread(self.prior.z[where.unique()])
             if hasattr(self.opt, "set_sampled_rows"):
                 self.opt.set_sampled_rows(self.prior.z, where)
