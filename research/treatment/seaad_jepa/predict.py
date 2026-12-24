@@ -137,6 +137,8 @@ def generate(g, prior, clf, data, fold, step, device):
     sq = torch.zeros_like(chunks)
     zero = torch.zeros_like(chunks)
     mix = torch.zeros((4, len(plan), 6), device=device)
+    clec = int(np.flatnonzero(data["genes"] == "CLEC5A").item())
+    clec_by_type = torch.zeros_like(mix)
     confidence = torch.zeros((4, len(plan)), device=device)
     example = torch.zeros((4, PROBE_SAMPLES, n_genes), device=device)
     for i, (seed, lib) in enumerate(plan):
@@ -168,9 +170,9 @@ def generate(g, prior, clf, data, fold, step, device):
             zero[stage, i] = (counts == 0).float().mean(0)
             prob = clf(((x - mean) / sd) @ w / pc_sd).softmax(1)
             conf, pred = prob.max(1)
-            mix[stage, i] = (
-                torch.nn.functional.one_hot(pred, num_classes=6).float().mean(0)
-            )
+            labels = torch.nn.functional.one_hot(pred, num_classes=6).float()
+            mix[stage, i] = labels.mean(0)
+            clec_by_type[stage, i] = (labels * x[:, clec : clec + 1]).sum(0)
             confidence[stage, i] = conf.mean()
             # One or more samples per bag, distributed over the entire fit.
             k = PROBE_SAMPLES // n_bags
@@ -184,6 +186,7 @@ def generate(g, prior, clf, data, fold, step, device):
         "second": sq.cpu().numpy().mean(1, dtype=np.float64),
         "zero": zero.cpu().numpy().mean(1, dtype=np.float64),
         "mixture": mix.cpu().numpy().mean(1, dtype=np.float64),
+        "clec_sums": clec_by_type.cpu().numpy().sum(1, dtype=np.float64),
         "confidence": confidence.cpu().numpy().mean(1, dtype=np.float64),
         "probe": example.cpu().numpy(),
         "cells_per_stage": np.array(n_bags * PER_BAG),
