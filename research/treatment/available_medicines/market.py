@@ -11,8 +11,6 @@ from decimal import Decimal
 from pathlib import Path
 from zipfile import ZipFile
 
-import ijson
-
 from registry import HERE, check, read_csv, save_csv, session
 
 DAY = "20261224"
@@ -46,6 +44,8 @@ def prepare(dst, download):
 
 
 def records(root, name):
+    import ijson
+
     with ZipFile(root / (name + ".zip")) as z:
         check(len(z.namelist()) == 1, "Unexpected archive")
         with z.open(z.namelist()[0]) as f:

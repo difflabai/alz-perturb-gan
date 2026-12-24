@@ -19,15 +19,16 @@ def verify(row, label):
     )
 
 
-def fetch(cache, tables):
+def fetch(cache, tables, *, download=True):
     cache.mkdir(exist_ok=True, parents=True)
     rows = []
-    s = session()
+    s = session() if download else None
     for row in read_csv(tables / "us.csv"):
         code = row["label_set"]
         path = cache / (code + ".json")
         url = "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=" + code
         if not path.exists():
+            check(s is not None, f"No local record for {code}")
             r = s.get(
                 "https://api.fda.gov/drug/label.json",
                 params={"search": f'set_id:"{code}"', "limit": "1"},

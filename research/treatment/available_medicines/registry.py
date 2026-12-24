@@ -10,10 +10,6 @@ import re
 import time
 from pathlib import Path
 
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util import Retry
-
 QUERIES = {
     "ad": "Alzheimer Disease",
     "mci": "Mild Cognitive Impairment",
@@ -26,6 +22,10 @@ HERE = Path(__file__).resolve().parent
 
 
 def session():
+    import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util import Retry
+
     s = requests.Session()
     s.mount(
         "https://",
@@ -186,9 +186,43 @@ def verify(cache, folder):
     print("Verified", n, "registration rows")
 
 
+def retrieve(cache, folder, panels_only):
+    """Fetch by pinned IDs, rejecting changes without replacing the dated tables."""
+    keep = None
+    if panels_only:
+        with (HERE / "groups.tsv").open(encoding="utf-8", newline="") as f:
+            keep = {r["nct_id"] for r in csv.DictReader(f, delimiter="\t")}
+    targets = {
+        r["nct_id"]: r
+        for source in ("registry.csv", "additional.csv")
+        for r in read_csv(folder / source)
+    }
+    if keep is not None:
+        check(keep <= set(targets), "Unknown panel ID")
+    cache.mkdir(parents=True, exist_ok=True)
+    s = session()
+    changed = []
+    for name in sorted(keep if keep is not None else targets):
+        check(re.fullmatch("NCT[0-9]{8}", name), "Invalid registration")
+        if (cache / (name + ".json")).exists():
+            trial = load(cache, name)
+        else:
+            trial = get(s, "studies/" + name)
+            check(identity(trial) == name, "Unexpected registration")
+            time.sleep(0.33)
+        if any(str(v) != targets[name][k] for k, v in summary(trial).items()):
+            changed.append(name)
+        else:
+            archive(cache, trial)
+    check(not changed, "Dated record required for " + ", ".join(changed))
+    print("Verified panel" if panels_only else "Verified all registered IDs")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("operation", choices=("search", "additional", "verify"))
+    p.add_argument(
+        "operation", choices=("search", "additional", "verify", "retrieve", "panel")
+    )
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--tables", type=Path, default=HERE / "tables")
     p.add_argument("--ids", nargs="+")
@@ -197,5 +231,9 @@ if __name__ == "__main__":
         search(args.cache, args.tables)
     elif args.operation == "verify":
         verify(args.cache, args.tables)
+    elif args.operation in ("panel", "retrieve"):
+        retrieve(args.cache, args.tables, args.operation == "panel")
     else:
+        if not args.ids:
+            p.error("additional requires --ids")
         individual(args.cache, args.ids, args.tables)

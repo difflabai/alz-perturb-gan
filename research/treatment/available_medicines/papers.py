@@ -103,8 +103,8 @@ def run(cache, folder, fetch=False):
         and all(re.fullmatch("[0-9]+", i) for i in ids),
         "Non-unique or invalid source",
     )
-    s = session()
     if fetch:
+        s = session()
         download(s, cache, ids)
     summaries = []
     for spec in entries:
