@@ -14,10 +14,10 @@ from scipy.optimize import linear_sum_assignment
 from scipy.stats import spearmanr
 
 from metrics import N_BOOT, SEED, empirical
-from prepare import STAGES, array_file, check, checked, save
+from prepare import STAGES, array_file, check, save
+from psychad_source import CONTENT_SHA, PSYCHAD_SHA, verify
 from score import read_split, write_csv
 
-PSYCHAD_SHA = "9f0089cca6d2d9a824004e78108c57ea1d9ab9d9e6c165c49cb636c595cf01d7"
 DATASET = "37a17b78-4864-4a42-b67b-31c00962795a"
 
 
@@ -31,7 +31,7 @@ def column(group, name):
 
 
 def read_psychad(path):
-    with h5py.File(checked(path, PSYCHAD_SHA), "r") as f:
+    with h5py.File(verify(path), "r") as f:
         ob = f["obs"]
         check(
             set(column(ob, "tissue")) == {"dorsolateral prefrontal cortex"}
@@ -243,8 +243,10 @@ def project(counts, genes, donor, groups, train, out):
 
 
 def study(inputs, path, private, out):
-    a, b, _ = read_split(inputs, "original")
-    calls, stages = seaad(a, b)
+    calls, stages = [], []
+    if inputs is not None:
+        a, b, _ = read_split(inputs, "original")
+        calls, stages = seaad(a, b)
     counts, genes, donor, meta, q = read_psychad(path)
     g = meta["diagnosis"]
     i, j, k = [g == v for v in ("Alzheimer", "control", "Lewy")]
@@ -276,11 +278,18 @@ def study(inputs, path, private, out):
     q.update(
         genes=len(genes),
         cells=len(v),
-        source_sha256=PSYCHAD_SHA,
+        archive_sha256=PSYCHAD_SHA,
+        decoded_sha256=CONTENT_SHA,
         matched_pairs=len(first),
-        shared_unique=project(counts, genes, donor, g, a, private / "psych.npz"),
-        names_in_both=len(set(a["genes"]) & set(genes)),
     )
+    if inputs is not None:
+        check(
+            private is not None, "Specify private location for cross-cohort contrasts"
+        )
+        q.update(
+            shared_unique=project(counts, genes, donor, g, a, private / "psych.npz"),
+            names_in_both=len(set(a["genes"]) & set(genes)),
+        )
     effects = {
         r["comparison"]: r
         for r in calls
@@ -296,7 +305,8 @@ def study(inputs, path, private, out):
     q["separates_lewy"] = bool(effects["Alzheimer vs Lewy"]["lo"] > 0)
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "marker.csv", calls)
-    write_csv(out / "seaad_stages.csv", stages)
+    if stages:
+        write_csv(out / "seaad_stages.csv", stages)
     (out / "marker.json").write_text(json.dumps(q, indent=2, allow_nan=False) + "\n")
     print(json.dumps(q))
 
@@ -341,7 +351,7 @@ def transfer(inputs, private, pred, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("inputs", "private", "out"):
-        parser.add_argument("--" + name, type=Path, required=True)
+        parser.add_argument("--" + name, type=Path, required=name == "out")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--psychad", type=Path)
     mode.add_argument("--pred", type=Path)
@@ -349,4 +359,6 @@ if __name__ == "__main__":
     if args.psychad:
         study(args.inputs, args.psychad, args.private, args.out)
     else:
+        if not args.inputs or not args.private:
+            parser.error("Transfer needs --inputs and --private")
         transfer(args.inputs, args.private, args.pred, args.out)

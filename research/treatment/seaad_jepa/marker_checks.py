@@ -15,9 +15,10 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from external import PSYCHAD_SHA, boot
+from external import boot
 from metrics import SEED
-from prepare import check, checked
+from prepare import check
+from psychad_source import verify
 from score import read_split, write_csv
 
 FEATURE = "ENSG00000258227"
@@ -31,7 +32,7 @@ def category(x):
 
 
 def independently_read(path):
-    with h5py.File(checked(path, PSYCHAD_SHA), "r") as f:
+    with h5py.File(verify(path), "r") as f:
         genes = category(f["var"]["feature_name"])
         pos = int(np.flatnonzero(f["var"]["feature_id"].asstr()[:] == FEATURE).item())
         check(genes[pos] == "CLEC5A", "Gene mismatch")
@@ -200,20 +201,21 @@ def run(inputs, psychad, out):
         **product(p, q, x, z),
     )
     panel, rows = panel_results(genes, pos, case, ctrl, sex, d, y)
-    sea = decomposition(*read_split(inputs, "original")[:2])
-    check(
-        np.isclose(
-            sea["difference"],
-            float(records["SEA-AD", "High vs Not AD", "log"]["difference"]),
-        ),
-        "SEA-AD total mismatch",
-    )
     stats = {
         "psychad_max_error": error,
         "psychad_detection": psych,
         "matched_panel": panel,
-        "seaad_subtypes": sea,
     }
+    if inputs is not None:
+        sea = decomposition(*read_split(inputs, "original")[:2])
+        check(
+            np.isclose(
+                sea["difference"],
+                float(records["SEA-AD", "High vs Not AD", "log"]["difference"]),
+            ),
+            "SEA-AD total mismatch",
+        )
+        stats["seaad_subtypes"] = sea
     write_csv(out / "reference_panel.csv", rows)
     text = json.dumps(stats, indent=2, allow_nan=False)
     (out / "marker_checks.json").write_text(text + "\n")
@@ -223,5 +225,5 @@ def run(inputs, psychad, out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("inputs", "psychad", "out"):
-        p.add_argument("--" + name, required=True, type=Path)
+        p.add_argument("--" + name, required=name != "inputs", type=Path)
     run(**vars(p.parse_args()))
