@@ -47,6 +47,46 @@ APP L3 n=35, MME Sst n=42.
   Standing readout lesson: score generated trajectories
   per-arm against measured data, never on contrasts alone.
 
+## Iteration 2 results (2026-12-25, cycle 26; verified from
+data/c26_piano_trajectory_iter2_results.json)
+pytest: 4 passed, 3 failed — assertions unloosened; the
+failures are the result. ONE refinement as queued:
+per-supertype trajectories (four supertypes separate) on AnG
++ the LEC Sst arm for MME. Script:
+scripts/c26_piano_trajectory_iter2.py; test:
+tests/test_piano_trajectory_iter2.py.
+- APP in L2/3 IT_1: rho -0.144 (n=43) — no rise; inside the
+  permutation null (p95 0.304, p=0.362).
+- APP in L2/3 IT_6: rho -0.356 (n=31) — no rise; borderline
+  vs permutation (p95 0.361, p=0.055), below random-gene p95
+  (0.428).
+- APP in L2/3 IT_10: rho -0.457 (n=32) — fall replicates;
+  clears permutation (p95 0.363, p=0.013) and random genes
+  (p95 0.391).
+- APP in L2/3 IT_13: rho -0.390 (n=34) — fall replicates;
+  clears permutation (p95 0.339, p=0.022) and random genes
+  (p95 0.346).
+- MME in Sst, AnG: rho -0.327 (n=42) — identical to the
+  pooled iteration-1 value, clears permutation (p=0.030).
+- MME in Sst, LEC: rho +0.301 (n=32) — OPPOSITE sign, but
+  inside the permutation null (p95 0.340, p=0.089) and below
+  the random-gene p95 (0.404): not a claimed reversal, a
+  failure to replicate outside AnG.
+Reading: the iteration-1 pooled-L2 failure was NOT an
+aggregation cancellation — APP falls in all four supertypes;
+PIANO's generated L2 increase fails at the resolution the
+paper itself names. What survives is a graded decline
+(shallowest in IT_1, steepest in the L3 pair) plus an
+AnG-only MME fall. Loop status: iteration 2 of 10, honest
+partial trending negative for the generated-trajectory
+claims; the remaining in-scope lever is a same-region check
+(MTG is not local — the audit is cross-region by design and
+that limit stands). Run note: the combined-process first
+attempt died silently after the AnG pass and the LEC arm
+OOM-killed twice (exit 137) before the pass-1 CSR chunking
+was changed from row-blocks to entry-count chunks (sparse
+unions span ~300M entries per 2,048 rows).
+
 ## Reading
 Two of PIANO's three named generated trajectories replicate
 cross-region in measured expression and clear both nulls; the
