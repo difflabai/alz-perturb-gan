@@ -1,17 +1,18 @@
 # Alzheimer’s · Which existing medicines might preserve memory and independence?
 
-To guide our search, we use machine learning models to simulate gene activity in brain cells.
+Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.
 
-**No clear winner for daily skills.** In a one-year trial, daily tasks got harder in both groups. The gap was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
+**No medicine narrowed the simulated gap at both concentrations.** Only 10 of 193 had two usable readings. Pazopanib’s signal disappeared at the lower concentration. [Explore the simulation](https://difflabai.github.io/alz-perturb-gan/simulation.html#explore)
 
-| Medicine | Increase in difficulty |
+| Concentration | Moved closer |
 |:--|--:|
-| Galantamine | 2.46 points |
-| Donepezil | 2.67 points |
+| Higher | 1 of 10 |
+| Lower | 0 of 10 |
+| Both | 0 of 10 |
 
-**Did AI help?** A simple average predicted gene activity best. JEPA raised prediction error by 10.49% compared with our earlier model. [How we tested 70 ParticleGAN models](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-tested-the-models)
+Lamotrigine ranked sixth with ParticleGAN and third by average. Its signal was uncertain. [How we checked](https://difflabai.github.io/alz-perturb-gan/simulation.html#checks)
 
-**What’s next?** Check why people stopped treatment. Compare daily skills and side effects at equal cost to patients.
+**What’s next?** Test neuron function at concentrations that can reach the brain.
 
 ## Drug search
 
@@ -4132,6 +4133,57 @@ A favorable statistical comparison for daily skills in Alzheimer’s in the larg
 | Target · compressed tissue | 0 / 4 | 1 |
 | Target · generated tissue | 0 / 4 | 1 |
 | Target · measured tissue | 0 / 4 | 1 |
+
+### Did population simulation identify more lab results for Alzheimer’s? Blood peak subset
+
+Lower phosphorylated to total tau with preserved ATP in both neuron readings at 5 µM. Retrospective comparison of 12 listed medicines. The first lists used predicted RNA. The diagnostic lists used recorded drug RNA. The exposure subset uses an estimated blood peak. Tissue levels remain unknown. [Source](research/treatment/simulation/PLAN.md) · [Registered lists](research/rounds/2026-12-24-simulation-peak/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| ParticleGAN · predicted RNA | 0 / 3 | 0 |
+| Observed mean · predicted RNA | 0 / 3 | 0 |
+| Observed population · predicted RNA | 0 / 3 | 0 |
+| Projected population · predicted RNA | 0 / 3 | 0 |
+| ParticleGAN mean · predicted RNA | 0 / 3 | 0 |
+| Three neighbors and observed mean · predicted RNA | 0 / 3 | 0 |
+| Opposite step in ParticleGAN · predicted RNA | 0 / 3 | 0 |
+| ParticleGAN · measured RNA | 0 / 3 | 0 |
+| Observed mean · measured RNA | 0 / 3 | 0 |
+| Observed population · measured RNA | 0 / 3 | 0 |
+| Projected population · measured RNA | 0 / 3 | 0 |
+| ParticleGAN mean · measured RNA | 0 / 3 | 0 |
+| Opposite step in ParticleGAN · measured RNA | 0 / 3 | 0 |
+
+### Did population simulation identify more lab results for Alzheimer’s?
+
+Lower phosphorylated to total tau with preserved ATP in both neuron readings at 5 µM. Retrospective comparison of 136 listed medicines. The first lists used predicted RNA. The diagnostic lists used recorded drug RNA. [Source](research/treatment/simulation/PLAN.md) · [Registered lists](research/rounds/2026-12-24-simulation-screen/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| ParticleGAN · predicted RNA | 0 / 5 | 0 |
+| Observed mean · predicted RNA | 0 / 5 | 0 |
+| Observed population · predicted RNA | 0 / 5 | 0 |
+| Projected population · predicted RNA | 0 / 5 | 0 |
+| ParticleGAN mean · predicted RNA | 0 / 5 | 0 |
+| Three neighbors and observed mean · predicted RNA | 0 / 5 | 0 |
+| Opposite step in ParticleGAN · predicted RNA | 0 / 5 | 0 |
+| ParticleGAN · measured RNA | 0 / 5 | 0 |
+| Observed mean · measured RNA | 0 / 5 | 0 |
+| Observed population · measured RNA | 0 / 5 | 0 |
+| Projected population · measured RNA | 0 / 5 | 0 |
+| ParticleGAN mean · measured RNA | 0 / 5 | 0 |
+| Opposite step in ParticleGAN · measured RNA | 0 / 5 | 0 |
+
+### Did gene activity point the same way at two concentrations for Alzheimer’s?
+
+Agreement of the two drug responses with each other and with the external tissue reference. Retrospective. Pick three from 10 medicines using only the higher concentration. The other concentration and growth warnings were checked separately. [Source](research/treatment/simulation/LEVEL_PLAN.md) · [Registered lists](research/rounds/2026-12-24-simulation-two-levels/picks.json)
+
+| Ranking method | Passed / picks | Unresolved |
+| --- | ---: | ---: |
+| Observed mean | 1 / 3 | 0 |
+| Projected population | 1 / 3 | 0 |
+| ParticleGAN | 0 / 3 | 0 |
+| Opposite step in ParticleGAN | 0 / 3 | 0 |
 
 <!-- end follow-ups -->
 

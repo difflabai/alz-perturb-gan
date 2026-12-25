@@ -1,25 +1,47 @@
 # Alzheimer’s · Which existing medicines might preserve memory and independence?
 
-To guide our search, we use machine learning models to simulate gene activity in brain cells.
+Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.
 
-**No clear winner for daily skills.** In a one-year trial, daily tasks got harder in both groups. The gap was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
+**No medicine narrowed the simulated gap at both concentrations.** Only 10 of 193 had two usable readings. Pazopanib’s signal disappeared at the lower concentration. [Explore the simulation](https://difflabai.github.io/alz-perturb-gan/simulation.html#explore)
 
-| Medicine | Increase in difficulty |
+| Concentration | Moved closer |
 |:--|--:|
-| Galantamine | 2.46 points |
-| Donepezil | 2.67 points |
+| Higher | 1 of 10 |
+| Lower | 0 of 10 |
+| Both | 0 of 10 |
 
-**Did AI help?** A simple average predicted gene activity best. JEPA raised prediction error by 10.49% compared with our earlier model. [How we tested 70 ParticleGAN models](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-tested-the-models)
+Lamotrigine ranked sixth with ParticleGAN and third by average. Its signal was uncertain. [How we checked](https://difflabai.github.io/alz-perturb-gan/simulation.html#checks)
 
-**What’s next?** Check why people stopped treatment. Compare daily skills and side effects at equal cost to patients.
+**What’s next?** Test neuron function at concentrations that can reach the brain.
 
 <!-- end overview -->
 
-24 December 2026 · [All three studies](https://difflabai.github.io/copd-perturb-gan/findings.html) · [Full report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](STUDY_GUIDE.md)
+24 December 2026 · [Simulation and code](https://difflabai.github.io/alz-perturb-gan/simulation.html) · [All three studies](https://difflabai.github.io/copd-perturb-gan/findings.html) · [Full report](https://difflabai.github.io/alz-perturb-gan/) · [Look up a medicine](https://difflabai.github.io/alz-perturb-gan/#medicines) · [Study guide](STUDY_GUIDE.md)
 
 <!-- treatment guide -->
 
 ## We found no new use for a medicine.
+
+### Did the model help?
+
+In our first simulation, we ranked 136 medicines by how they might change brain cell activity. ParticleGAN and a simple average each picked five. Both missed all three medicines that passed the neuron test. [See the five picks](https://difflabai.github.io/alz-perturb-gan/simulation.html#shortlist)
+
+### What did we miss?
+
+Atorvastatin, lovastatin and simvastatin passed the tau and cell energy checks. All three were tested far above our estimates of free drug in blood. [See their ranks and concentrations](https://difflabai.github.io/alz-perturb-gan/simulation.html#misses)
+
+### What we’d check next
+
+Test a simple average alongside ParticleGAN on new drugs. Require evidence of neuron function and survival before taking a result further. [Read the decision](research/treatment/simulation/README.md#next-test)
+
+<!-- end treatment guide -->
+
+<details>
+<summary>Earlier drug comparisons and model results</summary>
+
+[Previous comparison in patients](https://difflabai.github.io/alz-perturb-gan/jepa.html)
+
+## Earlier clinical plan
 
 ### What we’d check next
 
@@ -32,11 +54,6 @@ In a separate US study, nine people assigned galantamine cited cost as a barrier
 ### Did the model help?
 
 The drug comparison came from patients. On 20 other medicines, **ParticleGAN and Google’s CellGemma** barely beat predicting no difference in daily skills. [Check our predictions](research/treatment/current_v17/MOLECULE_FORECAST.md)
-
-<!-- end treatment guide -->
-
-<details>
-<summary>Earlier drug comparisons and model results</summary>
 
 ## We picked galantamine. The benefit looks small.
 

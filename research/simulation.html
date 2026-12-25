@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · Simulation · DiffLab</title>
+<meta name="description" content="$method">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="brand/fonts.css">
+<link rel="stylesheet" href="research.css?v=purpose-24">
+<link rel="stylesheet" href="simulation.css">
+<script defer src="simulation.js"></script>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the simulation</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="https://difflab.ai/" aria-label="DiffLab home"><img src="brand/lockup-dark.png" alt="difflab.ai"></a>
+    <nav class="programs" aria-label="Research programs">$nav</nav>
+  </div>
+  <div class="section-bar"><nav class="wrap contents study-links" aria-label="Study navigation">
+    <a href="./">← Report</a>
+    <a href="#explore">Explore</a>
+    <a href="#explained">Method</a>
+    <a href="#checks">Checks</a>
+    <a href="#shortlist">First test</a>
+    <a href="#next-test">Next test</a>
+  </nav></div>
+</header>
+<main id="report-start">
+  <article>
+    <div class="lead">
+      <div class="wrap sim-intro">
+        <div><h1>$title</h1><p>$method</p></div>
+        <div class="sim-result">$headline</div>
+      </div>
+    </div>
+    <section id="explore" class="wrap" aria-labelledby="explore-title">
+      <h2 id="explore-title">What moved closer?</h2>
+      <p>We looked for gene patterns closer to those in $target. Each drug’s lab measurements set the direction of the change. Try a smaller or larger shift at the same two concentrations.</p>
+      <div class="sim-grid">
+        <div class="sim-assumption">
+          <fieldset id="steps" hidden>
+            <legend>Assumed shift as a share of the starting gap</legend>
+            <div>
+              <label><input type="radio" name="step" value="small"> Half · 5%</label>
+              <label><input type="radio" name="step" value="particles" checked> Planned · 10%</label>
+              <label><input type="radio" name="step" value="large"> Double · 20%</label>
+            </div>
+          </fieldset>
+          <noscript>Counts below use the planned 10% step. The full table shows all three steps.</noscript>
+          <div aria-live="polite" aria-atomic="true">
+            <dl class="sim-counts">$counts</dl>
+            <div id="matches"></div>
+          </div>
+        </div>
+        <div id="compound" hidden>
+          <div class="sim-picker">
+            <label for="drug">Check a medicine</label>
+            <a id="selection-link" href="?drug=$selected#explore">Link to this view</a>
+            <select id="drug">$options</select>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="directions" aria-hidden="true"><span>← Farther</span><span>Closer →</span></div>
+            <div id="movement"></div>
+            <p id="fit-count"></p>
+          </div>
+          <details id="fit-detail">
+            <summary>See each model’s result</summary>
+            <p>We trained twice on each of three overlapping groups of samples. Positive at both levels counts as agreement.</p>
+            <div class="scroll-data" role="region" tabindex="0" aria-label="Six model results">
+              <table>
+                <caption id="fit-title">Model results</caption>
+                <thead><tr><th scope="col">Split · seed</th><th scope="col">Higher</th><th scope="col">Lower</th><th scope="col">Both</th></tr></thead>
+                <tbody id="fit-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="outcome"></p>
+            <p id="screen-status"></p>
+          </div>
+        </div>
+      </div>
+      <p class="sim-key">The bars show the average change in distance across six models. Each medicine uses one scale across all three shifts. Positive means closer. The models share training data. Concentrations are in micromoles per liter (µM). These calculations cannot establish a safe dose or patient benefit.</p>
+      <p class="sim-links"><a href="#explained">How it works</a> · <a href="#checks">Check the first three picks</a> · <a href="simulation-levels.csv" download>Scores (CSV)</a> · <a href="simulation-fits.csv" download>Model agreement (CSV)</a> · <a href="$repo/blob/main/research/treatment/simulation/REPLAY.md">Reproduce this</a></p>
+      <details class="sim-all"><summary>All $total medicines at the three simulated shifts</summary>
+        <div class="scroll-data" tabindex="0" role="region" aria-label="Scores by shift size">
+          <table>
+            <caption>Change toward reference. Each column shows the higher concentration, the lower concentration and how many models moved closer at both.</caption>
+            <thead><tr><th scope="col">Medicine</th><th scope="col">Half · 5%</th><th scope="col">Planned · 10%</th><th scope="col">Double · 20%</th></tr></thead>
+            <tbody>$static_table</tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <div class="wrap sim-body">
+      $explained
+      $checks
+      $shortlist
+      <details class="sim-all" id="lab-results"><summary>All $lab_count medicines in the first test</summary>
+        <p>Both ranks use ParticleGAN. The first uses predicted drug responses and the second uses measured gene responses. Match refers to this study’s comparison above. <a href="simulation-screen.csv" download>Download these results (CSV)</a></p>
+        <div class="scroll-data" tabindex="0" role="region" aria-label="First experiment ranks">
+          <table>
+            <caption>First experiment · Lower ranks come first</caption>
+            <thead><tr><th scope="col">Medicine</th><th scope="col">Predicted rank</th><th scope="col">Measured rank</th><th scope="col">Match</th></tr></thead>
+            <tbody>$screen</tbody>
+          </table>
+        </div>
+      </details>
+      $misses
+      $next_test
+      <p class="question"><strong>For research.</strong> These simulations help us choose experiments. They cannot tell anyone which medicine to take.</p>
+    </div>
+  </article>
+</main>
+<footer><div class="wrap">
+  <span>DiffLab · Medicine simulations</span>
+  <a href="./">Full report</a>
+  <a href="$repo/tree/main/research/treatment/simulation">Data and code ↗</a>
+  <a href="#report-start">Back to top ↑</a>
+</div></footer>
+<script type="application/json" id="profiles">$payload</script>
+</body></html>

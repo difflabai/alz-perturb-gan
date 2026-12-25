@@ -1,0 +1,116 @@
+/* Both sizes of the simulated shift and measured concentrations stay visible. */
+.sim-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: clamp(1.35rem, 3vw, 2.4rem);
+}
+.sim-intro h1 { font-size: clamp(1.9rem, 3vw, 2.65rem); }
+.sim-result { border-inline-start: .2rem solid var(--dl-accent); padding-left: 1.25rem; }
+.sim-result strong { display: block; color: var(--link); font-size: 1.12rem; line-height: 1.35; margin-bottom: .45rem; }
+#explore, .sim-body section { padding-block: 2rem; }
+#explore h2, .sim-body h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); }
+#explore > p { max-width: 95ch; }
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--dl-bg);
+  border: 1px solid var(--dl-border);
+  border-radius: var(--dl-radius-card);
+  margin-block: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.sim-grid > div { padding: clamp(1rem, 2vw, 1.6rem); }
+.sim-assumption:has(+ [hidden]) { grid-column: 1/-1; }
+#steps { margin: 0; padding: 0; border: none; min-width: 0; }
+#steps legend, .sim-picker label { font-weight: 640; padding: 0; }
+#steps div, .sim-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+#steps div { margin-top: .5rem; }
+#steps label, #matches button, #compound select {
+  border-radius: var(--dl-radius-button);
+  border: 1px solid var(--dl-fg-muted);
+  background: var(--dl-surface);
+  color: inherit;
+  font: inherit;
+  padding: .56rem .35rem;
+  cursor: pointer;
+}
+#steps label { display: flex; gap: .3rem; align-items: center; justify-content: center; line-height: 1.25; font-size: .92rem; }
+#steps label:has(:checked), #matches button[aria-pressed="true"] {
+  background: var(--dl-color-brand-navy);
+  color: var(--dl-color-brand-paper);
+  border-color: var(--dl-link);
+  box-shadow: inset 0 -3px var(--dl-accent);
+}
+#steps input { accent-color: var(--dl-accent); margin: 0; }
+#steps label:has(:focus-visible) { outline: 3px solid var(--dl-link); outline-offset: 3px; }
+.sim-counts { margin-block: 1.4rem; text-align: center; }
+.sim-counts div + div { border-left: 1px solid var(--dl-border); }
+.sim-counts dt, .directions, #outcome, #screen-status, .sim-key { color: var(--dl-fg-muted); font-size: .94rem; }
+.sim-counts dd { font-size: 2.35rem; line-height: 1.25; font-weight: 670; margin: .2rem 0 0; }
+.sim-counts small { color: var(--dl-fg-muted); font-size: 1rem; font-weight: 480; }
+#matches p { margin: 0; }
+#matches button { font-size: .92rem; margin: .5rem .4rem 0 0; padding: .4rem .65rem; }
+#matches button:hover, #steps label:hover { border-color: var(--dl-link); text-decoration: underline; }
+#compound { border-inline-start: 1px solid var(--dl-border); min-width: 0; }
+.sim-picker, .directions, #movement > div { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+#compound select { font-size: 1rem; width: 100%; min-width: 0; }
+.sim-picker a { font-size: .9rem; }
+.directions { margin-top: .6rem; }
+#movement > div { margin: .3rem 0 .85rem; font-size: .95rem; gap: .25rem; }
+.sim-track { flex-basis: 100%; background: var(--dl-border); height: .55rem; position: relative; border-radius: 4px; }
+.sim-track::after { content: ""; position: absolute; inset: -3px auto -3px 50%; width: 1px; background: var(--dl-fg-muted); }
+.sim-track span { position: absolute; height: 100%; }
+.sim-track .farther { background: #b45522; right: 50%; }
+.sim-track .closer { background: #087b71; left: 50%; }
+#fit-detail { margin-bottom: .6rem; }
+#fit-detail summary { color: var(--link, #075fa9); font-weight: 600; padding: .25rem 0; }
+#fit-detail :is(td, th) { font-size: .86rem; padding: .5rem .35rem; }
+#fit-detail p { font-size: .93rem; margin-bottom: .6rem; }
+#fit-count { margin-bottom: .45rem; font-weight: 620; }
+#outcome { margin-bottom: .35rem; }
+.scroll-data small { color: var(--dl-fg-muted); }
+.sim-body { max-width: 48rem; overflow-wrap: anywhere; }
+.sim-body section { border-top: 1px solid var(--dl-border); }
+.sim-body p { max-width: none; }
+.sim-body li { margin-bottom: .65rem; }
+.sim-body ol { padding-inline-start: 1.5rem; }
+.sim-all { margin: 1.2rem 0; }
+.sim-all summary { color: var(--link, #075fa9); font-weight: 630; padding-block: .45rem; }
+.scroll-data { max-height: 30rem; overflow: auto; border: 1px solid var(--dl-border); }
+.scroll-data table { margin: 0; font-variant-numeric: tabular-nums; }
+.scroll-data th, .scroll-data td { background: var(--dl-surface); overflow-wrap: normal; }
+.scroll-data :is(td, th):not(:first-child) { text-align: right; }
+.scroll-data thead th { position: sticky; top: 0; background: var(--dl-bg); }
+.scroll-data thead th:first-child { z-index: 2; }
+.scroll-data tr > :first-child { position: sticky; left: 0; z-index: 1; }
+@media (prefers-color-scheme: dark) {
+  .sim-track .closer { background: #42c9ac; }
+  .sim-track .farther { background: #ffa880; }
+}
+@media (max-width: 62rem) {
+  .sim-intro, .sim-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sim-intro { gap: 1rem; }
+  #compound { border-inline-start: 0; border-block-start: 1px solid var(--dl-border); }
+  #explore, .sim-body section { padding-block: 1.5rem; }
+}
+@media (max-width: 34rem) {
+  #steps label { flex-direction: column; text-align: center; font-size: .86rem; }
+  .sim-grid > div { padding: .9rem .7rem; }
+  .sim-counts dt { font-size: .86rem; }
+  .sim-counts dd { font-size: 1.75rem; }
+  .sim-counts small { font-size: .86rem; }
+  .sim-counts { margin-block: 1rem; gap: .15rem; }
+  .sim-intro h1 { font-size: 1.75rem; }
+  .sim-result { padding-left: .85rem; }
+  .sim-all .scroll-data th:first-child { max-width: 7.1rem; overflow-wrap: anywhere; }
+  .sim-body section table { font-size: .84rem; }
+  .sim-body section td, .sim-body section th { padding-inline: .25rem; }
+}
+@media print {
+  .sim-grid { display: block; }
+  .sim-result strong, #steps label:has(:checked) { color: black; }
+  .sim-picker a, #steps label:not(:has(:checked)) { display: none; }
+  .scroll-data { max-height: none; overflow: visible; }
+}

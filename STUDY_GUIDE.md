@@ -1,6 +1,8 @@
 # Alzheimer’s studies, models and reproduction steps
 
-**Which existing medicines might preserve memory and independence?** To guide our search, we use machine learning models to simulate gene activity in brain cells.
+**Which existing medicines might preserve memory and independence?** Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.
+
+[Simulated medicine rankings](https://difflabai.github.io/alz-perturb-gan/simulation.html) · [What changed the decision](research/treatment/simulation/README.md) · [Reproduce both tests](research/treatment/simulation/REPLAY.md)
 
 [Project overview](README.md) · [Treatment studies](research/treatment/NOTES.md) · [Full report](RESEARCH.md)
 

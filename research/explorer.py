@@ -8,6 +8,7 @@ from html import escape
 
 import decision
 import figures
+import simulation_page
 from charts import read
 from treatment.other_trials import publish
 from treatment.outside_growth import paired_chart
@@ -601,7 +602,7 @@ def row(r):
         f'data-main="{r["target_call"]}" data-growth="{r["growth_10"]}" '
         f'data-dose="{r["two_doses"]}" data-peak="{r["pair"]}">'
         f'<th scope="row"><span class="ordinal" hidden></span>'
-        f'<span class="drug">{name}</span> <small>{places}</small></th>'
+        f'<span class="drug">{name}</span> <small>{places}</small>{simulation_page.medicine_link(key)}</th>'
         f'<td data-label="Result" class="result">{result}</td>'
         f'<td data-label="Why" class="reason">{peaks.note(key)}{clock.note(key)}{marker.note(key)}{again.note(key)}{forms.note(key)}{escape(why)}{text}</td>'
         f"{readings}</tr>"
@@ -699,7 +700,7 @@ def panel(rows, url):
     return f"""
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
-  <p>See why a medicine fell short or what evidence is missing. Each result below is from the lab screen. A linked trial may test a combination or a different outcome.</p>
+  <p><a href="simulation.html#explore">Explore the {len(simulation_page.lookup())} medicines in our simulation</a> or <a href="#panel">look up all {len(rows)} medicines</a>. The table links each eligible drug to its simulation. The older lab results and trial links below use different tests.</p>
 {matched_trials.section(url).lstrip(chr(10))}
 {trial_events.section(url).lstrip(chr(10))}
 {shared_placebo.section(url).lstrip(chr(10))}

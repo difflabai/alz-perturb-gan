@@ -29,9 +29,7 @@ class ReportTests(unittest.TestCase):
             self.assertIn(goal, opening)
             self.assertIn(method, opening)
 
-    def test_patient_overview(self):
-        from treatment.evidence_update import chart as update
-
+    def test_simulation_overview(self):
         report = (ROOT / "RESEARCH.md").read_text()
         opening = report.split("\n## Drug search\n", 1)[0].strip()
         title, method, result, table, note, plan = opening.split("\n\n")
@@ -43,12 +41,12 @@ class ReportTests(unittest.TestCase):
         self.assertTrue(plan.startswith("**What’s next?** "))
         self.assertLess(len(opening.split()), 130)
         headline = result.split("**")[1]
-        self.assertEqual(headline, "No clear winner for daily skills.")
+        self.assertEqual(headline, "No medicine narrowed the simulated gap at both concentrations.")
         for path in ("README.md", "research/treatment/README.md"):
             raw = (ROOT / path).read_text()
             self.assertEqual(raw.split("<!-- end overview -->")[0].strip(), opening)
             self.assertLess(raw.index(plan), raw.index("<details>"))
-        slug = update.SLUG
+        slug = "simulation"
         page = (ROOT / f"docs/{slug}.html").read_text()
         site = (ROOT / "docs/index.html").read_text()
         lead = site.split(f'id="{slug}">', 1)[1].split("</section>", 1)[0]
@@ -78,6 +76,75 @@ class ReportTests(unittest.TestCase):
         for row in rows:
             for value in row:
                 self.assertIn(f">{value}</td>", lead)
+
+        self.assertIn('href="simulation.html"', site)
+        for anchor in ("explore", "explained", "checks", "shortlist", "misses", "next-test"):
+            self.assertEqual(page.count(f'<section id="{anchor}"'), 1)
+        study_data = ROOT / "research/treatment/simulation"
+        for source, download in (("levels/paired.csv", "simulation-levels.csv"),
+                                 ("levels/consistency.csv", "simulation-fits.csv"),
+                                 ("comparison/assay.csv", "simulation-screen.csv")):
+            self.assertEqual((study_data / source).read_text(), (ROOT / "docs" / download).read_text())
+            self.assertIn(f'href="{download}"', page)
+        with (study_data / "levels/consistency.csv").open(newline="") as handle:
+            checks = {r["key"]: r for r in csv.DictReader(handle)}
+        with (study_data / "levels/paired.csv").open(newline="") as handle:
+            by_key = {r["key"]: r for r in csv.DictReader(handle)}
+        decision = json.loads((study_data / "levels/decision.json").read_text())
+        n = decision["eligible"]
+        self.assertEqual(len(by_key), n)
+        self.assertEqual(rows, [[name, f"{decision[key]} of {n}"] for name, key in (
+            ("Higher", "higher_closer"), ("Lower", "lower_closer"), ("Both", "closer_both"))])
+        profiles = json.loads(page.split('id="profiles">', 1)[1].split("</script>")[0])
+        self.assertEqual(len(profiles), n)
+        self.assertEqual({r["id"] for r in profiles}, set(by_key))
+        expected = [decision["higher_closer"], decision["lower_closer"], decision["closer_both"]]
+        self.assertEqual(page.count('<option value="'), n)
+        self.assertEqual(site.count('href="simulation.html?drug='), n)
+        for row in profiles:
+            drug_url = f'simulation.html?drug={row["id"]}#explore'
+            entry = site.split(f'<tr id="drug-{row["id"]}"', 1)[1].split("</tr>", 1)[0]
+            self.assertIn(f'href="{drug_url}"', entry)
+            record = by_key[row["id"]]
+            comparison = checks[row["id"]]
+            self.assertEqual(row["average"], comparison["mean_both"] == "True")
+            self.assertEqual(row["fits"], {k: int(comparison[k + "_fits"]) for k in ("small", "particles", "large")})
+            self.assertTrue(all(0 <= n <= 6 for n in row["fits"].values()))
+            self.assertEqual(len(row["runs"]), 6)
+            self.assertEqual(len({(r["fold"], r["seed"]) for r in row["runs"]}), 6)
+            for step in ("small", "particles", "large"):
+                runs = [r[step] for r in row["runs"]]
+                self.assertEqual(row["fits"][step], sum(min(pair) > 0 for pair in runs))
+                for index, change in enumerate(row["values"][step]):
+                    self.assertAlmostEqual(change, sum(r[index] for r in runs) / 6, places=8)
+            self.assertEqual(row["levels"], [record["high"], record["low"]])
+            self.assertEqual(row["rank"], int(record["high_particles_rank"]))
+            self.assertEqual(row["control"], int(record["high_mean_rank"]))
+            self.assertEqual(row["match"], record["rna_agreement"] == "True")
+            self.assertEqual(row["hold"], record["identity_hold"] == "True")
+            self.assertEqual(row["growth"], {
+                "unknown": "Growth data incomplete", "clear": "No warning in the growth screen",
+                "warning": "Cell growth warning",
+            }[record["growth_check"]])
+            for step in ("small", "particles", "large"):
+                self.assertEqual(row["values"][step], [float(record[side + "_" + step])
+                                                       for side in ("high", "low")])
+        changes = [row["values"]["particles"] for row in profiles]
+        self.assertEqual([sum(a > 0 for a, b in changes), sum(b > 0 for a, b in changes),
+                          sum(min(a, b) > 0 for a, b in changes)], expected)
+        self.assertEqual(sum(min(r["values"]["large"]) > 0 for r in profiles), 0)
+        self.assertIn('src="simulation.js"', page)
+        self.assertIn('href="simulation.css"', page)
+        for key, value in zip(("high", "low", "both"), expected, strict=True):
+            self.assertIn(f'id="{key}-count">{value}<small> / {n}</small>', page)
+
+    def test_previous_patient_overview(self):
+        from treatment.evidence_update import chart as update
+
+        archive = (ROOT / "research/treatment/evidence_update/OVERVIEW.md").read_text()
+        _, _, result, table, note, _ = archive.split("\n\n")
+        self.assertEqual(result.split("**")[1], "No clear winner for daily skills.")
+        rows = [[s.strip() for s in line.strip("|").split("|")] for line in table.splitlines()[2:]]
         path = ROOT / "research/treatment/available_medicines/extension/direct/function.tsv"
         with path.open(encoding="utf8", newline="") as stream:
             entry, = [r for r in csv.DictReader(stream, delimiter="\t")
@@ -100,8 +167,8 @@ class ReportTests(unittest.TestCase):
         chart_file = ROOT / f"docs/{slug}.svg"
         self.assertEqual(chart_file.read_text(), chart.svg())
         self.assertEqual(ET.fromstring(chart.svg()).findtext("{*}title"), chart.title)
-        self.assertLess(site.index(f'id="{slug}"'), site.index('id="study-data"'))
-        self.assertLess(site.index('id="study-data"'), site.index('id="treatment-guide"'))
+        self.assertLess(site.index('id="study-data"'), site.index(f'id="{slug}"'))
+        self.assertLess(site.index('id="treatment-guide"'), site.index('id="study-data"'))
         self.assertLess(site.index(f'id="{slug}"'), site.index('id="target-forecast"'))
         self.assertIn(f'href="{slug}.html"', site)
         self.assertIn(f'href="./#{slug}"', page)
@@ -587,9 +654,10 @@ class ReportTests(unittest.TestCase):
         guide = site[index:site.index('id="drug-search"')]
         self.assertEqual(guide.count("<h3>"), 3)
         self.assertIn("We found no new use for a medicine.", guide)
-        self.assertIn("MOLECULE_FORECAST.md", guide)
+        self.assertIn("simulation.html#shortlist", guide)
+        self.assertIn("simulation.html#misses", guide)
         self.assertIn("ParticleGAN", guide)
-        self.assertIn("CellGemma", guide)
+        self.assertIn("simulation/README.md#next-test", guide)
         for file in ("README.md", "research/treatment/README.md"):
             raw = (ROOT / file).read_text()
             self.assertEqual(raw.count("<details>"), raw.count("</details>"))
@@ -959,7 +1027,7 @@ class MedicineTests(unittest.TestCase):
                 self.assertIn("No drug passed both lab checks.", doc[:220])
             else:
                 self.assertIn("We picked galantamine. The benefit looks small.", doc)
-                self.assertTrue(doc.split("\n\n", 3)[2].startswith("**No clear winner for daily skills.**"))
+                self.assertTrue(doc.split("\n\n", 3)[2].startswith("**No medicine narrowed the simulated gap at both concentrations.**"))
                 self.assertIn(title, doc)
             if "repurpose/" not in path:
                 images = [line for line in doc.splitlines() if line.startswith("![")]

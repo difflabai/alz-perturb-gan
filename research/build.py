@@ -12,6 +12,7 @@ from string import Template
 from xml.etree import ElementTree as ET
 
 import evidence_page
+import simulation_page
 from charts import Chart
 from treatment.current_v17 import target_forecast_chart
 from treatment.current_v17 import matched_reports_chart
@@ -393,8 +394,8 @@ def feature(name, body, path, chart, models):
         )
         metabolic_alt = escape(metabolic_figure[2:metabolic_figure.rindex("](")])
         return f"""
-{evidence_page.feature(render, chart_html)}
 {treatment_guide()}
+{evidence_page.feature(render, chart_html)}
 <section class="wrap priority" id="drug-search">
   <div>
     <p class="eyebrow">Earlier drug search</p>
@@ -603,7 +604,7 @@ def report(md, charts, medicines):
     title, method, lead = evidence_page.overview(intro, render, study.PROJECT)
     return Template((HERE / "page.html").read_text()).substitute(
         title=escape(title),
-        slug=evidence_page.study.SLUG,
+        slug="simulation",
         repo=URL,
         nav=program_links(),
         snapshot=study.AS_OF,
@@ -702,6 +703,7 @@ def build():
         ROOT / "docs/index.html": html,
         **evidence_page.readmes(md),
         **evidence_page.pages(render, chart_html, study.NAME, URL, program_links()),
+        **simulation_page.pages(render, URL, program_links()),
         ROOT / "docs/follow.html": explorer.follow.page(URL),
         ROOT / "docs/follow.csv": (HERE / "treatment/daily_function/results.csv").read_text(),
         ROOT / "docs/exams.html": explorer.exams.page(URL),

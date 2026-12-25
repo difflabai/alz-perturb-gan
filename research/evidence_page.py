@@ -39,17 +39,17 @@ def overview(md, render, project):
         raise ValueError(
             "Expected a goal, method, finding, table, context and next test"
         )
-    url = f"https://difflabai.github.io/{project}/{study.SLUG}.html"
+    url = f"https://difflabai.github.io/{project}/simulation.html"
     if url + "#" not in result or url + "#" not in context:
         raise ValueError("Point readers to the method and limitations in the study")
 
     def local(text):
-        return render(text.replace(url, f"docs/{study.SLUG}.html")).strip()
+        return render(text.replace(url, "docs/simulation.html")).strip()
 
     introduction = Template((HERE / "overview.html").read_text()).substitute(
         question=escape(question[2:]),
         method=escape(method),
-        slug=study.SLUG,
+        slug="simulation",
         finding=local(result),
         numbers=render(numbers).strip(),
         context=local(context),
@@ -74,7 +74,7 @@ def feature(render, chart_html):
     title, lede, figure, _, _ = read_article()
     return f"""
 <details class="wrap more-results study-update" id="study-data">
-  <summary>{escape(study.LINK)}</summary>
+  <summary id="{study.SLUG}">Earlier study · {escape(study.LINK)}</summary>
   <div class="priority">
     <div>
       <p class="eyebrow">{escape(study.TOPIC)} · {escape(study.DATE)}</p>

@@ -174116,6 +174116,878 @@
         "research/treatment/current_v17/PREFERENCE_PLAN.md": "dae8776ea18c794a9064610e1170f6e83177c4cd2797ecb045b5b405792cd113",
         "research/rounds/2026-12-22-search-diversity/outcomes.csv": "b7358acc0b5d9648ea34e49d3b6ea1e7060d72fc35c7c310f0211e71df1d102e"
       }
+    },
+    {
+      "id": "2026-12-24-simulation-peak",
+      "status": "Scored",
+      "design": "Retrospective comparison of 12 listed medicines. The first lists used predicted RNA. The diagnostic lists used recorded drug RNA. The exposure subset uses an estimated blood peak. Tissue levels remain unknown.",
+      "endpoint": "Lower phosphorylated to total tau with preserved ATP in both neuron readings at 5 µM.",
+      "source": "research/treatment/simulation/PLAN.md",
+      "title": "Did population simulation identify more lab results for Alzheimer’s? Blood peak subset",
+      "results": [
+        {
+          "method": "ParticleGAN · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "KJADKKWYZYXHBB-XBWDGYHZSA-N",
+              "hit": false
+            },
+            {
+              "id": "JGSARLDLIJGVTE-MBNYWOFBSA-N",
+              "hit": false
+            },
+            {
+              "id": "PYZRQGJRPPTADH-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed mean · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "KJADKKWYZYXHBB-XBWDGYHZSA-N",
+              "hit": false
+            },
+            {
+              "id": "ULGZDMOVFRHVEP-RWJQBGPGSA-N",
+              "hit": false
+            },
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed population · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "KJADKKWYZYXHBB-XBWDGYHZSA-N",
+              "hit": false
+            },
+            {
+              "id": "ULGZDMOVFRHVEP-RWJQBGPGSA-N",
+              "hit": false
+            },
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Projected population · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "PYZRQGJRPPTADH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "KJADKKWYZYXHBB-XBWDGYHZSA-N",
+              "hit": false
+            },
+            {
+              "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN mean · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "KJADKKWYZYXHBB-XBWDGYHZSA-N",
+              "hit": false
+            },
+            {
+              "id": "JGSARLDLIJGVTE-MBNYWOFBSA-N",
+              "hit": false
+            },
+            {
+              "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Three neighbors and observed mean · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "JGSARLDLIJGVTE-MBNYWOFBSA-N",
+              "hit": false
+            },
+            {
+              "id": "ULGZDMOVFRHVEP-RWJQBGPGSA-N",
+              "hit": false
+            },
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite step in ParticleGAN · predicted RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "REQCZEXYDRLIBE-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "FABPRXSRWADJSP-MEDUHNTESA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN · measured RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed mean · measured RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed population · measured RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "PYZRQGJRPPTADH-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Projected population · measured RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN mean · measured RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NIJJYAXOARWZEE-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XZWYZXLIPXDOLR-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite step in ParticleGAN · measured RNA",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "GNXFOGHNGIVQEH-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "JGSARLDLIJGVTE-MBNYWOFBSA-N",
+              "hit": false
+            },
+            {
+              "id": "FABPRXSRWADJSP-MEDUHNTESA-N",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-24-simulation-peak/round.json": "30c1fae54cbbc89b8ec78ac0dfb904bd074f39b5a001fcb9110952a61bb325f2",
+        "research/rounds/2026-12-24-simulation-peak/picks.json": "94274fe144f59884b8ff1513e3bbe5d12b821924048c78ce8753857eb0420c87",
+        "research/treatment/simulation/PLAN.md": "ab25032617ff1918170aca1051aa1063b8c10090f5fea579be33990c7c09ba1d",
+        "research/rounds/2026-12-24-simulation-peak/outcomes.csv": "6f1ca511ba9587502eaef489c011845853d0235c80397d49968a6d38ad4fe53e"
+      }
+    },
+    {
+      "id": "2026-12-24-simulation-screen",
+      "status": "Scored",
+      "design": "Retrospective comparison of 136 listed medicines. The first lists used predicted RNA. The diagnostic lists used recorded drug RNA.",
+      "endpoint": "Lower phosphorylated to total tau with preserved ATP in both neuron readings at 5 µM.",
+      "source": "research/treatment/simulation/PLAN.md",
+      "title": "Did population simulation identify more lab results for Alzheimer’s?",
+      "results": [
+        {
+          "method": "ParticleGAN · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "OJFSXZCBGQGRNV-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XXSMGPRMXLTPCZ-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "DOUYETYNHWVLEO-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed mean · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "DOUYETYNHWVLEO-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "PNVNVHUZROJLTJ-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "OJFSXZCBGQGRNV-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed population · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "DOUYETYNHWVLEO-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "OJFSXZCBGQGRNV-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "SGUAFYQXFOLMHL-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Projected population · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "OJFSXZCBGQGRNV-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "PNVNVHUZROJLTJ-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "DOUYETYNHWVLEO-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN mean · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "SOYKEARSMXGVTM-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "OJFSXZCBGQGRNV-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ZDIGNSYAACHWNL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XXSMGPRMXLTPCZ-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "PNVNVHUZROJLTJ-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Three neighbors and observed mean · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "ZJJXGWJIGJFDTL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "PROQIPRRNZUXQM-ZXXIGWHRSA-N",
+              "hit": false
+            },
+            {
+              "id": "DKNWSYNQZKUICI-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "HXHWSAZORRCQMX-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "RJKFOVLPORLFTN-LEKSSAKUSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite step in ParticleGAN · predicted RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "ZCVMWBYGMWKGHF-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ZEWQUBUPAILYHI-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "RONZAEMNMFQXRA-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "UEJJHQNACJXSKW-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "LXMSZDCAJNLERA-ZHYRCANASA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN · measured RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CEUORZQYGODEFX-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "UCFGDBYHRUNTLO-QHCPKHFHSA-N",
+              "hit": false
+            },
+            {
+              "id": "VKHAHZOOUSRJNA-GCNJZUOMSA-N",
+              "hit": false
+            },
+            {
+              "id": "XQYZDYMELSJDRZ-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "IYIKLHRQXLHMJQ-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed mean · measured RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "UCFGDBYHRUNTLO-QHCPKHFHSA-N",
+              "hit": false
+            },
+            {
+              "id": "VKHAHZOOUSRJNA-GCNJZUOMSA-N",
+              "hit": false
+            },
+            {
+              "id": "YECBIJXISLIIDS-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "HMJIYCCIJYRONP-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "FFGPTBGBLSHEPO-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Observed population · measured RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "UCFGDBYHRUNTLO-QHCPKHFHSA-N",
+              "hit": false
+            },
+            {
+              "id": "VKHAHZOOUSRJNA-GCNJZUOMSA-N",
+              "hit": false
+            },
+            {
+              "id": "YECBIJXISLIIDS-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "HMJIYCCIJYRONP-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "INJOMKTZOLKMBF-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Projected population · measured RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "VKHAHZOOUSRJNA-GCNJZUOMSA-N",
+              "hit": false
+            },
+            {
+              "id": "UCFGDBYHRUNTLO-QHCPKHFHSA-N",
+              "hit": false
+            },
+            {
+              "id": "CEUORZQYGODEFX-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "FFGPTBGBLSHEPO-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "YECBIJXISLIIDS-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN mean · measured RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CEUORZQYGODEFX-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "UCFGDBYHRUNTLO-QHCPKHFHSA-N",
+              "hit": false
+            },
+            {
+              "id": "VKHAHZOOUSRJNA-GCNJZUOMSA-N",
+              "hit": false
+            },
+            {
+              "id": "INJOMKTZOLKMBF-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "XWXYUMMDTVBTOU-UHFFFAOYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite step in ParticleGAN · measured RNA",
+          "hits": 0,
+          "budget": 5,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "DFPAKSUCGFBDDF-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "RONZAEMNMFQXRA-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "ADEBPBSSDYVVLD-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "UIAGMCDKSXEBJQ-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "RUDATBOHQWOJDD-BSWAIDMHSA-N",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-24-simulation-screen/round.json": "11f26fa9eb559dcaf0c8c8efca4334310da2554b351994ce5b5c4adf14fb97b7",
+        "research/rounds/2026-12-24-simulation-screen/picks.json": "f5c9b54c127aa3513c7bd074c1ba9a0031e67d055181eac1e1be625e605d63f1",
+        "research/treatment/simulation/PLAN.md": "ab25032617ff1918170aca1051aa1063b8c10090f5fea579be33990c7c09ba1d",
+        "research/rounds/2026-12-24-simulation-screen/outcomes.csv": "6ac0088f25b4cf5c3bd79f91f26772b1d75e6bf44e724072d58c17ed10d5b948"
+      }
+    },
+    {
+      "id": "2026-12-24-simulation-two-levels",
+      "status": "Scored",
+      "design": "Retrospective. Pick three from 10 medicines using only the higher concentration. The other concentration and growth warnings were checked separately.",
+      "endpoint": "Agreement of the two drug responses with each other and with the external tissue reference.",
+      "source": "research/treatment/simulation/LEVEL_PLAN.md",
+      "title": "Did gene activity point the same way at two concentrations for Alzheimer’s?",
+      "results": [
+        {
+          "method": "Observed mean",
+          "hits": 1,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "picks": [
+            {
+              "id": "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "KJADKKWYZYXHBB-XBWDGYHZSA-N",
+              "hit": false
+            },
+            {
+              "id": "PYZRQGJRPPTADH-UHFFFAOYSA-N",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "Projected population",
+          "hits": 1,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "picks": [
+            {
+              "id": "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NCNRHFGMJRPRSK-MDZDMXLPSA-N",
+              "hit": false
+            },
+            {
+              "id": "PYZRQGJRPPTADH-UHFFFAOYSA-N",
+              "hit": true
+            }
+          ]
+        },
+        {
+          "method": "ParticleGAN",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "CUIHSIWYWATEQL-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NCNRHFGMJRPRSK-MDZDMXLPSA-N",
+              "hit": false
+            },
+            {
+              "id": "IFSDAJWBUCMOAH-HNNXBMFYSA-N",
+              "hit": false
+            }
+          ]
+        },
+        {
+          "method": "Opposite step in ParticleGAN",
+          "hits": 0,
+          "budget": 3,
+          "unresolved": 0,
+          "yield_bounds": [
+            0.0,
+            0.0
+          ],
+          "picks": [
+            {
+              "id": "FDLYAMZZIXQODN-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "WAEXFXRVDQXREF-UHFFFAOYSA-N",
+              "hit": false
+            },
+            {
+              "id": "NMUSYJAQQFHJEW-KVTDHHQDSA-N",
+              "hit": false
+            }
+          ]
+        }
+      ],
+      "sha256": {
+        "research/rounds/2026-12-24-simulation-two-levels/round.json": "8efe622a6a7b0bd21aa25ceda8b53b1f1d6052373b790de01b2904314d7f01c4",
+        "research/rounds/2026-12-24-simulation-two-levels/picks.json": "2a752594ea015af8ce390ac8e1d41a4e484d6b1a4fdfbb2357c467bd3f0624f9",
+        "research/treatment/simulation/LEVEL_PLAN.md": "fdd7ed38a22fec2a9e8f15ff3baee7704931b08b6af50773be2092014880e746",
+        "research/rounds/2026-12-24-simulation-two-levels/outcomes.csv": "8163b8a90adfae89165f4b13a86c7ba693e49b47fbaf6197b2472bbe911509c9"
+      }
     }
   ]
 }

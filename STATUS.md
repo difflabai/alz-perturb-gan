@@ -2,9 +2,15 @@
 
 **Alzheimer’s · Which existing medicines might preserve memory and independence?**
 
-To guide our search, we use machine learning models to simulate gene activity in brain cells.
+Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.
 
-**Existing medicines · 24 December 2026**
+**Simulation results · 24 December 2026**
+
+Our [two-concentration simulation](research/treatment/simulation/README.md) found no consistent shift among 10 eligible medicines. In the [136-medicine screen](research/treatment/simulation/comparison/assay.csv), both ParticleGAN and a simple average missed all three lab matches.
+
+**What’s next?** Test neuron function at concentrations that can reach the brain. [Explore the results](https://difflabai.github.io/alz-perturb-gan/simulation.html)
+
+**Separate clinical review · 24 December 2026**
 
 **Galantamine or donepezil?** No clear winner for daily skills. In a one-year trial, daily tasks got harder in both groups. The gap was 0.21 points on a 60-point scale. [How we checked the trial](https://difflabai.github.io/alz-perturb-gan/jepa.html#how-we-checked-the-trial)
 
@@ -173,6 +179,7 @@ configuration and the evidence for that choice.
 
 | Treatment decision | What we have | What would change the decision |
 | --- | --- | --- |
+| Should we let ParticleGAN choose the next five medicines? | Our [first five](research/treatment/simulation/README.md) missed all three medicines with lower tau and preserved cell energy. Both the model and the average scored 0 of 5. | Require a better yield than the average for viable, functioning neurons at credible brain exposures in independent donors. |
 | Does galantamine preserve daily skills better than donepezil? | The [one-year trial](research/treatment/available_medicines/extension/direct/UK.md) showed 0.21 points less decline on galantamine out of 60. The interval allows either to be better. | Keep donepezil as the low-cost reference. Seek missing scores and compare skills, continued treatment and harms at equal cost. Require a meaningful, independently supported benefit before changing the choice. |
 | Should JEPA guide a CLEC5A simulation? | [Seventy ParticleGAN fits](research/treatment/seaad_jepa/BENCHMARK.md) showed higher error with JEPA than PCA in both designs. A simple average gave the smallest error. | Stop the simulation. Reconsider model-based selection only after predicting a measured functional response at a tolerable exposure for unseen drugs better than a simple evidence ranking. |
 | Can we find cell-assay hits beyond the first five drugs? | On a full independent 1,258-drug Alzheimer’s neuron screen, a survival-aware chemical-neighbor model found 7 hits in 50 family-held-out picks, against 0.77 expected at random. Four of the seven met the lower-concentration amyloid retest. Excluding one mixture and rebuilding the folds gave 4/50, below the required five. Systematically excluding registry-identified heterogeneous substances gave 6/50. Atorvastatin’s earlier favorable tau signal coexisted with marked impairment of developing neuron branches in an independent assay. [Discovery writeup and list](paper_watch/drug_screen/DISCOVERY.md) | Test the novel picks blind across independent donors with neuronal branches, synapses and electrical function alongside counts. Use atorvastatin as an injury control and fluvastatin as a biomarker comparator. |
