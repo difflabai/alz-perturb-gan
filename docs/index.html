@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
 <link rel="stylesheet" href="research.css?v=purpose-24">
+<link rel="stylesheet" href="observations.css">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -20,10 +21,10 @@
 </header>
 <main id="report-start">
   <div class="section-bar"><nav class="wrap contents study-links" aria-label="Report sections">
+    <a href="#results-by-medicine">Results</a>
     <a href="simulation.html">Simulation</a>
-    <a href="#treatment-guide">Plan</a>
-    <a href="#clinical-comparisons">Trials</a>
-    <a href="#model-test">Models</a>
+    <a href="#treatment-guide">Checks</a>
+    <a href="#earlier-work">Earlier work</a>
     <a href="#medicines">Drugs</a>
     <a href="#archive">Archive</a>
   </nav></div>
@@ -33,14 +34,14 @@
     <p class="purpose">Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.</p>
     <div class="overview-grid">
       <div class="finding">
-        <p><strong>No medicine narrowed the simulated gap at both concentrations.</strong> Only 10 of 193 had two usable readings. Pazopanib’s signal disappeared at the lower concentration. <a href="simulation.html#explore">Explore the simulation</a></p>
+        <p><strong>10 of 193 medicines</strong> had two lab readings within estimated blood levels. We counted medicines that shifted gene activity toward the pattern seen without Alzheimer’s. <a href="simulation.html#explained">How it works</a></p>
       </div>
       <div class="comparison-data">
         <table>
 <thead>
 <tr>
 <th style="text-align: left;">Concentration</th>
-<th style="text-align: right;">Moved closer</th>
+<th style="text-align: right;">Closer on average</th>
 </tr>
 </thead>
 <tbody>
@@ -59,16 +60,35 @@
 </tbody>
 </table>
       </div>
-      <div class="interpretation"><p>Lamotrigine ranked sixth with ParticleGAN and third by average. Its signal was uncertain. <a href="simulation.html#checks">How we checked</a></p></div>
+      <div class="interpretation"><p>With pazopanib, the simulated gap narrowed by 0.0032% at the higher concentration and widened by 0.0549% at the lower one. <a href="simulation.html?drug=CHEMBL477772&amp;runs=1#explore">See all six runs</a></p></div>
     </div>
-    <div class="forward"><p><strong>What’s next?</strong> Test neuron function at concentrations that can reach the brain.</p></div>
+    <div class="forward"><p>We averaged six simulations using drug responses from neural precursor cells. We didn’t measure memory or daily function.</p></div>
   </div>
 </section>
 
-<section class="wrap answer-guide" id="treatment-guide"><h2>We found no new use for a medicine.</h2><div class="answers"><section><h3>Did the model help?</h3><p>In our first simulation, we ranked 136 medicines by how they might change brain cell activity. ParticleGAN and a simple average each picked five. Both missed all three medicines that passed the neuron test. <a href="https://difflabai.github.io/alz-perturb-gan/simulation.html#shortlist">See the five picks</a></p>
-</section><section><h3>What did we miss?</h3><p>Atorvastatin, lovastatin and simvastatin passed the tau and cell energy checks. All three were tested far above our estimates of free drug in blood. <a href="https://difflabai.github.io/alz-perturb-gan/simulation.html#misses">See their ranks and concentrations</a></p>
-</section><section><h3>What we’d check next</h3><p>Test a simple average alongside ParticleGAN on new drugs. Require evidence of neuron function and survival before taking a result further. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/simulation/README.md#next-test">Read the decision</a></p>
+<section class="wrap observations" id="results-by-medicine" aria-labelledby="medicine-observations">
+  <h2 id="medicine-observations">Results by medicine</h2>
+  <p>We chose the first three medicines using only the higher concentration. We then checked the lower concentration across the full panel.</p>
+  <p>The percentages show the average change in the gap between simulated gene patterns. A plus sign means closer and a minus sign means farther apart.</p>
+  <table>
+    <caption>Rank at the higher concentration, before rounding</caption>
+    <thead><tr><th scope="col">Medicine</th><th scope="col">Higher</th><th scope="col">Lower</th><th scope="col">Runs closer at both</th><th scope="col">Cell growth</th></tr></thead>
+    <tbody><tr><th scope="row"><span>1.</span> <a href="simulation.html?drug=CHEMBL477772&amp;runs=1#explore">Pazopanib</a></th><td data-label="Higher">+0.0032%</td><td data-label="Lower">−0.0549%</td><td data-label="Runs closer at both">0 of 6<span class="run-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td data-label="Cell growth">No warning</td></tr><tr><th scope="row"><span>2.</span> <a href="simulation.html?drug=CHEMBL408513&amp;runs=1#explore">Belinostat</a></th><td data-label="Higher">−0.0344%</td><td data-label="Lower">−0.0675%</td><td data-label="Runs closer at both">0 of 6<span class="run-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td data-label="Cell growth">Warning</td></tr><tr><th scope="row"><span>3.</span> <a href="simulation.html?drug=CHEMBL2216870&amp;runs=1#explore">Idelalisib</a></th><td data-label="Higher">−0.0397%</td><td data-label="Lower">−0.0665%</td><td data-label="Runs closer at both">0 of 6<span class="run-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td data-label="Cell growth">No warning</td></tr></tbody>
+  </table>
+  <p class="run-note">A filled dot means the gap narrowed at both concentrations in that run. Each pair used the same training samples. Select a medicine to see all six runs. The cell growth check cannot establish safety.</p>
+  <div class="assumptions">
+    <h3>What changed with the size of the simulated shift?</h3>
+    <p>Lab measurements told us which genes rose or fell. We kept both concentrations fixed and varied how far the model moved in that direction. At 5% of the distance between the two observed group averages, 0 of 10 medicines moved closer at both levels. At the planned 10% shift, the count was 0. At 20%, it was 0.</p>
+    <p><a href="https://github.com/difflabai/alz-perturb-gan/blob/14bf83741c4b1aa0987bc5c839228a8af7ed208e/research/treatment/simulation/levels/high/ranks.csv">Original ranking</a> · <a href="simulation.html#explore">Compare all medicines</a> · <a href="simulation.html#checks">View the model checks</a></p>
+  </div>
+</section><section class="wrap answer-guide" id="treatment-guide"><h2>What else we checked</h2><div class="answers"><section><h3>A comparison with group averages</h3><p>We selected three medicines using our ParticleGAN simulations and three using only the group averages. In a separate check against brain samples from 53 people, none of ParticleGAN’s picks matched the gene pattern at both levels. The group averages picked one match, lamotrigine. It scored 0.0503 at the higher level, just above the 0.05 cutoff. <a href="https://difflabai.github.io/alz-perturb-gan/simulation.html#checks">See the uncertainty</a></p>
+</section><section><h3>A separate test of 136 medicines</h3><p>We also predicted gene changes from chemical structures. Each method picked five medicines. Both lists missed the three statins that met the tau and cell energy criteria in lab neurons. Those tests used concentrations far above our blood estimates. <a href="https://difflabai.github.io/alz-perturb-gan/simulation.html#shortlist">See our five picks</a> · <a href="https://difflabai.github.io/alz-perturb-gan/simulation.html#misses">Check the statins</a></p>
+</section><section><h3>What’s still open?</h3><p>Can a medicine help living neurons keep their connections and activity at a concentration that can reach the brain? We would test that in cells from new donors and compare both ways of choosing medicines. <a href="https://github.com/difflabai/alz-perturb-gan/blob/main/research/treatment/simulation/README.md#next-test">What we would measure</a></p>
 </section></div></section>
+  <details id="earlier-work" class="wrap more-results earlier-work">
+    <summary>Earlier studies and patient comparisons</summary>
+    <p><a href="#clinical-comparisons">Patient comparisons</a> · <a href="#lab-result">Lab screen</a> · <a href="#model-test">Earlier model tests</a></p>
+
 
 <details class="wrap more-results study-update" id="study-data">
   <summary id="jepa">Earlier study · What did the 70 training runs show?</summary>
@@ -356,7 +376,7 @@
 </div>
   </div>
 </section>
-  <div class="wrap follow-up">
+    <div class="wrap follow-up">
 
 <section id="next-experiment">
   <h2>Why did we set trazodone aside?</h2>
@@ -523,7 +543,8 @@
 </div>
   </details>
 </section>
-  </div>
+    </div>
+  </details>
 
 <section id="medicines" class="wrap medicines" aria-labelledby="browse-title">
   <h2 id="browse-title">Look up a medicine</h2>
@@ -18247,7 +18268,7 @@
 <footer><div class="wrap">
   <span>Report updated · 24 December 2026</span>
   <a href="https://github.com/difflabai/alz-perturb-gan">Project repository ↗</a>
-  <a href="#simulation">Latest result ↑</a>
+  <a href="#simulation">Back to the study ↑</a>
 </div></footer>
 <script src="medicines.js?v=peaks-17"></script>
 <script>

@@ -2,17 +2,35 @@
 
 Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.
 
-**No medicine narrowed the simulated gap at both concentrations.** Only 10 of 193 had two usable readings. Pazopanib’s signal disappeared at the lower concentration. [Explore the simulation](https://difflabai.github.io/alz-perturb-gan/simulation.html#explore)
+**10 of 193 medicines** had two lab readings within estimated blood levels. We counted medicines that shifted gene activity toward the pattern seen without Alzheimer’s. [How it works](https://difflabai.github.io/alz-perturb-gan/simulation.html#explained)
 
-| Concentration | Moved closer |
+| Concentration | Closer on average |
 |:--|--:|
 | Higher | 1 of 10 |
 | Lower | 0 of 10 |
 | Both | 0 of 10 |
 
-Lamotrigine ranked sixth with ParticleGAN and third by average. Its signal was uncertain. [How we checked](https://difflabai.github.io/alz-perturb-gan/simulation.html#checks)
+With pazopanib, the simulated gap narrowed by 0.0032% at the higher concentration and widened by 0.0549% at the lower one. [See all six runs](https://difflabai.github.io/alz-perturb-gan/simulation.html?drug=CHEMBL477772&runs=1#explore)
 
-**What’s next?** Test neuron function at concentrations that can reach the brain.
+We averaged six simulations using drug responses from neural precursor cells. We didn’t measure memory or daily function.
+
+## Results by medicine
+
+We chose the first three medicines using only the higher concentration. We then checked the lower concentration across the full panel.
+
+The percentages show the average change in the gap between simulated gene patterns. A plus sign means closer and a minus sign means farther apart.
+
+| Medicine | Higher | Lower | Runs closer at both | Cell growth |
+|:--|--:|--:|--:|:--|
+| 1. [Pazopanib](https://difflabai.github.io/alz-perturb-gan/simulation.html?drug=CHEMBL477772&runs=1#explore) | +0.0032% | −0.0549% | 0 of 6 | No warning |
+| 2. [Belinostat](https://difflabai.github.io/alz-perturb-gan/simulation.html?drug=CHEMBL408513&runs=1#explore) | −0.0344% | −0.0675% | 0 of 6 | Warning |
+| 3. [Idelalisib](https://difflabai.github.io/alz-perturb-gan/simulation.html?drug=CHEMBL2216870&runs=1#explore) | −0.0397% | −0.0665% | 0 of 6 | No warning |
+
+The six runs used overlapping training samples. The cell growth check cannot establish safety.
+
+Lab measurements told us which genes rose or fell. We kept both concentrations fixed and varied how far the model moved in that direction. At 5% of the distance between the two observed group averages, 0 of 10 medicines moved closer at both levels. At the planned 10% shift, the count was 0. At 20%, it was 0.
+
+[Original ranking](https://github.com/difflabai/alz-perturb-gan/blob/14bf83741c4b1aa0987bc5c839228a8af7ed208e/research/treatment/simulation/levels/high/ranks.csv) · [Compare all medicines](https://difflabai.github.io/alz-perturb-gan/simulation.html#explore) · [View the model checks](https://difflabai.github.io/alz-perturb-gan/simulation.html#checks)
 
 <!-- end overview -->
 
@@ -20,19 +38,19 @@ Lamotrigine ranked sixth with ParticleGAN and third by average. Its signal was u
 
 <!-- treatment guide -->
 
-## We found no new use for a medicine.
+## What else we checked
 
-### Did the model help?
+### A comparison with group averages
 
-In our first simulation, we ranked 136 medicines by how they might change brain cell activity. ParticleGAN and a simple average each picked five. Both missed all three medicines that passed the neuron test. [See the five picks](https://difflabai.github.io/alz-perturb-gan/simulation.html#shortlist)
+We selected three medicines using our ParticleGAN simulations and three using only the group averages. In a separate check against brain samples from 53 people, none of ParticleGAN’s picks matched the gene pattern at both levels. The group averages picked one match, lamotrigine. It scored 0.0503 at the higher level, just above the 0.05 cutoff. [See the uncertainty](https://difflabai.github.io/alz-perturb-gan/simulation.html#checks)
 
-### What did we miss?
+### A separate test of 136 medicines
 
-Atorvastatin, lovastatin and simvastatin passed the tau and cell energy checks. All three were tested far above our estimates of free drug in blood. [See their ranks and concentrations](https://difflabai.github.io/alz-perturb-gan/simulation.html#misses)
+We also predicted gene changes from chemical structures. Each method picked five medicines. Both lists missed the three statins that met the tau and cell energy criteria in lab neurons. Those tests used concentrations far above our blood estimates. [See our five picks](https://difflabai.github.io/alz-perturb-gan/simulation.html#shortlist) · [Check the statins](https://difflabai.github.io/alz-perturb-gan/simulation.html#misses)
 
-### What we’d check next
+### What’s still open?
 
-Test a simple average alongside ParticleGAN on new drugs. Require evidence of neuron function and survival before taking a result further. [Read the decision](research/treatment/simulation/README.md#next-test)
+Can a medicine help living neurons keep their connections and activity at a concentration that can reach the brain? We would test that in cells from new donors and compare both ways of choosing medicines. [What we would measure](research/treatment/simulation/README.md#next-test)
 
 <!-- end treatment guide -->
 

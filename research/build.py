@@ -12,6 +12,7 @@ from string import Template
 from xml.etree import ElementTree as ET
 
 import evidence_page
+import observations
 import simulation_page
 from charts import Chart
 from treatment.current_v17 import target_forecast_chart
@@ -230,16 +231,16 @@ def clinical_chart():
 
 
 def treatment_guide():
-    """Use the same three answers in the public report and both entry points."""
+    """Keep the model checks and open question consistent across entry points."""
     start, end = "<!-- treatment guide -->", "<!-- end treatment guide -->"
     root = (ROOT / "README.md").read_text()
     guide = root.split(start)[1].split(end)[0].strip()
     other = (HERE / "treatment/README.md").read_text().split(start)[1].split(end)[0].strip()
     if guide.replace("](research/treatment/", "](") != other:
-        raise ValueError("Inconsistent public treatment summaries")
+        raise ValueError("Inconsistent public treatment notes")
     heading, *answers = guide.split("\n\n### ")
     if not heading.startswith("## ") or len(answers) != 3:
-        raise ValueError("Expected three short answers")
+        raise ValueError("Expected three short study notes")
     cards = []
     for message in answers:
         title, text = message.split("\n\n", 1)
@@ -394,7 +395,6 @@ def feature(name, body, path, chart, models):
         )
         metabolic_alt = escape(metabolic_figure[2:metabolic_figure.rindex("](")])
         return f"""
-{treatment_guide()}
 {evidence_page.feature(render, chart_html)}
 <section class="wrap priority" id="drug-search">
   <div>
@@ -574,7 +574,9 @@ def program_links(*, all_studies=False):
 
 
 def report(md, charts, medicines):
-    intro, *parts = md.strip().split("\n## ")
+    intro, results, *parts = md.strip().split("\n## ")
+    if results.splitlines()[0] != observations.HEADING:
+        raise ValueError("Missing the current simulation results")
     sections = [part.split("\n", 1) for part in parts]
     names = [name for name, _ in sections]
     history = {
@@ -609,7 +611,8 @@ def report(md, charts, medicines):
         nav=program_links(),
         snapshot=study.AS_OF,
         medicines=explorer.panel(medicines, URL),
-        lead=lead + panels[0],
+        lead=lead + observations.html() + treatment_guide(),
+        earlier=panels[0],
         followup="".join(panels[1:]),
         description=escape(method),
         archive="\n".join(archive),
@@ -657,6 +660,7 @@ def build():
     before, tail = md_path.read_text().split(START)
     _, after = tail.split(END)
     md = before + START + "\n\n" + table + "\n\n" + END + after
+    md = observations.update(md, study.PROJECT)
     begin, tail = md.split("<!-- begin follow-ups -->")
     _, end = tail.split("<!-- end follow-ups -->")
     md = (

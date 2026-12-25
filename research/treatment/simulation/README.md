@@ -2,7 +2,7 @@
 
 Our machine learning models simulate gene activity in brain cells from people with and without Alzheimer’s.
 
-**No medicine narrowed the simulated gap at both concentrations.** We could compare two concentrations for 10 of 193 listed medicines. No medicine cleared the checks we set before scoring.
+**10 of 193 medicines** had two usable lab readings. Pazopanib ranked first at the higher concentration. Three of six runs moved closer there, and none did at the lower concentration.
 
 [Explore every medicine in this test](https://difflabai.github.io/alz-perturb-gan/simulation.html#explore) · [Simulation code](levels.py) · [Reproduce the numbers](REPLAY.md)
 
@@ -75,6 +75,8 @@ Safety also matters. The product labels warn of [drowsiness with chlorpheniramin
 [Full benchmark](comparison/methods.csv) · [Original test rules](PLAN.md) · [Scoring code](assays.py)
 
 ## Next test
+
+None of the medicines met all the criteria we set for this simulation. The next question needs a measurement of cell function.
 
 Keep the simple average as the comparison. Ask whether a prediction made before testing can identify medicines that preserve connections and activity in viable human neurons at credible brain exposure. A treatment claim still needs better memory or daily function with tolerable harms.
 

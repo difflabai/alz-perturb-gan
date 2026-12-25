@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/fonts.css">
 <link rel="stylesheet" href="research.css?v=purpose-24">
+<link rel="stylesheet" href="observations.css">
 </head>
 <body>
 <a class="skip" href="#report-start">Skip to findings</a>
@@ -20,17 +21,22 @@
 </header>
 <main id="report-start">
   <div class="section-bar"><nav class="wrap contents study-links" aria-label="Report sections">
+    <a href="#results-by-medicine">Results</a>
     <a href="simulation.html">Simulation</a>
-    <a href="#treatment-guide">Plan</a>
-    <a href="#clinical-comparisons">Trials</a>
-    <a href="#model-test">Models</a>
+    <a href="#treatment-guide">Checks</a>
+    <a href="#earlier-work">Earlier work</a>
     <a href="#medicines">Drugs</a>
     <a href="#archive">Archive</a>
   </nav></div>
 $lead
-  <div class="wrap follow-up">
+  <details id="earlier-work" class="wrap more-results earlier-work">
+    <summary>Earlier studies and patient comparisons</summary>
+    <p><a href="#clinical-comparisons">Patient comparisons</a> · <a href="#lab-result">Lab screen</a> · <a href="#model-test">Earlier model tests</a></p>
+$earlier
+    <div class="wrap follow-up">
 $followup
-  </div>
+    </div>
+  </details>
 $medicines
   <section class="wrap archive" id="archive">
     <h2>Study archive</h2>
@@ -41,7 +47,7 @@ $medicines
 <footer><div class="wrap">
   <span>Report updated · $snapshot</span>
   <a href="$repo">Project repository ↗</a>
-  <a href="#$slug">Latest result ↑</a>
+  <a href="#$slug">Back to the study ↑</a>
 </div></footer>
 <script src="medicines.js?v=peaks-17"></script>
 <script>

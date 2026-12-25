@@ -1,0 +1,55 @@
+/* Pair each drug's two measurements with the runs that produced them. */
+.observations { padding-block: clamp(1.7rem, 3.4vw, 3rem) 0; }
+.observations h2 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
+.observations > p, .assumptions p { max-width: 82ch; }
+.observations table { font-variant-numeric: tabular-nums; font-size: 1rem; margin-bottom: .9rem; }
+.observations caption { text-align: left; color: var(--dl-fg-muted); font-size: .925rem; padding-bottom: .6rem; }
+.observations th[scope="row"] { background: transparent; }
+.observations tbody tr:nth-child(4) { border-top: 2px solid var(--dl-fg-muted); }
+.observations th[scope="row"] span { color: var(--dl-fg-muted); display: inline-block; min-width: 1.7em; }
+.observations :is(th, td) { vertical-align: middle; }
+.observations :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: right; }
+.observations :is(th, td):nth-child(4) { padding-left: 3vw; }
+.run-marks { display: inline-flex; align-items: center; gap: .18rem; margin-left: .8em; vertical-align: .05em; }
+.run-marks i { width: .65rem; height: .65rem; border-radius: 50%; border: 1px solid var(--dl-fg-muted); }
+.run-marks i:nth-child(2n+3) { margin-left: .41rem; }
+.run-marks .closer { border: .33rem solid var(--link, #075fa9); }
+.observations .run-note { font-size: .935rem; color: var(--dl-fg-muted); max-width: 93ch; }
+.assumptions { margin-top: 1.65rem; padding-left: 1.15rem; border-left: 3px solid var(--dl-border); }
+.assumptions h3 { line-height: 1.3; }
+.assumptions p + p { margin-top: -.4rem; font-weight: 600; }
+.answers p a { display: inline; }
+.answers p a:first-of-type::before { content: ""; display: block; margin-top: .7rem; }
+.earlier-work { margin-bottom: 1.8rem; }
+.earlier-work > p { margin-bottom: 1.25rem; }
+
+@media (max-width: 59rem) {
+  .observations table, .observations caption, .observations tbody { display: block; }
+  .observations thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .observations tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem 1rem;
+    padding-block: .85rem;
+    border-top: 1px solid var(--dl-border);
+  }
+  .observations tbody tr:last-child { border-bottom: 1px solid var(--dl-border); }
+  .observations tr :is(th, td):nth-child(n) { text-align: left; padding: 0; border: 0; }
+  .observations th[scope="row"] { grid-column: 1 / -1; }
+  .observations td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: .84rem;
+    font-weight: 570;
+    color: var(--dl-fg-muted);
+  }
+}
+@media (max-width: 38rem) {
+  .run-marks { display: flex; margin: .32rem 0 .2rem; }
+  .observations tbody tr { gap: .55rem .45rem; }
+  .observations td::before { font-size: clamp(.76rem, 3.65vw, .86rem); }
+}
+@media (max-width: 32rem) {
+  .section-bar .contents { display: grid; grid-template-columns: auto auto auto; }
+  .section-bar .contents a { padding-block: .32rem; }
+}

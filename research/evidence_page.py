@@ -28,20 +28,20 @@ def read_article():
 
 def overview(md, render, project):
     """Use the project goal and search method from the READMEs to open the report."""
-    question, method, result, numbers, context, plan = md.split("\n\n")
+    question, method, panel, numbers, case, scope = md.split("\n\n")
     if not (
         question.startswith("# ")
         and method.strip()
-        and result.startswith("**")
+        and panel.startswith("**")
         and numbers.startswith("| ")
-        and plan.startswith("**What’s next?** ")
+        and scope.strip()
     ):
         raise ValueError(
-            "Expected a goal, method, finding, table, context and next test"
+            "Expected a goal, method, panel size, table, example and limits"
         )
     url = f"https://difflabai.github.io/{project}/simulation.html"
-    if url + "#" not in result or url + "#" not in context:
-        raise ValueError("Point readers to the method and limitations in the study")
+    if url + "#explained" not in panel or url + "?drug=" not in case:
+        raise ValueError("Link the method and the medicine’s individual runs")
 
     def local(text):
         return render(text.replace(url, "docs/simulation.html")).strip()
@@ -50,16 +50,16 @@ def overview(md, render, project):
         question=escape(question[2:]),
         method=escape(method),
         slug="simulation",
-        finding=local(result),
+        finding=local(panel),
         numbers=render(numbers).strip(),
-        context=local(context),
-        next_step=local(plan),
+        context=local(case),
+        scope=local(scope),
     )
     return question[2:], method, introduction
 
 
 def readmes(report):
-    """Refresh only the public summary, keeping each file's local links intact."""
+    """Refresh the opening and observations, keeping each file's local links intact."""
     start = report.split("\n## Drug search\n", 1)[0].strip()
     marker = "<!-- end overview -->"
     outputs = {}
