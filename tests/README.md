@@ -10,7 +10,7 @@ pytest 8.4 or newer is required (`minversion` in `pyproject.toml`). Older
 versions load the `-p alz_pytest_plugin` plugin before applying `pythonpath`
 and stop at startup with an ImportError.
 
-Root pytest collects `tests/`. The lightweight CI job installs NumPy 1.26.4 and pytest 9.1.1. The report hash check also uses `scripts/report/requirements.txt`. Legacy smoke tests are deselected by default. Their modules may report missing dependencies during collection.
+Root pytest collects `tests/`. The lightweight CI job installs NumPy 1.26.4 and pytest 9.2.0. The report hash check also uses `scripts/report/requirements.txt`. Legacy smoke tests are deselected by default. Their modules may report missing dependencies during collection.
 
 The paper-watch suite runs separately with its research dependencies. When the public data is present, the real-data tests evaluate their scientific thresholds. A clean checkout exercises the synthetic-data tests and lists each missing dataset in the skip summary. CI also tests the packaged NeuroKO model against ParticleGAN 0.12.0.
 

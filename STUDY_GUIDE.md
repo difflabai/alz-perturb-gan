@@ -162,7 +162,7 @@ All versioned research history is preserved. Raw cell data, local environments, 
 
 ## Rebuild the report
 
-Use Python 3.10 or newer:
+Use Python 3.11 or newer:
 
 ```bash
 python3 -m pip install -r scripts/report/requirements.txt

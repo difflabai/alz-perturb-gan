@@ -4,7 +4,7 @@ The report is a static site in `docs/`, published from `main` by GitHub Pages. I
 
 ## Rebuild from committed results
 
-Python 3.10+ is required; Python 3.11.17 with the pinned dependencies was used for this report.
+Python 3.11+ is required. The published figures were made with Python 3.11.17, NumPy 1.26.4, Matplotlib 3.10.9 and fontTools 4.66.1, before the pins moved to newer releases.
 
 ```bash
 python3 -m pip install -r scripts/report/requirements.txt
