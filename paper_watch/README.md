@@ -69,6 +69,12 @@ overrides such as `PSYCHAD_H5AD`); see `alztest/data.py` for the exact
 expected files per loader. SEA-AD multiregion files come from the
 public `allen-brain-cell-atlas` bucket (Allen Brain Cell Atlas).
 
+## Review notes
+
+The [December 2026 review](notes/december_2026_review.md) covers cycles 19–26.
+It distinguishes the two GSE289721 questions and records both PIANO iterations,
+including the assertions that remained unmet.
+
 ## Integrated experiments
 
 | Experiment | Recorded finding |
