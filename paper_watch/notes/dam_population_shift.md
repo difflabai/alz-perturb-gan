@@ -44,3 +44,36 @@ programme against CTRL cells and use expression-matched random
 programmes, which prices the generic-tracking confound before
 any ordering claim is retested. Loop stays open, honest
 partial at iteration 1 of 10.
+
+## Iteration 2 results (2026-12-28, cycle 27; verified from
+data/c27_dam_iter2_results.json)
+Script: scripts/c27_dam_iter2.py; test:
+tests/test_dam_iter2.py (3 passed, 1 failed — assertions
+unloosened). ONE refinement as queued: CTRL-referenced
+z-scored programme (per-gene mean/sd from CTRL immune cells,
+per region) + expression-matched random programmes (each DAM
+gene replaced by a random gene from the same immune-cell
+mean-expression decile, 20 programmes, same pipeline).
+- Pooled (77 units): pop_intensity rho +0.079 (perm p95_abs
+  0.148, p=0.279; expression-matched random p95_abs 0.277) —
+  clears neither null. dam_fraction rho -0.064 (sign flips
+  vs iteration 1's +0.337). homeo_shift rho +0.115.
+- The paper's ordering (intensity > fraction) now holds
+  nominally (+0.079 > -0.064), at magnitudes inside the nulls.
+- The confound was real and priced: expression-matched
+  random programmes now average rho +0.026 for pop_intensity
+  (iteration 1's size-matched randoms: +0.193). Most of
+  iteration 1's raw association was generic mean-expression
+  structure, not DAM-specific signal.
+- Decomposition (z scale, High vs CTRL): total +0.057;
+  fraction part -0.004, shift part +0.061 (shift share ~107%)
+  — the paper's shift-not-expansion shape, at a magnitude
+  inside every null.
+Reading: the cheap readout fails in both its raw and its
+confound-priced forms on this two-region subset. NOT a
+refutation of the paper (10 regions, 236k nuclei, their
+scoring). Loop stays open at iteration 2 of 10, honest
+partial trending negative; the remaining lever is their
+exact programme/cohort (10-region SEA-AD), not a local
+refinement — stated plainly, no iteration-3 refinement
+queued from local data alone.
